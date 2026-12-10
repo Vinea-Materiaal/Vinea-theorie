@@ -11,7 +11,8 @@ Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-
 | Voorbereiding | `voorbereiding/` | pi's, vóór de opleiding: BPR, natuurkundige basis, materiaal |
 | Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing per sectie, algemene kennis (volgt de CWO B-eisen) |
 
-Uitgewerkt: **Sturen** (`programma/sturen.html`) met de eigen interactieve zeilbalans (`js/zeilbalans.js`), en
+Uitgewerkt: **Aero hydro basis** (`programma/`, 7 hoofdstukken: krachten, wind, zeil, tegen-de-wind, stabiliteit,
+sturen, trim; zie hieronder), met in **Sturen** de eigen interactieve zeilbalans (`js/zeilbalans.js`), en
 **Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht), de
 **Natuurkundige basis** (`voorbereiding/basis/`, 4 hoofdstukken + overzicht) en **Materiaal**
 (`voorbereiding/materiaal/`, 6 hoofdstukken + overzicht).
@@ -43,6 +44,15 @@ verbeteringen). Eigen SVG-tekeningen en twee interactieve onderdelen in `js/mate
 `#ankerlab` (waterdiepte en lengte ankerlijn → hoek met de bodem → grijpt of krabt; Danforth/klapdreg, wind) en
 `#onderdelen` (Vago, Polyvalk of Topaz 16 met genummerde onderdelen: verkennen, "welk onderdeel?", "waar zit het?").
 Opmaak in `css/materiaal.css`; de zelftest komt uit `js/basis.js` (laad die ook).
+
+## Aero hydro basis
+`programma/krachten.html`, `wind.html`, `zeil.html`, `tegen-de-wind.html`, `stabiliteit.html`, `sturen.html`,
+`trim.html`: gelijk voor zwaardboot, kielboot en catamaran, zonder dagindeling (het rooster bovenaan het programma is
+een globaal idee). Sjabloon zoals Sturen. Eigen SVG-tekeningen in `js/ah.js` (`data-ah="naam"`: punten, ontbinden,
+windendriehoek, liftprofiel, weerstand, tegendewind, stabiliteit, bolling), opmaak uit `css/basis.css` + `css/ah.css`.
+Interactief uit Zeilnerd, ongewijzigd: v1-1, v1-2, v2-1, v2-2, v3-1 (hulp), v3-2, v3-3, v3-4 (`css/h3.css`), v4-1,
+v5-1, v6-1, v6-2 (`css/h6.css`), v9-1, v9-3 (met `zeilvorm.js`, `zeilvorm-best.js`, `v9-view.js`, `css/h9.css`).
+Aero hydro toepassing per sectie komt in `programma/zwaardboot/`, `kielboot/`, `catamaran/`.
 
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
