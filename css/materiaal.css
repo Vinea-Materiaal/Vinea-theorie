@@ -1,0 +1,68 @@
+/* Materiaal (voorbereiding): aanvulling op basis.css. */
+.figuur.breed .tk { max-width: 760px; }
+.ankers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.ankers figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px 10px; }
+.ankers .tk { max-width: 180px; margin: 0 auto; }
+.ankers figcaption { font-weight: 700; font-size: 0.95rem; text-align: center; }
+.ankers figcaption small { display: block; font-weight: 600; color: var(--muted); font-size: 0.8rem; }
+.ankers .opv { display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #eef1f4; color: var(--muted); }
+.ankers .opv.ja { background: var(--teal); color: #fff; }
+@media (max-width: 680px) { .ankers { grid-template-columns: 1fr 1fr; } }
+
+/* Tabellen */
+.tabel-wrap { overflow-x: auto; margin-top: 10px; }
+table.mat { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 520px; }
+.mat th, .mat td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.mat th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.mat td:first-child { font-weight: 700; color: var(--title); white-space: nowrap; }
+.mat .plus { color: #1f7a3d; }
+.mat .min { color: #b3261e; }
+
+.verbeterd { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin-top: 10px; }
+
+/* Ankerlijn */
+.anker-oordeel { margin: 0; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; background: #f3f7f9; border-left: 5px solid #9aa6bb; }
+.anker-oordeel.goed { background: var(--vlak-groen); border-color: #2e9e4f; }
+.anker-oordeel.matig { background: var(--vlak-oranje); border-color: #f08a24; }
+.anker-oordeel.fout { background: #fdecea; border-color: #d62828; }
+
+/* Onderdelen van jouw boot */
+#onderdelen .stage svg { background: #f7fbfd; border: 1px solid var(--border); }
+#onderdelen .mk { cursor: pointer; }
+#onderdelen .mk circle { fill: #fff; stroke: var(--accent); stroke-width: 2.5; transition: fill 0.15s; }
+#onderdelen .mk text { font: 700 12px Poppins, system-ui, sans-serif; fill: var(--accent); pointer-events: none; }
+#onderdelen .mk:hover circle, #onderdelen .mk:focus circle { fill: var(--vlak-paars); }
+#onderdelen .mk:focus { outline: none; }
+#onderdelen .mk.aan circle { fill: var(--accent); }
+#onderdelen .mk.aan text { fill: #fff; }
+#onderdelen .mk.goed circle { fill: #2e9e4f; stroke: #2e9e4f; }
+#onderdelen .mk.fout circle { fill: #d62828; stroke: #d62828; }
+#onderdelen .mk.goed text, #onderdelen .mk.fout text { fill: #fff; }
+/* In de oefenmodi geen nummers: anders wordt het een antwoordenlijst. */
+#onderdelen svg.vraagmodus .mk text { display: none; }
+#onderdelen svg.vraagmodus .mk circle { r: 8; }
+@media (max-width: 680px) {
+  #onderdelen .mk circle { r: 13; }
+  #onderdelen .mk text { font-size: 14px; }
+  #onderdelen svg.vraagmodus .mk circle { r: 11; }
+  #onderdelen .stage svg { max-height: none; }
+}
+#onderdelen svg.vraagmodus:not(.blind) .mk:not(.aan):not(.goed):not(.fout) { pointer-events: none; opacity: 0.35; }
+#onderdelen [data-deel].aan { filter: drop-shadow(0 0 4px #00b2bf) drop-shadow(0 0 2px #00b2bf); }
+#onderdelen [data-deel].aan line, #onderdelen [data-deel].aan path, #onderdelen [data-deel].aan polygon, #onderdelen [data-deel].aan rect { stroke: #00b2bf; }
+.od-vraag p { margin: 0 0 4px; }
+.od-keuzes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.od-keuzes:empty { display: none; }
+.od-keuzes button { font: inherit; font-weight: 700; font-size: 0.92rem; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--border); background: #fff; cursor: pointer; text-align: left; }
+.od-keuzes button:hover:not(:disabled) { border-color: var(--teal); }
+.od-keuzes button.goed { border-color: #2e9e4f; background: var(--vlak-groen); }
+.od-keuzes button.fout { border-color: #d62828; background: #fdecea; }
+.od-keuzes button:disabled { cursor: default; color: var(--fg); }
+.od-terug { margin: 0; font-size: 0.93rem; }
+.od-terug:empty { display: none; }
+.od-terug.goed b { color: #1f7a3d; }
+.od-terug.fout b { color: #b3261e; }
+
+.lijst-twee { columns: 2; column-gap: 28px; }
+@media (max-width: 680px) { .lijst-twee { columns: 1; } }
+.twee > .vlak, .vier > .vlak { align-self: start; }

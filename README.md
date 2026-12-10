@@ -12,8 +12,9 @@ Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-
 | Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing per sectie, algemene kennis (volgt de CWO B-eisen) |
 
 Uitgewerkt: **Sturen** (`programma/sturen.html`) met de eigen interactieve zeilbalans (`js/zeilbalans.js`), en
-**Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht) en de
-**Natuurkundige basis** (`voorbereiding/basis/`, 4 hoofdstukken + overzicht).
+**Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht), de
+**Natuurkundige basis** (`voorbereiding/basis/`, 4 hoofdstukken + overzicht) en **Materiaal**
+(`voorbereiding/materiaal/`, 6 hoofdstukken + overzicht).
 
 ## Vaarregels (BPR)
 Volgt hoofdstuk 6 van *Het Zeilboek* (nummering regels 1–9 en engtes A–G), in eigen woorden, afgestemd op de
@@ -33,6 +34,15 @@ opmaak in `css/basis.css`. Interactief uit Zeilnerd, ongewijzigd: `v1-1.js` (vec
 (momentenbank), `v6-1.js` (hellend en oprichtend koppel, met `css/h6.css`), `v2-1.js` (schijnbare wind).
 Video's (eigen animaties) als YouTube-embed (youtube-nocookie).
 Bron: theorie-handout instructeursopleiding (deel 2) en de werkwijze in het Claude-project.
+
+## Materiaal
+`voorbereiding/materiaal/`: overzicht + 6 hoofdstukken (rompen · tuigage · lijnen · ankers · onderhoud · onderdelen van
+jouw boot), ± 1,5 uur, extra in de voorbereiding. Voor zwaardboot, kielboot en catamaran; surf krijgt alleen een
+melding dat de surfversie volgt. Tekst in eigen woorden, inhoudelijk getoetst tegen *CWO IV Bootkennis* (met
+verbeteringen). Eigen SVG-tekeningen en twee interactieve onderdelen in `js/materiaal.js` (`data-mat="naam"`):
+`#ankerlab` (waterdiepte en lengte ankerlijn → hoek met de bodem → grijpt of krabt; Danforth/klapdreg, wind) en
+`#onderdelen` (Vago, Polyvalk of Topaz 16 met genummerde onderdelen: verkennen, "welk onderdeel?", "waar zit het?").
+Opmaak in `css/materiaal.css`; de zelftest komt uit `js/basis.js` (laad die ook).
 
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
