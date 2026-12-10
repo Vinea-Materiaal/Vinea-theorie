@@ -155,29 +155,34 @@
   T.liftprofiel = (h) => {
     const s = svg(h, 560, 330, 'Zeil als liftprofiel: de stroming buigt af, lage druk aan lij, hoge druk aan loef, de zeilkracht wijst naar lij');
     // stroomlijnen boven (lij) en onder (loef); afbuiging naar beneden achter het zeil
-    const boven = [[40, 24], [78, 34], [118, 44]];
-    boven.forEach(([y0, k]) => el('path', { d: `M20 ${y0} C 150 ${y0 - 8}, 270 ${y0 - 12}, 400 ${y0 + k} S 520 ${y0 + k + 26}, 545 ${y0 + k + 30}`, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s));
-    const onder = [[222, 30], [258, 22], [294, 14]];
-    onder.forEach(([y0, k]) => el('path', { d: `M20 ${y0} C 150 ${y0 - 6}, 280 ${y0 + 2}, 400 ${y0 + k} S 520 ${y0 + k + 18}, 545 ${y0 + k + 22}`, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s));
-    [[60, 40], [60, 230]].forEach(([x, y]) => pijl(s, x - 30, y, x + 6, y, K.stroom, 3));
+    [
+      'M20 58 C 180 56, 280 62, 360 80 S 470 112, 545 130',
+      'M20 96 C 160 92, 260 96, 330 118 S 450 160, 545 190',
+      'M20 126 C 150 122, 230 120, 290 128 S 400 168, 545 220',
+      'M20 222 C 120 218, 200 206, 280 210 S 420 236, 545 258',
+      'M20 248 C 160 244, 300 238, 400 252 S 500 272, 545 278',
+      'M20 284 C 200 282, 330 280, 420 290 S 510 300, 545 304',
+    ].forEach((d) => el('path', { d, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s));
+    [[60, 57], [60, 221]].forEach(([x, y]) => pijl(s, x - 30, y, x + 6, y, K.stroom, 3));
     // zeil (doorsnede): bol naar boven = lijkant
     el('path', { d: 'M170 178 Q270 128 392 208', fill: 'none', stroke: K.fg, 'stroke-width': 5, 'stroke-linecap': 'round' }, s);
     punt(s, 170, 178, K.fg, 5);
     tekst(s, 160, 166, 'mast', { a: 'end', s: 12, k: K.muted });
     // druk
-    tekst(s, 290, 128, '− − lage druk − −', { k: K.laag, s: 15, w: 700 });
-    tekst(s, 280, 206, '+ + hoge druk + +', { k: K.hoog, s: 15, w: 700 });
+    tekst(s, 196, 146, '− lage druk −', { k: K.laag, s: 15, w: 700 });
+    tekst(s, 255, 194, '+ hoge druk +', { k: K.hoog, s: 15, w: 700 });
     // zeilkracht: van hoge naar lage druk, ongeveer haaks op de koorde
     pijl(s, 272, 160, 288, 44, K.res, 7);
     tekst(s, 300, 40, 'zeilkracht', { k: K.res, s: 15, w: 700, a: 'start' });
-    tekst(s, 24, 196, 'schijnbare wind', { a: 'start', s: 13, k: K.schijn });
+    tekst(s, 24, 192, 'schijnbare wind', { a: 'start', s: 13, k: K.schijn });
     tekst(s, 540, 318, 'achter het zeil is de stroming naar beneden afgebogen', { a: 'end', s: 13, k: K.muted });
   };
 
   /* Weerstandsprofiel: voor de wind duwt de wind tegen het zeil. */
   T.weerstand = (h) => {
     const s = svg(h, 560, 300, 'Zeil als weerstandsprofiel: de wind duwt tegen het zeil, achter het zeil wervels');
-    [70, 110, 150, 190, 230].forEach((y) => {
+    lijn(s, 20, 150, 268, 150, K.stroom, 2.5, null);
+    [70, 110, 190, 230].forEach((y) => {
       const dicht = Math.abs(y - 150);
       el('path', { d: `M20 ${y} C 140 ${y}, 220 ${y + (y < 150 ? -1 : 1) * (60 - dicht * 0.4)}, 260 ${y + (y < 150 ? -1 : 1) * (70 - dicht * 0.4)}`, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s);
     });

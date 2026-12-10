@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind · Aero hydro basis · Vinea theorie</title>
+<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding en theorieprogramma (aero hydro basis, toepassing per sectie, algemene kennis). Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/zeilnerd.css?v=3bdc36ce">
+<link rel="stylesheet" href="../css/vinea.css?v=de928967">
+<link rel="stylesheet" href="../css/basis.css?v=98089d19">
+<link rel="stylesheet" href="../css/ah.css?v=faa5b99a">
+<script src="../js/sectie.js?v=b0d98d84"></script>
+</head>
+<body>
+<div class="demo-band">In opbouw · versie 0.2 · opzet om met de opleiders te bespreken</div>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../img/vinea-logo.svg" alt="Vinea"><small>Theorie instructeursopleiding</small></a>
+  <label class="sectie-top"><span>Sectie</span>
+    <select data-sectie-select>
+      <option value="zwaardboot">Zwaardboot</option>
+      <option value="kielboot">Kielboot</option>
+      <option value="catamaran">Catamaran</option>
+      <option value="surf">Surf</option>
+    </select>
+  </label>
+  <nav class="chapters-nav" aria-label="Onderdelen van de site">
+    <ul class="lagen">
+      <li><a href="../voorbereiding/index.html">Voorbereiding</a></li>
+      <li><a href="../programma/index.html" aria-current="page">Theorieprogramma</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="vlak oranje surf-band" style="max-width:1148px;margin:14px auto 0;">
+  <b>Surf:</b> de surfstof volgt. De interactieve onderdelen laten voorlopig de zwaardboot zien.
+</div>
+<header class="page-head">
+  <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
+  <h1>2 · Wind</h1>
+  <p class="vraag">Welke wind voelt je zeil eigenlijk?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken aero hydro basis">
+    <a href="krachten.html">1 Krachten op je boot</a>
+    <a href="wind.html" aria-current="page">2 Wind</a>
+    <a href="zeil.html">3 Hoe een zeil werkt</a>
+    <a href="tegen-de-wind.html">4 Tegen de wind in</a>
+    <a href="stabiliteit.html">5 Stabiliteit</a>
+    <a href="sturen.html">6 Sturen</a>
+    <a href="trim.html">7 Trim</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#drie"><span class="nr">1</span>Drie soorten wind</a>
+    <a href="#v2-1"><span class="nr">2</span>Schijnbare wind</a>
+    <a href="#v2-2"><span class="nr">3</span>Windvlaag</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>Het verschil tussen <b>werkelijke wind</b>, <b>vaartwind</b> en <b>schijnbare wind</b>.</li>
+          <li>De windendriehoek <b>tekenen</b> voor een boot aan de wind (en op andere koersen): werkelijke wind + vaartwind = schijnbare wind.</li>
+          <li>Wat er met de schijnbare wind gebeurt als de werkelijke wind of de bootsnelheid verandert.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je weet dat je zeil <b>alleen de schijnbare wind</b> voelt. Daarop trim je, daarop stuur je.</li>
+          <li>Je kunt het <b>op het water laten zien</b>: windvaan en tell-tales wijzen de schijnbare wind aan, het rimpelpatroon op het water de werkelijke wind.</li>
+          <li>Je herkent wat een vlaag doet en kunt dat aan een cursist uitleggen.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">Voorkennis uit de voorbereiding: <a href="../voorbereiding/basis/4-schijnbare-wind.html">schijnbare wind met de fiets</a>. Hier pas je het toe op de boot en ga je tekenen.</p>
+  </section>
+
+  <section class="blok" id="drie">
+    <h2><span style="color:var(--teal-donker)">1</span> Drie soorten wind</h2>
+    <div class="twee">
+      <div>
+        <ul>
+          <li><b>Werkelijke wind</b>: de wind die er is, zoals een boei die stil ligt hem voelt.</li>
+          <li><b>Vaartwind</b>: de wind die je voelt doordat je zelf beweegt. Hij komt altijd recht van voren en is even sterk als je bootsnelheid.</li>
+          <li><b>Schijnbare wind</b>: de wind die je op de boot voelt. Hij is de som van werkelijke wind en vaartwind.</li>
+        </ul>
+        <p>Je telt ze op als vectoren: <b>kop aan staart</b>. Teken eerst de werkelijke wind, zet aan de punt daarvan de vaartwind, en trek een pijl van het begin van de eerste naar het eind van de tweede. Dat is de schijnbare wind.</p>
+        <p>Aan de wind en halve wind komt de schijnbare wind daardoor <b>voorlijker</b> in dan de werkelijke wind, en is hij <b>sterker</b>. Voor de wind is hij juist <b>zwakker</b>: de vaartwind gaat dan tegen de werkelijke wind in.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="windendriehoek"></div>
+        <figcaption>Aan de wind: de schijnbare wind komt voorlijker in dan de werkelijke wind, en hij is sterker.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="viz" id="v2-1">
+    <h2><span class="nr">2</span>Schijnbare wind</h2>
+    <p class="vraag">Hoe verandert de schijnbare wind als je van koers of snelheid verandert?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Werkelijke wind (oranje) plus vaartwind (groen) is schijnbare wind (blauw). De boot hangt af van je sectie.</p>
+      <p><b>Probeer:</b> laat de boot sneller gaan zonder de koers te veranderen. Welke kant draait de schijnbare wind op? Kijk daarna hoe de schijnbare wind verandert als je van aan de wind naar voor de wind gaat.</p>
+    </details>
+  </section>
+
+  <section class="viz" id="v2-2">
+    <h2><span class="nr">3</span>Windvlaag</h2>
+    <p class="vraag">Wat doet een vlaag met de schijnbare wind?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>In een vlaag wordt de werkelijke wind meteen sterker, maar de boot versnelt pas later. De schijnbare wind komt dan <b>ruimer</b> in: aan de wind kun je oploeven (of je zeil vieren). Gaat de boot daarna harder, dan groeit de vaartwind en komt de schijnbare wind weer scherper in. Na de vlaag vaar je nog even hard in minder wind: de schijnbare wind komt <b>scherper</b> in en je valt eerst iets af.</p>
+      <p class="notitie">Hetzelfde principe werkt andersom als de boot versnelt zonder dat de wind verandert, bijvoorbeeld als je een gennaker hijst of gaat planeren: de schijnbare wind komt voorlijker in, je trekt je zeilen aan of valt af. Dat werk je uit bij de toepassing van jouw sectie.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen hierboven.</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>Windendriehoek aan de wind</h3>
+        <p class="opdracht">Je vaart aan de wind. Teken de werkelijke wind, de vaartwind en de schijnbare wind.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot van bovenaf en geef met een pijl de vaarrichting aan.</li>
+            <li>Teken de werkelijke wind: uit welke richting komt hij als je aan de wind vaart? Zet er een naam bij.</li>
+            <li>Teken aan de punt van die pijl de vaartwind. Welke richting heeft hij ten opzichte van de vaarrichting?</li>
+            <li>Teken de schijnbare wind van het begin van de werkelijke wind naar het eind van de vaartwind.</li>
+            <li>Vergelijk: komt de schijnbare wind voorlijker of achterlijker in dan de werkelijke wind? Is hij sterker of zwakker?</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v2-1">2. Schijnbare wind</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T2</span>Een vlaag aan de wind</h3>
+        <p class="opdracht">Je vaart aan de wind en er komt een vlaag (de wind draait niet). Teken de schijnbare wind vóór en direct in de vlaag. Wat kun je doen?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de windendriehoek van vóór de vlaag, zoals bij T1.</li>
+            <li>Teken ernaast dezelfde boot. Maak de werkelijke wind langer, maar laat de vaartwind even lang (de boot is nog niet sneller).</li>
+            <li>Teken de nieuwe schijnbare wind en vergelijk de richting met de eerste tekening.</li>
+            <li>Leg uit wat dat betekent voor je koers of je zeil.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v2-2">3. Windvlaag</a>.</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="ja">
+      <span>De vaartwind komt altijd recht van voren.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Hij ontstaat doordat jij beweegt, dus hij komt tegen je vaarrichting in.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Aan de wind is de schijnbare wind zwakker dan de werkelijke wind.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Aan de wind tellen werkelijke wind en vaartwind deels op: de schijnbare wind is sterker. Voor de wind is hij zwakker.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Als de boot sneller gaat en de wind gelijk blijft, komt de schijnbare wind voorlijker in.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De vaartwind wordt groter en die komt van voren. Daardoor draait de schijnbare wind naar voren.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>In het begin van een vlaag komt de schijnbare wind scherper in.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Ruimer: de werkelijke wind groeit, de vaartwind nog niet. Daarom kun je aan de wind oploeven.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>De windvaan in je mast wijst de schijnbare wind aan.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Alles wat op de boot meebeweegt, voelt de schijnbare wind: windvaan, tell-tales, je gezicht.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="krachten.html">← 1. Krachten op je boot</a>
+  <a href="zeil.html">3. Hoe een zeil werkt →</a>
+</nav>
+
+<footer><img src="../img/vinea-logo.svg" alt="" height="14" style="vertical-align:-2px;margin-right:6px">Vinea Watersport · Theorie instructeursopleiding · interactieve onderdelen op basis van Zeilnerd</footer>
+<script src="../js/core.js?v=e32f7508"></script>
+<script src="../js/model.js?v=3a0d9f13"></script>
+<script src="../js/v2-1.js?v=0c46c0b3"></script>
+<script src="../js/v2-2.js?v=26b1a538"></script>
+<script src="../js/ah.js?v=5c297de0"></script>
+</body>
+</html>

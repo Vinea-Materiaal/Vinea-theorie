@@ -1,0 +1,228 @@
+pad: programma/zeil.html
+titel: Hoe een zeil werkt · Aero hydro basis
+laag: programma
+css: basis.css, ah.css, h3.css
+engine: ja
+js: v3-1.js, v3-2.js, v3-3.js, ah.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
+  <h1>3 · Hoe een zeil werkt</h1>
+  <p class="vraag">Waar komt de zeilkracht vandaan?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken aero hydro basis">
+    <a href="krachten.html">1 Krachten op je boot</a>
+    <a href="wind.html">2 Wind</a>
+    <a href="zeil.html" aria-current="page">3 Hoe een zeil werkt</a>
+    <a href="tegen-de-wind.html">4 Tegen de wind in</a>
+    <a href="stabiliteit.html">5 Stabiliteit</a>
+    <a href="sturen.html">6 Sturen</a>
+    <a href="trim.html">7 Trim</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#lift"><span class="nr">1</span>Liftprofiel</a>
+    <a href="#v3-2"><span class="nr">2</span>Zeil als vleugel</a>
+    <a href="#weerstand"><span class="nr">3</span>Weerstandsprofiel</a>
+    <a href="#v3-3"><span class="nr">4</span>Van aan de wind naar voor de wind</a>
+    <a href="#telltales"><span class="nr">5</span>Tell-tales</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>Uitleggen hoe de zeilkracht ontstaat vanuit het <b>liftprofiel</b>, met de woorden <b>stroming</b>, <b>afbuiging</b>, <b>hoge druk</b> en <b>lage druk</b>.</li>
+          <li>De <b>stroomlijnen</b> langs het zeil tekenen, aangeven waar hoge en lage druk ontstaan, en de zeilkracht tekenen die daaruit volgt.</li>
+          <li>Het verschil tussen een <b>liftprofiel</b> en een <b>weerstandsprofiel</b>, en op welke koersen je welk profiel gebruikt.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je legt het <b>goed</b> uit. De bekende uitleg "de lucht bovenlangs moet een langere weg afleggen en gaat daarom sneller" is <b>fout</b>, en die geef je niet door aan cursisten.</li>
+          <li>Je kunt <b>tell-tales lezen</b> en weet wat je dan doet met je schoot of je koers.</li>
+          <li>Je herkent een overtrokken en een klapperend zeil op het water.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="lift">
+    <h2><span style="color:var(--teal-donker)">1</span> Het zeil als liftprofiel</h2>
+    <div class="twee">
+      <div>
+        <p>Aan de wind tot ongeveer halve wind werkt je zeil als een vleugel. Het verhaal in vier stappen:</p>
+        <ol>
+          <li><b>Stroming.</b> De schijnbare wind stroomt aan twee kanten langs het zeil: aan de loefkant en aan de lijkant.</li>
+          <li><b>Afbuiging.</b> Het gebogen zeil buigt die stroming af: achter het zeil stroomt de lucht een andere kant op dan ervoor. Lucht volgt een gebogen oppervlak zolang de bocht niet te scherp is.</li>
+          <li><b>Hoge en lage druk.</b> Om lucht af te buigen is een kracht nodig. Die ontstaat doordat de druk aan de <b>loefkant hoger</b> wordt en aan de <b>lijkant lager</b>. Aan de lijkant stroomt de lucht daardoor ook sneller (wet van Bernoulli), maar dat is een gevolg, geen oorzaak.</li>
+          <li><b>Zeilkracht.</b> Het drukverschil duwt het zeil van hoge naar lage druk: de zeilkracht. Hij staat ongeveer haaks op het zeil. Actie = reactie: het zeil duwt de lucht de ene kant op, de lucht duwt het zeil de andere kant op.</li>
+        </ol>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="liftprofiel"></div>
+        <figcaption>Doorsnede van het zeil van bovenaf. De stroming wordt afgebogen; aan lij lage druk, aan loef hoge druk. De zeilkracht wijst van hoog naar laag.</figcaption>
+      </figure>
+    </div>
+    <div class="vlak oranje" style="margin-top:14px">
+      <h3>Waarom "langere weg, dus sneller" niet klopt</h3>
+      <p style="margin:0">Die uitleg zegt dat de lucht aan beide kanten tegelijk bij het achterlijk moet aankomen. Daar is geen enkele reden voor, en het gebeurt ook niet: de lucht aan de lijkant komt zelfs <i>eerder</i> aan. Bovendien kan een dun zeil met aan beide kanten bijna dezelfde lengte gewoon lift maken. De echte oorzaak is de <b>afbuiging</b> van de stroming en het drukverschil dat daarbij hoort.</p>
+    </div>
+  </section>
+
+  <section class="viz" id="v3-2">
+    <h2><span class="nr">2</span>Zeil als vleugel</h2>
+    <p class="vraag">Hoe zet je het zeil zo dat het de meeste kracht geeft?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>De kleuren laten de druk zien: aan lij laag, aan loef hoog. Met te weinig aanvalshoek klappert het zeil. Met te veel laat de stroming aan de lijkant los (<b>overtrokken</b>): minder lift, meer weerstand.</p>
+      <p><b>Probeer:</b> trek het zeil steeds verder aan. Bij welke hoek is de zeilkracht het grootst, en wat zie je daarna gebeuren met de stroming aan lij?</p>
+      <p class="notitie">Het rekenmodel is een vereenvoudigde stroming rond een dunne, gebogen plaat. Echte zeilen hebben een mast, twist en wervels; de richting van de effecten klopt, de getallen zijn verhoudingen.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="weerstand">
+    <h2><span style="color:var(--teal-donker)">3</span> Het zeil als weerstandsprofiel</h2>
+    <div class="twee">
+      <div>
+        <p>Voor de wind staat het zeil dwars op de wind. De lucht kan er niet meer netjes langs stromen: hij <b>botst</b> tegen het zeil en wordt tegengehouden. Voor het zeil ontstaat hoge druk, achter het zeil onrustige lucht met wervels. Het zeil duwt de lucht tegen, de lucht duwt het zeil vooruit.</p>
+        <p>Dat heet een <b>weerstandsprofiel</b>. De zeilkracht wijst dan met de wind mee. Een weerstandsprofiel kan nooit harder gaan dan de wind: hoe sneller je gaat, hoe minder wind er nog tegen het zeil duwt.</p>
+        <table class="tabel">
+          <thead><tr><th>Koers</th><th>Profiel</th></tr></thead>
+          <tbody>
+            <tr><td>Aan de wind, halve wind</td><td>Liftprofiel</td></tr>
+            <tr><td>Ruime wind</td><td>Overgang: deels lift, deels weerstand</td></tr>
+            <tr><td>Voor de wind</td><td>Weerstandsprofiel</td></tr>
+          </tbody>
+        </table>
+        <p class="notitie" data-sectie="zwaardboot catamaran">Een gennaker zet je juist zo dat hij als liftprofiel blijft werken, ook op ruime koersen. Daarom kruis je met een gennaker voor de wind. Dat komt terug bij de toepassing.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="weerstand"></div>
+        <figcaption>Voor de wind: de wind duwt tegen het zeil. Achter het zeil wervelt de lucht.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="viz" id="v3-3">
+    <h2><span class="nr">4</span>Van aan de wind naar voor de wind</h2>
+    <p class="vraag">Wat gebeurt er met de zeilkracht als je afvalt?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Aan de wind werkt het zeil als liftprofiel. De zeilkracht wijst dan vooral opzij: veel dwarskracht, weinig voortstuwing. Val je af, dan draait de zeilkracht naar voren. Voor de wind vangt het zeil alleen nog de wind (weerstandsprofiel): de kracht wijst met de wind mee.</p>
+      <p><b>Probeer:</b> draai de boot van aan de wind naar voor de wind. Waar gaat het liftprofiel over in een weerstandsprofiel?</p>
+      <p class="notitie">De bootsnelheid komt uit het bootmodel van de Laser Vago bij 12 knopen wind.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="telltales">
+    <h2><span style="color:var(--teal-donker)">5</span> Tell-tales lezen</h2>
+    <p>Tell-tales zijn draadjes op het zeil. Ze laten zien of de stroming netjes langs het zeil loopt. Bij een goede zeilstand stromen ze aan beide kanten <b>strak naar achteren</b>.</p>
+    <div class="twee">
+      <div class="vlak">
+        <h3>Voorlijk (aan de wind)</h3>
+        <ul>
+          <li><b>Loef-tell-tale danst of gaat omhoog</b>: het zeil staat te los (of je vaart te hoog). Zeil aantrekken of afvallen.</li>
+          <li><b>Lij-tell-tale danst of hangt</b>: de stroming aan lij laat los, het zeil staat te strak (of je vaart te laag). Zeil vieren of oploeven.</li>
+        </ul>
+        <p class="notitie" style="margin:6px 0 0">Ezelsbrug: duw de helmstok naar de tell-tale die danst. Loef danst: helmstok naar loef, je valt af. Lij danst: helmstok naar lij, je loeft op.</p>
+      </div>
+      <div class="vlak">
+        <h3>Achterlijk</h3>
+        <p style="margin:0">Op hoge koersen wil je de tell-tale aan het achterlijk <b>strak naar achteren</b>. Draait hij naar lij weg of hangt hij, dan laat de stroming aan het achterlijk los: het zeil is daar te dicht. Geef meer twist (zie <a href="trim.html">Trim</a>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen hierboven.</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>De zeilkracht vanuit het liftprofiel</h3>
+        <p class="opdracht">Leg uit hoe de zeilkracht ontstaat vanuit het liftprofiel. Teken de stroomlijnen langs het zeil, geef aan waar hoge en lage druk ontstaan en teken de zeilkracht die daaruit volgt. Gebruik de woorden stroming, afbuiging, hoge druk en lage druk.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken een doorsnede van het zeil van bovenaf: een gebogen lijn met de mast aan de voorkant. Geef de schijnbare wind aan.</li>
+            <li>Teken aan beide kanten een paar stroomlijnen die het zeil volgen. Hoe lopen ze achter het zeil verder?</li>
+            <li>Zet bij de loefkant en de lijkant waar de druk hoog en laag is.</li>
+            <li>Teken de zeilkracht: in welke richting duwt het drukverschil? Geef hem een naam.</li>
+            <li>Schrijf de uitleg in je eigen woorden, in de volgorde stroming → afbuiging → drukverschil → zeilkracht. Gebruik alle vier de woorden.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v3-2">2. Zeil als vleugel</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T2</span>Liftprofiel of weerstandsprofiel</h3>
+        <p class="opdracht">Wat is het verschil tussen een liftprofiel en een weerstandsprofiel? Op welke koersen gebruik je welk profiel?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken twee boten van bovenaf: één aan de wind, één voor de wind, met de schijnbare wind en het zeil.</li>
+            <li>Teken bij elke boot hoe de lucht langs of tegen het zeil stroomt.</li>
+            <li>Teken bij elke boot de zeilkracht. Welke kant wijst hij op?</li>
+            <li>Schrijf bij elke tekening in één zin hoe de kracht ontstaat, en bij welke koersen dat profiel hoort.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v3-3">4. Van aan de wind naar voor de wind</a>.</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="nee">
+      <span>Een zeil maakt lift omdat de lucht aan lij een langere weg moet afleggen en daarom sneller moet stromen.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Dat is de bekende foute uitleg. Het zeil buigt de stroming af; daarbij ontstaat een drukverschil, en dat geeft de kracht.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Aan de loefkant van het zeil is de druk hoger dan aan de lijkant.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Daarom duwt de zeilkracht het zeil van loef naar lij.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Hoe strakker je het zeil aantrekt, hoe meer kracht het geeft.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Tot een bepaalde hoek. Daarna laat de stroming aan lij los: het zeil is overtrokken en geeft minder lift en meer weerstand.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Voor de wind werkt een grootzeil als weerstandsprofiel.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Het zeil staat dwars op de wind en houdt de lucht tegen; de kracht wijst met de wind mee.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Danst de tell-tale aan de lijkant van het voorlijk, dan moet je het zeil aantrekken.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Dan laat de stroming aan lij los: het zeil staat te strak. Vieren (of oploeven).</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="wind.html">← 2. Wind</a>
+  <a href="tegen-de-wind.html">4. Tegen de wind in →</a>
+</nav>
