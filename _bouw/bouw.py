@@ -11,6 +11,8 @@ inhoud (alles tussen <body> en de scripts). Sleutels:
 
 Gebruik:  python3 _bouw/bouw.py   (vanuit de map van de site)
 """
+import hashlib
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,6 +66,18 @@ FOOT = """
 """
 
 
+def versies(html: str, p: str) -> str:
+    """Add ?v=<hash of the file> to every local css/js link, so browsers fetch a changed file at once."""
+    def vervang(m):
+        attr, rel = m.group(1), m.group(2)
+        bestand = ROOT / rel
+        if not bestand.exists():
+            return m.group(0)
+        h = hashlib.md5(bestand.read_bytes()).hexdigest()[:8]
+        return f'{attr}="{p}{rel}?v={h}"'
+    return re.sub(r'(href|src)="' + re.escape(p) + r'((?:css|js)/[^"?]+)"', vervang, html)
+
+
 def bouw(bron: Path) -> Path:
     kop, inhoud = bron.read_text(encoding="utf-8").split("\n---\n", 1)
     meta = {k.strip(): v.strip() for k, v in (regel.split(":", 1) for regel in kop.strip().splitlines())}
@@ -86,6 +100,7 @@ def bouw(bron: Path) -> Path:
     html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen)
     html += inhoud.replace("{p}", p)
     html += FOOT.format(p=p, js=js)
+    html = versies(html, p)
     uit = ROOT / pad
     uit.parent.mkdir(parents=True, exist_ok=True)
     uit.write_text(html, encoding="utf-8")
