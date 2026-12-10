@@ -206,7 +206,7 @@
 
   /* Tegen de wind in: zeilkracht en lateraalkracht ontbonden. */
   T.tegendewind = (h) => {
-    const s = svg(h, 560, 360, 'Boot aan de wind: zeilkracht ontbonden in voortstuwing en dwarskracht, lateraalkracht houdt de dwarskracht tegen');
+    const s = svg(h, 560, 360, 'Boot aan de wind: zeilkracht en de kracht van het water, allebei ontbonden');
     water(s, 560, 0, 360);
     rompBoven(s, 230, 200, 250, 84, 0);
     tekst(s, 230, 52, 'vaarrichting ↑', { s: 13, k: K.muted });
@@ -223,12 +223,19 @@
     tekst(s, 440, 104, 'zeilkracht', { k: K.res, s: 15, w: 700 });
     tekst(s, 360, 196, 'dwarskracht', { k: K.kracht, s: 14 });
     tekst(s, 222, 104, 'voortstuwing', { k: K.vaart, s: 14, a: 'end' });
-    const Lp = [226, 222];
-    pijl(s, Lp[0], Lp[1], Lp[0] - F[0], Lp[1], K.lp, 6);
+    const Lp = [226, 222], W = [-F[0], -F[1]];
+    const WE = [Lp[0] + W[0], Lp[1] + W[1]];
+    lijn(s, WE[0], WE[1], WE[0], Lp[1], K.muted, 2, '6 5');
+    lijn(s, WE[0], WE[1], Lp[0], WE[1], K.muted, 2, '6 5');
+    pijl(s, Lp[0], Lp[1], WE[0], WE[1], K.lp, 7);
+    pijl(s, Lp[0], Lp[1], Lp[0] + W[0], Lp[1], '#5fb3b3', 5);
+    pijl(s, Lp[0], Lp[1], Lp[0], Lp[1] + W[1], K.muted, 5);
     punt(s, Lp[0], Lp[1], K.lp, 7);
-    tekst(s, 100, 250, 'lateraalkracht', { k: K.lp, s: 14 });
-    tekst(s, 100, 268, '(zwaard, kiel, romp)', { k: K.lp, s: 12 });
-    tekst(s, 280, 346, 'dwarskracht en lateraalkracht heffen elkaar op: de voortstuwing blijft over', { s: 13, k: K.muted });
+    tekst(s, 28, 302, 'kracht van het water', { k: K.lp, s: 14, a: 'start' });
+    tekst(s, 28, 320, '(zwaard, kiel, romp)', { k: K.lp, s: 12, a: 'start' });
+    tekst(s, 120, 212, 'lateraalkracht', { k: '#3b9a9a', s: 14 });
+    tekst(s, 240, 296, 'weerstand', { k: K.muted, s: 14, a: 'start' });
+    tekst(s, 280, 348, 'dwars: dwarskracht = lateraalkracht  ·  langs: voortstuwing = weerstand', { s: 13, k: K.muted });
   };
 
   /* Vormstabiel en gewichtsstabiel, achteraanzicht met helling. */
