@@ -1,6 +1,7 @@
 pad: programma/index.html
 titel: Theorieprogramma
 laag: programma
+js: rooster.js
 ---
 <header class="page-head">
   <h1>Theorieprogramma</h1>
@@ -9,71 +10,133 @@ laag: programma
 
 <main>
   <section class="blok" id="rooster">
-    <h2>Rooster van de theorieavonden</h2>
-    <p>De theorie krijg je 's avonds. Overdag ben je op het water. Hieronder zie je per avond welke theorie aan bod komt. De precieze tijden en trainers krijg je op de opleiding.</p>
-    <ol class="rooster">
-      <li>
-        <div class="dag">Vrijdag<small>aankomst</small></div>
-        <div class="inhoud">
-          <h3>Opening · vaarregels (BPR)</h3>
-          <p>Kennismaking met de trainers en de opleiding. Daarna is er een vragenuur over de vaarregels, en je sluit de avond af met het BPR-examen. De vaarregels bestudeer je thuis in de <a href="{p}voorbereiding/bpr/index.html">voorbereiding</a>.</p>
-        </div>
+    <h2>Zo ziet je week eruit</h2>
+    <p>De theorie krijg je 's avonds; overdag ben je op het water. Klik op een avond om te zien wat er aan bod komt en waar je de stof op deze site vindt.</p>
+    <div class="week-scroll">
+      <ol class="week">
+        <li class="band" aria-hidden="true">Aero hydro · drie avonden</li>
+      <li class="tegel thuis">
+        <button type="button" data-avond="thuis" aria-controls="avond-thuis">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 19 20 7l14 12"/><path d="M10 16v16h20V16"/><path d="M17 32v-8h6v8"/></svg>
+          <span class="dag">Thuis</span>
+          <span class="titel">Voorbereiding</span>
+        </button>
       </li>
-      <li>
-        <div class="dag">Zaterdag</div>
-        <div class="inhoud">
-          <h3>Aero hydro basis 1 · buitenboordmotor</h3>
-          <p data-sectie="zwaardboot kielboot catamaran">De avond begint met het opfrissen van de <a href="{p}voorbereiding/basis/index.html">natuurkundige basis</a>: kracht als pijl, moment en koppel, waarom je boot niet omvalt, en schijnbare wind. Heb je dat thuis niet goed kunnen doen of niet helemaal begrepen? Dan krijg je hier de kern nog één keer. Daarna gaat het over de krachten op je boot en waar ze aangrijpen, over schijnbare wind in een vlaag, en over hoe een zeil kracht maakt.</p>
-          <p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p>
-          <p>Aan het eind van de avond krijg je de theorie van de buitenboordmotor.</p>
-        </div>
+      <li class="tegel oranje">
+        <button type="button" data-avond="vr" aria-controls="avond-vr">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v26"/><path d="M20 6l11 5-11 5"/><path d="M11 31h18"/><path d="M14 35h12"/></svg>
+          <span class="dag">Vrijdag</span>
+          <span class="titel">Opening · BPR</span>
+        </button>
       </li>
-      <li>
-        <div class="dag">Zondag</div>
-        <div class="inhoud">
-          <h3>Aero hydro basis 2 · HACCP</h3>
-          <p data-sectie="zwaardboot kielboot catamaran">Hoe je schuin tegen de wind in vaart, stabiliteit, sturen met roer en zeilen, en trim: bolling en twist bij zachte en harde wind. Met basis 1 is dit de basis die voor zwaardboot, kielboot en catamaran gelijk is.</p>
-          <p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p>
-          <p>Aan het eind van de avond: HACCP, de hygiëneregels in de keuken.</p>
-        </div>
+      <li class="tegel teal">
+        <button type="button" data-avond="za" aria-controls="avond-za">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 14h20a4 4 0 1 0-4-4"/><path d="M5 21h27a4 4 0 1 1-4 4"/><path d="M5 28h12"/></svg>
+          <span class="dag">Zaterdag</span>
+          <span class="titel">Aero hydro basis 1</span><span class="extra">+ buitenboord&shy;motor</span>
+        </button>
       </li>
-      <li>
-        <div class="dag">Maandag</div>
-        <div class="inhoud">
-          <h3>Aero hydro toepassing · <span class="sectie-naam">zwaardboot</span></h3>
-          <p data-sectie="zwaardboot kielboot catamaran">Deze avond krijg je per sectie, van de trainers van je sectie. Eerst pas je alles uit basis 1 en 2 toe op je eigen boot. Je tekent de krachten, de stabiliteit en het sturen voor jouw boot, en je legt het aan elkaar uit zoals je het later aan cursisten doet. Daarna komt de stof die alleen voor jouw sectie geldt. Denk aan sturen met helling en gewicht, snelheid en planeren, de trimlijnen van jouw boot en varen met een extra voorzeil. Wat er precies aan bod komt, verschilt per sectie.</p>
-          <p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p>
-        </div>
+      <li class="tegel teal">
+        <button type="button" data-avond="zo" aria-controls="avond-zo">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 4v26"/><path d="M19 6c9 6 12 14 11 22H19"/><path d="M17 9 8 26h9"/><path d="M6 32h28l-4 4H10z"/></svg>
+          <span class="dag">Zondag</span>
+          <span class="titel">Aero hydro basis 2</span><span class="extra">+ HACCP</span>
+        </button>
       </li>
-      <li>
-        <div class="dag">Dinsdag</div>
-        <div class="inhoud">
-          <h3>EHBO · schiemannen</h3>
-          <p>Wat je als instructeur doet bij een ongeluk of letsel op en rond het water, en wanneer je de zeilcoach erbij haalt. Daarna knopen en lijnen: welke knoop gebruik je waarvoor, en waarom.</p>
-        </div>
+      <li class="tegel teal">
+        <button type="button" data-avond="ma" aria-controls="avond-ma">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 25h32l-5 7H9z"/><path d="M20 4v21"/><path d="M20 6l11 17H20"/><path d="M6 36c3-2 5-2 8 0s5 2 8 0 5-2 8 0"/></svg>
+          <span class="dag">Maandag</span>
+          <span class="titel">Aero hydro toepassing</span>
+        </button>
       </li>
-      <li>
-        <div class="dag">Woensdag</div>
-        <div class="inhoud">
-          <h3>Meteorologie · wedstrijdzeilen</h3>
-          <p>Het weer lezen als instructeur: windkracht, het weerbericht, buien en onweer, en wanneer je van het water gaat. Daarna wedstrijdzeilen: wedstrijdvormen, banen, de start en de belangrijkste regels.</p>
-        </div>
+      <li class="tegel paars">
+        <button type="button" data-avond="di" aria-controls="avond-di">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="24" rx="4"/><path d="M20 15v12M14 21h12"/><path d="M15 9V6h10v3"/></svg>
+          <span class="dag">Dinsdag</span>
+          <span class="titel">EHBO</span><span class="extra">+ schiemannen</span>
+        </button>
       </li>
-      <li>
-        <div class="dag">Donderdag</div>
-        <div class="inhoud">
-          <h3>Gevaren grote schepen · jachtetiquette · vragenuur</h3>
-          <p>Een korte uitleg over grote schepen (zuiging, dode hoek, remweg) en over etiquette en milieu. Daarna is er een vragenuur met de trainers, per onderwerp. Hier kun je alles vragen wat nog niet duidelijk is, ook over de stof die geen eigen avond heeft, zoals <a href="{p}voorbereiding/materiaal/index.html">materiaal</a>.</p>
-        </div>
+      <li class="tegel paars">
+        <button type="button" data-avond="wo" aria-controls="avond-wo">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 27h17a6 6 0 0 0 0-12 9 9 0 0 0-17 2 5 5 0 0 0 0 10z"/><path d="M17 31l-2 5M24 31l-2 5"/></svg>
+          <span class="dag">Woensdag</span>
+          <span class="titel">Meteorologie</span><span class="extra">+ wedstrijd&shy;zeilen</span>
+        </button>
       </li>
-      <li>
-        <div class="dag">Vrijdag</div>
-        <div class="inhoud">
-          <h3>Theorie-examen</h3>
-          <p>Het examen gaat over alle stof van deze site: aero hydro basis, aero hydro voor jouw sectie en de algemene kennis.</p>
-        </div>
+      <li class="tegel paars">
+        <button type="button" data-avond="do" aria-controls="avond-do">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28v19H18l-7 6v-6H6z"/><path d="M16 14a4 4 0 1 1 5 4v2"/><path d="M21 23.5v.5"/></svg>
+          <span class="dag">Donderdag</span>
+          <span class="titel">Grote schepen · etiquette</span><span class="extra">+ vragenuur</span>
+        </button>
       </li>
-    </ol>
+      <li class="tegel oranje">
+        <button type="button" data-avond="ex" aria-controls="avond-ex">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h15l6 6v26H10z"/><path d="M25 4v6h6"/><path d="M15 23l4 4 7-9"/></svg>
+          <span class="dag">Vrijdag</span>
+          <span class="titel">Theorie-examen</span>
+        </button>
+      </li>
+      </ol>
+    </div>
+    <ul class="legenda" aria-label="Legenda">
+      <li class="teal">Aero hydro</li><li class="paars">Algemene kennis</li><li class="oranje">Vaarregels en examen</li><li class="thuis">Thuis</li>
+    </ul>
+    <div class="avond-detail thuis" id="avond-thuis">
+      <p class="wanneer">Thuis · 3–4 weken vooraf</p>
+      <h3>Voorbereiding</h3>
+      <p>Voordat je komt, bestudeer je de vaarregels en de natuurkundige basis. Materiaal is extra. Zo begin je de week met dezelfde basis als de rest.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="{p}voorbereiding/bpr/index.html">Vaarregels (BPR)</a><a class="chip" href="{p}voorbereiding/basis/index.html">Natuurkundige basis</a><a class="chip" href="{p}voorbereiding/materiaal/index.html">Materiaal</a></div>
+    </div>
+    <div class="avond-detail oranje" id="avond-vr">
+      <p class="wanneer">Vrijdag · aankomst</p>
+      <h3>Opening · BPR</h3>
+      <p>Kennismaking met de trainers en de opleiding. Daarna is er een vragenuur over de vaarregels, en je sluit de avond af met het BPR-examen.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="{p}voorbereiding/bpr/index.html">Vaarregels (BPR)</a></div>
+    </div>
+    <div class="avond-detail teal" id="avond-za">
+      <p class="wanneer">Zaterdag</p>
+      <h3>Aero hydro basis 1 + buitenboordmotor</h3>
+      <p data-sectie="zwaardboot kielboot catamaran">De avond begint met het opfrissen van de natuurkundige basis: kracht als pijl, moment en koppel, waarom je boot niet omvalt, en schijnbare wind. Heb je dat thuis niet goed kunnen doen of niet helemaal begrepen? Dan krijg je hier de kern nog één keer. Daarna gaat het over de krachten op je boot en waar ze aangrijpen, over schijnbare wind in een vlaag, en over hoe een zeil kracht maakt.</p><p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p><p>Aan het eind van de avond krijg je de theorie van de buitenboordmotor.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="{p}voorbereiding/basis/index.html">Natuurkundige basis</a><a class="chip" href="#basis">Aero hydro basis</a></div>
+    </div>
+    <div class="avond-detail teal" id="avond-zo">
+      <p class="wanneer">Zondag</p>
+      <h3>Aero hydro basis 2 + HACCP</h3>
+      <p data-sectie="zwaardboot kielboot catamaran">Hoe je schuin tegen de wind in vaart, stabiliteit, sturen met roer en zeilen, en trim: bolling en twist bij zachte en harde wind. Met basis 1 is dit de basis die voor zwaardboot, kielboot en catamaran gelijk is.</p><p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p><p>Aan het eind van de avond: HACCP, de hygiëneregels in de keuken.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="#basis">Aero hydro basis</a><a class="chip" href="sturen.html">Sturen</a></div>
+    </div>
+    <div class="avond-detail teal" id="avond-ma">
+      <p class="wanneer">Maandag · per sectie</p>
+      <h3>Aero hydro toepassing</h3>
+      <p data-sectie="zwaardboot kielboot catamaran">Deze avond krijg je per sectie, van de trainers van je sectie. Eerst pas je alles uit basis 1 en 2 toe op je eigen boot. Je tekent de krachten, de stabiliteit en het sturen voor jouw boot, en je legt het aan elkaar uit zoals je het later aan cursisten doet. Daarna komt de stof die alleen voor jouw sectie geldt. Denk aan sturen met helling en gewicht, snelheid en planeren, de trimlijnen van jouw boot en varen met een extra voorzeil. Wat er precies aan bod komt, verschilt per sectie.</p><p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="#sectie">Toepassing voor jouw sectie</a></div>
+    </div>
+    <div class="avond-detail paars" id="avond-di">
+      <p class="wanneer">Dinsdag</p>
+      <h3>EHBO + schiemannen</h3>
+      <p>Wat je als instructeur doet bij een ongeluk of letsel op en rond het water, en wanneer je de zeilcoach erbij haalt. Daarna knopen en lijnen: welke knoop gebruik je waarvoor, en waarom.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="#algemeen">Algemene kennis</a></div>
+    </div>
+    <div class="avond-detail paars" id="avond-wo">
+      <p class="wanneer">Woensdag</p>
+      <h3>Meteorologie + wedstrijdzeilen</h3>
+      <p>Het weer lezen als instructeur: windkracht, het weerbericht, buien en onweer, en wanneer je van het water gaat. Daarna wedstrijdzeilen: wedstrijdvormen, banen, de start en de belangrijkste regels.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="#algemeen">Algemene kennis</a></div>
+    </div>
+    <div class="avond-detail paars" id="avond-do">
+      <p class="wanneer">Donderdag</p>
+      <h3>Grote schepen · etiquette + vragenuur</h3>
+      <p>Een korte uitleg over grote schepen (zuiging, dode hoek, remweg) en over etiquette en milieu. Daarna is er een vragenuur met de trainers, per onderwerp. Hier kun je alles vragen wat nog niet duidelijk is, ook over de stof die geen eigen avond heeft, zoals materiaal.</p>
+      <div class="chips"><span>Op de site:</span><a class="chip" href="#algemeen">Algemene kennis</a><a class="chip" href="{p}voorbereiding/materiaal/index.html">Materiaal</a></div>
+    </div>
+    <div class="avond-detail oranje" id="avond-ex">
+      <p class="wanneer">Vrijdag</p>
+      <h3>Theorie-examen</h3>
+      <p>Het examen gaat over alle stof van deze site: aero hydro basis, aero hydro voor jouw sectie en de algemene kennis.</p>
+      
+    </div>
   </section>
 
   <section class="blok" id="basis">
