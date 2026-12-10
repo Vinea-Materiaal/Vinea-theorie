@@ -19,8 +19,6 @@ SRC = ROOT / "_bouw" / "paginas"
 LAGEN = [
     ("voorbereiding", "Voorbereiding", "voorbereiding/index.html"),
     ("programma", "Theorieprogramma", "programma/index.html"),
-    ("lesgeven", "Lesgeven", "lesgeven/index.html"),
-    ("trainers", "Voor trainers", "trainers/index.html"),
 ]
 SECTIES = [("zwaardboot", "Zwaardboot"), ("kielboot", "Kielboot"), ("catamaran", "Catamaran"), ("surf", "Surf")]
 
@@ -30,7 +28,7 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titel} · Vinea theorie</title>
-<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding, theorieprogramma per examenonderdeel, uitleg voor lesgeven en draaiboeken voor trainers. Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
+<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding en theorieprogramma (aero hydro basis, toepassing per sectie, algemene kennis). Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
 <link rel="icon" href="{p}img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +38,7 @@ HEAD = """<!doctype html>
 {css}<script src="{p}js/sectie.js"></script>
 </head>
 <body>
-<div class="demo-band">Demo v0.1 · opzet om met de opleiders te bespreken, nog niet de definitieve inhoud</div>
+<div class="demo-band">In opbouw · versie 0.2 · opzet om met de opleiders te bespreken</div>
 <header class="topbar">
   <a class="brand" href="{p}index.html"><img src="{p}img/vinea-logo.svg" alt="Vinea"><small>Theorie instructeursopleiding</small></a>
   <label class="sectie-top"><span>Sectie</span>
@@ -55,7 +53,7 @@ HEAD = """<!doctype html>
   </nav>
 </header>
 <div class="vlak oranje surf-band" style="max-width:1148px;margin:14px auto 0;">
-  <b>Surf:</b> de surfstof volgt (Laurien). De interactieve onderdelen laten voorlopig de zwaardboot zien.
+  <b>Surf:</b> de surfstof volgt. De interactieve onderdelen laten voorlopig de zwaardboot zien.
 </div>
 """
 

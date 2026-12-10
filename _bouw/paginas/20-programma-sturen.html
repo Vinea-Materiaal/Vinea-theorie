@@ -3,20 +3,15 @@ titel: Sturen
 laag: programma
 css: h7.css
 engine: ja
-js: v7-1.js, v7-2.js, v7-3.js
+js: zeilbalans.js, v7-2.js, v7-3.js
 ---
 <header class="page-head">
   <p class="kruimel"><a href="index.html">Theorieprogramma</a> › Aero hydro</p>
   <h1>Sturen</h1>
   <p class="vraag">Hoe draai je de boot met je zeilen, je gewicht en je roer?</p>
-  <ul class="labels">
-    <li>Examen deel 1 · aero hydro basis</li>
-    <li>Examen deel 2 · <span class="sectie-naam">zwaardboot</span></li>
-    <li class="teal">Presentatie Aero Hydro, deel III</li>
-  </ul>
   <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
     <a href="#kennen">Wat moet je kennen?</a>
-    <a href="#v7-1"><span class="nr">1</span>Zeilbalans</a>
+    <a href="#zeilbalans"><span class="nr">1</span>Zeilbalans</a>
     <a href="#v7-2"><span class="nr">2</span>Helling en gewicht</a>
     <a href="#roer"><span class="nr">3</span>Het roer</a>
     <a href="#tekenen">Teken het zelf</a>
@@ -31,7 +26,7 @@ js: v7-1.js, v7-2.js, v7-3.js
     <h2>Wat moet je kennen?</h2>
     <div class="twee">
       <div class="vlak">
-        <h3>CWO IV</h3>
+        <h3>CWO B</h3>
         <ul>
           <li>Wat het <b>zeilpunt</b> (Zp), het <b>lateraalpunt</b> (Lp) en het <b>draaipunt</b> zijn, en waar ze op jouw boot ongeveer liggen.</li>
           <li>De <b>sturende werking van grootzeil en fok</b>, getekend met vectoren: grootzeil aan laat de boot oploeven, fok aan laat hem afvallen.</li>
@@ -49,14 +44,13 @@ js: v7-1.js, v7-2.js, v7-3.js
           <li>Je kunt het <b>tekenen</b>, niet alleen opzeggen: elke kracht als pijl, met een naam en een aangrijpingspunt.</li>
           <li>Je kunt het <b>voordoen op het water</b>: een rondje om de boei zonder roer.</li>
           <li>Je weet dat <b>elk roer remt</b>. Een goed getrimde boot stuur je met zeilen en gewicht; het roer doet de rest.</li>
-          <li>Je kunt het straks <b>uitleggen aan een CWO 3-cursist</b>. Zie <a href="{p}lesgeven/sturen.html">Sturen uitleggen</a>.</li>
         </ul>
       </div>
     </div>
     <p class="notitie" style="margin-top:12px">Voorkennis uit de voorbereiding: <a href="{p}voorbereiding/index.html#basis">kracht als pijl, werklijn, moment = kracht × arm</a>. De interactieve onderdelen hieronder rekenen met de boot van jouw sectie; wissel bovenaan van sectie om de andere boten te zien.</p>
   </section>
 
-  <section class="viz" id="v7-1">
+  <section class="viz" id="zeilbalans">
     <h2><span class="nr">1</span>Zeilbalans</h2>
     <p class="vraag">Waarom wil de boot vanzelf oploeven of afvallen?</p>
     <div class="viz-body">
@@ -65,11 +59,13 @@ js: v7-1.js, v7-2.js, v7-3.js
     </div>
     <details class="uitleg" open>
       <summary>Uitleg</summary>
-      <p>De zeilkracht grijpt aan in het zeilpunt (Zp), de lateraalkracht van het water in het lateraalpunt (Lp). Ze zijn ongeveer even groot en tegengesteld, maar liggen niet op één lijn.
-      Loopt de werklijn van de zeilkracht <b>achter</b> het Lp langs, dan ontstaat een moment dat de boeg naar de wind draait: de boot is <b>loefgierig</b>. Loopt de werklijn <b>ervoor</b> langs, dan valt de boot af: hij is <b>lijgierig</b>.</p>
-      <p>Grootzeil aantrekken of fok vieren schuift het zeilpunt naar achteren: loefgieriger. Fok aantrekken of grootzeil vieren: lijgieriger.
-      <span data-voor="vago">Het zwaard draait naar achteren als je het ophaalt. Dan schuift het Lp naar achteren en wordt de boot lijgieriger.</span></p>
-      <p data-voor="polyvalk">Een kielboot heeft een vaste kiel: die kun je niet ophalen. Je verschuift het Lp met de bemanning. Zit je voorin, dan gaat de boeg dieper en schuift het Lp naar voren: de boot wordt loefgieriger. Omdat de Valk zwaar is, doet de bemanning weinig.</p>
+      <p>De zeilen duwen de boot opzij in het zeilpunt (Zp). Het water houdt de boot tegen in het lateraalpunt (Lp). Liggen die twee niet op één lijn, dan ontstaat een moment: kracht × arm.
+      Ligt het Zp <b>achter</b> het Lp, dan draait de boeg de wind in: de boot is <b>loefgierig</b>. Ligt het Zp <b>ervoor</b>, dan valt de boot af: hij is <b>lijgierig</b>.</p>
+      <p>Grootzeil aantrekken of fok vieren schuift het Zp naar achteren: loefgieriger. Fok aantrekken of grootzeil vieren: lijgieriger.
+      <span data-sectie="zwaardboot surf">Haal je het zwaard op, dan draait het naar achteren en schuift het Lp mee: de boot wordt lijgieriger.</span>
+      <span data-sectie="kielboot catamaran">De kiel of de rompen kun je niet verschuiven. Het Lp verplaats je met de bemanning: zit je voorin, dan gaat de boeg dieper en schuift het Lp naar voren. De boot wordt loefgieriger.</span></p>
+      <p><b>Probeer:</b> zet het roer op <i>Loslaten</i> en kijk wat de boot doet. Lukt het je de boot met alleen de zeilen rechtdoor te laten varen?</p>
+      <p class="notitie">De tekening toont alleen het dwarse deel van de zeilkracht, dat deel dat de boot laat draaien. De getallen zijn verhoudingen, geen metingen.</p>
     </details>
   </section>
 
@@ -120,85 +116,77 @@ js: v7-1.js, v7-2.js, v7-3.js
 
   <section class="blok" id="tekenen">
     <h2>Teken het zelf</h2>
-    <p>Op het examen teken je. Pak dus een vel papier en teken eerst zelf. Open daarna de checklist en kijk wat je mist. Pas daarna controleer je met de interactieve onderdelen hierboven.</p>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen hierboven.</p>
     <div style="display:grid;gap:14px">
 
       <div class="teken">
-        <span class="papier">Basis · alle secties</span>
-        <h3><span class="nr">T1</span>Sturende werking van het grootzeil</h3>
-        <p class="opdracht">Teken een boot aan de wind, van bovenaf. Teken Zp, Lp, de zeilkracht en de lateraalkracht. Trek nu het grootzeil aan en de fok niet: wat gebeurt er met het zeilpunt, met de werklijn van de zeilkracht en dus met de boot?</p>
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>Sturende werking van grootzeil en fok</h3>
+        <p class="opdracht">Leg met tekeningen met vectoren uit hoe de sturende werking van het grootzeil werkt, en daarna die van de fok.</p>
         <details>
-          <summary>Ik heb getekend: laat de checklist zien</summary>
-          <ul>
-            <li>Zp en Lp staan erin en zijn benoemd.</li>
-            <li>De zeilkracht grijpt aan in Zp, de lateraalkracht in Lp; ze zijn ongeveer even groot en tegengesteld.</li>
-            <li>Het zeilpunt schuift naar achteren, dus de werklijn van de zeilkracht loopt achter het Lp langs.</li>
-            <li>De arm staat loodrecht op de werklijn (niet langs de boot).</li>
-            <li>Het moment draait de boeg naar de wind: de boot <b>loeft op</b>.</li>
-          </ul>
-          <p class="check-met">Controleer met <a href="#v7-1">1. Zeilbalans</a>: trek het grootzeil aan en kijk naar de paarse boog.</p>
-        </details>
-      </div>
-
-      <div class="teken">
-        <span class="papier">Basis · alle secties</span>
-        <h3><span class="nr">T2</span>Sturende werking van de fok</h3>
-        <p class="opdracht">Dezelfde boot, maar nu trek je de fok aan en viert het grootzeil. Teken de nieuwe situatie.</p>
-        <details>
-          <summary>Ik heb getekend: laat de checklist zien</summary>
-          <ul>
-            <li>Het zeilpunt schuift naar voren, de werklijn loopt vóór het Lp langs.</li>
-            <li>Het moment draait de boeg van de wind af: de boot <b>valt af</b>.</li>
-            <li>Je hebt dezelfde namen gebruikt als bij T1 (Zp, Lp, zeilkracht, lateraalkracht, arm).</li>
-          </ul>
-          <p class="check-met">Combineer T1 en T2 in één uitleg: "grootzeil oploevend, fok afvallend". Zo vraagt het examen het.</p>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot van bovenaf, aan de wind, en geef de windrichting aan.</li>
+            <li>Zet het lateraalpunt (Lp) en het zeilpunt van het zeil dat je bekijkt (Zp) in de tekening, met hun naam.</li>
+            <li>Teken in het Zp de dwarskracht van het zeil en in het Lp de lateraalkracht. Geef beide pijlen een naam.</li>
+            <li>Trek de werklijn van de zeilkracht door.</li>
+            <li>Teken de arm: de loodrechte afstand tussen het Lp en die werklijn.</li>
+            <li>Geef met een boogpijl aan welke kant de boot op draait, en benoem dat.</li>
+            <li>Doe hetzelfde voor het andere zeil.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#zeilbalans">1. Zeilbalans</a>: trek één zeil aan, laat het roer los en kijk wat de boot doet.</p>
         </details>
       </div>
 
       <div class="teken" data-sectie="zwaardboot kielboot surf">
-        <span class="papier">Sectie · <span class="sectie-naam">zwaardboot</span></span>
-        <h3><span class="nr">T3</span>Lijhelling en loefhelling</h3>
-        <p class="opdracht">Teken de boot twee keer van achteren (één keer met lijhelling, één keer met loefhelling) en daaronder van bovenaf. Teken de voortstuwende kracht en de weerstand en leg uit welke kant de boot op draait.</p>
+        <span class="papier">Toepassing · <span class="sectie-naam">zwaardboot</span></span>
+        <h3><span class="nr">T2</span>Sturen met helling</h3>
+        <p class="opdracht">Leg met tekeningen uit wat lijhelling en loefhelling met de koers van je boot doen, en waarom.</p>
         <details>
-          <summary>Ik heb getekend: laat de checklist zien</summary>
-          <ul>
-            <li>Achteraanzicht: bij lijhelling ligt het zeilpunt buiten de romp aan de lijkant.</li>
-            <li>Bovenaanzicht: de voortstuwing grijpt aan in het zeilpunt (opzij), de weerstand in het midden van de romp. Samen een koppel.</li>
-            <li>Lijhelling: de boot <b>loeft op</b>. Loefhelling: de boot <b>valt af</b>.</li>
-            <li>Je hebt in één zin het verband met de praktijk gelegd, bijvoorbeeld: "daarom vaar je een boot vlak als je rechtuit wilt."</li>
-          </ul>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot van achteren, één keer met lijhelling en één keer met loefhelling.</li>
+            <li>Zet in beide tekeningen het zeilpunt erin. Waar ligt het ten opzichte van de romp?</li>
+            <li>Teken daaronder de boot van bovenaf, met het zeilpunt op die plek.</li>
+            <li>Teken de voortstuwende kracht in het zeilpunt en de weerstand van de romp in het midden van de boot.</li>
+            <li>Kijk of die twee krachten op één lijn liggen. Zo niet: welk koppel ontstaat er, en welke kant draait de boot op?</li>
+            <li>Leg in één zin het verband met de praktijk.</li>
+          </ol>
           <p class="check-met">Controleer met <a href="#v7-2">2. Sturen met helling en gewicht</a>.</p>
         </details>
       </div>
 
       <div class="teken" data-sectie="catamaran">
-        <span class="papier">Sectie · catamaran</span>
-        <h3><span class="nr">T3</span>Sturen met gewicht op een catamaran</h3>
-        <p class="opdracht">Teken een catamaran van bovenaf met de bemanning op de lijromp, en daarna op de loefromp. Teken de weerstand van beide rompen en leg uit welke kant de boot op draait. Waarom is dit andersom dan op een zwaardboot?</p>
+        <span class="papier">Toepassing · catamaran</span>
+        <h3><span class="nr">T2</span>Sturen met gewicht op een catamaran</h3>
+        <p class="opdracht">Leg met tekeningen uit wat er gebeurt als de bemanning op de lijromp zit, en als ze op de loefromp zit. Waarom werkt dit anders dan op een zwaardboot?</p>
         <details>
-          <summary>Ik heb getekend: laat de checklist zien</summary>
-          <ul>
-            <li>De zwaarst belaste romp ligt dieper en heeft de grootste weerstandspijl.</li>
-            <li>Twee ongelijke weerstanden naast elkaar geven een moment: de boot draait naar de zware romp toe.</li>
-            <li>Gewicht naar lij: <b>afvallen</b>. Gewicht naar loef: <b>oploeven</b>.</li>
-            <li>Uitleg verschil: een cat helt bijna niet, dus het koppel uit helling (zoals bij een zwaardboot) speelt nauwelijks.</li>
-          </ul>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de catamaran van bovenaf met beide rompen.</li>
+            <li>Geef aan op welke romp de bemanning zit. Welke romp ligt dan dieper?</li>
+            <li>Teken in beide rompen de weerstand. Maak de pijl groter waar de weerstand groter is.</li>
+            <li>Kijk welk moment die twee ongelijke krachten samen geven, en teken met een boogpijl welke kant de boot op draait.</li>
+            <li>Vergelijk met een zwaardboot: helt een catamaran even veel? Wat betekent dat voor sturen met helling?</li>
+          </ol>
           <p class="check-met">Controleer met <a href="#v7-2">2. Sturen met helling en gewicht</a>.</p>
         </details>
       </div>
 
       <div class="teken">
-        <span class="papier">Sectie · <span class="sectie-naam">zwaardboot</span></span>
-        <h3><span class="nr">T4</span>Het roer</h3>
-        <p class="opdracht">Teken een boot van bovenaf met 20° roer. Teken de roerkracht, ontbind hem en geef de arm en de draairichting aan.<span data-sectie="kielboot"> Doe dit voor een aangehangen en een doorgestoken roer en vergelijk de armen.</span></p>
+        <span class="papier">Toepassing · <span class="sectie-naam">zwaardboot</span></span>
+        <h3><span class="nr">T3</span>Het roer</h3>
+        <p class="opdracht">Teken de roerkracht bij een roeruitslag en ontbind deze in een sturend en een remmend deel.<span data-sectie="kielboot"> Vergelijk daarna een aangehangen en een doorgestoken roer.</span></p>
         <details>
-          <summary>Ik heb getekend: laat de checklist zien</summary>
-          <ul>
-            <li>De roerkracht staat ongeveer haaks op het roerblad.</li>
-            <li>Ontbonden in een sturend deel (dwars) en een remmend deel (naar achteren), met de parallellogrammethode.</li>
-            <li>De arm is de loodrechte afstand van het draaipunt tot de werklijn van het sturende deel.</li>
-            <li>De boogpijl klopt: de boeg draait naar de kant waar de achterrand van het roerblad naartoe wijst. De helmstok wijst dus de andere kant op.</li>
-          </ul>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot van bovenaf met het draaipunt als stip, en het roerblad schuin.</li>
+            <li>Teken de roerkracht in het roerblad. In welke richting staat die ten opzichte van het blad?</li>
+            <li>Ontbind de roerkracht met de parallellogrammethode: één deel dwars op de boot, één deel langs de boot.</li>
+            <li>Benoem welk deel stuurt en welk deel remt.</li>
+            <li>Teken de arm van het sturende deel tot het draaipunt, en geef met een boogpijl de draairichting aan.</li>
+            <li data-sectie="kielboot">Teken een tweede boot met het andere soort roer. Waar ligt het roer nu ten opzichte van het draaipunt, en wat betekent dat voor de arm en het moment?</li>
+          </ol>
         </details>
       </div>
 
@@ -255,18 +243,6 @@ js: v7-1.js, v7-2.js, v7-3.js
     </div>
   </section>
 
-  <section class="twee">
-    <a class="kaart oranje" href="{p}lesgeven/sturen.html">
-      <span class="wanneer">Na de opleiding</span>
-      <b>Sturen uitleggen aan CWO 3 →</b>
-      <span>Hoe je dit in de zomer aan cursisten uitlegt en op het water laat voelen.</span>
-    </a>
-    <a class="kaart groen" href="{p}trainers/sturen.html">
-      <span class="wanneer">Voor trainers</span>
-      <b>Draaiboek blok Sturen →</b>
-      <span>Opbouw van het theorieblok, plenair en in werkgroepen per sectie.</span>
-    </a>
-  </section>
 
 </main>
 
