@@ -1,0 +1,30 @@
+/* Natuurkundige basis (voorbereiding): tekeningen, video's en de zelftest. Gebruikt de nav van bpr.css. */
+.bpr-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bpr-nav a { padding: 4px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--fg); font-weight: 600; font-size: 0.86rem; text-decoration: none; }
+.bpr-nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.tk { display: block; }
+.tk svg { display: block; width: 100%; height: auto; }
+.figuur { margin: 12px 0 0; }
+.figuur .tk { width: 100%; max-width: 560px; }
+.figuur.smal .tk { max-width: 400px; }
+.figuur figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.figuren { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+.figuren figure { margin: 0; }
+.figuren figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+.video { position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 560px; border-radius: 12px; overflow: hidden; background: #1d2747; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-blok { display: grid; gap: 6px; }
+
+.kort { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.kort li { padding-left: 22px; position: relative; }
+.kort li::before { content: '✓'; position: absolute; left: 0; color: var(--teal-donker); font-weight: 700; }
+
+.gerust { font-weight: 600; }
+.tijd { font-size: 0.82rem; font-weight: 700; color: var(--teal-donker); }
+
+.zelftest { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #f3f7f9; border-left: 5px solid #9aa6bb; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.zelftest p { margin: 0; font-weight: 600; }
+.zelftest.klaar { background: var(--vlak-groen); border-color: #2e9e4f; }
+.zelftest.nog { background: var(--vlak-oranje); border-color: #f08a24; }

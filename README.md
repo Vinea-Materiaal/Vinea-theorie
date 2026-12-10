@@ -12,7 +12,8 @@ Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-
 | Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing per sectie, algemene kennis (volgt de CWO B-eisen) |
 
 Uitgewerkt: **Sturen** (`programma/sturen.html`) met de eigen interactieve zeilbalans (`js/zeilbalans.js`), en
-**Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht).
+**Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht) en de
+**Natuurkundige basis** (`voorbereiding/basis/`, 4 hoofdstukken + overzicht).
 
 ## Vaarregels (BPR)
 Volgt hoofdstuk 6 van *Het Zeilboek* (nummering regels 1–9 en engtes A–G), in eigen woorden, afgestemd op de
@@ -22,6 +23,16 @@ getekend in SVG: `js/bpr-teken.js` (borden, tonnen, dagtekens, lichten, bruggen,
 lichten 's nachts, geluidsseinen, brug en sluis, dagtocht), de opmaak in `css/bpr.css`.
 Foto's uit het boek staan niet in de repo en komen er ook niet in (auteursrecht).
 Draaiboek voor trainers komt als losse PDF, niet op de site.
+
+## Natuurkundige basis
+`voorbereiding/basis/`: overzicht + 4 hoofdstukken (kracht als pijl · draaien: moment en koppel · waarom je boot
+niet omvalt · schijnbare wind), bewust licht gehouden voor pi's zonder natuurkunde (± 2 uur). Ontbinden,
+vorm-/gewichtsstabiliteit, begin-/eindstabiliteit, lift/weerstand en lateraalpunt horen bij aero hydro basis in het
+programma. Eigen SVG-tekeningen en de zelftest (4 van 5 goed = klaar) in `js/basis.js` (`data-basis="naam"`),
+opmaak in `css/basis.css`. Interactief uit Zeilnerd, ongewijzigd: `v1-1.js` (vectorspeeltuin), `v1-2.js`
+(momentenbank), `v6-1.js` (hellend en oprichtend koppel, met `css/h6.css`), `v2-1.js` (schijnbare wind).
+Video's (eigen animaties) als YouTube-embed (youtube-nocookie).
+Bron: theorie-handout instructeursopleiding (deel 2) en de werkwijze in het Claude-project.
 
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
