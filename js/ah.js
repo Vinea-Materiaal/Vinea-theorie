@@ -316,6 +316,31 @@
     paneel(450, 'Voor de wind', [545, 290, 545, 240, 545, 304], [0, -100], 0, 6, 'geen dwarskracht: zwaard (bijna) op');
   };
 
+  /* Gennaker hijsen: windendriehoek voor en na (bovenaanzicht, ruime wind). */
+  T.gennaker = (h) => {
+    const s = svg(h, 600, 330, 'Schijnbare wind voor en na het hijsen van de gennaker');
+    water(s, 600, 0, 330);
+    const K1 = 15;
+    const paneel = (ox, kop, v, sub) => {
+      titel(s, ox, 26, kop);
+      rompBoven(s, ox + 80, 175, 150, 50, 0);
+      pijl(s, ox + 80, 92, ox + 80, 70, K.fg, 3);
+      const S0 = [ox - 110, 240];
+      const W = [7.07 * K1, -7.07 * K1], Vw = [0, v * K1];
+      const A = [S0[0] + W[0], S0[1] + W[1]], B = [A[0] + Vw[0], A[1] + Vw[1]];
+      pijl(s, S0[0], S0[1], A[0], A[1], K.werk, 5);
+      pijl(s, A[0], A[1], B[0], B[1], K.vaart, 5);
+      pijl(s, S0[0], S0[1], B[0], B[1], K.schijn, 7);
+      tekst(s, S0[0] + 44, S0[1] - 72, 'werkelijke', { k: K.werk, s: 13, a: 'end' });
+      tekst(s, S0[0] + 44, S0[1] - 56, 'wind', { k: K.werk, s: 13, a: 'end' });
+      tekst(s, A[0] + 8, A[1] + v * K1 / 2 + 4, 'vaartwind', { k: K.vaart, s: 13, a: 'start' });
+      tekst(s, S0[0] + 4, S0[1] + 24, 'schijnbare wind', { k: K.schijn, s: 13, a: 'start' });
+      tekst(s, ox, 308, sub, { s: 13, k: K.muted });
+    };
+    paneel(150, 'Voor het hijsen', 3, 'boot langzamer: schijnbare wind ruimer');
+    paneel(450, 'Na het hijsen', 7, 'boot sneller: schijnbare wind voorlijker');
+  };
+
   const tekenAlles = () => {
     document.querySelectorAll('[data-ah]').forEach((h) => {
       const f = T[h.dataset.ah];
