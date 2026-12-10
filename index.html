@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start · Vinea theorie</title>
+<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding, theorieprogramma per examenonderdeel, uitleg voor lesgeven en draaiboeken voor trainers. Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/zeilnerd.css">
+<link rel="stylesheet" href="css/vinea.css">
+<script src="js/sectie.js"></script>
+</head>
+<body>
+<div class="demo-band">Demo v0.1 · opzet om met de opleiders te bespreken, nog niet de definitieve inhoud</div>
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="img/vinea-logo.svg" alt="Vinea"><small>Theorie instructeursopleiding</small></a>
+  <label class="sectie-top"><span>Sectie</span>
+    <select data-sectie-select>
+      <option value="zwaardboot">Zwaardboot</option>
+      <option value="kielboot">Kielboot</option>
+      <option value="catamaran">Catamaran</option>
+      <option value="surf">Surf</option>
+    </select>
+  </label>
+  <nav class="chapters-nav" aria-label="Onderdelen van de site">
+    <ul class="lagen">
+      <li><a href="voorbereiding/index.html">Voorbereiding</a></li>
+      <li><a href="programma/index.html">Theorieprogramma</a></li>
+      <li><a href="lesgeven/index.html">Lesgeven</a></li>
+      <li><a href="trainers/index.html">Voor trainers</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="vlak oranje surf-band" style="max-width:1148px;margin:14px auto 0;">
+  <b>Surf:</b> de surfstof volgt (Laurien). De interactieve onderdelen laten voorlopig de zwaardboot zien.
+</div>
+<header class="hero">
+  <h1>Theorie instructeursopleiding</h1>
+  <p>Alles wat je over theorie moet weten: vóór, tijdens en na de opleiding.</p>
+</header>
+
+<main>
+  <section class="blok">
+    <h2>Kies je sectie</h2>
+    <p>De site laat bij elk hoofdstuk de stof voor jouw boot zien, en de interactieve onderdelen rekenen met die boot. Je kunt altijd bovenaan wisselen.</p>
+    <div class="seg">
+      <button type="button" data-kies-sectie="zwaardboot">Zwaardboot</button>
+      <button type="button" data-kies-sectie="kielboot">Kielboot</button>
+      <button type="button" data-kies-sectie="catamaran">Catamaran</button>
+      <button type="button" data-kies-sectie="surf">Surf</button>
+    </div>
+  </section>
+
+  <section class="vier">
+    <a class="kaart" href="voorbereiding/index.html">
+      <span class="wanneer">3–4 weken vooraf</span>
+      <b>Voorbereiding</b>
+      <span>BPR en de natuurkundige basis. Zo begint iedereen de opleiding met dezelfde voorkennis.</span>
+    </a>
+    <a class="kaart paars" href="programma/index.html">
+      <span class="wanneer">Tijdens de opleiding</span>
+      <b>Theorieprogramma</b>
+      <span>Per hoofdstuk wat CWO vraagt en wat wij belangrijk vinden, met interactieve onderdelen en tekenopdrachten.</span>
+    </a>
+    <a class="kaart oranje" href="lesgeven/index.html">
+      <span class="wanneer">In de zomer</span>
+      <b>Lesgeven</b>
+      <span>Hoe je de theorie uitlegt aan cursisten, aan de kant en op het water.</span>
+    </a>
+    <a class="kaart groen" href="trainers/index.html">
+      <span class="wanneer">Voor trainers</span>
+      <b>Draaiboeken</b>
+      <span>Per theorieblok: doel, opbouw, wat je op de beamer laat zien en de casussen per sectie.</span>
+    </a>
+  </section>
+
+  <section class="blok">
+    <h2>Hoe het in elkaar zit</h2>
+    <div class="twee">
+      <div>
+        <p>Het theorieprogramma volgt het <b>theorie-examen CWO IV</b>: een gezamenlijk deel aero hydro, een deel voor je eigen sectie en algemene kennis. Het examen zelf staat niet op deze site, de stof wel.</p>
+        <p>Op het examen teken je. Daarom heeft elk hoofdstuk opdrachten waarbij je <b>eerst zelf tekent</b> en daarna pas controleert.</p>
+      </div>
+      <div class="vlak">
+        <h3>Twee examenmomenten</h3>
+        <ul>
+          <li><b>Eerste vrijdagavond:</b> BPR-examen</li>
+          <li><b>Tweede vrijdagavond:</b> theorie-examen CWO IV (en eventueel de herkansing BPR)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><img src="img/vinea-logo.svg" alt="" height="14" style="vertical-align:-2px;margin-right:6px">Vinea Watersport · Theorie instructeursopleiding · interactieve onderdelen op basis van Zeilnerd</footer>
+</body>
+</html>

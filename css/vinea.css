@@ -1,0 +1,140 @@
+/* Vinea theorie: the Zeilnerd base in the style of the Commissie Watersport documents.
+   Loaded after zeilnerd.css. Physics colours (wind, krachten) stay exactly as in Zeilnerd. */
+:root {
+  --bg: #f3f7f9;
+  --card: #ffffff;
+  --border: #d5e3ea;
+  --fg: #1d2747;
+  --muted: #5b6785;
+  --title: #1d2747;      /* koppen: donkerblauw, zoals in de commissiedocumenten */
+  --teal: #00b2bf;       /* Vinea-logo */
+  --teal-donker: #00848e;
+  --accent: #6c2888;     /* Vinea-paars */
+  --vlak-blauw: #e6f6f8;
+  --vlak-paars: #f3ecf6;
+  --vlak-oranje: #fdf1e6;
+  --vlak-groen: #eaf6ee;
+}
+
+[hidden] { display: none !important; }
+
+body { font: 16.5px/1.55 "Poppins", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Poppins", system-ui, sans-serif; }
+a { color: var(--teal-donker); }
+
+/* ---------- Top bar ---------- */
+.topbar { border-bottom: 1px solid var(--border); background: #fff; max-width: none; padding: 10px max(16px, calc((100% - 1180px) / 2)); }
+.brand { color: var(--fg); font-size: 1rem; gap: 10px; }
+.brand img { height: 24px; width: auto; }
+.brand small { font-weight: 600; color: var(--muted); font-size: 0.85rem; border-left: 1px solid var(--border); padding-left: 10px; }
+.lagen { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.lagen a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--fg); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.lagen a:hover { background: var(--vlak-blauw); }
+.lagen a[aria-current] { background: var(--teal); color: #fff; }
+.sectie-top { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muted); font-size: 0.9rem; }
+.sectie-top select { font: inherit; font-weight: 700; color: var(--accent); background: #fff; border: 2px solid var(--accent); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+@media (max-width: 760px) {
+  .brand small { display: none; }
+  .lagen { order: 3; flex-basis: 100%; }
+}
+
+/* ---------- Page heads ---------- */
+.page-head, .hero { padding-top: 22px; }
+.page-head h1, .hero h1 { color: var(--title); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 700; }
+.page-head .vraag, .hero p { color: var(--teal-donker); font-weight: 600; }
+.kruimel { font-size: 0.88rem; color: var(--muted); margin: 0 0 6px; }
+.kruimel a { color: var(--muted); }
+.labels { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.labels li { font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--vlak-paars); color: var(--accent); }
+.labels li.teal { background: var(--vlak-blauw); color: var(--teal-donker); }
+
+.viz h2 .nr, .onderdelen .nr, .chapters .nr { color: var(--teal-donker); }
+.viz .vraag { color: var(--teal-donker); font-weight: 600; }
+.ctl input[type="range"] { accent-color: var(--teal); }
+.seg button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); }
+.check input { accent-color: var(--teal); }
+
+/* ---------- Content blocks ---------- */
+.blok { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+.blok h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.blok h3 { margin: 14px 0 4px; font-size: 1.05rem; }
+.blok > :last-child { margin-bottom: 0; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.drie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.vier { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 900px) { .vier { grid-template-columns: 1fr 1fr; } .drie { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .twee, .vier { grid-template-columns: 1fr; } }
+
+/* Coloured boxes with a left border, as in the commissiedocumenten. */
+.vlak { border-radius: 10px; padding: 14px 16px; border-left: 5px solid var(--teal); background: var(--vlak-blauw); }
+.vlak.paars { border-color: var(--accent); background: var(--vlak-paars); }
+.vlak.oranje { border-color: #f08a24; background: var(--vlak-oranje); }
+.vlak.groen { border-color: #2e9e4f; background: var(--vlak-groen); }
+.vlak h3 { margin: 0 0 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.02em; }
+.vlak ul { margin: 0; padding-left: 20px; }
+.vlak li + li { margin-top: 4px; }
+.vlak p { margin: 0 0 6px; }
+
+/* Cards for the four layers and chapter lists. */
+.kaart { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--border); border-top: 5px solid var(--teal); border-radius: 12px; padding: 16px; color: var(--fg); text-decoration: none; }
+.kaart:hover { box-shadow: 0 4px 16px rgba(29, 39, 71, 0.08); }
+.kaart .wanneer { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.kaart b { font-size: 1.1rem; }
+.kaart span { font-size: 0.93rem; color: var(--muted); }
+.kaart.paars { border-top-color: var(--accent); }
+.kaart.oranje { border-top-color: #f08a24; }
+.kaart.groen { border-top-color: #2e9e4f; }
+
+.hoofdstukken { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hoofdstukken li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.hoofdstukken li a { font-weight: 600; }
+.hoofdstukken .wat { color: var(--muted); font-size: 0.9rem; }
+.status { font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; background: #eef1f4; color: var(--muted); }
+.status.klaar { background: var(--vlak-groen); color: #1f7a3d; }
+.status.zeilnerd { background: var(--vlak-blauw); color: var(--teal-donker); }
+.punten { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+/* "Teken het zelf": draw on paper first, then open the checklist. */
+.teken { border: 2px dashed var(--teal); border-radius: 14px; padding: 16px 20px; background: #fff; }
+.teken h3 { margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+.teken h3 .nr { color: var(--teal-donker); }
+.teken .opdracht { margin: 0 0 10px; }
+.teken details { border-top: 1px solid var(--border); padding-top: 8px; }
+.teken summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.teken ol, .teken ul { margin: 8px 0 0; padding-left: 22px; }
+.teken .check-met { margin-top: 8px; font-size: 0.93rem; color: var(--muted); }
+.papier { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--teal-donker); background: var(--vlak-blauw); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+
+/* Waar of niet waar. */
+.stelling { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+.stelling:first-of-type { border-top: 0; }
+.stelling .knoppen { display: flex; gap: 6px; }
+.stelling button { font: inherit; font-weight: 700; font-size: 0.88rem; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--border); background: #fff; cursor: pointer; }
+.stelling button:hover { border-color: var(--teal); }
+.stelling .uitkomst { grid-column: 1 / -1; font-size: 0.93rem; display: none; }
+.stelling.af .uitkomst { display: block; }
+.stelling.goed .uitkomst b { color: #1f7a3d; }
+.stelling.fout .uitkomst b { color: var(--kracht); }
+
+/* Draaiboek table. */
+table.draaiboek { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.draaiboek th, .draaiboek td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+.draaiboek th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.draaiboek td:first-child { white-space: nowrap; font-weight: 700; color: var(--teal-donker); }
+.draaiboek .vorm { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--vlak-paars); color: var(--accent); white-space: nowrap; }
+@media (max-width: 680px) { .draaiboek td:first-child { white-space: normal; } }
+
+.notitie { font-size: 0.9rem; color: var(--muted); }
+.demo-band { background: var(--accent); color: #fff; text-align: center; font-size: 0.85rem; font-weight: 600; padding: 5px 12px; }
+.surf-band { display: none; }
+body.sectie-surf .surf-band { display: block; }
+
+footer { color: var(--muted); }
+footer a { color: var(--muted); }
+
+/* The four layers stay visible on phones (Zeilnerd folds its chapter list into a menu). */
+@media (max-width: 900px) {
+  .topbar .chapters-nav { display: block !important; }
+  .lagen { overflow-x: auto; flex-wrap: nowrap; }
+  .lagen a { white-space: nowrap; padding: 5px 10px; }
+}
