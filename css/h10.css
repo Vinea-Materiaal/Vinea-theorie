@@ -1,0 +1,30 @@
+/* 10.2: the start map. The clock and the banner are large, and the labels grow on phones
+   because the wide drawing scales down a lot. */
+.start-map .clock { font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.start-map .banner { font-size: 30px; font-weight: 800; }
+@media (max-width: 860px) {
+  .stage .start-map .lbl { font-size: 26px; }
+  .stage .start-map .clock { font-size: 64px; }
+  .stage .start-map .banner { font-size: 30px; }
+}
+
+/* Rudder: a wide slider, easy to grab on a phone. */
+.roer input[type="range"] { height: 44px; accent-color: var(--muted); }
+.roer .schaal { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: -6px; }
+.score:not([style*="none"]) { margin-top: 8px; }
+.hint { margin: -4px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* 11.1: polar and VMG chart next to each other; on phones the switch shows one at a time. */
+.pair { display: grid; grid-template-columns: 5fr 4fr; gap: 8px; align-items: start; }
+@media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
+
+/* 10.2: a sheet. The mark on the track is the trim with the most drive on this course. */
+.schoot { position: relative; }
+.schoot input[type="range"] { height: 36px; accent-color: var(--muted); }
+.schoot .optimaal {
+  position: absolute; bottom: 22px; width: 4px; height: 26px; border-radius: 2px; background: var(--vaart);
+  left: calc(10px + var(--at, 0.5) * (100% - 20px) - 2px); pointer-events: none; transition: left 0.15s;
+}
+.schoot .schaal { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: -6px; }
+.schoot .stand { font-weight: 700; color: var(--fg); }
+.schoot .stand[data-ok="true"] { color: var(--vaart); }
