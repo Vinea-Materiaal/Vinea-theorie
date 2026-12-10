@@ -289,6 +289,33 @@
     prof(430, 40, 'Bol zeil', 'meer afbuiging: meer kracht én weerstand');
   };
 
+  /* Zwaard per koers: halve wind en voor de wind (bovenaanzicht). */
+  T.zwaardkoersen = (h) => {
+    const s = svg(h, 600, 340, 'Zeilkracht en driftbeperkende kracht op halve wind en voor de wind');
+    water(s, 600, 0, 340);
+    const paneel = (ox, kop, wind, F, L, zwaard, sub) => {
+      titel(s, ox, 26, kop);
+      rompBoven(s, ox, 190, 210, 70, 0);
+      // zwaard: lengte geeft aan hoe ver het erin staat
+      el('rect', { x: ox - 4, y: 175, width: 8, height: zwaard, fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 1.5 }, s);
+      pijl(s, wind[0], wind[1], wind[2], wind[3], K.schijn, 5);
+      tekst(s, wind[4], wind[5], 'wind', { k: K.schijn, s: 13 });
+      const Zp = [ox + 4, 170];
+      pijl(s, Zp[0], Zp[1], Zp[0] + F[0], Zp[1] + F[1], K.res, 7);
+      punt(s, Zp[0], Zp[1], K.res, 6);
+      tekst(s, Zp[0] + F[0] + 8, Zp[1] + F[1] - 8, 'zeilkracht', { k: K.res, s: 14, a: F[0] >= 0 ? 'start' : 'middle' });
+      if (L) {
+        const Lp = [ox, 202];
+        pijl(s, Lp[0], Lp[1], Lp[0] + L, Lp[1], K.lp, 6);
+        punt(s, Lp[0], Lp[1], K.lp, 6);
+        tekst(s, Lp[0] + L - 6, Lp[1] + 24, 'lateraalkracht', { k: K.lp, s: 13, a: 'start' });
+      }
+      tekst(s, ox, 318, sub, { s: 13, k: K.muted });
+    };
+    paneel(150, 'Halve wind', [20, 130, 70, 130, 40, 118], [62, -104], -62, 26, 'kleinere dwarskracht: zwaard half op');
+    paneel(450, 'Voor de wind', [545, 290, 545, 240, 545, 304], [0, -100], 0, 6, 'geen dwarskracht: zwaard (bijna) op');
+  };
+
   const tekenAlles = () => {
     document.querySelectorAll('[data-ah]').forEach((h) => {
       const f = T[h.dataset.ah];
