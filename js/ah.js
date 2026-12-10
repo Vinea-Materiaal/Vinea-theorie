@@ -274,7 +274,7 @@
 
   /* Bolling: vlak en bol profiel (doorsnede van bovenaf). */
   T.bolling = (h) => {
-    const s = svg(h, 560, 220, 'Doorsnede van een vlak en een bol zeil');
+    const s = svg(h, 580, 220, 'Doorsnede van een vlak en een bol zeil');
     const prof = (ox, diep, kop, sub) => {
       titel(s, ox, 28, kop);
       const x1 = ox - 110, x2 = ox + 110, y = 130;
@@ -285,8 +285,8 @@
       tekst(s, ox, 180, sub, { s: 13, k: K.muted });
       tekst(s, ox, 198, 'koorde (stippellijn)', { s: 12, k: K.muted });
     };
-    prof(140, 14, 'Vlak zeil', 'minder afbuiging, minder kracht');
-    prof(420, 40, 'Bol zeil', 'meer afbuiging, meer kracht en weerstand');
+    prof(140, 14, 'Vlak zeil', 'minder afbuiging: minder kracht');
+    prof(430, 40, 'Bol zeil', 'meer afbuiging: meer kracht én weerstand');
   };
 
   const tekenAlles = () => {

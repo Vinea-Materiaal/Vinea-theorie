@@ -1,0 +1,218 @@
+pad: programma/trim.html
+titel: Trim · Aero hydro basis
+laag: programma
+css: basis.css, ah.css, h3.css, h9.css
+engine: ja
+js: zeilvorm.js, zeilvorm-best.js, v9-view.js, v9-1.js, v3-4.js, v9-3.js, ah.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
+  <h1>7 · Trim: bolling en twist</h1>
+  <p class="vraag">Hoe zet je je zeil bij weinig en bij veel wind?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken aero hydro basis">
+    <a href="krachten.html">1 Krachten op je boot</a>
+    <a href="wind.html">2 Wind</a>
+    <a href="zeil.html">3 Hoe een zeil werkt</a>
+    <a href="tegen-de-wind.html">4 Tegen de wind in</a>
+    <a href="stabiliteit.html">5 Stabiliteit</a>
+    <a href="sturen.html">6 Sturen</a>
+    <a href="trim.html" aria-current="page">7 Trim</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#bolling"><span class="nr">1</span>Bolling</a>
+    <a href="#twist"><span class="nr">2</span>Twist</a>
+    <a href="#v9-1"><span class="nr">3</span>Zeilvorm in drie getallen</a>
+    <a href="#v3-4"><span class="nr">4</span>Twist en de wind</a>
+    <a href="#wind"><span class="nr">5</span>Zachte en harde wind</a>
+    <a href="#v9-3"><span class="nr">6</span>Zeilvorm in de wind</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>Wat <b>bolling</b> (diepte) en <b>twist</b> van een zeil zijn.</li>
+          <li>Hoe je je zeil trimt bij <b>zachte wind</b> (ongeveer 7 knopen) en bij <b>harde wind</b> (overpowered): bolling en twist, en <b>waarom</b>.</li>
+          <li>In hoofdlijn met welke middelen je bolling en twist verandert.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je legt het <b>waarom</b> uit met wat je al weet: afbuiging (hoofdstuk 3), het hellend koppel (hoofdstuk 5) en de schijnbare wind (hoofdstuk 2).</li>
+          <li>Je kunt op het water aan een zeil <b>zien</b> of het te bol, te vlak, te open of te dicht staat.</li>
+          <li>De trimlijnen van jouw eigen boot werk je uit bij de <a href="index.html#sectie">toepassing</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="bolling">
+    <h2><span style="color:var(--teal-donker)">1</span> Bolling</h2>
+    <div class="twee">
+      <div>
+        <p>Snijd je het zeil horizontaal door, dan zie je een gebogen lijn. De rechte lijn van voorlijk naar achterlijk heet de <b>koorde</b>. De <b>bolling</b> of <b>diepte</b> is hoe ver het zeil het verst van de koorde af staat.</p>
+        <ul>
+          <li><b>Bol zeil</b>: buigt de lucht meer af. Meer kracht, maar ook meer weerstand en meer helling.</li>
+          <li><b>Vlak zeil</b>: buigt de lucht minder af. Minder kracht, minder weerstand, minder helling.</li>
+        </ul>
+        <p class="notitie">Ook belangrijk is <i>waar</i> de diepste plek zit: voorin geeft een rond voorlijk dat makkelijk vergeeft, achterin maakt de boot loefgieriger. Dat werk je uit bij de toepassing.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="bolling"></div>
+        <figcaption>Doorsnede van het zeil van bovenaf. De koorde is gestippeld, de diepte paars.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="blok" id="twist">
+    <h2><span style="color:var(--teal-donker)">2</span> Twist</h2>
+    <p><b>Twist</b> is hoeveel het zeil bovenin verder openstaat dan onderin. Een zeil met veel twist heeft een open achterlijk: bovenin wijst het meer naar lij. Twist heb je om twee redenen nodig:</p>
+    <div class="twee">
+      <div class="vlak">
+        <h3>1. De wind is bovenin anders</h3>
+        <p style="margin:0">Hoog boven het water waait het harder dan laag (windgradiënt). De vaartwind is op elke hoogte gelijk, dus bovenin komt de <b>schijnbare wind ruimer</b> in. Wil het zeil op elke hoogte de goede hoek hebben, dan moet het bovenin iets meer openstaan.</p>
+      </div>
+      <div class="vlak">
+        <h3>2. Druk lozen</h3>
+        <p style="margin:0">Meer twist betekent bovenin minder afbuiging, dus minder kracht. Juist daar heeft de zeilkracht de grootste arm tot het lateraalpunt. Met twist <b>loos je druk</b> waar die het meeste hellend koppel geeft.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="viz" id="v9-1">
+    <h2><span class="nr">3</span>Zeilvorm in drie getallen</h2>
+    <p class="vraag">Hoe beschrijf je de vorm van een zeil?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Het zeil is op drie hoogtes doorgesneden: onder, midden en boven. Met de schuiven verander je direct de diepte, het diepste punt en de twist, zonder lijnen. Zo zie je wat elk woord betekent.</p>
+      <p><b>Probeer:</b> maak het zeil eerst vlak en zonder twist, en daarna bol met veel twist. Hoe zien de drie doorsneden eruit?</p>
+    </details>
+  </section>
+
+  <section class="viz" id="v3-4">
+    <h2><span class="nr">4</span>Twist en de wind</h2>
+    <p class="vraag">Waarom draait het zeil bovenin open?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Bovenin waait het harder, dus de schijnbare wind komt daar meer van opzij. Zonder twist is het zeil bovenin overtrokken: de tell-tale aan het achterlijk draait weg. Met twist heeft elke hoogte de goede aanvalshoek. Bij harde wind geef je extra twist om druk te lozen.</p>
+      <p><b>Probeer:</b> zet de twist op nul en kijk naar de bovenste doorsnede. Geef daarna twist tot alle drie de tell-tales netjes stromen.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="wind">
+    <h2><span style="color:var(--teal-donker)">5</span> Zachte en harde wind</h2>
+    <div class="tabel-scroll">
+      <table class="tabel">
+        <thead><tr><th></th><th>Zachte wind (± 7 knopen)</th><th>Harde wind (overpowered)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Wat wil je?</b></td><td>Zoveel mogelijk kracht. De bemanning kan de boot makkelijk rechtop houden.</td><td>Minder kracht, vooral hoog in het zeil. De bemanning houdt de boot niet meer rechtop.</td></tr>
+          <tr><td><b>Bolling</b></td><td><b>Bol</b>: meer afbuiging, meer kracht.</td><td><b>Vlak</b>: minder afbuiging, minder kracht en minder weerstand.</td></tr>
+          <tr><td><b>Twist</b></td><td><b>Weinig</b>: het hele zeil werkt mee en maakt kracht.</td><td><b>Veel</b>: bovenin draait het zeil open en loost druk. Het zeilpunt zakt, de arm van het hellend koppel wordt kleiner.</td></tr>
+          <tr><td><b>Waarom</b></td><td>Met weinig wind is kracht het probleem, niet helling.</td><td>Helling kost snelheid en vraagt veel roer (dat remt). Een rechte boot met een kleiner zeil is sneller.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="vlak oranje" style="margin-top:12px">
+      <p style="margin:0"><b>Let op bij heel zachte wind</b> (bijna geen wind): dan heeft de lucht te weinig energie om een sterk gebogen zeil te volgen. De stroming laat dan los. Je maakt het zeil daarom weer <b>iets vlakker</b> en geeft <b>een beetje twist</b>, zodat de stroming blijft aanliggen. Het examen vraagt naar ongeveer 7 knopen: daar is bol met weinig twist het antwoord.</p>
+    </div>
+    <h3 style="margin-top:16px">Waarmee trim je? (in hoofdlijn)</h3>
+    <ul>
+      <li><b>Bolling</b>: onderlijkstrekker (onderin), cunningham of val (voorlijk), en op boten met een buigende mast ook de mastbuiging.</li>
+      <li><b>Twist</b>: grootschoot, neerhouder en traveller. Hoe harder je het achterlijk omlaag trekt, hoe minder twist.</li>
+    </ul>
+    <p class="notitie">Welke lijnen jouw boot heeft en hoe je ze gebruikt, verschilt per sectie. <span data-sectie="catamaran">Een catamaran heeft geen neerhouder; de twist regel je met de grootschoot en de traveller.</span><span data-sectie="kielboot">Op de Polyvalk speelt de piek van het gaffelzeil een rol bij de twist.</span> Dat werk je uit bij de toepassing.</p>
+  </section>
+
+  <section class="viz" id="v9-3">
+    <h2><span class="nr">6</span>Zeilvorm in de wind</h2>
+    <p class="vraag">Is deze zeilvorm goed voor deze wind?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Per hoogte zie je hoe de lucht langs het grootzeil stroomt: goed, klapperend of overtrokken. De meter vergelijkt je trim met de beste trim die het model voor deze wind en koers vindt. Komt het hellend koppel voorbij de streep, dan houdt de bemanning de boot niet meer rechtop.</p>
+      <p><b>Probeer:</b> kies zachte wind en zoek de beste trim. Kies daarna harde wind. Wat moest je veranderen aan bolling en twist?</p>
+      <p class="notitie">Het model rekent met de lijnen van de boot van jouw sectie. De uitkomst is een vereenvoudiging; op het water bepaalt ook de golfslag en de bemanning wat het snelst is.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen hierboven.</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>Trim bij zachte en harde wind</h3>
+        <p class="opdracht">Hoe trim je je zeil bij zachte wind (ongeveer 7 knopen) en bij harde wind (overpowered)? Ga in op bolling en twist en leg uit waarom.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Maak twee kolommen: zachte wind en harde wind.</li>
+            <li>Schrijf per kolom eerst op wat je wilt bereiken: meer kracht of minder kracht?</li>
+            <li>Schrijf per kolom wat je met de bolling doet, en waarom (denk aan afbuiging).</li>
+            <li>Schrijf per kolom wat je met de twist doet, en waarom (denk aan het hellend koppel, en aan de wind bovenin).</li>
+            <li>Teken bij beide een doorsnede van het zeil (vlak of bol) en een zeil van achteren gezien (open of dicht achterlijk).</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v9-3">6. Zeilvorm in de wind</a> en de tabel bij <a href="#wind">5. Zachte en harde wind</a>.</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="ja">
+      <span>Een boller zeil geeft meer kracht, maar ook meer weerstand.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Het buigt de lucht meer af. Dat geeft meer kracht, en meer weerstand.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Bij harde wind geef je minder twist, zodat het zeil bovenin meer kracht maakt.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Andersom: meer twist, zodat het zeil bovenin open draait en druk loost. Bovenin heeft de kracht de grootste arm.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Bovenin het zeil komt de schijnbare wind ruimer in dan onderin.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Bovenin waait het harder, de vaartwind is overal gelijk. Daardoor komt de schijnbare wind daar meer van opzij.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Bij ongeveer 7 knopen wind trim je je zeil bol met weinig twist.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Je wilt zoveel mogelijk kracht, en helling is nog geen probleem.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Met de neerhouder verander je vooral de bolling onderin het zeil.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De neerhouder trekt de giek omlaag en regelt vooral de twist. Onderin regel je de bolling met de onderlijkstrekker.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="sturen.html">← 6. Sturen</a>
+  <a href="index.html#sectie">Aero hydro toepassing →</a>
+</nav>
