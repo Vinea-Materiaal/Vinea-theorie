@@ -1,0 +1,244 @@
+pad: programma/krachten.html
+titel: Krachten op je boot · Aero hydro basis
+laag: programma
+css: basis.css
+engine: ja
+js: v1-1.js, v1-2.js, ah.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
+  <h1>1 · Krachten op je boot</h1>
+  <p class="vraag">Welke krachten werken er op je boot, en waar grijpen ze aan?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken aero hydro basis">
+    <a href="krachten.html" aria-current="page">1 Krachten op je boot</a>
+    <a href="wind.html">2 Wind</a>
+    <a href="zeil.html">3 Hoe een zeil werkt</a>
+    <a href="tegen-de-wind.html">4 Tegen de wind in</a>
+    <a href="stabiliteit.html">5 Stabiliteit</a>
+    <a href="sturen.html">6 Sturen</a>
+    <a href="trim.html">7 Trim</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#opfrissen"><span class="nr">1</span>Moment en koppel</a>
+    <a href="#ontbinden"><span class="nr">2</span>Ontbinden</a>
+    <a href="#punten"><span class="nr">3</span>Aangrijpingspunten</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>Een <b>moment</b> en een <b>koppel</b> tekenen en de onderdelen benoemen: kracht, werklijn, arm, draaipunt, draairichting.</li>
+          <li>Een kracht <b>ontbinden</b> in twee richtingen met de parallellogrammethode.</li>
+          <li>Wat het <b>draaipunt</b> en het <b>lateraalpunt</b> van een boot zijn, en waar ze op jouw boot ongeveer liggen.</li>
+          <li>De andere aangrijpingspunten: <b>zeilpunt</b> (Zp), <b>zwaartepunt</b> (Zw) en <b>drukkingspunt</b> (D).</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Elke kracht teken je als pijl, met een <b>naam</b> en een <b>aangrijpingspunt</b>. Een pijl zonder naam zegt niets.</li>
+          <li>Je kunt op je eigen boot aanwijzen waar de punten liggen, niet alleen op een plaatje.</li>
+          <li>Dit hoofdstuk is het gereedschap voor alles wat volgt. Zit het nog niet goed, neem het dan eerst door.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">Voorkennis uit de voorbereiding: <a href="{p}voorbereiding/basis/1-kracht.html">kracht als pijl</a> en <a href="{p}voorbereiding/basis/2-draaien.html">moment en koppel</a>. Twijfel je over werklijn of arm, lees die hoofdstukken dan eerst nog eens.</p>
+  </section>
+
+  <section class="blok" id="opfrissen">
+    <h2><span style="color:var(--teal-donker)">1</span> Moment en koppel, kort opgefrist</h2>
+    <div class="twee">
+      <div>
+        <p>Een <b>moment</b> is een draaiende werking van één kracht om een draaipunt: <b>moment = kracht × arm</b>. De <b>arm</b> is de loodrechte afstand van het draaipunt tot de <b>werklijn</b> van de kracht. Schuif je een kracht over zijn werklijn, dan blijven arm en moment gelijk.</p>
+        <p>Een <b>koppel</b> zijn twee even grote, tegengesteld gerichte krachten die niet op één lijn liggen. Samen duwen ze de boot nergens heen (ze heffen elkaar op), maar ze laten hem wel draaien. De arm van een koppel is de loodrechte afstand tussen de twee werklijnen.</p>
+        <p>Op het water kom je beide tegen. Het roer geeft een moment om het draaipunt. Zeilkracht en lateraalkracht vormen samen een koppel: het hellend koppel als je van achteren kijkt, en een draaiend koppel als je van boven kijkt.</p>
+      </div>
+      <div class="vlak groen">
+        <h3>Een moment of koppel tekenen</h3>
+        <ol style="margin:0;padding-left:20px">
+          <li>Draaipunt als stip, met naam.</li>
+          <li>Kracht(en) als pijl, met naam en aangrijpingspunt.</li>
+          <li>Werklijn gestippeld doortrekken.</li>
+          <li>Arm: loodrecht op de werklijn, met maatstreepjes.</li>
+          <li>Boogpijl voor de draairichting.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="viz" id="v1-2">
+    <h2><span class="nr">1</span>Momentenbank</h2>
+    <p class="vraag">Wanneer laat een kracht de boot draaien, en hoeveel?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Een kracht laat de boot draaien als de werklijn niet door het zwaartepunt gaat. Moment = kracht × arm, met de arm loodrecht op de werklijn. Bij een koppel is de resulterende kracht nul: de boot draait alleen, hij schuift niet weg.</p>
+      <p><b>Probeer:</b> schuif de kracht langs zijn werklijn. Verandert het moment? Zet daarna een koppel neer en kijk wat de boot doet.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="ontbinden">
+    <h2><span style="color:var(--teal-donker)">2</span> Ontbinden</h2>
+    <div class="twee">
+      <div>
+        <p>Met de parallellogrammethode tel je twee krachten op tot één resulterende kracht. <b>Ontbinden</b> is hetzelfde, maar andersom: je splitst één kracht in twee delen, in de richtingen die jij kiest.</p>
+        <p>Waarom? Omdat je dan ziet wat een kracht <i>doet</i>. De zeilkracht wijst schuin. Ontbind je hem langs de boot en dwars op de boot, dan zie je welk deel de boot <b>vooruit</b> duwt (voortstuwing) en welk deel hem <b>opzij</b> duwt (dwarskracht). Bij het roer zie je zo welk deel <b>stuurt</b> en welk deel <b>remt</b>.</p>
+        <p class="notitie">Kies de richtingen altijd zo dat ze iets betekenen: meestal langs de boot en dwars op de boot.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="ontbinden"></div>
+        <figcaption>Teken vanaf de punt van F lijnen evenwijdig aan de twee richtingen. Waar ze de assen raken, eindigen de twee delen.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="viz" id="v1-1">
+    <h2><span class="nr">2</span>Vectorspeeltuin</h2>
+    <p class="vraag">Hoe vind je de resulterende kracht, en hoe ontbind je hem weer?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Twee krachten op hetzelfde aangrijpingspunt kun je vervangen door één resulterende kracht. Werken ze schuin op elkaar, teken dan het parallellogram. Ontbinden is hetzelfde andersom.</p>
+      <p><b>Probeer:</b> kies de modus voor ontbinden en draai de kracht. Wanneer is het voorwaartse deel het grootst?</p>
+    </details>
+  </section>
+
+  <section class="blok" id="punten">
+    <h2><span style="color:var(--teal-donker)">3</span> Waar grijpen de krachten aan?</h2>
+    <p>Een kracht teken je in zijn <b>aangrijpingspunt</b>. Op een boot zijn er vijf die je moet kennen. Voor elk punt geldt: het is een vereenvoudiging. Eigenlijk werkt de kracht over een heel oppervlak, maar je mag doen alsof hij in één punt aangrijpt.</p>
+    <div class="twee">
+      <div>
+        <ul>
+          <li><b>Zeilpunt (Zp)</b>: waar de zeilkracht aangrijpt, ongeveer het midden van het zeiloppervlak. Fok en grootzeil hebben elk een eigen zeilpunt; samen hebben ze één zeilpunt daartussen.</li>
+          <li><b>Lateraalpunt (Lp)</b>: waar de driftbeperkende kracht (lateraalkracht) aangrijpt. Dat is het midden van alles wat onder water de boot tegenhoudt om opzij te schuiven:
+            <span data-sectie="zwaardboot surf">zwaard, roer en een beetje de romp.</span>
+            <span data-sectie="kielboot">kiel, roer en de romp.</span>
+            <span data-sectie="catamaran">de twee rompen (met hun vorm onder water) en de roeren; de Topaz 16 heeft geen zwaard.</span></li>
+          <li><b>Draaipunt (Dp)</b>: het punt waar de boot omheen draait als je stuurt. Het ligt ongeveer <b>20 cm achter de mast</b>, ongeveer in het midden van de boot.</li>
+          <li><b>Zwaartepunt (Zw)</b>: waar de zwaartekracht aangrijpt, voor boot en bemanning samen. Als de bemanning verschuift, schuift Zw mee.</li>
+          <li><b>Drukkingspunt (D)</b>: waar de drijfkracht aangrijpt, het midden van het deel van de romp onder water. Helt de boot, dan schuift D mee naar de lage kant.</li>
+        </ul>
+        <p>Het verschil tussen draaipunt en lateraalpunt gaat vaak mis. Het <b>lateraalpunt</b> zegt waar het water tegen de boot duwt. Het <b>draaipunt</b> zegt waar de boot omheen draait. Ze liggen dicht bij elkaar, maar het zijn twee verschillende dingen.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="punten"></div>
+        <figcaption>Zijaanzicht van een zwaardboot. Zp en Lp liggen bijna boven elkaar: dan is de boot in balans (zie <a href="sturen.html">Sturen</a>). Zw en D zie je in <a href="stabiliteit.html">Stabiliteit</a>.</figcaption>
+      </figure>
+    </div>
+    <div class="vlak oranje" style="margin-top:14px" data-sectie="catamaran">
+      <p style="margin:0"><b>Catamaran:</b> het lateraalpunt ligt in de rompen en roeren. Omdat er geen zwaard is dat je kunt verschuiven, verplaats je het Lp alleen met gewicht naar voren of naar achteren: de romp die dieper ligt, houdt meer tegen.</p>
+    </div>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen hierboven.</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>Moment en koppel</h3>
+        <p class="opdracht">Teken een moment en een koppel, en benoem in beide tekeningen de onderdelen.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Moment: teken een staaf (of een boot van bovenaf) met een draaipunt als stip, en zet er een naam bij.</li>
+            <li>Teken één kracht die niet door het draaipunt gaat, met naam en aangrijpingspunt.</li>
+            <li>Trek de werklijn door en teken de arm loodrecht op de werklijn, tot het draaipunt.</li>
+            <li>Geef met een boogpijl de draairichting aan.</li>
+            <li>Koppel: teken twee even lange, tegengesteld gerichte krachten die niet op één lijn liggen.</li>
+            <li>Teken beide werklijnen en de arm (de loodrechte afstand ertussen), en de draairichting.</li>
+            <li>Controleer: staan bij beide tekeningen kracht, werklijn, arm en draairichting erbij?</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v1-2">1. Momentenbank</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T2</span>Draaipunt en lateraalpunt</h3>
+        <p class="opdracht">Leg uit wat het draaipunt en het lateraalpunt van een boot zijn. Geef in een tekening van je boot aan waar beide punten ongeveer liggen.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken je boot van opzij, met de waterlijn, de mast en alles wat onder water zit.</li>
+            <li>Kleur of arceer alles onder water dat de boot tegenhoudt om opzij te schuiven.</li>
+            <li>Zet het lateraalpunt in het midden van dat oppervlak, met naam.</li>
+            <li>Zet het draaipunt erin: waar ligt het ten opzichte van de mast?</li>
+            <li>Schrijf bij elk punt in één zin wat het is: waar grijpt welke kracht aan, of waar draait de boot omheen?</li>
+          </ol>
+          <p class="check-met">Controleer met de tekening bij <a href="#punten">3. Aangrijpingspunten</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T3</span>Ontbinden</h3>
+        <p class="opdracht">Teken een schuine kracht en ontbind hem in een deel langs de boot en een deel dwars op de boot.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot van bovenaf en een schuine kracht in één punt.</li>
+            <li>Teken door het aangrijpingspunt twee gestippelde lijnen: één langs de boot, één dwars erop.</li>
+            <li>Trek vanaf de punt van de kracht lijnen evenwijdig aan die twee richtingen.</li>
+            <li>Waar ze de gestippelde lijnen snijden, eindigen de twee delen. Teken ze als pijlen vanuit het aangrijpingspunt.</li>
+            <li>Geef de delen een naam die zegt wat ze doen.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v1-1">2. Vectorspeeltuin</a>.</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="nee">
+      <span>Bij een koppel schuift de boot in de richting van de grootste kracht.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De twee krachten van een koppel zijn even groot en tegengesteld. Ze heffen elkaar op: de boot draait alleen.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Als je een kracht langs zijn werklijn verschuift, blijft het moment gelijk.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De arm is de loodrechte afstand tot de werklijn, en die verandert niet.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Het draaipunt en het lateraalpunt zijn twee namen voor hetzelfde punt.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> In het lateraalpunt grijpt de lateraalkracht aan. Het draaipunt is waar de boot omheen draait. Ze liggen dicht bij elkaar, maar het zijn verschillende dingen.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Ontbinden is de parallellogrammethode andersom.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Bij optellen maak je van twee krachten één, bij ontbinden van één kracht twee.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Als de boot helt, schuift het drukkingspunt naar de lage kant.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Aan de lage kant komt meer romp onder water, dus het midden van het ondergedompelde deel schuift die kant op.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="index.html">← Theorieprogramma</a>
+  <a href="wind.html">2. Wind →</a>
+</nav>
