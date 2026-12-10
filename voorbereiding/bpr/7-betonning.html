@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betonning · Vaarregels · Vinea theorie</title>
+<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding en theorieprogramma (aero hydro basis, toepassing per sectie, algemene kennis). Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/zeilnerd.css">
+<link rel="stylesheet" href="../../css/vinea.css">
+<link rel="stylesheet" href="../../css/bpr.css">
+<script src="../../js/sectie.js"></script>
+</head>
+<body>
+<div class="demo-band">In opbouw · versie 0.2 · opzet om met de opleiders te bespreken</div>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><img src="../../img/vinea-logo.svg" alt="Vinea"><small>Theorie instructeursopleiding</small></a>
+  <label class="sectie-top"><span>Sectie</span>
+    <select data-sectie-select>
+      <option value="zwaardboot">Zwaardboot</option>
+      <option value="kielboot">Kielboot</option>
+      <option value="catamaran">Catamaran</option>
+      <option value="surf">Surf</option>
+    </select>
+  </label>
+  <nav class="chapters-nav" aria-label="Onderdelen van de site">
+    <ul class="lagen">
+      <li><a href="../../voorbereiding/index.html" aria-current="page">Voorbereiding</a></li>
+      <li><a href="../../programma/index.html">Theorieprogramma</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="vlak oranje surf-band" style="max-width:1148px;margin:14px auto 0;">
+  <b>Surf:</b> de surfstof volgt. De interactieve onderdelen laten voorlopig de zwaardboot zien.
+</div>
+<header class="page-head">
+  <p class="kruimel"><a href="../../voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Vaarregels (BPR)</a></p>
+  <h1>7 · Betonning</h1>
+  <p class="vraag">Aan welke kant laat je de ton liggen?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken vaarregels">
+    <a href="index.html">Overzicht</a>
+    <a href="1-begrippen.html">1 Begrippen</a>
+    <a href="2-zeemanschap.html">2 Zeemanschap en de schipper</a>
+    <a href="3-vaarregels.html">3 Vaarregels</a>
+    <a href="4-lichten-dagtekens.html">4 Lichten en dagtekens</a>
+    <a href="5-geluidsseinen.html">5 Geluidsseinen</a>
+    <a href="6-borden-bruggen-sluizen.html">6 Borden, bruggen en sluizen</a>
+    <a href="7-betonning.html" aria-current="page">7 Betonning</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#lateraal">Lateraal</a>
+    <a href="#bron">De bron</a>
+    <a href="#aanvullend">Aanvullend en havens</a>
+    <a href="#scheiding">Scheidingstonnen</a>
+    <a href="#kardinaal">Kardinaal</a>
+    <a href="#gevaar">Afzonderlijk gevaar</a>
+    <a href="#dagtocht"><span class="nr">★</span>Dagtocht</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+  <section class="blok">
+    <h2>Betonning</h2>
+    <p>Met <b>tonnen, boeien en bakens</b> wordt aangegeven waar het vaarwater loopt en waar gevaar ligt. In Nederland gebruiken we hetzelfde stelsel als op de rest van de Europese binnenwateren. Een <b>ton</b> drijft en ligt met een ketting vast; een <b>boei</b> is een drijvende ton met een topteken; een <b>baken</b> staat vast in de bodem, zoals een paal of een steekbaken (een tak of stok met een topteken). <a data-art="bijlage 8">Bijlage 8 van het BPR</a></p>
+  </section>
+
+  <section class="blok" id="lateraal">
+    <h2>Laterale betonning: rood en groen</h2>
+    <div class="twee">
+      <div>
+        <p>Een vaargeul wordt aan weerszijden gemarkeerd met rode en groene tonnen. Dat heet <b>laterale</b> (zijdelingse) betonning.</p>
+        <ul>
+          <li>Een <b>rode</b> ton is <b>stomp</b> (een cilinder) en heeft een <b>even</b> nummer. Heeft hij een topteken, dan is dat ook stomp en rood.</li>
+          <li>Een <b>groene</b> ton is <b>spits</b> (een kegel) en heeft een <b>oneven</b> nummer. Een topteken is ook spits en groen.</li>
+        </ul>
+        <p>Aan de vorm herken je de ton ook in de schemering, als je de kleur niet goed ziet.</p>
+      </div>
+      <ul class="galerij tonnen">
+        <li><span class="tk" data-teken="ton:rood#4"></span><span><b>Rood, stomp, even</b>Ton</span></li>
+        <li><span class="tk" data-teken="ton:groen#3"></span><span><b>Groen, spits, oneven</b>Ton</span></li>
+        <li><span class="tk" data-teken="ton:steek-rood"></span><span><b>Steekbaken</b>Rood: stomp topteken</span></li>
+        <li><span class="tk" data-teken="ton:steek-groen"></span><span><b>Steekbaken</b>Groen: spits topteken</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="blok" id="bron">
+    <h2>Welke kant? De bron bepaalt het</h2>
+    <div class="twee">
+      <div>
+        <p>Of je de rode ton aan stuurboord of aan bakboord houdt, hangt af van je vaarrichting. Het stelsel begint bij de <b>bron</b> (de oorsprong) van het vaarwater en loopt naar de zee. Onthoud één regel:</p>
+        <p class="vlak paars" style="font-size:1.1rem"><b>Vaar je van de bron af (met de stroom mee), dan heb je rood aan stuurboord.</b><br>Vaar je naar de bron toe, dan heb je rood aan bakboord.</p>
+        <p>De nummers worden lager naarmate je verder van de bron af vaart, richting zee.</p>
+        <h3>Waar is de bron?</h3>
+        <ul>
+          <li>Op een <b>rivier</b>: stroomopwaarts. Stroomafwaarts varen is van de bron af.</li>
+          <li>Op een <b>vaargeul naar een haven</b>: de <b>haven</b> geldt als bron. Vaar je de haven in, dan vaar je naar de bron toe: rood aan bakboord.</li>
+          <li>Op een <b>kanaal</b>: het hoger gelegen deel.</li>
+          <li>Op een vaarwater dat <b>doodloopt</b> (bijvoorbeeld een meer met één uitgang): de uitgang naar zee of naar open water is het einde. Vaar je naar die uitgang, dan vaar je van de bron af.</li>
+          <li>Een zijvaart loopt uit in het hoofdvaarwater: dat is het einde van de zijvaart.</li>
+          <li>Is het niet duidelijk, dan bepaalt de beheerder van het vaarwater de richting.</li>
+        </ul>
+      </div>
+      <figure class="figuur">
+        <svg viewBox="0 0 300 380" role="img" aria-label="Rivier met bron boven en zee onder, rode tonnen aan de rechteroever" style="width:100%;height:auto;max-width:300px">
+          <rect width="300" height="380" fill="#cfe6c2" rx="10"/>
+          <path d="M110,0 L190,0 C200,120 230,220 240,380 L60,380 C70,220 100,120 110,0 Z" fill="#bfe3f5"/>
+          <text x="150" y="22" text-anchor="middle" class="lbl">BRON</text><text x="150" y="370" text-anchor="middle" class="lbl">zee / open water</text>
+          <g font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#fff">
+            <rect x="170" y="70" width="16" height="18" fill="#d62828"/><text x="178" y="83" text-anchor="middle">8</text>
+            <rect x="185" y="150" width="16" height="18" fill="#d62828"/><text x="193" y="163" text-anchor="middle">6</text>
+            <rect x="196" y="230" width="16" height="18" fill="#d62828"/><text x="204" y="243" text-anchor="middle">4</text>
+            <rect x="203" y="310" width="16" height="18" fill="#d62828"/><text x="211" y="323" text-anchor="middle">2</text>
+            <path d="M124,68 L134,88 L114,88 Z" fill="#1f9e4a"/><text x="124" y="85" text-anchor="middle" font-size="9">7</text>
+            <path d="M107,148 L117,168 L97,168 Z" fill="#1f9e4a"/><text x="107" y="165" text-anchor="middle" font-size="9">5</text>
+            <path d="M95,228 L105,248 L85,248 Z" fill="#1f9e4a"/><text x="95" y="245" text-anchor="middle" font-size="9">3</text>
+            <path d="M86,308 L96,328 L76,328 Z" fill="#1f9e4a"/><text x="86" y="325" text-anchor="middle" font-size="9">1</text>
+          </g>
+          <path d="M150,100 L150,290" stroke="#1d2747" stroke-width="3" marker-end="url(#pk)"/>
+          <text x="156" y="200" class="lbl small">van de bron af</text>
+          <text x="232" y="125" class="lbl small" fill="#d62828">rood aan</text><text x="232" y="139" class="lbl small" fill="#d62828">jouw SB</text>
+          <defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1d2747"/></marker></defs>
+        </svg>
+        <figcaption>Van de bron af: rood aan stuurboord, groen aan bakboord. De nummers lopen af naar zee.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="blok" id="aanvullend">
+    <h2>Aanvullende betonning en havens</h2>
+    <div class="twee">
+      <div>
+        <h3>Aanvullende betonning</h3>
+        <p>Op grote meren is de betonde vaargeul er vooral voor de grote schepen. Buiten die geul markeren <b>rood-wit</b> en <b>groen-wit</b> gestreepte tonnen en bakens een vaarwater voor <b>kleine schepen</b>, bijvoorbeeld een ondiepere route langs de kant. Het werkt hetzelfde als rood en groen: rood-wit ligt aan dezelfde kant als rood.</p>
+        <h3>Havenmonden</h3>
+        <p>De ingang van een haven is soms gemarkeerd met een rood-witte paal (of licht) aan de ene kant en een groen-witte aan de andere. Vaar je de haven in, dan heb je <b>rood-wit aan bakboord</b> en groen-wit aan stuurboord: de haven is de bron. 's Nachts zie je vaak alleen de lichten op de havenhoofden.</p>
+      </div>
+      <ul class="galerij tonnen">
+        <li><span class="tk" data-teken="ton:aanv-rood"></span><span><b>Rood-wit</b>Aanvullend, rode kant</span></li>
+        <li><span class="tk" data-teken="ton:aanv-groen"></span><span><b>Groen-wit</b>Aanvullend, groene kant</span></li>
+        <li><span class="tk" data-teken="ton:geel"></span><span><b>Geel</b>Bijzonder gebied: bijvoorbeeld een waterskibaan, een zwemgebied of een gebied dat verboden is voor de scheepvaart. Kijk op het bord of topteken wat er geldt.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="blok" id="scheiding">
+    <h2>Scheidingstonnen</h2>
+    <div class="twee">
+      <div>
+        <p>Waar twee vaarwateren samenkomen of uit elkaar gaan, ligt een <b>scheidingston</b>: rood en groen horizontaal gestreept. De ton laat zien welk vaarwater het <b>hoofdvaarwater</b> is:</p>
+        <ul>
+          <li>De <b>bovenste kleur</b> en de vorm van het topteken horen bij het <b>hoofdvaarwater</b>, de onderste kleur bij het nevenvaarwater.</li>
+          <li>Bovenkant groen met een spits topteken: het hoofdvaarwater heeft hier de groene kant; het nevenvaarwater sluit aan op de groene betonning.</li>
+          <li>Bovenkant rood met een stomp topteken: het hoofdvaarwater heeft hier de rode kant.</li>
+          <li>Rood en groen gestreept met een <b>rond</b> (rood-groen) topteken: twee vaarwateren van <b>gelijk belang</b>.</li>
+        </ul>
+        <p>Je mag een scheidingston aan beide kanten passeren; je kiest de kant van het vaarwater dat je wilt volgen.</p>
+      </div>
+      <ul class="galerij tonnen">
+        <li><span class="tk" data-teken="ton:scheiding-groen"></span><span><b>Groen boven</b>Hoofdvaarwater aan de groene kant</span></li>
+        <li><span class="tk" data-teken="ton:scheiding-rood"></span><span><b>Rood boven</b>Hoofdvaarwater aan de rode kant</span></li>
+        <li><span class="tk" data-teken="ton:scheiding-gelijk"></span><span><b>Rond topteken</b>Gelijk belang</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="blok" id="kardinaal">
+    <h2>Kardinale betonning</h2>
+    <div class="twee">
+      <div>
+        <p>Een <b>kardinale ton</b> markeert een ondiepte of een obstakel. Hij is <b>geel en zwart</b> en heeft twee zwarte kegels als topteken. De ton is genoemd naar de <b>kant waar het veilig is</b>: een noordton passeer je aan de noordkant, een westton aan de westkant.</p>
+        <p>Je herkent de ton aan de <b>kegels</b>, en de kleuren volgen daaruit: <b>het zwart zit waar de punten van de kegels heen wijzen</b>.</p>
+        <div class="tabel-scroll">
+        <table class="bpr">
+          <thead><tr><th>Ton</th><th>Kegels</th><th>Kleur</th><th>Ezelsbrug</th></tr></thead>
+          <tbody>
+            <tr><td>Noord</td><td>beide punt omhoog</td><td>zwart boven, geel onder</td><td>Omhoog, naar het noorden.</td></tr>
+            <tr><td>Zuid</td><td>beide punt omlaag</td><td>geel boven, zwart onder</td><td>Omlaag, naar het zuiden.</td></tr>
+            <tr><td>Oost</td><td>punten van elkaar af</td><td>zwart, geel, zwart</td><td>De kegels vormen een <b>ei</b> (een ruit): Oost.</td></tr>
+            <tr><td>West</td><td>punten naar elkaar toe</td><td>geel, zwart, geel</td><td>De kegels vormen een <b>wijnglas</b> (een zandloper): West.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <figure class="figuur">
+        <svg viewBox="0 0 300 300" role="img" aria-label="De vier kardinale tonnen rond een ondiepte" style="width:100%;height:auto;max-width:320px" data-kardinaal></svg>
+        <figcaption>Rond de ondiepte (midden) liggen de tonnen aan de veilige kant: de noordton ten noorden ervan, enzovoort.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="blok" id="gevaar">
+    <h2>Afzonderlijk gevaar</h2>
+    <div class="twee">
+      <div>
+        <p>Een ton die <b>zwart-rood-zwart</b> is met <b>twee zwarte bollen</b> als topteken, ligt <b>boven of vlakbij een klein gevaar</b>, zoals een wrak of een losse steen, met rondom bevaarbaar water. Houd er ruim afstand van; je mag hem aan elke kant passeren.</p>
+        <p class="notitie">Twee bollen boven elkaar komen alleen voor bij deze ton. Zie je ze, dan weet je het zeker.</p>
+      </div>
+      <ul class="galerij tonnen"><li><span class="tk" data-teken="ton:gevaar"></span><span><b>Afzonderlijk gevaar</b>Zwart-rood-zwart, twee zwarte bollen</span></li></ul>
+    </div>
+  </section>
+
+  <section class="viz" id="dagtocht">
+    <h2><span class="nr">★</span>Een dagtocht</h2>
+    <p class="vraag">Vaar met de kielboot (mast ± 7 m) van de haven door het kanaal naar eiland X, en terug.</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg">
+      <summary>Uitleg</summary>
+      <p>Onderweg kom je een bord, tonnen, een brug en een kardinale ton tegen. De haven geldt als bron van de betonning. Elke tocht is anders: het bord, de brug en de kardinale ton wisselen. Vaar daarna de terugweg: dan draait de kant van de tonnen om.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling.</p>
+    <div class="stelling" data-waar="ja">
+      <span>Een groene ton van de laterale betonning is spits en heeft een oneven nummer.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Rood: stomp, even.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Je vaart op een rivier en hebt een groene ton aan bakboord. Dan vaar je tegen de stroom in.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Groen aan bakboord betekent rood aan stuurboord: je vaart van de bron af, met de stroom mee.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Vaar je een vaargeul in naar een haven, dan houd je de rode tonnen aan bakboord.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De haven is de bron. Naar de bron toe: rood aan bakboord.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Een westton passeer je aan de oostkant.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Een kardinale ton is genoemd naar de veilige kant: een westton passeer je aan de westkant.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Een kardinale ton die geel boven en zwart onder is, met beide kegels omlaag, is een zuidton.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Kegels omlaag wijzen naar het zwart onderin: zuid.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Een ton die zwart-rood-zwart is met twee zwarte bollen, markeert een afzonderlijk gevaar met rondom bevaarbaar water.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Houd er ruim afstand van.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Rood-wit en groen-wit gestreepte palen markeren een gebied dat verboden is voor de scheepvaart.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Dat is aanvullende betonning: een vaarwater voor kleine schepen naast de gewone betonning.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Bij een scheidingston hoort de bovenste kleur bij het hoofdvaarwater.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Met een rond topteken zijn de vaarwateren van gelijk belang.</p>
+    </div>
+  </section>
+
+  <section class="blok">
+    <h2>Klaar met de vaarregels?</h2>
+    <p>Ga terug naar het <a href="index.html">overzicht</a> en loop de snelle checks van alle hoofdstukken nog een keer door. Gaat alles goed? Maak dan een paar online oefenexamens voor het Klein Vaarbewijs 1, en ga verder met de <a href="../../voorbereiding/index.html#basis">natuurkundige basis</a>.</p>
+  </section>
+</main>
+
+<nav class="pager">
+  <a href="6-borden-bruggen-sluizen.html">← 6. Borden, bruggen en sluizen</a>
+  <a href="index.html">Overzicht vaarregels →</a>
+</nav>
+
+<footer><img src="../../img/vinea-logo.svg" alt="" height="14" style="vertical-align:-2px;margin-right:6px">Vinea Watersport · Theorie instructeursopleiding · interactieve onderdelen op basis van Zeilnerd</footer>
+<script src="../../js/bpr-teken.js"></script>
+<script src="../../js/bpr.js"></script>
+</body>
+</html>

@@ -11,7 +11,16 @@ Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-
 | Voorbereiding | `voorbereiding/` | pi's, vóór de opleiding: BPR, natuurkundige basis, materiaal |
 | Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing per sectie, algemene kennis (volgt de CWO B-eisen) |
 
-Uitgewerkt: **Sturen** (`programma/sturen.html`) met de eigen interactieve zeilbalans (`js/zeilbalans.js`).
+Uitgewerkt: **Sturen** (`programma/sturen.html`) met de eigen interactieve zeilbalans (`js/zeilbalans.js`), en
+**Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht).
+
+## Vaarregels (BPR)
+Volgt hoofdstuk 6 van *Het Zeilboek* (nummering regels 1–9 en engtes A–G), in eigen woorden, afgestemd op de
+BPR-toetsen 2027. Bij elke regel een link naar het BPR-artikel (versie 17 juni 2026). Alle tekeningen zijn zelf
+getekend in SVG: `js/bpr-teken.js` (borden, tonnen, dagtekens, lichten, bruggen, schepen; vult elementen met
+`data-teken="soort:waarde"`). De interactieve onderdelen staan in `js/bpr.js` (wie wijkt, twee zeilboten,
+lichten 's nachts, geluidsseinen, brug en sluis, dagtocht), de opmaak in `css/bpr.css`.
+Foto's uit het boek staan niet in de repo en komen er ook niet in (auteursrecht).
 Draaiboek voor trainers komt als losse PDF, niet op de site.
 
 ## Sectie

@@ -1,0 +1,116 @@
+/* Vaarregels (BPR): tekeningen, tabellen en de interactieve onderdelen. */
+
+/* Tekeningen in de tekst */
+.tk { display: inline-block; vertical-align: middle; }
+.tk svg { display: block; width: 100%; height: auto; }
+.tk-bord { max-width: 84px; }
+.tk-ton { max-width: 52px; }
+.tk-dag { max-width: 56px; }
+
+.galerij { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 10px 0 0; padding: 0; list-style: none; }
+.galerij li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.92rem; line-height: 1.35; }
+.galerij li .tk { width: 64px; }
+.galerij.breed { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.galerij.tonnen li { grid-template-columns: 44px 1fr; }
+.galerij.tonnen li .tk { width: 44px; }
+.galerij li b { display: block; }
+.galerij .code { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+
+.figuur { margin: 12px 0 0; }
+.figuur .tk { width: 100%; max-width: 320px; }
+.figuur figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.figuren { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.figuren figure { margin: 0; }
+.figuren .tk { width: 100%; }
+.figuren figcaption { font-size: 0.9rem; margin-top: 4px; }
+
+/* Tabellen */
+table.bpr { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 8px; }
+.bpr th, .bpr td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.bpr th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.bpr td:first-child { font-weight: 700; }
+.bpr .tk { width: 46px; }
+.tabel-scroll { overflow-x: auto; }
+
+/* De regels op volgorde */
+.regels-lijst { counter-reset: r; list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.regels-lijst > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 320px; gap: 12px; align-items: start; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.regels-lijst .rn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; font-size: 1.2rem; }
+.regels-lijst h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.regels-lijst p { margin: 0 0 6px; }
+.regels-lijst .tk { width: 100%; }
+.regels-lijst .engte .rn { background: var(--accent); }
+@media (max-width: 900px) { .regels-lijst > li { grid-template-columns: 40px minmax(0, 1fr); } .regels-lijst > li > .tk { grid-column: 2; max-width: 360px; } }
+
+/* Ladder: welke regel beslist? */
+.ladder { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 3px; font-size: 0.86rem; }
+.ladder li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 3px 8px; border-radius: 6px; }
+.ladder .n { font-weight: 700; }
+.ladder .nee { color: var(--muted); text-decoration: line-through; text-decoration-color: #b8c2d0; }
+.ladder .nee .tag { text-decoration: none; }
+.ladder .ja { background: var(--vlak-groen); color: #1f7a3d; font-weight: 700; }
+.ladder .later { color: #b8c2d0; }
+.ladder .tag { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+
+/* Interactieve onderdelen */
+.scene { background: var(--water); }
+.scene.drag { cursor: grab; touch-action: none; }
+.scene-titel { margin: 6px 0 0; font-weight: 700; color: var(--muted); font-size: 0.92rem; }
+.teller { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.feedback p { margin: 6px 0; }
+.seg.kolom { flex-direction: column; align-items: stretch; }
+.seg.kolom button { text-align: left; }
+.seg.regels button { min-width: 38px; }
+.seg button.juist { outline: 3px solid #2e9e4f; outline-offset: 1px; }
+.controls select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: #fff; width: 100%; max-width: 100%; }
+.controls > * { min-width: 0; }
+.readout b { text-align: right; }
+.licht-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.licht-duo .onder { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+.licht-duo .verborgen { aspect-ratio: 1; display: grid; place-items: center; text-align: center; padding: 20px; background: #e3edf4; border-radius: 12px; color: var(--muted); font-weight: 700; }
+@media (max-width: 680px) { .licht-duo { grid-template-columns: 1fr; } }
+.tk-nacht .flits { animation: flits 0.35s steps(2, start) infinite; }
+@keyframes flits { to { visibility: hidden; } }
+
+/* Geluid */
+.sein-lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sein-lijst li { display: grid; grid-template-columns: 40px 200px 1fr; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.sein-lijst li.groot { background: #f7f8fb; }
+.sein-lijst li.groot .naam::after { content: ' · alleen groot schip'; color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 680px) { .sein-lijst li { grid-template-columns: 40px 1fr; } .sein-lijst .naam { grid-column: 1 / -1; } }
+.play { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--teal); color: #fff; font-size: 0.9rem; cursor: pointer; }
+.play.speelt { background: var(--accent); }
+.blokjes { display: inline-flex; gap: 4px; align-items: center; }
+.blokjes i { display: inline-block; height: 12px; background: var(--fg); border-radius: 2px; }
+.blokjes .b-K { width: 12px; }
+.blokjes .b-L { width: 44px; }
+.blokjes .b-Z { width: 4px; }
+.blokjes .spatie { width: 10px; background: none; }
+.lamp { width: 34px; height: 34px; border-radius: 50%; background: #5a4a00; border: 3px solid var(--fg); transition: background 0.05s; }
+.lamp.aan { background: #ffd60a; box-shadow: 0 0 18px #ffd60a; }
+.geluid-kop { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.sein-oefen .opties { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.sein-oefen .opties button { font: inherit; font-size: 0.92rem; font-weight: 700; text-align: left; border: 1px solid var(--border); background: #f2f8fc; color: var(--fg); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.sein-oefen .opties button:hover { border-color: var(--teal); }
+@media (max-width: 680px) { .sein-oefen .opties { grid-template-columns: 1fr; } }
+
+/* Dagtocht */
+.dt-kaart { background: #cfe6c2; }
+.dt-detail { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.dt-detail svg { width: auto; height: 110px; }
+.dt-detail .tk-brug { height: 120px; }
+
+/* Artikellink */
+a.art { font-size: 0.85em; font-weight: 700; white-space: nowrap; }
+
+/* Pagina-navigatie binnen BPR */
+.bpr-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bpr-nav a { padding: 4px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--fg); font-weight: 600; font-size: 0.86rem; text-decoration: none; }
+.bpr-nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ezelsbrug { font-style: italic; }
+
+/* Een galerij naast tekst: één kolom, kaartjes zo hoog als hun inhoud. */
+.galerij { align-items: start; }
+.twee .galerij, .twee .galerij.breed { grid-template-columns: 1fr; }
+.twee .galerij.tonnen li { grid-template-columns: 52px 1fr; }
+.twee .galerij.tonnen li .tk { width: 52px; }
