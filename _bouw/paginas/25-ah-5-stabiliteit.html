@@ -1,0 +1,203 @@
+pad: programma/stabiliteit.html
+titel: Stabiliteit · Aero hydro basis
+laag: programma
+css: basis.css, ah.css, h6.css
+engine: ja
+js: v6-1.js, v6-2.js, ah.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
+  <h1>5 · Stabiliteit</h1>
+  <p class="vraag">Waarom komt de ene boot beter terug uit een helling dan de andere?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken aero hydro basis">
+    <a href="krachten.html">1 Krachten op je boot</a>
+    <a href="wind.html">2 Wind</a>
+    <a href="zeil.html">3 Hoe een zeil werkt</a>
+    <a href="tegen-de-wind.html">4 Tegen de wind in</a>
+    <a href="stabiliteit.html" aria-current="page">5 Stabiliteit</a>
+    <a href="sturen.html">6 Sturen</a>
+    <a href="trim.html">7 Trim</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#v6-1"><span class="nr">1</span>Hellend en oprichtend koppel</a>
+    <a href="#oorzaak"><span class="nr">2</span>Vorm of gewicht</a>
+    <a href="#verloop"><span class="nr">3</span>Begin of eind</a>
+    <a href="#v6-2"><span class="nr">4</span>Stabiliteitslab</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>Het verschil tussen <b>vormstabiliteit</b> en <b>gewichtsstabiliteit</b>.</li>
+          <li>Het verschil tussen <b>beginstabiliteit</b> en <b>eindstabiliteit</b>.</li>
+          <li>Bij elk begrip een <b>voorbeeld van een boot</b>.</li>
+          <li>Het <b>hellend</b> en het <b>oprichtend koppel</b> tekenen, met Zw, D, de krachten en de arm.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je weet hoe jouw eigen boot stabiel blijft, en wanneer hij omgaat. Dat bepaalt wat je cursisten leert over uithangen en schoot vieren.</li>
+          <li>Je kunt het tekenen met de woorden van de voorbereiding: Zw, D, Fz, Fd en de arm als horizontale afstand tussen de werklijnen.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">Voorkennis uit de voorbereiding: <a href="{p}voorbereiding/basis/3-omvallen.html">waarom je boot niet omvalt</a>. Daar leerde je het oprichtend koppel. Hier vergelijk je boten met elkaar.</p>
+  </section>
+
+  <section class="viz" id="v6-1">
+    <h2><span class="nr">1</span>Hellend en oprichtend koppel</h2>
+    <p class="vraag">Tot hoever helt de boot?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>De zeilkracht (in Zp) en de lateraalkracht (in Lp) vormen samen het <b>hellend koppel</b>. De zwaartekracht (in Zw) en de drijfkracht (in D) vormen het <b>oprichtend koppel</b>. De boot helt tot beide koppels even groot zijn.</p>
+      <p><b>Probeer:</b> laat het harder waaien. Wat moet de bemanning doen om de boot rechtop te houden?</p>
+    </details>
+  </section>
+
+  <section class="blok" id="oorzaak">
+    <h2><span style="color:var(--teal-donker)">2</span> Wat maakt de boot stabiel: vorm of gewicht?</h2>
+    <p>Het oprichtend koppel ontstaat doordat Zw en D niet meer boven elkaar liggen. Er zijn twee manieren om die arm groot te maken:</p>
+    <div class="twee">
+      <div class="vlak">
+        <h3>Vormstabiliteit</h3>
+        <p>Door de <b>vorm</b> van de romp schuift het drukkingspunt D ver naar lij als de boot helt. Een brede, platte romp doet dat goed: aan de lage kant gaat veel romp onder water, aan de hoge kant komt veel romp boven water.</p>
+        <p style="margin:0"><b>Voorbeelden:</b> een platbodem, en vooral een catamaran (zoals de Topaz 16): de twee rompen liggen ver uit elkaar, dus D schuift naar de lijromp.</p>
+      </div>
+      <div class="vlak">
+        <h3>Gewichtsstabiliteit</h3>
+        <p>Door een <b>laag of verplaatsbaar gewicht</b> ligt het zwaartepunt Zw zo dat het de boot terugduwt. Een zware kiel legt Zw diep onder water. Bemanning die uithangt, schuift Zw naar de hoge kant.</p>
+        <p style="margin:0"><b>Voorbeelden:</b> een kielboot met een zware kiel. Een zwaardboot (zoals de Laser Vago) is zonder bemanning maar een beetje vormstabiel; de bemanning is het <b>verplaatsbare ballast</b> die hem stabiel maakt.</p>
+      </div>
+    </div>
+    <figure class="figuur" style="margin-top:14px">
+      <div class="tk" data-ah="stabiliteit"></div>
+      <figcaption>Links haalt de vorm het werk: D schuift ver naar lij. Rechts haalt het gewicht het werk: Zw ligt laag in de kiel en schuift bij helling naar loef. In beide gevallen vormen Fz en Fd een oprichtend koppel.</figcaption>
+    </figure>
+    <p class="notitie" data-sectie="kielboot">De Polyvalk zit ertussen: een brede romp (vormstabiel) met een kiel die vooral bij grote helling helpt (gewichtsstabiel). Let op: de kuip is open. Helt hij te ver, dan loopt hij vol water.</p>
+  </section>
+
+  <section class="blok" id="verloop">
+    <h2><span style="color:var(--teal-donker)">3</span> Wanneer is de boot het stabielst: begin of eind?</h2>
+    <p>De tweede vraag is niet <i>waarom</i> de boot stabiel is, maar <i>bij welke helling</i> het oprichtend koppel het grootst is.</p>
+    <div class="twee">
+      <div class="vlak">
+        <h3>Beginstabiliteit</h3>
+        <p>Het oprichtend koppel is groot bij <b>weinig helling</b>. De boot voelt stevig als je instapt, maar helt hij verder, dan wordt de arm kleiner. Voorbij een bepaalde helling (het <b>kenterpunt</b>) gaat hij om.</p>
+        <p style="margin:0"><b>Voorbeelden:</b> platbodem, catamaran, zwaardboot. Bij een catamaran is het oprichtend koppel het grootst als de loefromp net loskomt; helt hij verder, dan neemt het snel af.</p>
+      </div>
+      <div class="vlak">
+        <h3>Eindstabiliteit</h3>
+        <p>Het oprichtend koppel wordt <b>groter naarmate de boot verder helt</b>. De boot voelt in het begin wiebelig, maar komt zelfs bij grote helling terug.</p>
+        <p style="margin:0"><b>Voorbeeld:</b> een kielboot met een zware kiel. Hoe verder hij helt, hoe verder de kiel naar loef zwaait en hoe groter de arm.</p>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">Vorm en gewicht gaan over de <b>oorzaak</b>, begin en eind over het <b>verloop</b>. Je hebt dus altijd twee antwoorden: een platbodem is vormstabiel én beginstabiel, een kielboot is gewichtsstabiel én eindstabiel.</p>
+  </section>
+
+  <section class="viz" id="v6-2">
+    <h2><span class="nr">4</span>Stabiliteitslab</h2>
+    <p class="vraag">Welke boot komt het best terug uit een helling?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Het drukkingspunt D is het midden van de vorm onder water (blauw). Ligt D verder naar lij dan Zw, dan is het koppel oprichtend; ligt D aan de loefkant van Zw, dan slaat de boot om. De grafiek laat de arm zien bij elke helling.</p>
+      <p><b>Probeer:</b> vergelijk de vier rompen bij 10° en bij 60° helling. Welke is beginstabiel, welke eindstabiel? Waar ligt bij elke boot het kenterpunt?</p>
+      <p class="notitie">De zwaardboot is de Laser Vago, de catamaran de Topaz 16. De rompvormen zijn vereenvoudigd.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen hierboven.</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>Vier soorten stabiliteit</h3>
+        <p class="opdracht">Wat is het verschil tussen vormstabiliteit en gewichtsstabiliteit, en tussen beginstabiliteit en eindstabiliteit? Geef bij elk begrip een voorbeeld van een boot.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Maak een tabel met vier regels: vorm, gewicht, begin, eind.</li>
+            <li>Schrijf bij vorm en gewicht wat de <i>oorzaak</i> van de stabiliteit is: wat schuift er, D of Zw?</li>
+            <li>Schrijf bij begin en eind <i>wanneer</i> het oprichtend koppel het grootst is.</li>
+            <li>Zet bij elke regel een boot die je kent.</li>
+            <li>Maak het sterker met een schets: een boot met helling, Zw en D, Fz en Fd, en de arm.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v6-2">4. Stabiliteitslab</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T2</span>Het oprichtend koppel van jouw boot</h3>
+        <p class="opdracht">Teken jouw boot van achteren, een keer met weinig en een keer met veel helling. Teken het oprichtend koppel. Wat gebeurt er met de arm?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot van achteren met de waterlijn, één keer licht hellend en één keer sterk hellend.</li>
+            <li>Zet Zw (boot en bemanning samen) en D (midden van het deel onder water) erin.</li>
+            <li>Teken Fz omlaag in Zw en Fd omhoog in D, even lang.</li>
+            <li>Trek beide werklijnen verticaal door en teken de arm: de horizontale afstand ertussen.</li>
+            <li>Vergelijk de armen. Is jouw boot begin- of eindstabiel?</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v6-1">1. Hellend en oprichtend koppel</a> en <a href="#v6-2">4. Stabiliteitslab</a>.</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="ja">
+      <span>Een catamaran is vormstabiel.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De twee rompen liggen ver uit elkaar; bij helling schuift D naar de lijromp.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Een kielboot met een zware kiel is vooral beginstabiel.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Hij is eindstabiel: hoe verder hij helt, hoe groter de arm door de lage kiel.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Bij een zwaardboot is de bemanning verplaatsbaar ballast.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Door uit te hangen schuift Zw naar de hoge kant en wordt de arm groter.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Vormstabiel en eindstabiel zijn twee woorden voor hetzelfde.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Vorm/gewicht gaat over de oorzaak, begin/eind over het verloop. Een platbodem is vormstabiel maar beginstabiel.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Als D aan de loefkant van Zw komt te liggen, slaat de boot om.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Dan draait het koppel van Fz en Fd de boot verder om in plaats van terug.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="tegen-de-wind.html">← 4. Tegen de wind in</a>
+  <a href="sturen.html">6. Sturen →</a>
+</nav>

@@ -244,32 +244,32 @@
     const paneel = (ox, hoek, romp, Zw, D, kop, sub) => {
       titel(s, ox, 28, kop);
       const WL = 150;
-      el('rect', { x: ox - 140, y: WL, width: 280, height: 160, fill: K.water, opacity: 0.55 }, s);
+      el('rect', { x: ox - 140, y: WL, width: 280, height: 158, fill: K.water, opacity: 0.55 }, s);
       const g = el('g', { transform: `translate(${ox} ${WL}) rotate(${hoek})` }, s);
       romp(g);
       const [zx, zy] = rot(Zw[0], Zw[1], hoek);
       const zw = [ox + zx, WL + zy], d = [ox + D[0], WL + D[1]];
-      pijl(s, zw[0], zw[1], zw[0], zw[1] + 90, K.kracht, 5);
+      pijl(s, zw[0], zw[1], zw[0], zw[1] + 75, K.kracht, 5);
       pijl(s, d[0], d[1], d[0], d[1] - 90, K.drijf, 5);
       lijn(s, zw[0], zw[1] - 70, zw[0], zw[1] + 110, K.muted, 1.5, '4 5');
       lijn(s, d[0], d[1] - 110, d[0], d[1] + 70, K.muted, 1.5, '4 5');
       punt(s, zw[0], zw[1], K.kracht, 6); punt(s, d[0], d[1], K.drijf, 6);
-      tekst(s, zw[0] - 10, zw[1] + 100, 'Fz', { k: K.kracht, s: 14, a: 'end' });
+      tekst(s, zw[0] - 10, zw[1] + 70, 'Fz', { k: K.kracht, s: 14, a: 'end' });
       tekst(s, d[0] + 10, d[1] - 76, 'Fd', { k: K.drijf, s: 14, a: 'start' });
       tekst(s, zw[0] - 10, zw[1] - 6, 'Zw', { k: K.kracht, s: 13, a: 'end' });
       tekst(s, d[0] + 10, d[1] + 16, 'D', { k: K.drijf, s: 13, a: 'start' });
-      const ym = WL + 128;
-      maat(s, zw[0], ym, d[0], ym, K.moment, 'arm', { dy: 18 });
+      const ym = WL + 142;
+      maat(s, zw[0], ym, d[0], ym, K.moment, 'arm', { dy: -9 });
       tekst(s, ox, 322, sub, { s: 13, k: K.muted });
     };
     paneel(150, 15, (g) => {
       el('path', { d: 'M-95 -28 L95 -28 L90 22 L-90 22 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5 }, g);
     }, [0, -6], [52, 10], 'Platbodem: vormstabiel', 'D schuift ver naar lij (brede romp)');
     paneel(450, 25, (g) => {
-      el('path', { d: 'M-52 -30 L52 -30 Q48 6 0 18 Q-48 6 -52 -30 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5 }, g);
-      el('path', { d: 'M-7 16 L7 16 L6 92 L-6 92 Z', fill: '#d9dee8', stroke: K.fg, 'stroke-width': 2 }, g);
-      el('ellipse', { cx: 0, cy: 96, rx: 16, ry: 9, fill: '#5b6785', stroke: K.fg, 'stroke-width': 2 }, g);
-    }, [0, 52], [12, 6], 'Kielboot: gewichtsstabiel', 'Zw ligt laag, in de kiel');
+      el('path', { d: 'M-7 34 L7 34 L6 96 L-6 96 Z', fill: '#d9dee8', stroke: K.fg, 'stroke-width': 2 }, g);
+      el('ellipse', { cx: 0, cy: 100, rx: 16, ry: 9, fill: '#5b6785', stroke: K.fg, 'stroke-width': 2 }, g);
+      el('path', { d: 'M-52 -14 L52 -14 Q48 22 0 36 Q-48 22 -52 -14 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5 }, g);
+    }, [0, 60], [16, 14], 'Kielboot: gewichtsstabiel', 'Zw ligt laag, in de kiel');
   };
 
   /* Bolling: vlak en bol profiel (doorsnede van bovenaf). */
