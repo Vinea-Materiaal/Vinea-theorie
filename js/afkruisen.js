@@ -1,28 +1,39 @@
 /*
- * Vlaag bij het afkruisen (Vinea theorie, toepassing catamaran). Kopie van Zeilnerd 2.2 (windvlaag)
- * met een eigen naam, omgebouwd voor de Topaz 16 op een ruime koers.
+ * Vlaag bij het afkruisen en oploeven in een vlaag (Vinea theorie, aero hydro toepassing thema 3).
+ * Kopie van Zeilnerd 2.2 (windvlaag) met een eigen naam.
+ * Modus 'afkruisen' (standaard), ruime koers:
  *  1 vlaag komt: werkelijke wind groter, bootsnelheid nog gelijk -> schijnbare wind sterker en ruimer.
  *  2 afvallen: de zeiler valt af naar de koers met de beste VMG voor de wind die hij voelt: lager.
  *  3 vlaag voorbij: werkelijke wind kleiner, boot nog snel -> schijnbare wind scherper en zwakker.
  *  4 oploeven: terug naar de oude koers, zodat de zeilen weer trekken en de boot snelheid houdt.
- * Een spookboot die zijn koers houdt (zeilen getrimd, niet sturen) laat de netto dieptewinst zien.
+ * Modus 'oploeven' (data-modus="oploeven"), aan de wind: dezelfde vier fasen, maar de zeiler stuurt
+ * op zijn verklikkers (houdt de hoek van de schijnbare wind gelijk): oploeven in de vlaag, afvallen
+ * erna. Een spookboot die zijn koers houdt (zeilen getrimd, niet sturen) laat de netto diepte- of
+ * hoogtewinst zien.
  *
- * Model: bootsnelheid volgt de evenwichtssnelheid (AHM.equilibrium, Topaz 16) met een vertraging
- * (TAU). De zeiler voelt de wind REACT s later en stuurt naar de koers met de beste VMG voor die
- * wind (tabel uit hetzelfde model), hoogstens TURN graden per seconde. Vereenvoudigd: geen golven,
- * geen gennaker, geen vliegende romp.
+ * Boot: binnen een bootknop (bootknop.js) de gekozen boot, anders de Topaz 16 (oude pagina C3).
+ * Model: bootsnelheid volgt de evenwichtssnelheid (AHM.equilibrium) met een vertraging TAU (de Valk
+ * het langst). De zeiler voelt de wind REACT s later, hoogstens TURN graden per seconde.
+ * Vereenvoudigd: geen golven, geen gennaker, geen helling of vliegende romp.
  */
 AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   const { C, V } = AH;
   const KN = AHM.KN;
+  // Modus: 'afkruisen' (ruim, standaard) of 'oploeven' (aan de wind), via data-modus op de sectie.
+  const UP = root.dataset.modus === 'oploeven';
+  // Boot: met een bootknop de gekozen boot (AH.boatKey), op de oude catamaranpagina de Topaz.
+  const BOOT = root.closest('[data-boten]') ? (AHM.BOATS[AH.boatKey] ? AH.boatKey : 'vago') : 'topaz';
   const BASE = 6;            // werkelijke wind buiten de vlaag, kn
-  let TWA0 = 140;            // koers voor de vlaag: beste VMG voor de wind in BASE kn (wordt berekend)
-  const T = 40;              // length of the story, s
+  let TWA0 = UP ? 45 : 140;  // koers voor de vlaag: beste VMG in BASE kn (wordt berekend)
+  const T = UP ? 34 : 40;    // length of the story, s
   const DT = 0.05;           // simulation step, s
-  const TAU = 4;             // s: lag of the boat speed behind the equilibrium speed
+  const TAU = { vago: 3, polyvalk: 6, topaz: 4 }[BOOT]; // s: lag of the boat speed (de Valk is zwaar)
   const REACT = 0.8;         // s: the sailor reacts to the schijnbare wind this late
-  const TURN = 5;            // deg/s: how fast the sailor steers
-  const MIN_TWA = 115, MAX_TWA = 165; // de zeiler blijft ruim, niet plat voor de wind
+  const TURN = UP ? 3 : 5;   // deg/s: how fast the sailor steers
+  const MIN_TWA = UP ? 30 : 115, MAX_TWA = UP ? 75 : 165; // aan de wind / ruim, niet plat voor de wind
+  const TW0 = UP ? 28 : 100, TW1 = UP ? 90 : 178;          // range of the speed table
+  // Oude builds bij een klik op de bootknop opruimen.
+  if (root._afkStop) root._afkStop();
   const GUST_S = 16;         // s: about how long the boat stays in the gust
   const EDGE = 6;            // m: width of the gust edge (wind ramps over it)
   const SPEED = 2.4;         // playback: story seconds per real second (slower around the turns)
@@ -30,23 +41,31 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   const PX = 11;             // pixels per knot for the wind arrows
 
   body.classList.add('wide');
+  root.classList.add('afk');
+  const UID = root.id;
   controls.classList.add('row');
 
   if (!document.getElementById('afkruisen-style')) {
     const st = document.createElement('style');
     st.id = 'afkruisen-style';
-    st.textContent = `#afkruisen .stage.narrow .lbl { font-size: 17px; }
-#afkruisen .stage.narrow .lbl.small { font-size: 15px; }
-#afkruisen .stage.narrow .lbl.big { font-size: 20px; }
-#afkruisen .stage .chart-svg { margin-top: 10px; }
-#afkruisen .playrow, #afkruisen .controls .legend { grid-column: 1 / -1; }
-#afkruisen .playrow { display: flex; gap: 14px; align-items: end; }
-#afkruisen .playrow .ctl { flex: 1; }
-#afkruisen .playrow .btn { min-width: 104px; }`;
+    st.textContent = `.afk .stage.narrow .lbl { font-size: 17px; }
+.afk .stage.narrow .lbl.small { font-size: 15px; }
+.afk .stage.narrow .lbl.big { font-size: 20px; }
+.afk .stage .chart-svg { margin-top: 10px; }
+.afk .playrow, .afk .controls .legend { grid-column: 1 / -1; }
+.afk .playrow { display: flex; gap: 14px; align-items: end; }
+.afk .playrow .ctl { flex: 1; }
+.afk .playrow .btn { min-width: 104px; }`;
     document.head.appendChild(st);
   }
 
-  const PHASES = [
+  const PHASES = UP ? [
+    { nr: 0, title: 'Aan de wind', sub: '' },
+    { nr: 1, title: 'Vlaag komt', sub: 'schijnbare wind ruimer, sterker' },
+    { nr: 2, title: 'Oploeven', sub: 'hoger varen, zeilen blijven goed' },
+    { nr: 3, title: 'Vlaag voorbij', sub: 'schijnbare wind scherper, zwakker' },
+    { nr: 4, title: 'Afvallen', sub: 'terug naar je oude koers' },
+  ] : [
     { nr: 0, title: 'Afkruisen', sub: '' },
     { nr: 1, title: 'Vlaag komt', sub: 'schijnbare wind ruimer, sterker' },
     { nr: 2, title: 'Afvallen', sub: 'lager varen, zeilen blijven trekken' },
@@ -57,12 +76,11 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   /* ---------- Physics ---------- */
 
   // Equilibrium boat speed (m/s) per course, one row per werkelijke wind (kn); cached.
-  const TW0 = 100, TW1 = 178;
   const rows = new Map();
   function veqRow(kn) {
     if (!rows.has(kn)) {
       const r = [];
-      for (let twa = TW0; twa <= TW1; twa += 2) r.push(AHM.equilibrium({ tws: kn * KN, twa, boat: 'topaz' }).bs);
+      for (let twa = TW0; twa <= TW1; twa += 2) r.push(AHM.equilibrium({ tws: kn * KN, twa, boat: BOOT }).bs);
       rows.set(kn, r);
     }
     return rows.get(kn);
@@ -87,12 +105,23 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
       const a = veqRow(lo), b = veqRow(hi);
       let top = MIN_TWA, vmg = -1;
       for (let twa = MIN_TWA; twa <= MAX_TWA; twa += 1) {
-        const v = AH.lerp(rowAt(a, twa), rowAt(b, twa), f) * -Math.cos(twa * AH.RAD);
+        const v = AH.lerp(rowAt(a, twa), rowAt(b, twa), f) * (UP ? 1 : -1) * Math.cos(twa * AH.RAD);
         if (v > vmg) { vmg = v; top = twa; }
       }
       best.set(k, top);
     }
     return best.get(k);
+  }
+
+  // Aan de wind: de koers waarbij de schijnbare wind onder hoek `awa` binnenkomt, bij werkelijke wind
+  // kn en bootsnelheid bs (m/s). Bisectie: de hoek groeit met de koers.
+  function twaFor(kn, bs, awa) {
+    let lo = MIN_TWA, hi = MAX_TWA;
+    for (let k = 0; k < 24; k++) {
+      const mid = (lo + hi) / 2;
+      if (AHM.apparent(kn * KN, mid, bs).awa < awa) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
   }
 
   // The gust: a wide ellipse of stronger wind drifting downwind (down the screen). 0..1 inside.
@@ -112,7 +141,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     const awa0 = AHM.apparent(BASE * KN, TWA0, bs0).awa;
     const down = -bs0 * Math.cos(TWA0 * AH.RAD);     // m/s: hoe snel de boot naar benedenwinds gaat
     const g = { rx: 260, v: gustKn * KN * 0.8 };
-    g.ry = Math.max(20, (g.v - down * 1.15) * GUST_S / 2);
+    g.ry = Math.max(20, (g.v - down * (UP ? 1 : 1.15)) * GUST_S / 2);
     const tA = 3;                                     // de voorkant van de vlaag haalt de boot na ± 3 s in
     g.c0 = [-45, down * tA - g.v * tA - g.ry + EDGE * 0.5];
     const lag = Math.round(REACT / DT);
@@ -128,7 +157,9 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
         if (b.steer) {
           // De zeiler voelt de wind van REACT s geleden en stuurt naar de beste koers voor die wind.
           const seen = b.out[Math.max(0, i - lag)];
-          const want = AH.clamp(bestTwa(seen.tws), MIN_TWA, MAX_TWA);
+          // Aan de wind: stuur op je verklikkers, houd de hoek van de schijnbare wind gelijk.
+          // Ruim: stuur naar de koers met de beste VMG voor de wind die je voelt.
+          const want = AH.clamp(UP ? twaFor(seen.tws, b.bs, awa0) : bestTwa(seen.tws), MIN_TWA, MAX_TWA);
           const d = AH.clamp(want - b.twa, -TURN * DT, TURN * DT);
           b.twa += d;
           rec.turn = d / DT;
@@ -142,25 +173,25 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     // Phase starts from what happened.
     const idx = (from, test) => { for (let i = from; i < main.length; i++) if (test(main[i], i)) return i; return main.length - 1; };
     const i1 = idx(0, (s) => s.tws > BASE + 0.3);
-    const i2 = idx(i1, (s) => s.twa > TWA0 + 0.3);
+    const sg = UP ? -1 : 1;                           // afvallen = +, oploeven = -
+    const i2 = idx(i1, (s) => sg * (s.twa - TWA0) > 0.3);
     const iFull = idx(i2, (s) => s.tws > gustKn - 0.05);
     const i3 = idx(iFull, (s) => s.tws < gustKn - 0.3);
-    const i4 = idx(i3, (s) => s.turn < -0.2);
+    const i4 = idx(i3, (s) => -sg * s.turn > 0.2);
     const phases = [[0, 0], [i1, 1], [i2, 2], [i3, 3], [i4, 4]].map(([i, nr]) => [i * DT, nr]);
-    let maxTwa = TWA0;
-    for (const s of main) maxTwa = Math.max(maxTwa, s.twa);
-    const minTwa = TWA0;
+    let maxTwa = TWA0, minTwa = TWA0;
+    for (const s of main) { maxTwa = Math.max(maxTwa, s.twa); minTwa = Math.min(minTwa, s.twa); }
     return { main, ghost, g, awa0, bs0, phases, gustKn, minTwa, maxTwa };
   }
 
   /* ---------- Drawing ---------- */
 
   let W = 760, H = 470;
-  const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Een catamaran op een ruime koers vaart door een windvlaag. Met de werkelijke wind, de vaartwind en de schijnbare wind, en het gevaren spoor.' });
+  const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: `${AHM.BOATS[BOOT].name} ${UP ? 'aan de wind' : 'op een ruime koers'} vaart door een windvlaag. Met de werkelijke wind, de vaartwind en de schijnbare wind, en het gevaren spoor.` });
   const defs = AH.el('defs', {}, s);
-  const clip = AH.el('clipPath', { id: 'afk-in' }, defs);
+  const clip = AH.el('clipPath', { id: `${UID}-in` }, defs);
   const clipE = AH.el('ellipse', {}, clip);
-  const mask = AH.el('mask', { id: 'afk-out', maskUnits: 'userSpaceOnUse' }, defs);
+  const mask = AH.el('mask', { id: `${UID}-out`, maskUnits: 'userSpaceOnUse' }, defs);
   const maskR = AH.el('rect', { x: 0, y: 0, fill: '#fff' }, mask);
   const maskE = AH.el('ellipse', { fill: '#000' }, mask);
 
@@ -182,10 +213,10 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   const marks = AH.el('g', {}, s);
 
   const ghostG = AH.el('g', { opacity: 0.45 }, s);
-  const ghostBoat = AH.boatTop(ghostG, { s: SC, type: 'topaz' });
+  const ghostBoat = AH.boatTop(ghostG, { s: SC, type: BOOT });
   const ghostLbl = AH.text(s, 0, 0, 'zonder sturen', { cls: 'lbl small', fill: C.muted });
   const boatG = AH.el('g', {}, s);
-  const boat = AH.boatTop(boatG, { s: SC, type: 'topaz' });
+  const boat = AH.boatTop(boatG, { s: SC, type: BOOT });
   const steerArc = AH.arc(s, { color: C.accent, width: 3 });
 
   const triG = AH.el('g', {}, s);
@@ -259,7 +290,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   const rBs = out.add('Bootsnelheid', C.vaart);
   const rAwa = out.add('Hoek schijnbare wind', C.schijn);
   const rTwa = out.add('Koers t.o.v. werkelijke wind', C.fg);
-  const rH = out.add('Dieptewinst', C.kracht);
+  const rH = out.add(UP ? 'Hoogtewinst' : 'Dieptewinst', C.kracht);
   const verdict = AH.verdict(controls);
   AH.legend(controls, [[C.werkelijk, 'werkelijke wind'], [C.vaart, 'vaartwind'], [C.schijn, 'schijnbare wind'], [C.fg, 'jouw spoor'], [C.muted, 'zonder sturen']]);
 
@@ -300,9 +331,9 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     const pad = 46;
     const w1 = narrow ? cw - pad - 16 : (cw - pad * 2 - 30) / 2;
     const h1 = narrow ? 100 : 112;
-    const xt = [0, 10, 20, 30, 40];
     const top = 46;
-    chartA = AH.chart(cs, { x: pad, y: top, w: w1, h: h1, xr: [0, T], yr: [60, 180], yticks: [80, 100, 120, 140, 160], xticks: xt });
+    const xt = UP ? [0, 10, 20, 30] : [0, 10, 20, 30, 40];
+    chartA = AH.chart(cs, { x: pad, y: top, w: w1, h: h1, xr: [0, T], yr: UP ? [10, 90] : [60, 180], yticks: UP ? [20, 40, 60, 80] : [80, 100, 120, 140, 160], xticks: xt });
     const bx = narrow ? pad : pad * 2 + w1 + 30 - 16, by = narrow ? top + h1 + 74 : top;
     chartB = AH.chart(cs, { x: bx, y: by, w: w1, h: h1, xr: [0, T], yr: [0, 14], yticks: [0, 4, 8, 12], xticks: xt });
     AH.text(chartA.el, -40, -32, 'hoek (°)', { cls: 'lbl small', fill: C.muted, anchor: 'start' });
@@ -359,7 +390,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   function draw() {
     const m = sample(sim.main, t), g = sample(sim.ghost, t);
     const narrow = W < 600;
-    const anchor = narrow ? [W * 0.4, H * 0.42] : [W * 0.42, H * 0.45];
+    const anchor = narrow ? [W * 0.4, UP ? H * 0.56 : H * 0.42] : [W * 0.42, H * 0.45];
     const cam = m.p;
     const X = (p) => V.add(V.mul(V.sub(p, cam), SC), anchor);
 
@@ -434,7 +465,8 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     }
 
     // Dieptewinst: hoeveel verder benedenwinds (lager op het scherm) je bent dan de spookboot.
-    const gain = m.p[1] - g.p[1];
+    // Hoogtewinst (aan de wind): hoeveel verder bovenwinds (hoger op het scherm).
+    const gain = UP ? g.p[1] - m.p[1] : m.p[1] - g.p[1];
     const showGain = Math.abs(gain) > 0.3;
     hoogG.style.display = showGain ? '' : 'none';
     if (showGain) {
@@ -444,7 +476,8 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
       AH.attr(hl2, { x1: gp[0] + 8, x2: bx + 8, y1: gp[1], y2: gp[1] });
       AH.attr(hBar, { d: `M${bx - 6} ${mp[1]}H${bx + 6}M${bx} ${mp[1]}V${gp[1]}M${bx - 6} ${gp[1]}H${bx + 6}` });
       AH.attr(hTxt, { x: bx + 12, y: (mp[1] + gp[1]) / 2 });
-      hTxt.textContent = narrow ? `diepte ${gain > 0 ? '+' : '−'}${AH.fmt(Math.abs(gain), 1)} m` : `${gain > 0 ? 'dieptewinst' : 'diepteverlies'} ${AH.fmt(Math.abs(gain), 1)} m`;
+      const wd = UP ? 'hoogte' : 'diepte';
+      hTxt.textContent = narrow ? `${wd} ${gain > 0 ? '+' : '−'}${AH.fmt(Math.abs(gain), 1)} m` : `${wd}${gain > 0 ? 'winst' : 'verlies'} ${AH.fmt(Math.abs(gain), 1)} m`;
     }
 
     // Wind triangle at the mast (as in 2.1): werkelijke wind + vaartwind = schijnbare wind.
@@ -495,6 +528,18 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
 
   function story(ph, m, gain, end) {
     const d = Math.round(m.awa - sim.awa0);
+    if (UP) {
+      if (end) return gain >= 0.3
+        ? `Hele vlaag samen: je kwam ${AH.fmt(gain, 1)} m hoger dan de boot die zijn koers hield.`
+        : 'Hele vlaag samen: in een zwakke vlaag win je bijna geen hoogte.';
+      switch (ph.nr) {
+        case 0: return `Je vaart aan de wind in ${BASE} kn, op de koers met de beste VMG naar bovenwinds. Het donkere water is een vlaag.`;
+        case 1: return `Meer werkelijke wind, nog dezelfde vaartwind: de schijnbare wind wordt sterker en komt ${d > 0 ? d + '° ' : ''}ruimer in. Je zeilen staan nu te strak.`;
+        case 2: return `Je loeft op tot de schijnbare wind weer onder dezelfde hoek binnenkomt. De zeilen staan weer goed, je vaart hoger${BOOT === 'polyvalk' ? '; de zware Valk versnelt traag, dus de ruimere wind blijft lang' : ''}.`;
+        case 3: return 'De vlaag is weg, maar je vaart nog hard. De schijnbare wind komt scherper in en wordt zwakker: je fok gaat klapperen als je zo hoog blijft.';
+        default: return 'Je valt af naar je oude koers. De zeilen trekken weer en de boot houdt snelheid.';
+      }
+    }
     if (end) return gain >= 0.3
       ? `Hele vlaag samen: je kwam ${AH.fmt(gain, 1)} m dieper dan de boot die zijn koers hield.`
       : 'Hele vlaag samen: in een zwakke vlaag win je bijna geen diepte.';
@@ -543,8 +588,8 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     flowG.textContent = '';
     const box = [-20, -20, W + 40, H + 40];
     water = AH.waterMarks(flowG, { box, n: Math.round(W * H / 9000) });
-    const inG = AH.el('g', { 'clip-path': 'url(#afk-in)' }, flowG);
-    const outG = AH.el('g', { mask: 'url(#afk-out)' }, flowG);
+    const inG = AH.el('g', { 'clip-path': `url(#${UID}-in)` }, flowG);
+    const outG = AH.el('g', { mask: `url(#${UID}-out)` }, flowG);
     airIn = AH.windStreaks(inG, { box, n: Math.round(W * H / 7000), color: C.schijn });
     airOut = AH.windStreaks(outG, { box, n: Math.round(W * H / 11000), color: C.schijn });
     // Draw the arrows once in place (also for reduced motion).
@@ -566,12 +611,15 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     buildFlow();
     rebuild();
   }
-  new ResizeObserver(resize).observe(stage);
+  const ro = new ResizeObserver(resize);
+  ro.observe(stage);
   resize();
+  let io = null;
+  root._afkStop = () => { ro.disconnect(); if (io) io.disconnect(); playing = false; anim.stop(); };
 
   // Start the film the first time it comes into view (not with reduced motion: then the timeline is the way).
   if (!AH.reduceMotion) {
-    const io = new IntersectionObserver((e) => {
+    io = new IntersectionObserver((e) => {
       if (e[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (t === 0) setPlaying(true); }, 600); }
     }, { threshold: 0.4 });
     io.observe(root);

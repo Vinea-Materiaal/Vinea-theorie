@@ -812,7 +812,9 @@
   const boatSpeed = (windKey, courseKey, b = VAGO) => best(b, windKey, courseKey).ev.bs;
 
   window.AHZ = {
-    BOATS, boat, LEVELS, WINDS, COURSES, GUST,
+    // De boot van dit moment: met een bootknop (bootknop.js) volgt hij de gekozen boot.
+    get boat() { return BOATS[AH.boatKey] || boat; },
+    BOATS, LEVELS, WINDS, COURSES, GUST,
     camberAt, entryAngle, exitAngle, at, luffAt, sectionPts, affects,
     words, twsAt, boatSpeed, evaluate, best, search, setBest, section, bestId,
   };

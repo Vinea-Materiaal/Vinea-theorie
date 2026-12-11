@@ -56,9 +56,10 @@ Aero hydro toepassing per sectie komt in `programma/zwaardboot/`, `kielboot/`, `
 
 ## Aero hydro toepassing: vier thema's (nieuw, vervangt de indeling per sectie)
 `programma/toepassing/`: overzicht `index.html` met de wegwijzer, en per thema één pagina voor alle boten.
-Klaar: **1 Gewicht en balans** (`gewicht-en-balans.html`) en **2 Sturen en onderwaterschip**
-(`sturen-en-onderwaterschip.html`). Thema 3 (schijnbare wind in de praktijk) en 4 (zeilvorm en twist) volgen; tot dan
-blijven de oude Z/K/C-pagina's staan.
+Klaar: **1 Gewicht en balans** (`gewicht-en-balans.html`), **2 Sturen en onderwaterschip**
+(`sturen-en-onderwaterschip.html`), **3 Schijnbare wind in de praktijk** (`schijnbare-wind.html`) en **4 Zeilvorm en
+twist** (`zeilvorm-en-twist.html`). De oude Z/K/C-pagina's staan er nog tot ze met doorverwijzingen worden opgeruimd.
+Twist is geen los deel: het hoort bij zeilvorm (elke trimlijn verandert twist én bolling) en staat in thema 4.
 
 Themasjabloon (kopieer een bestaande themapagina): wegwijzer (`<div data-wegwijzer="nr">`) · Wat moet je kennen? ·
 Het principe kort (links naar de basis) · situaties met bootknop · onderdelen die bij één boot horen met
@@ -76,6 +77,18 @@ Snelle check over alle boten door elkaar.
   `"vinkje"` een vinkje dat de schuif *Bemanning* toevoegt. Zonder die attributen werkt het als vroeger.
 - `js/trapeze.js`: tekening opnieuw (romp met kim, zeil, Zp/Lp, bemanning met benen, lijf en arm aan de draad,
   stuurman lichtgrijs erachter); rekenwerk ongewijzigd.
+- `js/afkruisen.js`: volgt de bootknop (zonder bootknop, op de oude C3: Topaz). `data-modus="oploeven"` maakt er de
+  vlaag aan de wind van: de zeiler houdt de hoek van de schijnbare wind gelijk (oploeven in de vlaag, afvallen erna),
+  met hoogtewinst t.o.v. een boot die zijn koers houdt. Thema 3 gebruikt hem twee keer (`#afkruisen` en de kopie
+  `#oploeven-film`). Vertraging van de bootsnelheid per boot (de Valk het traagst).
+- `js/gennaker.js` (`#hijsen`): gennaker (Vago, Topaz) of spinnaker (Polyvalk) hijsen op ruime wind (110°, 10 kn,
+  geen vlagen). Snelheid zonder extra zeil uit `AHM.equilibrium`, de versnelling door het extra zeil is een schatting
+  per boot (`INFO.F`). Keuze *Schoten aantrekken* of *Afvallen*; windendriehoek, hoek t.o.v. voor het hijsen en een
+  drukmeter (schijnbare wind in het kwadraat).
+- `js/v9-lijnen.js` (`#lijnen`): klein trimbord voor de Vago met alleen grootschoot, neerhouder en onderlijkstrekker,
+  wind zacht/matig/hard, knoppen voor de stand bij zeer zachte en zeer harde wind, en gestippeld het zeil met de laatst
+  bewogen lijn los. `AHZ.boat` (zeilvorm.js) is nu een getter, zodat `v9-2` (trimbord) de bootknop volgt.
+- Golven en rompsnelheid (`v8-1`) staat in thema 3 als *Verdieping*, met een HTML-commentaar: mogelijk schrappen.
 - `js/ah.js`: `zwaardkoersen` opnieuw getekend (aan de wind, halve wind, voor de wind, met ontbinding en
   zijaanzicht van het zwaard); nieuw `roerachteruit` (vooruit en achteruit met dezelfde helmstok).
 

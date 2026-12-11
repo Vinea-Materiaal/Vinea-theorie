@@ -12,8 +12,8 @@
   const THEMAS = {
     1: { titel: 'Gewicht en balans', href: 'gewicht-en-balans.html', klaar: true },
     2: { titel: 'Sturen en onderwaterschip', href: 'sturen-en-onderwaterschip.html', klaar: true },
-    3: { titel: 'Schijnbare wind in de praktijk', href: 'schijnbare-wind.html', klaar: false },
-    4: { titel: 'Zeilvorm en twist', href: 'zeilvorm-en-twist.html', klaar: false },
+    3: { titel: 'Schijnbare wind in de praktijk', href: 'schijnbare-wind.html', klaar: true },
+    4: { titel: 'Zeilvorm en twist', href: 'zeilvorm-en-twist.html', klaar: true },
   };
 
   // Per sectie, per thema: [tekst, anker op de themapagina].
@@ -33,8 +33,8 @@
     catamaran: {
       1: [['Sturen met helling', 'helling'], ['Gewicht voor of achter, en combineren', 'voorachter'], ['Wanneer slaat een cat om?', 'koppel'], ['Duiken over de boeg', 'duiken']],
       2: [['Drift zonder zwaard', 'drift']],
-      3: [['Harder dan de wind', 'harder'], ['Een vlaag bij het afkruisen', 'afkruisen'], ['Minste weerstand', 'weerstand']],
-      4: [['Mast naar voren of achteren', 'mast'], ['Zeillatten en twist', 'twist'], ['Trimbord', 'trimbord']],
+      3: [['Harder dan de wind', 'harder'], ['Een vlaag bij het afkruisen', 'vlaag-afkruisen'], ['Minste weerstand', 'weerstand']],
+      4: [['Mast instellen', 'mast'], ['Zeillatten', 'latten'], ['Twist zonder neerhouder', 'twist'], ['Trimbord', 'trimbord']],
     },
   };
 
