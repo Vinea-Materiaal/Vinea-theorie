@@ -1,0 +1,107 @@
+/* Algemene kennis: pagina's als naslagwerk (kaarten met beeld, stappenkaarten, oefenvragen, drills).
+   Eerst gebruikt op de buitenboordmotor; bedoeld als vorm voor alle onderwerpen van algemene kennis. */
+
+/* Dit moet je kunnen beantwoorden */
+.doelen { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px 16px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: doel; }
+.doelen li { counter-increment: doel; display: flex; gap: 10px; align-items: baseline; }
+.doelen li::before { content: counter(doel); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 0.8rem; display: inline-grid; place-items: center; }
+.doelen a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.doelen a:hover { color: var(--teal-donker); }
+
+/* Kaart met beeld bovenaan (of links op brede schermen) en de kern ernaast */
+.ak { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px 24px; align-items: start; }
+.ak.breed { grid-template-columns: 1fr; }
+.ak figure { margin: 0; }
+.ak svg, .ak img { display: block; width: 100%; height: auto; }
+.ak figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+.kern { margin: 0; padding-left: 20px; }
+.kern li + li { margin-top: 5px; }
+.blok .tag { display: inline-block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); background: var(--vlak-paars); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+
+/* Tabellen */
+.tabel { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+.tabel th, .tabel td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+.tabel th { background: var(--vlak-blauw); font-weight: 800; }
+.tabel-wrap { overflow-x: auto; }
+
+/* Stappenkaart */
+.stappen { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: stap; display: grid; gap: 8px; }
+.stappen li { counter-increment: stap; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; background: var(--vlak-blauw); border-radius: 10px; padding: 9px 12px; }
+.stappen li::before { content: counter(stap); width: 30px; height: 30px; border-radius: 50%; background: var(--teal-donker); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.stappen li b { display: block; }
+.stappen.paars li { background: var(--vlak-paars); }
+.stappen.paars li::before { background: var(--accent); }
+.stappen.oranje li { background: var(--vlak-oranje); }
+.stappen.oranje li::before { background: #e07a12; }
+
+/* Goed om te weten */
+details.weten { border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin-top: 10px; background: #fbfdfe; }
+details.weten + details.weten { margin-top: 8px; }
+details.weten summary { cursor: pointer; font-weight: 700; color: var(--teal-donker); }
+details.weten[open] summary { margin-bottom: 6px; }
+
+/* Oefenvragen met "toon antwoord" */
+.oefen { counter-reset: vraag; display: grid; gap: 10px; }
+.oefen .vr { counter-increment: vraag; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.oefen .vr > p { margin: 0; font-weight: 600; }
+.oefen .vr > p::before { content: counter(vraag) ". "; color: var(--teal-donker); font-weight: 800; }
+.oefen .vr .pt { font-weight: 400; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.oefen details { margin-top: 6px; }
+.oefen summary { cursor: pointer; font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+.oefen details > div { margin-top: 6px; padding: 8px 12px; border-left: 4px solid #2e9e4f; background: var(--vlak-groen); border-radius: 6px; }
+.oefen details > div > :last-child { margin-bottom: 0; }
+
+/* Drill (interactieve oefening) */
+.drill { border: 2px solid var(--teal); border-radius: 14px; padding: 14px 16px; background: #fff; }
+.drill h3 { margin: 0 0 4px; }
+.drill .opdracht { font-weight: 700; font-size: 1.05rem; color: var(--accent); min-height: 1.4em; }
+.drill .info { font-size: 0.92rem; color: var(--muted); }
+.drill button.knop, .knoprij button { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--teal); background: #fff; color: var(--teal-donker); cursor: pointer; }
+.drill button.knop:hover, .knoprij button:hover { background: var(--vlak-blauw); }
+.knoprij { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.knoprij button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+
+/* Foto's van onze motoren met namen */
+.fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.foto { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: #2b2b2b; }
+.foto img { display: block; width: 100%; height: auto; }
+.foto .lbl { position: absolute; transform: translate(-50%, -50%); font-size: 0.72rem; font-weight: 800; line-height: 1.15; background: rgba(255,255,255,0.93); color: var(--fg); border: 2px solid var(--teal); border-radius: 6px; padding: 2px 6px; max-width: 46%; text-align: center; transition: opacity .2s; }
+.foto .lbl::before { content: ""; position: absolute; left: 50%; top: 50%; }
+.fotos.verborgen .lbl { opacity: 0; }
+.foto figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(29,39,71,0.78); color: #fff; font-size: 0.82rem; font-weight: 700; padding: 4px 8px; }
+
+/* Onderdelentekening + aanwijs-drill */
+.motor-svg .deel { cursor: default; }
+.motor-svg .naam { font: 700 12.5px 'Nunito Sans', sans-serif; fill: var(--fg); }
+.motor-svg .lijn { stroke: var(--muted); stroke-width: 1; }
+.motor-svg.raden .naam, .motor-svg.raden .lijn { display: none; }
+.motor-svg.raden .deel { cursor: pointer; }
+.motor-svg.raden .deel:hover .hit, .motor-svg.raden .deel:focus .hit { fill: rgba(0,178,191,0.22); }
+.motor-svg .hit { fill: transparent; }
+.motor-svg .deel.goed .hit { fill: rgba(46,158,79,0.35); }
+.motor-svg .deel.fout .hit { fill: rgba(224,122,18,0.4); }
+.motor-svg .deel:focus { outline: none; }
+
+/* Storingszoeker */
+.zoeker .verhaal { background: var(--vlak-oranje); border-left: 5px solid #f08a24; border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.zoeker .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 8px 0; }
+.zoeker .checks button { font: inherit; font-size: 0.92rem; text-align: left; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--border); background: #fff; cursor: pointer; color: var(--fg); }
+.zoeker .checks button:hover:not(:disabled) { border-color: var(--teal); }
+.zoeker .checks button:disabled { cursor: default; }
+.zoeker .checks button.ok { border-color: #2e9e4f; background: var(--vlak-groen); }
+.zoeker .checks button.raak { border-color: #e07a12; background: var(--vlak-oranje); font-weight: 700; }
+.zoeker .log { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; font-size: 0.93rem; }
+.zoeker .log li { padding: 5px 10px; border-radius: 6px; background: #f6f8fa; }
+.zoeker .log li.raak { background: var(--vlak-oranje); font-weight: 700; }
+.zoeker .uitslag { border-left: 5px solid #2e9e4f; background: var(--vlak-groen); border-radius: 8px; padding: 10px 12px; }
+
+@media (max-width: 760px) {
+  .ak { grid-template-columns: 1fr; }
+  .fotos { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .foto .lbl { font-size: 0.62rem; padding: 1px 4px; }
+}
+@media (max-width: 520px) {
+  .tabel { font-size: 0.82rem; }
+  .tabel th, .tabel td { padding: 6px 6px; }
+}
+.ak svg.klein { max-width: 430px; margin: 0 auto; }

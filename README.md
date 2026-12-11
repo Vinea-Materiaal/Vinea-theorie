@@ -117,6 +117,23 @@ zelf". Per pagina: Dit moet je kunnen beantwoorden · kaarten per onderdeel met 
 (uitklap) · Oefenen (oefenvragen in examenstijl met "toon antwoord", plus een drill waar die echt oefent). EHBO volgt de
 Rode Kruis-site.
 
+Vorm in de praktijk (voor alle volgende onderwerpen): `css/algemeen.css` met `.doelen` (Dit moet je kunnen beantwoorden),
+`.ak` (beeld + kern, op mobiel onder elkaar; `svg.klein` voor smalle tekeningen), `.kern`, `.tabel` in `.tabel-wrap`,
+`.stappen` (genummerde stappenkaart, ook `.paars`/`.oranje`), `details.weten` (Goed om te weten), `.oefen` met
+`.vr` + `<details><summary>Toon antwoord</summary><div>…</div></details>`, `.drill` (rand om een interactieve oefening;
+gebruik `.info`, niet `.status`, die is in `vinea.css` een pil).
+
+Klaar: **Buitenboordmotor** (`buitenboordmotor.html`, 11-12-2026), gebouwd volgens deze vorm. Onze motoren (Tohatsu 6/8
+pk, Honda 5/6 pk; viertakt, losse tank met pompbal, dodemanskoord; geen typenummers, besluit Tobias) met twee
+Vinea-foto's (`img/motor-honda.jpg`, `img/motor-tohatsu.jpg`) en namen aan/uit; onderdelen (eigen tekening + drill
+*Wijs aan*); brandstof; choke; starten (stappenkaart); warmlopen; varen en manoeuvreren; veilig varen (vóór vertrek /
+tijdens / iemand in het water + tekening benaderen); **hij start niet** (stappenplan 1–11 + drill *Storingszoeker*:
+negen situaties, je kiest wat je controleert en krijgt terug of je het stappenplan volgde); storing onderweg (tabel);
+na de vaart en winter; 8 oefenvragen. Storingen meld je bij de zeilcoach (geen verwijzing naar vinea-materiaal.nl).
+Script `js/motor.js`: `DELEN` (tekening en klikvlakken), `CHECKS` (= stappen 2–10 van het stappenplan, zelfde
+volgorde), `GEVALLEN` (situaties). Bron: handleidingen Honda BF4/5/6 en Tohatsu MFS 6/8/9.8 (choke, warmlopen ± 3 min
+stationair, controlegat, ontluchting, pompbal). E5/E10 en Aspen zijn eruit.
+
 Klaar: **Grote schepen** (`grote-schepen.html`): beladen of onbeladen, en de zes gevaren uit het examen (zuiging, dode
 hoek, luwte, diepgang, manoeuvreerbaarheid, remweg), elk met een label "groter bij beladen/onbeladen".
 Interactief uit Zeilnerd *Grote schepen*, als aangepaste kopie (Zeilnerd zelf blijft ongewijzigd):
