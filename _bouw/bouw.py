@@ -41,7 +41,6 @@ HEAD = """<!doctype html>
 {css}<script src="{p}js/sectie.js"></script>
 </head>
 <body>
-<div class="demo-band">In opbouw · versie 0.2 · opzet om met de opleiders te bespreken</div>
 <header class="topbar">
   <a class="brand" href="{p}index.html"><img src="{p}img/vinea-logo.svg" alt="Vinea"><small>Theorie instructeursopleiding</small></a>
   <label class="sectie-top"><span>Sectie</span>
