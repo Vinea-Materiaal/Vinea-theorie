@@ -12,6 +12,7 @@ inhoud (alles tussen <body> en de scripts). Sleutels:
 Gebruik:  python3 _bouw/bouw.py   (vanuit de map van de site)
 """
 import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -30,7 +31,7 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titel} · Vinea theorie</title>
-<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding en theorieprogramma (aero hydro basis, toepassing per sectie, algemene kennis). Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
+<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding en theorieprogramma (aero hydro basis, toepassing in vier thema’s, algemene kennis). Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
 <link rel="icon" href="{p}img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +65,73 @@ FOOT = """
 {js}</body>
 </html>
 """
+
+
+# Old pages of the toepassing per sectie (Z1–Z3, K1–K4, C1–C3), replaced by the four themes. Links that were
+# shared or bookmarked keep working: old path → (default target, {old anchor: new target}).
+# A target is "theme page#anchor" inside programma/toepassing/.
+T1, T2, T3, T4 = ("gewicht-en-balans.html", "sturen-en-onderwaterschip.html",
+                  "schijnbare-wind.html", "zeilvorm-en-twist.html")
+
+
+def _zelfde(thema, *ankers):
+    return {a: f"{thema}#{a}" for a in ankers}
+
+
+DOORVERWIJZINGEN = {
+    "zwaardboot/gewicht": (T1, {**_zelfde(T1, "kennen", "helling", "v7-2", "v6-1", "trapeze", "trapezelab", "tekenen", "check"),
+                                "stabiel": f"{T1}#koppel"}),
+    "zwaardboot/zwaard-en-trim": (f"{T2}#zwaard", {**_zelfde(T2, "kennen", "zwaard", "tekenen", "check"),
+                                                   "trim": f"{T4}#neerhouder", "v9-2": f"{T4}#trimbord"}),
+    "zwaardboot/snelheid": (f"{T3}#planeren", {**_zelfde(T3, "kennen", "planeren", "v8-1", "kruisen", "tekenen", "check"),
+                                               "hijsen": f"{T3}#gennaker", "v8-2": f"{T1}#waterlijn"}),
+    "kielboot/gewicht": (T1, {**_zelfde(T1, "kennen", "helling", "v7-2", "voorachter", "tekenen", "check"),
+                              "kiel": f"{T1}#koppel"}),
+    "kielboot/roer": (f"{T2}#roer", {**_zelfde(T2, "kennen", "v4-2", "tekenen", "check"),
+                                     "ontbinden": f"{T2}#roer", "plek": f"{T2}#roerplek"}),
+    "kielboot/zeilen": (f"{T3}#aantrekken", {**_zelfde(T3, "kennen", "tekenen", "check"),
+                                             "overstag": f"{T3}#aantrekken", "spi": f"{T3}#gennaker"}),
+    "kielboot/weerstand-en-vlaag": (f"{T1}#waterlijn", {**_zelfde(T1, "kennen", "tekenen", "check"),
+                                                        "nat": f"{T1}#waterlijn", "v8-2": f"{T1}#waterlijn",
+                                                        "vlaag": f"{T3}#oploeven"}),
+    "catamaran/gewicht": (T1, {**_zelfde(T1, "kennen", "helling", "v7-2", "voorachter", "tekenen", "check"),
+                               "omslaan": f"{T1}#duiken", "drift": f"{T2}#drift"}),
+    "catamaran/mast-en-twist": (f"{T4}#mast", {**_zelfde(T4, "kennen", "mast", "latten", "twist", "tekenen", "check"),
+                                               "v9-2": f"{T4}#trimbord"}),
+    "catamaran/snelheid": (f"{T3}#harder", {**_zelfde(T3, "kennen", "harder", "afkruisen", "weerstand", "tekenen", "check"),
+                                            "vlaag": f"{T3}#vlaag-afkruisen"}),
+}
+
+DOOR = """<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verplaatst · Vinea theorie</title>
+<noscript><meta http-equiv="refresh" content="0; url={basis}{doel}"></noscript>
+<script>
+(() => {{
+  const ankers = {ankers};
+  const hash = location.hash.slice(1);
+  const doel = (Object.prototype.hasOwnProperty.call(ankers, hash) ? ankers[hash] : "{doel}").split("#");
+  location.replace("{basis}" + doel[0] + location.search + (doel[1] ? "#" + doel[1] : ""));
+}})();
+</script>
+</head>
+<body>
+<p>Deze pagina is verplaatst naar <a href="{basis}{doel}">Aero hydro toepassing</a>.</p>
+</body>
+</html>
+"""
+
+
+def doorverwijzing(oud: str) -> Path:
+    doel, ankers = DOORVERWIJZINGEN[oud]
+    uit = ROOT / "programma" / f"{oud}.html"
+    uit.parent.mkdir(parents=True, exist_ok=True)
+    uit.write_text(DOOR.format(basis="../toepassing/", doel=doel, ankers=json.dumps(ankers)), encoding="utf-8")
+    return uit
 
 
 def versies(html: str, p: str) -> str:
@@ -110,3 +178,5 @@ def bouw(bron: Path) -> Path:
 if __name__ == "__main__":
     for bron in sorted(SRC.glob("*.html")):
         print("gebouwd:", bouw(bron).relative_to(ROOT))
+    for oud in DOORVERWIJZINGEN:
+        print("doorverwijzing:", doorverwijzing(oud).relative_to(ROOT))

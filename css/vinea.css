@@ -41,6 +41,7 @@ a { color: var(--teal-donker); }
 /* ---------- Page heads ---------- */
 .page-head, .hero { padding-top: 22px; }
 .page-head h1, .hero h1 { color: var(--title); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 700; }
+.hero h1 { font-size: clamp(1.4rem, 7vw, 3.6rem); overflow-wrap: break-word; }   /* "instructeursopleiding" fits on a phone */
 .page-head .vraag, .hero p { color: var(--teal-donker); font-weight: 600; }
 .kruimel { font-size: 0.88rem; color: var(--muted); margin: 0 0 6px; }
 .kruimel a { color: var(--muted); }
