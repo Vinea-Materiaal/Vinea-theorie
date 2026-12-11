@@ -156,7 +156,7 @@ ALGEMEEN = [
     ("grote-schepen", "Grote schepen", "grote-schepen.html"),
     ("ehbo", "EHBO", "ehbo.html"),
     ("wedstrijdzeilen", "Wedstrijdzeilen", "wedstrijdzeilen.html"),
-    ("meteorologie", "Meteorologie", None),
+    ("meteorologie", "Meteorologie", "meteorologie.html"),
     ("jachtetiquette", "Jachtetiquette en milieu", "jachtetiquette-en-milieu.html"),
 ]
 

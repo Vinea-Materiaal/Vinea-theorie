@@ -1,0 +1,70 @@
+/* Module Weer. */
+
+.disclaimer { max-width: 1180px; margin: 0 auto; padding: 0 16px 24px; color: var(--muted); font-size: 0.88rem; }
+
+[hidden] { display: none !important; }
+
+/* 1.1: what you see on land and water, and the guessing game. */
+.wat-zie-je { margin: 0; font-size: 0.95rem; color: var(--fg); }
+.raad { display: grid; gap: 8px; }
+.raad .seg button { min-width: 2.4em; }
+
+/* Labels in the drawings that say a number is an estimate. */
+.stage .lbl.tag { font-size: 12px; font-style: italic; }
+
+/* "sleep mij" or "tik" hints; they pulse softly until used. */
+.stage .lbl.hint { font-weight: 800; pointer-events: none; animation: hint 1.6s ease-in-out infinite; }
+@keyframes hint { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .stage .lbl.hint { animation: none; } }
+
+/* 3.1: the clouds can be tapped. */
+.stage .wolk { cursor: pointer; }
+.stage .wolk:hover, .stage .wolk:focus { outline: none; filter: brightness(1.06); }
+.wolk-info { background: #f2f8fc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.95rem; }
+.wolk-info h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.wolk-info p { margin: 0; }
+
+/* 3.2: the signs that appear in the margin. */
+.tekenen { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 0.93rem; }
+.tekenen li { display: flex; gap: 8px; align-items: baseline; color: #a8b2c7; }
+.tekenen li::before { content: "○"; }
+.tekenen li.gezien { color: var(--fg); font-weight: 700; }
+.tekenen li.gezien::before { content: "●"; color: var(--kracht); }
+.uitkomst { background: #f2f8fc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.95rem; }
+.uitkomst:empty { display: none; }
+.uitkomst p { margin: 0 0 4px; }
+.uitkomst p:last-child { margin: 0; }
+
+/* 3.3: the stopwatch. */
+.teller { font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--fg); text-align: center; margin: 0; }
+.stage.trilt svg { animation: tril 0.5s linear 2; }
+@keyframes tril { 25% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -1px); } 75% { transform: translate(-2px, 2px); } }
+@media (prefers-reduced-motion: reduce) { .stage.trilt svg { animation: none; } }
+
+/* 4.4: the forecast card and the sources. */
+.bericht { display: grid; gap: 12px; }
+.bericht .kaart { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.bericht h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--accent); }
+.bericht table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.bericht td { padding: 4px 0; border-bottom: 1px solid #eef1f7; }
+.bericht td:first-child { color: var(--muted); font-weight: 700; width: 40%; }
+.bronnen { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bronnen li { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; background: #f2f8fc; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.93rem; }
+.bronnen li b { color: var(--fg); }
+.bronnen li.dicht { color: var(--muted); }
+.code { display: inline-block; padding: 0 8px; border-radius: 6px; font-weight: 800; }
+.code.groen { background: #d6f2df; color: #1f6b3a; }
+.code.geel { background: #fff1b8; color: #7a5a00; }
+.code.oranje { background: #ffd9b3; color: #8a3f00; }
+.verloop p { margin: 0 0 6px; }
+.situatie { font-weight: 800; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 520px) {
+  .bronnen li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Phones: the drawings shrink to less than half; larger text in them. */
+@media (max-width: 520px) {
+  .stage .lbl, .stage .pt-label { font-size: 20px; }
+  .stage .lbl.small, .stage .lbl.tag { font-size: 17px; }
+  .stage .lbl.big { font-size: 24px; }
+}

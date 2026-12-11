@@ -111,7 +111,7 @@ Niet meer op de site, wel in de repo: `js/v8-2.js` (Zeilnerd 8.2, gewicht voor o
 de programmapagina (`programma/index.html#algemeen`); het oude `algemeen/index.html` stuurt daarheen door (`VERHUISD` in
 `_bouw/bouw.py`). Kruimel, onderwerpenbalk en vorige/volgende komen uit `bouw.py`: zet `{algemeen-nav:slug}` en
 `{algemeen-pager:slug}` in de bronpagina; volgorde en links staan in de lijst `ALGEMEEN` (Materialen linkt naar de
-voorbereiding; een onderwerp zonder pagina, zoals Meteorologie, staat grijs). Voeg een nieuw onderwerp daar toe.
+voorbereiding; een onderwerp zonder pagina, staat grijs). Voeg een nieuw onderwerp daar toe.
 
 Opbouw (plan 11-12-2026, wordt per onderwerp doorgevoerd): algemene kennis is kennisstof en naslag, dus geen "Teken het
 zelf". Per pagina: Dit moet je kunnen beantwoorden · kaarten per onderdeel met een beeld en korte kern · Goed om te weten
