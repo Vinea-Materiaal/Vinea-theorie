@@ -23,6 +23,7 @@ BPR-toetsen 2027. Bij elke regel een link naar het BPR-artikel (versie 17 juni 2
 getekend in SVG: `js/bpr-teken.js` (borden, tonnen, dagtekens, lichten, bruggen, schepen; vult elementen met
 `data-teken="soort:waarde"`). De interactieve onderdelen staan in `js/bpr.js` (wie wijkt, twee zeilboten,
 lichten 's nachts, geluidsseinen, brug en sluis, dagtocht), de opmaak in `css/bpr.css`.
+In hoofdstuk 3 staat de animatie van het blauwe bord (`js/blauwbord.js`, `#blauwbord`): aangepaste kopie van Zeilnerd 2.3.
 Foto's uit het boek staan niet in de repo en komen er ook niet in (auteursrecht).
 Draaiboek voor trainers komt als losse PDF, niet op de site.
 
