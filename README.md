@@ -70,6 +70,16 @@ de arm), K3 `zeilen.html` (na de overstag geleidelijk aantrekken, spinnaker of g
 ongewijzigd: v7-2, v4-2 (nieuw in de repo), v8-2. Tekeningen in `js/ah.js`: kielstabiel, roerkracht, roerarm, overstag,
 spigen, natoppervlak.
 
+## Aero hydro toepassing catamaran
+`programma/catamaran/`: C1 `gewicht.html` (sturen met helling via de weerstand van de zware romp, gewicht voor/achter,
+combineren, stabiliteit en omslaan, pitchpolen, drift zonder zwaard), C2 `mast-en-twist.html` (mast naar achteren:
+zeilpunt t.o.v. draaipunt, zeillatten, twist zonder neerhouder), C3 `snelheid.html` (harder dan de wind, vlaag bij het
+afkruisen, minste weerstand). Nieuw interactief: `js/afkruisen.js` (`#afkruisen`, kopie van Zeilnerd 2.2 met eigen naam:
+Topaz 16 op een ruime koers door een vlaag, zeiler vaart de beste VMG-koers voor de gevoelde wind; vereenvoudigingen in de
+code en op de pagina). `js/zeilbalans.js` heeft een schuif *Mast* als de sectie `data-mast` heeft (alleen op C2).
+Uit Zeilnerd, ongewijzigd: v7-2, v9-2. Tekeningen in `js/ah.js`: cathelling, catomslaan, pitchpolen, catdrift, mastrake,
+latten, cattwist, harderdanwind, vliegen.
+
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
 Zeilnerd-boot: zwaardboot → Laser Vago, kielboot → Polyvalk, catamaran → Topaz 16, surf → (nog) Vago.

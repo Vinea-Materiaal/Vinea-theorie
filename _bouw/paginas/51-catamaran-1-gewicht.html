@@ -1,0 +1,285 @@
+pad: programma/catamaran/gewicht.html
+titel: Gewicht en stabiliteit · Toepassing catamaran
+laag: programma
+css: basis.css, ah.css, h7.css
+engine: ja
+js: v7-2.js, ah.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="../index.html">Theorieprogramma</a> › <a href="../index.html#sectie">Aero hydro toepassing · catamaran</a></p>
+  <h1>C1 · Gewicht en stabiliteit</h1>
+  <p class="vraag">Hoe stuur je een Topaz met je gewicht, wanneer slaat hij om, en waarom drijft hij niet weg zonder zwaard?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken toepassing catamaran">
+    <a href="gewicht.html" aria-current="page">C1 Gewicht en stabiliteit</a>
+    <a href="mast-en-twist.html">C2 Masttrim en twist</a>
+    <a href="snelheid.html">C3 Snelheid en vlagen</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#helling"><span class="nr">1</span>Sturen met helling</a>
+    <a href="#voorachter"><span class="nr">2</span>Gewicht voor of achter</a>
+    <a href="#omslaan"><span class="nr">3</span>Stabiliteit en omslaan</a>
+    <a href="#drift"><span class="nr">4</span>Drift zonder zwaard</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="vlak oranje" data-sectie="zwaardboot kielboot surf" style="margin-bottom:14px">
+    <p style="margin:0">Dit hoofdstuk hoort bij de <b>catamaran</b>. De interactieve onderdelen rekenen met de boot van je gekozen sectie. <button type="button" class="btn secondary" data-kies-sectie="catamaran">Kies catamaran</button></p>
+  </div>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>Met tekeningen uitleggen wat <b>loefhelling</b> en <b>lijhelling</b> met de koers van een catamaran doen, en waarom. Let op: het werkt anders dan op een boot met één romp.</li>
+          <li>Hetzelfde voor <b>gewicht naar voren</b> en <b>gewicht naar achteren</b>, en uitleggen hoe je helling en gewicht <b>combineert</b>.</li>
+          <li>Met tekeningen met vectoren uitleggen <b>wanneer en waarom</b> een catamaran omslaat, met de begrippen <b>hellend koppel</b> en <b>oprichtend koppel</b>.</li>
+          <li>Uitleggen hoe een Topaz 16 <b>zonder zwaard</b> toch zijn drift beperkt.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je stuurt een cat zo veel mogelijk met <b>gewicht en zeilen</b>. Elke roeruitslag remt, en twee roeren remmen dubbel.</li>
+          <li>Je herkent het moment dat de loefromp loskomt, en weet dat de cat dan <b>op zijn stabielst</b> is: daarna gaat het snel.</li>
+          <li>Je let bij veel wind op de <b>boeg</b>: bemanning naar achteren voordat de boeg insteekt.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">Bouwt voort op de basis: <a href="../krachten.html">Krachten op je boot</a> (zeilpunt, lateraalpunt, koppel), <a href="../tegen-de-wind.html">Tegen de wind in</a> (driftbeperking), <a href="../stabiliteit.html">Stabiliteit</a> (vorm en gewicht, begin en eind) en <a href="../sturen.html">Sturen</a> (zeilbalans).</p>
+  </section>
+
+  <section class="blok" id="helling">
+    <h2><span style="color:var(--teal-donker)">1</span> Sturen met helling</h2>
+    <figure class="figuur">
+      <div class="tk" data-ah="cathelling"></div>
+      <figcaption>Van bovenaf. De blauwe romp draagt het meeste gewicht en remt het meest.</figcaption>
+    </figure>
+    <div class="twee">
+      <div>
+        <p>Op een boot met één romp schuift het zeilpunt Zp bij helling opzij, en dat maakt het koppel. Een cat helt veel minder: de mast blijft bijna rechtop. Wat wel verandert, is <b>welke romp het gewicht draagt</b>.</p>
+        <ul>
+          <li>De romp die het meeste gewicht draagt, ligt het diepst in het water en heeft de meeste <b>weerstand</b>.</li>
+          <li>De <b>voortstuwing</b> grijpt aan bij de mast, in het midden tussen de rompen.</li>
+          <li>Voortstuwing en weerstand liggen dan niet op één lijn: een <b>koppel</b>. De boot draait naar de romp die het meest remt.</li>
+        </ul>
+        <p><b>Lijhelling</b>: de lijromp remt, de boot <b>valt af</b>. <b>Loefhelling</b>: de loefromp remt, de boot <b>loeft op</b>. Precies andersom dan op een jol of een Valk.</p>
+      </div>
+      <div class="vlak groen">
+        <h3>Op de Topaz</h3>
+        <p>Je merkt het het sterkst als de loefromp bijna loskomt: dan sleept alleen de lijromp en wil de cat afvallen. Zakt de loefromp terug in het water (bemanning naar binnen, of in een gat in de wind), dan remt de loefromp mee en loeft de boot op.</p>
+        <p style="margin:0">Op het examen leg je het uit met <b>weerstand</b>, niet met een verschoven zeilpunt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="viz" id="v7-2">
+    <h2><span class="nr">1</span>Sturen met helling en gewicht</h2>
+    <p class="vraag">Wat doen helling en gewicht met de koers?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Links het achteraanzicht, rechts dezelfde boot van bovenaf. Met <i>Catamaran</i> aan verdeelt <i>Helling</i> het gewicht over de rompen: de romp met het meeste gewicht sleept en remt. Met <i>Bemanning</i> schuif je het lateraalpunt Lp naar voren of naar achteren.</p>
+      <p><b>Probeer:</b> zet <i>Catamaran</i> aan. Geef lijhelling, dan loefhelling, en kijk naar welke romp de boot draait. Zet <i>Catamaran</i> daarna uit met dezelfde helling: de jol doet het andersom. Combineer tot slot loefhelling met bemanning voor, en lijhelling met bemanning achter.</p>
+      <p class="notitie">Vereenvoudigd: de boot vaart aan de wind met vaste zeilen en snelheid. De helling van de cat staat voor de verdeling van het gewicht over de rompen, niet voor een echte hoek.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="voorachter">
+    <h2><span style="color:var(--teal-donker)">2</span> Gewicht naar voren of naar achteren</h2>
+    <div class="twee">
+      <div>
+        <p>Dit werkt op een cat zoals op elke boot, en het effect is groot: de Topaz is licht en de bemanning is een flink deel van het totale gewicht.</p>
+        <ul>
+          <li><b>Gewicht naar voren</b>: de boegen gaan dieper, het lateraalpunt Lp schuift naar voren. Zp ligt erachter, de dwarskracht duwt het achterschip weg: de boot <b>loeft op</b>.</li>
+          <li><b>Gewicht naar achteren</b>: de spiegels gaan dieper, Lp schuift naar achteren. Zp ligt ervoor: de boot <b>valt af</b>.</li>
+        </ul>
+        <p>Het is dezelfde zeilbalans als in de basis, alleen schuif je nu Lp in plaats van Zp.</p>
+      </div>
+      <div class="vlak">
+        <h3>Combineren</h3>
+        <p>Laat de effecten dezelfde kant op werken, dan heb je bijna geen roer nodig.</p>
+        <ul>
+          <li><b>Oploeven</b>: loefhelling (loefromp in het water laten zakken) en gewicht naar voren.</li>
+          <li><b>Afvallen</b>: lijhelling (loefromp laten vliegen) en gewicht naar achteren. Dat doe je bijvoorbeeld bij veel wind rond de bovenboei, en meteen houd je de boegen uit het water.</li>
+        </ul>
+        <p style="margin:0">Werken ze tegen elkaar in, dan wint het grootste effect.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="omslaan">
+    <h2><span style="color:var(--teal-donker)">3</span> Stabiliteit en omslaan</h2>
+    <figure class="figuur">
+      <div class="tk" data-ah="catomslaan"></div>
+      <figcaption>Van achteren, wind van links. Fz grijpt aan in Zw, Fd in het drukkingspunt D van het deel onder water.</figcaption>
+    </figure>
+    <div class="twee">
+      <div>
+        <p>Een cat is <b>vormstabiel</b>: hij blijft overeind door de afstand tussen de rompen. Tel de drijfkrachten van beide rompen op, dan heb je één Fd in het drukkingspunt D.</p>
+        <ul>
+          <li><b>Beide rompen in het water</b>: D ligt tussen de rompen. Duwt de wind (hellend koppel), dan gaat meer gewicht naar de lijromp en schuift D naar lij.</li>
+          <li><b>Loefromp komt los</b>: alle drijfkracht zit in de lijromp. D kan niet verder naar lij: de arm tussen Fz en Fd is nu <b>het grootst</b>. Dit is het grootste oprichtend koppel dat de cat heeft.</li>
+          <li><b>Verder hellen</b>: D blijft in de lijromp, maar Zw draait mee omhoog en schuift naar lij. De arm wordt kleiner. Staat Zw recht boven D, dan is de arm nul: het <b>kenterpunt</b>. Daarna wordt de arm "negatief": Fz en Fd draaien de boot verder om.</li>
+        </ul>
+        <p>Een cat slaat dus om als het <b>hellend koppel</b> (dwarskracht van de zeilen × arm tot de lateraalkracht) groter wordt dan het grootste <b>oprichtend koppel</b>, op het moment dat de loefromp vliegt. Hij is beginstabiel, maar niet eindstabiel: is hij eenmaal voorbij het kenterpunt, dan komt hij niet meer vanzelf terug.</p>
+      </div>
+      <div class="vlak oranje">
+        <h3>Wat doe je eraan?</h3>
+        <ul>
+          <li><b>Arm groter</b>: bemanning naar loef, in de trapeze. Zw schuift naar loef.</li>
+          <li><b>Hellend koppel kleiner</b>: grootschoot vieren, of de overloop uit.</li>
+          <li>Afvallen helpt aan de wind ook, maar op een ruime koers maakt afvallen de kans op een <b>pitchpole</b> groter.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="figuur">
+      <div class="tk" data-ah="pitchpolen"></div>
+      <figcaption>Pitchpolen: omslaan over de boeg.</figcaption>
+    </figure>
+    <p>Een cat kan ook <b>voorover</b> omslaan. De voortstuwing grijpt hoog in de zeilen aan, de weerstand laag in het water. Steekt de lijboeg in een golf of in een vlaag, dan krijgt die boeg veel weerstand. Voortstuwing en weerstand liggen ver uit elkaar: een groot koppel dat de boot over de kop draait. Daarom gaat de bemanning bij veel wind ruim <b>naar achteren</b>.</p>
+    <p class="notitie">Zelf uitproberen: zet in <a href="../stabiliteit.html#v6-1">hellend en oprichtend koppel</a> en in het <a href="../stabiliteit.html#v6-2">stabiliteitslab</a> (basis) de catamaran naast de andere boten.</p>
+  </section>
+
+  <section class="blok" id="drift">
+    <h2><span style="color:var(--teal-donker)">4</span> Drift zonder zwaard</h2>
+    <figure class="figuur">
+      <div class="tk" data-ah="catdrift"></div>
+      <figcaption>Van achteren. De dwarskracht van de zeilen duwt naar lij, het water duwt terug tegen de rompen.</figcaption>
+    </figure>
+    <div class="twee">
+      <div>
+        <p>Een Topaz 16 heeft geen zwaard. Toch kan hij aan de wind varen, want de <b>rompen zelf</b> houden hem zijwaarts tegen:</p>
+        <ul>
+          <li>Ze zijn <b>lang, smal en diep</b>, met een V-vorm onder water. Zijwaarts door het water gaan kost veel meer moeite dan vooruit.</li>
+          <li>Onder elke romp zit een <b>kielstrook</b> (scheg): een smalle verdikking die extra zijvlak geeft.</li>
+          <li>De twee <b>roeren</b> helpen een beetje mee.</li>
+        </ul>
+        <p>Net als een zwaard werken de rompen als een <b>liftprofiel onder water</b>: door een kleine drifthoek stroomt het water schuin langs de romp, en dat geeft een lateraalkracht naar loef.</p>
+      </div>
+      <div class="vlak">
+        <h3>Het verschil met een zwaard</h3>
+        <p>De rompen zijn een kort, laag profiel. Ze hebben een grotere <b>drifthoek</b> nodig voor dezelfde lateraalkracht, en ze werken pas goed met <b>vaart</b>. Een cat kan daardoor minder hoog aan de wind dan een jol met zwaard.</p>
+        <p style="margin:0">Daarom: na een overstag eerst vaart maken, met de schoten iets losser, en pas dan weer hoog gaan varen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen.</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Toepassing · catamaran</span>
+        <h3><span class="nr">T1</span>Loefhelling en lijhelling</h3>
+        <p class="opdracht">Leg met tekeningen uit wat loefhelling en lijhelling met de koers van een catamaran doen, en waarom.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de cat twee keer van bovenaf, met de wind erbij. Geef aan welke romp loef is en welke lij.</li>
+            <li>Kleur in elke tekening de romp die het meeste gewicht draagt.</li>
+            <li>Teken de voortstuwing bij de mast en de weerstand in de zware romp. Trek de werklijnen door.</li>
+            <li>Geef met een boogpijl aan welke kant het koppel de boot draait, en schrijf erbij: oploeven of afvallen.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v7-2">1. Sturen met helling en gewicht</a> (met <i>Catamaran</i> aan).</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Toepassing · catamaran</span>
+        <h3><span class="nr">T2</span>Gewicht voor en achter, en combineren</h3>
+        <p class="opdracht">Leg met tekeningen uit wat gewicht naar voren en gewicht naar achteren met de koers doen, en waarom. Hoe combineer je dat met loef- of lijhelling?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de cat twee keer van bovenaf, met de bemanning voorin en achterin.</li>
+            <li>Zet Zp bij de zeilen en Lp onder water. Waar ligt Lp in elke tekening?</li>
+            <li>Teken de dwarskracht in Zp en de lateraalkracht in Lp, en de draairichting met een boogpijl.</li>
+            <li>Zoek per richting (oploeven, afvallen) welke helling en welke gewichtsplaats dezelfde kant op werken. Schrijf op wanneer je die combinatie gebruikt.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v7-2">1. Sturen met helling en gewicht</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Toepassing · catamaran</span>
+        <h3><span class="nr">T3</span>Wanneer slaat een cat om?</h3>
+        <p class="opdracht">Leg met tekeningen met vectoren uit wanneer en waarom een catamaran omslaat. Gebruik de begrippen hellend koppel en oprichtend koppel.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de cat van achteren in drie standen: beide rompen in het water, loefromp net los, en veel helling.</li>
+            <li>Zet in elke tekening Zw en D. Tel bij de eerste de drijfkracht van beide rompen op tot één Fd.</li>
+            <li>Teken Fz en Fd en de arm tussen hun werklijnen. Wanneer is de arm het grootst? Wanneer nul?</li>
+            <li>Teken bij de middelste stand ook het hellend koppel: dwarskracht hoog in de zeilen, lateraalkracht onder water.</li>
+            <li>Schrijf erbij wanneer het hellend koppel wint, en wat er na het kenterpunt gebeurt.</li>
+          </ol>
+          <p class="check-met">Controleer met de tekening bij <a href="#omslaan">3. Stabiliteit en omslaan</a> en het <a href="../stabiliteit.html#v6-2">stabiliteitslab</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Toepassing · catamaran</span>
+        <h3><span class="nr">T4</span>Drift zonder zwaard</h3>
+        <p class="opdracht">Een Topaz 16 heeft geen zwaard. Hoe beperkt deze catamaran toch zijn drift? Leg uit welke onderdelen onder water hiervoor zorgen.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de cat van achteren, met de wind erbij.</li>
+            <li>Teken de dwarskracht van de zeilen en de lateraalkracht van het water. Waar grijpt die aan?</li>
+            <li>Noem de onderdelen onder water die zijvlak geven, en wat hun vorm doet.</li>
+            <li>Schrijf erbij waarom de cat vaart nodig heeft om weinig te driften.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#drift">4. Drift zonder zwaard</a> en de basis <a href="../tegen-de-wind.html">Tegen de wind in</a>.</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="nee">
+      <span>Met lijhelling loeft een catamaran op, net als een jol.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De lijromp draagt het gewicht en remt het meest: de cat draait daarheen en valt af.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Loefhelling en gewicht naar voren laten de cat allebei oploeven.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De loefromp remt, en Lp schuift naar voren. Samen loeft de boot sterk op.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Op het moment dat de loefromp loskomt, is het oprichtend koppel van een cat het grootst.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Alle drijfkracht zit dan in de lijromp: de arm tussen Fz en Fd kan niet groter worden. Verder hellen maakt de arm kleiner.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Bij een pitchpole helpt het om de bemanning naar voren te zetten.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Juist naar achteren: dan steekt de boeg minder in en wordt het koppel van voortstuwing en weerstand kleiner.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Een cat zonder zwaard heeft vaart nodig om weinig te driften.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De rompen werken als een kort liftprofiel onder water: zonder stroming langs de romp is er weinig lateraalkracht.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="../index.html#sectie">← Toepassing catamaran</a>
+  <a href="mast-en-twist.html">C2. Masttrim en twist →</a>
+</nav>

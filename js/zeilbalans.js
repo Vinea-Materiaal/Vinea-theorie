@@ -9,6 +9,8 @@
  *   dwarskracht per zeil = oppervlakte × trim × L(koers)
  *   L = 0 in de wind (< 28°), groeit tot 1 aan de wind (45°), neemt af tot 0 voor de wind (180°).
  *   moment = Σ dwarskracht × (positie zeil − positie Lp), langs de boot gemeten.
+ *   Met data-mast op de sectie (catamaran, masttrim) komt er een schuif Mast bij: mast naar
+ *   achteren schuift het zeilpunt van het grootzeil flink en dat van de fok een beetje naar achteren.
  *   De draaisnelheid is evenredig met het moment; de weerstand van de boot remt het draaien niet
  *   apart af. Getallen zijn verhoudingen, geen metingen.
  */
@@ -18,7 +20,9 @@ AH.viz('zeilbalans', ({ root, stage, controls }) => {
   const ZWAARD = B.kind === 'zwaardboot';
 
   // Posities langs de boot als deel van de lengte (vooruit = negatief, zoals op het scherm).
-  const Y_MAIN = 0.05, Y_JIB = -0.33, Y_MAST = -0.12, Y_TACK = -0.47;
+  let Y_MAIN = 0.05, Y_JIB = -0.33;
+  const Y_MAIN0 = Y_MAIN, Y_JIB0 = Y_JIB, Y_MAST = -0.12, Y_TACK = -0.47;
+  const MAST = 'mast' in root.dataset;
   const W = 600, H = 540, CX = 300, CY = 300, S = 230;      // S: pixels per bootlengte
   const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Bovenaanzicht van een boot met zeilpunt en lateraalpunt', bg: C.water });
 
@@ -71,6 +75,7 @@ AH.viz('zeilbalans', ({ root, stage, controls }) => {
   const sLp = ZWAARD
     ? AH.slider(controls, { label: 'Zwaard', min: 0, max: 100, value: 0, fmt: (v) => (v < 5 ? 'helemaal neer' : v > 95 ? 'helemaal op' : v + '% op') })
     : AH.slider(controls, { label: 'Bemanning', min: -100, max: 100, value: 0, fmt: (v) => (Math.abs(v) < 8 ? 'midden' : v < 0 ? 'naar voren' : 'naar achteren') });
+  const sMast = MAST ? AH.slider(controls, { label: 'Mast', min: 0, max: 100, value: 0, fmt: (v) => (v < 5 ? 'rechtop' : v > 95 ? 'ver naar achteren' : 'iets naar achteren') }) : null;
   const roer = AH.choice(controls, { label: 'Roer', value: 'vast', options: [{ value: 'vast', label: 'Vasthouden' }, { value: 'los', label: 'Loslaten' }] });
   const sKoers = AH.slider(controls, { label: 'Koers t.o.v. de wind', min: 35, max: 170, value: 50, fmt: (v) => Math.round(v) + '°' });
   const ro = AH.readouts(controls);
@@ -91,6 +96,13 @@ AH.viz('zeilbalans', ({ root, stage, controls }) => {
       return { y: (az * yz) / (az + 0.25), yz, len: 0.17 * (1 - 0.6 * u) };
     }
     return { y: (B.kind === 'kielboot' ? -0.03 : -0.05) + (sLp.value / 100) * 0.07 };
+  }
+
+  function mast() {
+    if (!sMast) return;
+    const u = sMast.value / 100;
+    Y_MAIN = Y_MAIN0 + 0.07 * u;     // top van het grootzeil gaat mee naar achteren
+    Y_JIB = Y_JIB0 + 0.025 * u;      // fok: hals blijft staan, alleen de top schuift mee
   }
 
   function state(k) {
@@ -180,10 +192,11 @@ AH.viz('zeilbalans', ({ root, stage, controls }) => {
   });
 
   function update() {
+    mast();
     sKoers.disable(roer.value === 'los');
     draw();
   }
-  [sGroot, sFok, sLp].forEach((c) => c.on(update));
+  [sGroot, sFok, sLp, sMast].filter(Boolean).forEach((c) => c.on(update));
   sKoers.on((v) => { h = v; update(); });
   roer.on(update);
   update();
