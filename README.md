@@ -149,6 +149,18 @@ Reanimatie, verslikking, allergie, wonden en brandwonden staan er bewust niet op
 Alle tekeningen eigen SVG in de pagina. Drill *Wat doe je?* in `js/ehbo.js` (`KAARTEN`: situatie, wie eerst
 112/zeilcoach/zelf, drie handelingen waarvan de eerste goed is, uitleg); zes oefenvragen. Oude `img/ehbo-*.svg` verwijderd.
 
+Klaar: **Schiemannen** (`schiemannen.html`, 11-12-2026), zelfde vorm, indeling volgens de presentatie: de 8 knopen en
+steken (achtknoop, twee halve steken de eerste slippend, platte knoop, mastworp, slipsteek, paalsteek, enkele en dubbele
+schootsteek) + kikker beleggen (helemaal rond → schuin → slippende lus → aantrekken) + opschieten (rondjes, geen
+achtjes), elk met eigen tekening en functie / waarvoor / waarom / let op, plus een link "stap voor stap" (Animated Knots,
+Knopen 3D). Bovenaan het **overzicht situatie → knoop → waarom**. Lijnen: termen (tamp, end, staand/lopend **want**,
+lijn of touw) en onderhoud uit de les; opbouw en eigenschappen → `voorbereiding/materiaal/3-lijnen.html`. Goed om te
+weten: knoop of steek, platte knoop of oud-wijfsknoop. Drill *Welke knoop?* (situatie → knoop + reden, 12 kaarten;
+plaatje → naam) en 8 oefenvragen. Alles in `js/knopen.js`: `KNOPEN` (tekeningen), `KAARTEN`, `NAAM`.
+Tekenen: elke lijn is een rij punten `[x, y, z]` met een vloeiende kromme erdoor; waar twee stukken kruisen ligt de
+hoogste z boven. Voorwerpen (blok, ring, reling, kikker) hebben ook een z. Zo pas je een knoop aan zonder over/onder
+met de hand te tekenen. Opmaak `.knoopkaart`, `.knoop-lbl`, `.knoopdrill` in `css/algemeen.css`.
+
 Klaar: **Wedstrijdzeilen** (`wedstrijdzeilen.html`, 11-12-2026), zelfde vorm, indeling volgens de presentatie en
 examenstof voorop: wedstrijdvormen (tegels) · banen (up-down met gate, oud olympisch, inner/outer) en rondingskant ·
 vijf eisen goede start · schuine startlijn (eigen tekening + Zeilnerd `v10-1`) · startprocedure als tijdlijn + tabel

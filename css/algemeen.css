@@ -172,3 +172,15 @@ details.weten[open] summary { margin-bottom: 6px; }
 @media (max-width: 520px) { .ws-banen { grid-template-columns: 1fr; } }
 .ws-tijdlijn-wrap { overflow-x: auto; }
 @media (max-width: 520px) { .ws-regels { grid-template-columns: 1fr; } .ws-tijdlijn { min-width: 500px; } }
+
+/* Schiemannen: knooptekeningen (js/knopen.js), knoopkaart en drill "Welke knoop?" */
+svg[data-knoop] { display: block; width: 100%; height: auto; }
+.knoop-lbl { font: 700 11.5px 'Nunito Sans', sans-serif; fill: var(--fg); paint-order: stroke; stroke: #eef6f8; stroke-width: 3px; }
+.knoopkaart { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; }
+.knoopkaart dt { font-weight: 800; color: var(--teal-donker); }
+.knoopkaart dt.let { color: #c25e00; }
+.knoopkaart dd { margin: 0; }
+.stapvoorstap { font-size: 0.9rem; margin: 10px 0 0; }
+.knoopdrill .beeld { margin: 8px auto; max-width: 420px; }
+.knoopdrill .vraag1 .keuzes { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+@media (max-width: 520px) { .knoopkaart { grid-template-columns: 1fr; gap: 2px; } .knoopkaart dd { margin-bottom: 6px; } }
