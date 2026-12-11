@@ -1,0 +1,37 @@
+/* Module Grote schepen. */
+
+/* 1.1: the dangers as bars, each with its value. */
+.gevaren { display: grid; gap: 6px; font-size: 0.92rem; }
+.gevaren .rij { display: grid; grid-template-columns: 7.5em 1fr 5.2em; gap: 8px; align-items: center; }
+.gevaren .naam { font-weight: 700; color: var(--fg); }
+.gevaren .balk { height: 12px; background: #eef1f7; border-radius: 6px; overflow: hidden; }
+.gevaren .balk i { display: block; height: 100%; background: var(--kracht); border-radius: 6px; transition: width 0.2s; }
+.gevaren .waarde { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; }
+
+/* 1.2: the line of what the skipper sees, as a list. */
+.zicht { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.zicht li { display: flex; gap: 8px; align-items: center; }
+.zicht b { min-width: 1.2em; }
+
+/* 3.2: lanes of the noodstop. */
+.remweg .lbl { font-size: 13px; }
+
+/* 4.1: the game map. */
+.kaart .lbl { font-size: 13px; }
+.kaart .banner { font-size: 26px; font-weight: 800; }
+@media (max-width: 860px) {
+  .stage .kaart .lbl { font-size: 20px; }
+  .stage .kaart .banner { font-size: 30px; }
+}
+
+/* The list of tips at the end of the module. */
+.tips ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* "sleep mij" under a boat you can drag; it pulses softly until the first drag. */
+.stage .lbl.hint { font-weight: 800; pointer-events: none; animation: hint 1.6s ease-in-out infinite; }
+@keyframes hint { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .stage .lbl.hint { animation: none; } }
+
+/* Vinea-theorie: label per gevaar (beladen of onbeladen). */
+.lading { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.01em; background: #fdeaea; color: #a01c1c; border: 1px solid #f3c3c3; }
+.viz .controls > .notitie { font-size: 0.85rem; margin: 4px 0 0; }

@@ -9,7 +9,7 @@ Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-
 | Laag | Map | Voor |
 |---|---|---|
 | Voorbereiding | `voorbereiding/` | pi's, vóór de opleiding: BPR, natuurkundige basis, materiaal |
-| Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing (vier thema's), algemene kennis (volgt de CWO B-eisen) |
+| Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing (vier thema's), algemene kennis (`programma/algemeen/`, volgt de CWO B-eisen) |
 
 Uitgewerkt: **Aero hydro basis** (`programma/`, 7 hoofdstukken: krachten, wind, zeil, tegen-de-wind, stabiliteit,
 sturen, trim; zie hieronder), en
@@ -104,6 +104,22 @@ in `DOORVERWIJZINGEN` in `_bouw/bouw.py`; pas die aan als je een anker op een th
 staan in git (commit 98b3e41).
 
 Niet meer op de site, wel in de repo: `js/v8-2.js` (Zeilnerd 8.2, gewicht voor of achter en nat oppervlak).
+
+## Algemene kennis
+`programma/algemeen/`: overzicht `index.html` en per onderwerp één pagina, gelijk voor alle secties. Opbouw: Wat moet
+je kennen? (CWO B / Vinea) · uitleg per onderdeel met een interactief onderdeel · Wat doe je? (praktijk met je groep) ·
+Teken het zelf (alleen een stappenplan) · Snelle check.
+
+Klaar: **Grote schepen** (`grote-schepen.html`): beladen of onbeladen, en de zes gevaren uit het examen (zuiging, dode
+hoek, luwte, diepgang, manoeuvreerbaarheid, remweg), elk met een label "groter bij beladen/onbeladen".
+Interactief uit Zeilnerd *Grote schepen*, als aangepaste kopie (Zeilnerd zelf blijft ongewijzigd):
+- `js/schip.js`: het grote schip (rekenwerk ongewijzigd) met nieuwe zijaanzichten: opbouw met stuurhut op een kolom,
+  luikenkap, containers met ribbels, riviercruiseschip met dekken en zonnedek. Doorsnede met `non-scaling-stroke`.
+- `s1-1` beladen of onbeladen (balken = de zes gevaren; hoogtes 2× vergroot) · `s1-2` dode hoek (alleen vrachtschip,
+  250 m voor de boeg, telefoon 160 m) · `s2-1` zuiging (geen keuze vaarwater meer) · `s2-2` luwte (alleen
+  beladen/onbeladen; laadt ook `zeilvorm.js` en `wedstrijd.js`) · `s2-3` diepgang (zonder snelheid/inzinking) ·
+  `s3-1` bochten (zonder duwbak) · `s3-2` remweg. Opmaak in `css/schepen.css` (o.a. `.lading`).
+- Niet overgenomen: Zeilnerd 4.1 (oversteken).
 
 ## Geparkeerd
 - **VMG** hoort bij wedstrijdzeiltheorie (nog niet gebouwd). Klaar voor gebruik: `js/v11-1.js`, `js/wedstrijd.js`, `css/h10.css`

@@ -1,0 +1,100 @@
+/*
+ * Vinea-theorie: kopie van Zeilnerd 1.1, met de zes gevaren van het examen als balken
+ * (zuiging, dode hoek, luwte, diepgang, manoeuvreren, remweg) en mooiere schepen (schip.js).
+ *
+ * 1.1 Beladen of leeg. The big ship from the side (AHS.side), loaded or empty, for three
+ * kinds of ship. Readouts for draught, freeboard, height and mass; bars for the dangers that
+ * change with the load: zuiging (drop of the water at 13 km/h on the Prinses
+ * Margrietkanaal), remweg (noodstop from 13 km/h), dode hoek (for a boat 1 m high), wind on
+ * the hull (side area) and luwte (height above the water).
+ * With containers on deck the skipper raises the wheelhouse all the way (as the rules ask);
+ * height, wind and luwte are for the ship without the raised wheelhouse, which is small.
+ */
+AH.viz('s1-1', ({ stage, controls }) => {
+  const { C } = AH;
+  const W = 700, H = 282, WL = 212, X0 = 50;
+  const SX = 5.4, SY = 11;                 // pixels per metre: heights drawn larger than lengths
+  const V = 13 * AHS.KMH, PM = AHS.WATERS.pm;
+
+  const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Een binnenvaartschip van opzij, beladen of leeg' });
+  AH.el('rect', { x: 0, y: 0, width: W, height: WL, class: 'sky' }, s);
+  const shipG = AH.el('g', {}, s);
+  const ship = AHS.side(shipG, { sx: SX, sy: SY }).pose([X0, WL]);
+  AH.el('rect', { x: 0, y: WL, width: W, height: H - WL, fill: C.water, opacity: 0.7 }, s);
+  AH.el('line', { x1: 0, x2: W, y1: WL, y2: WL, stroke: C.waterDeep, 'stroke-width': 2 }, s);
+  const dims = AH.el('g', {}, s);
+  const dimLine = (color) => AH.el('path', { fill: 'none', stroke: color, 'stroke-width': 2.5 }, dims);
+  const dT = dimLine(C.kracht), dH = dimLine(C.accent);
+  const tT = AH.text(dims, 0, 0, '', { fill: C.kracht, anchor: 'start' });
+  const tH = AH.text(dims, 0, 0, '', { fill: C.accent, anchor: 'end' });
+  AH.text(s, W - 10, H - 8, 'hoogte 2× groter getekend', { cls: 'lbl small', fill: C.muted, anchor: 'end' });
+
+  /* ---------- Controls ---------- */
+  const kind = AH.choice(controls, { label: 'Soort schip', value: 'vracht', options: [
+    { value: 'vracht', label: 'vrachtschip' }, { value: 'container', label: 'containerschip' }, { value: 'passagier', label: 'passagiersschip' },
+  ] });
+  const load = AH.slider(controls, { label: 'Lading', min: 0, max: 100, step: 5, value: 100, fmt: (v) => (v === 0 ? 'onbeladen' : v === 100 ? 'beladen' : `${v}%`) });
+  const out = AH.readouts(controls);
+  const rT = out.add('Diepgang', C.kracht);
+  const rH = out.add('Boven water', C.accent);
+  const rM = out.add('Gewicht');
+  const bars = AH.htmlEl('div', { class: 'gevaren', 'aria-label': 'Gevaren' }, controls);
+  const bar = (name, max, fmt) => {
+    const row = AH.htmlEl('div', { class: 'rij' }, bars);
+    AH.htmlEl('span', { class: 'naam', text: name }, row);
+    const b = AH.htmlEl('i', {}, AH.htmlEl('span', { class: 'balk' }, row));
+    const w = AH.htmlEl('span', { class: 'waarde' }, row);
+    return (v) => {
+      const f = Math.min(1, (isFinite(v) ? v : max) / max);
+      b.style.width = `${f * 100}%`;
+      b.style.background = f < 0.35 ? C.vaart : f < 0.65 ? C.werkelijk : C.kracht;   // small, medium, large
+      w.textContent = fmt(v);
+    };
+  };
+  const m = (v) => (!isFinite(v) ? 'alles' : v > 500 ? '> 500 m' : `${Math.round(v)} m`);
+  const bZ = bar('Zuiging', 0.35, (v) => `${Math.round(v * 100)} cm`);
+  const bD = bar('Dode hoek', 250, m);
+  const bL = bar('Luwte', 12, (v) => `${AH.fmt(v, 1)} m`);
+  const bT = bar('Diepgang', 3.5, (v) => `${AH.fmt(v, 1)} m`);
+  const bW = bar('Drift', 900, (v) => (v < 315 ? 'weinig' : v < 585 ? 'matig' : 'veel'));
+  const bR = bar('Remweg', 320, m);
+  AH.htmlEl('p', { class: 'notitie', text: 'Zuiging: waterdaling bij 13 km/u in een kanaal. Dode hoek: voor een boot van 1 m hoog. Luwte: hoogte boven water. Drift: wind op de romp tegenover het water onder de romp. Remweg: noodstop vanaf 13 km/u.' }, controls);
+  const verdict = AH.verdict(controls);
+
+  function update() {
+    const k = AHS.TYPES[kind.value], ld = load.value / 100;
+    const lift = kind.value === 'container' && AHS.ship('container', ld).tiers > 0 ? k.lift : 0;
+    ship.set({ kind: kind.value, load: ld, lift });
+    const sh = ship.s, low = AHS.ship(kind.value, ld);
+    // Dimension lines: draught at the stern, height at the bow.
+    const xs = X0 + 26 * SX, xb = X0 + sh.L * SX + 14;
+    AH.attr(dT, { d: `M${xs - 6} ${WL}H${xs + 6}M${xs} ${WL}V${WL + sh.T * SY}M${xs - 6} ${WL + sh.T * SY}H${xs + 6}` });
+    AH.attr(tT, { x: xs + 10, y: WL + Math.max(sh.T * SY / 2, 10) + 2 });
+    tT.textContent = `diepgang ${AH.fmt(sh.T, 1)} m`;
+    AH.attr(dH, { d: `M${xb - 6} ${WL}H${xb + 6}M${xb} ${WL}V${WL - low.top * SY}M${xb - 6} ${WL - low.top * SY}H${xb + 6}` });
+    AH.attr(tH, { x: xb - 10, y: WL - low.top * SY - 12 });
+    tH.textContent = `boven water ${AH.fmt(low.top, 1)} m`;
+
+    rT.set(`${AH.fmt(sh.T, 1)} m`);
+    rH.set(`${AH.fmt(low.top, 1)} m (romp ${AH.fmt(sh.fb, 1)} m)`);
+    rM.set(`${Math.round(sh.mass / 1000 / 10) * 10} ton`);
+    const z = AHS.schijf(V, PM.W, PM.D, sh.T, sh.B).z;
+    bZ(z);
+    const blind = AHS.blindAhead(sh, 1);
+    bD(blind);
+    bL(low.top);
+    bT(sh.T);
+    bW(low.windArea / Math.max(0.6, sh.T) * 1.6);
+    bR(AHS.stop(sh, V).dist);
+
+    const l = load.value;
+    if (kind.value === 'passagier') verdict.set('Een passagiersschip ligt vol of leeg ongeveer even diep. De schipper zit voorin: de dode hoek is klein, maar het schip is hoog en vangt veel wind.');
+    else if (kind.value === 'container' && sh.tiers >= 3) verdict.set(`Met ${sh.tiers} lagen containers ziet de schipper ${Math.round(blind)} m voor de boeg niets, ook met de stuurhut helemaal omhoog. Het schip is zwaar en vangt veel wind.`, 'bad');
+    else if (kind.value === 'container' && sh.tiers > 0) verdict.set(`Met ${sh.tiers === 1 ? 'één laag' : 'twee lagen'} containers moet de stuurhut omhoog, anders ziet de schipper niets voor de boeg. Het schip vangt veel wind.`, 'bad');
+    else if (l >= 70) verdict.set('Beladen: het schip ligt diep. Veel zuiging, veel diepgang en een lange remweg.', 'bad');
+    else if (l <= 30) verdict.set('Leeg: het schip ligt hoog. Een grote dode hoek, veel luwte en veel drift door de wind op de romp.', 'bad');
+    else verdict.set('Half beladen: van alles een beetje.');
+  }
+  [kind, load].forEach((c) => c.on(update));
+  update();
+});
