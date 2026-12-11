@@ -120,7 +120,7 @@ DOOR = """<!doctype html>
 </script>
 </head>
 <body>
-<p>Deze pagina is verplaatst naar <a href="{basis}{doel}">Aero hydro toepassing</a>.</p>
+<p>Deze pagina is verplaatst naar <a href="{basis}{doel}">{naam}</a>.</p>
 </body>
 </html>
 """
@@ -130,8 +130,60 @@ def doorverwijzing(oud: str) -> Path:
     doel, ankers = DOORVERWIJZINGEN[oud]
     uit = ROOT / "programma" / f"{oud}.html"
     uit.parent.mkdir(parents=True, exist_ok=True)
-    uit.write_text(DOOR.format(basis="../toepassing/", doel=doel, ankers=json.dumps(ankers)), encoding="utf-8")
+    uit.write_text(DOOR.format(basis="../toepassing/", doel=doel, ankers=json.dumps(ankers), naam="Aero hydro toepassing"), encoding="utf-8")
     return uit
+
+
+# Pages that were removed and now point to another place (path -> (target relative to the page, name)).
+VERHUISD = {
+    "programma/algemeen/index.html": ("../index.html#algemeen", "Theorieprogramma · Algemene kennis"),
+}
+
+
+def verhuisd(pad: str) -> Path:
+    doel, naam = VERHUISD[pad]
+    uit = ROOT / pad
+    uit.parent.mkdir(parents=True, exist_ok=True)
+    uit.write_text(DOOR.format(basis="", doel=doel, ankers="{}", naam=naam), encoding="utf-8")
+    return uit
+
+
+# Topics of algemene kennis, in the order of the programme page. Pages use {algemeen-nav:slug} and
+# {algemeen-pager:slug}; a topic without a page yet (href None) is shown greyed out.
+ALGEMEEN = [
+    ("materialen", "Materialen", "../../voorbereiding/materiaal/index.html"),
+    ("buitenboordmotor", "Buitenboordmotor", "buitenboordmotor.html"),
+    ("schiemannen", "Schiemannen", "schiemannen.html"),
+    ("grote-schepen", "Grote schepen", "grote-schepen.html"),
+    ("ehbo", "EHBO", "ehbo.html"),
+    ("wedstrijdzeilen", "Wedstrijdzeilen", "wedstrijdzeilen.html"),
+    ("meteorologie", "Meteorologie", None),
+    ("jachtetiquette", "Jachtetiquette en milieu", "jachtetiquette-en-milieu.html"),
+]
+
+
+def algemeen(html: str) -> str:
+    def nav(m):
+        hier = m.group(1)
+        delen = []
+        for slug, naam, href in ALGEMEEN:
+            if href is None:
+                delen.append(f'<span class="nog" title="Volgt">{naam}</span>')
+            else:
+                cur = ' aria-current="page"' if slug == hier else ""
+                delen.append(f'<a href="{href}"{cur}>{naam}</a>')
+        return '<nav class="bpr-nav" aria-label="Onderwerpen algemene kennis">' + " ".join(delen) + "</nav>"
+
+    def pager(m):
+        hier = m.group(1)
+        mét = [a for a in ALGEMEEN if a[2]]
+        i = [a[0] for a in mét].index(hier)
+        vorige = f'<a href="{mét[i-1][2]}">← {mét[i-1][1]}</a>' if i > 0 else '<a href="../index.html#algemeen">← Theorieprogramma</a>'
+        volgende = f'<a href="{mét[i+1][2]}">{mét[i+1][1]} →</a>' if i + 1 < len(mét) else '<a href="../index.html#algemeen">Theorieprogramma →</a>'
+        return f'<nav class="pager">{vorige}{volgende}</nav>'
+
+    html = re.sub(r"\{algemeen-nav:([a-z-]+)\}", nav, html)
+    return re.sub(r"\{algemeen-pager:([a-z-]+)\}", pager, html)
 
 
 def versies(html: str, p: str) -> str:
@@ -166,7 +218,7 @@ def bouw(bron: Path) -> Path:
     js += "".join(f'<script src="{p}js/{j.strip()}"></script>\n' for j in meta.get("js", "").split(",") if j.strip())
 
     html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen)
-    html += inhoud.replace("{p}", p)
+    html += algemeen(inhoud.replace("{p}", p))
     html += FOOT.format(p=p, js=js)
     html = versies(html, p)
     uit = ROOT / pad
@@ -180,3 +232,5 @@ if __name__ == "__main__":
         print("gebouwd:", bouw(bron).relative_to(ROOT))
     for oud in DOORVERWIJZINGEN:
         print("doorverwijzing:", doorverwijzing(oud).relative_to(ROOT))
+    for pad in VERHUISD:
+        print("verhuisd:", verhuisd(pad).relative_to(ROOT))

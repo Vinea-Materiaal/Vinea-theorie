@@ -106,9 +106,16 @@ staan in git (commit 98b3e41).
 Niet meer op de site, wel in de repo: `js/v8-2.js` (Zeilnerd 8.2, gewicht voor of achter en nat oppervlak).
 
 ## Algemene kennis
-`programma/algemeen/`: overzicht `index.html` en per onderwerp één pagina, gelijk voor alle secties. Opbouw: Wat moet
-je kennen? (CWO B / Vinea) · uitleg per onderdeel met een interactief onderdeel · Wat doe je? (praktijk met je groep) ·
-Teken het zelf (alleen een stappenplan) · Snelle check.
+`programma/algemeen/`: per onderwerp één pagina, gelijk voor alle secties. Geen eigen overzichtspagina: je komt er vanaf
+de programmapagina (`programma/index.html#algemeen`); het oude `algemeen/index.html` stuurt daarheen door (`VERHUISD` in
+`_bouw/bouw.py`). Kruimel, onderwerpenbalk en vorige/volgende komen uit `bouw.py`: zet `{algemeen-nav:slug}` en
+`{algemeen-pager:slug}` in de bronpagina; volgorde en links staan in de lijst `ALGEMEEN` (Materialen linkt naar de
+voorbereiding; een onderwerp zonder pagina, zoals Meteorologie, staat grijs). Voeg een nieuw onderwerp daar toe.
+
+Opbouw (plan 11-12-2026, wordt per onderwerp doorgevoerd): algemene kennis is kennisstof en naslag, dus geen "Teken het
+zelf". Per pagina: Dit moet je kunnen beantwoorden · kaarten per onderdeel met een beeld en korte kern · Goed om te weten
+(uitklap) · Oefenen (oefenvragen in examenstijl met "toon antwoord", plus een drill waar die echt oefent). EHBO volgt de
+Rode Kruis-site.
 
 Klaar: **Grote schepen** (`grote-schepen.html`): beladen of onbeladen, en de zes gevaren uit het examen (zuiging, dode
 hoek, luwte, diepgang, manoeuvreerbaarheid, remweg), elk met een label "groter bij beladen/onbeladen".
