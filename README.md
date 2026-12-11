@@ -149,6 +149,17 @@ Reanimatie, verslikking, allergie, wonden en brandwonden staan er bewust niet op
 Alle tekeningen eigen SVG in de pagina. Drill *Wat doe je?* in `js/ehbo.js` (`KAARTEN`: situatie, wie eerst
 112/zeilcoach/zelf, drie handelingen waarvan de eerste goed is, uitleg); zes oefenvragen. Oude `img/ehbo-*.svg` verwijderd.
 
+Klaar: **Wedstrijdzeilen** (`wedstrijdzeilen.html`, 11-12-2026), zelfde vorm, indeling volgens de presentatie en
+examenstof voorop: wedstrijdvormen (tegels) · banen (up-down met gate, oud olympisch, inner/outer) en rondingskant ·
+vijf eisen goede start · schuine startlijn (eigen tekening + Zeilnerd `v10-1`) · startprocedure als tijdlijn + tabel
+(klassevlag 5, P 4, P omlaag 1, klassevlag omlaag = start) · vlaggen (klasse, P, X, eerste vervangwimpel, AP,
+protest) met drill *Vlaggen en aftellen* (10 kaarten) · regels 10–13 met tekeningen + algemene regels (14) · ruimte
+bij de boei (regel 18, zone 3 bootlengtes) · VMG (eigen tekening + `v11-1`) · tactiek (tegels). Onder *Verder
+oefenen*: `v10-2`, `v11-2`, `v11-3`, `v11-4`. Goed om te weten: strafrondjes, uitzonderingen regel 18, zelf een
+wedstrijdje uitzetten, RRS en wereldtop. 8 oefenvragen. Tekeningen en drill in `js/wedstrijdzeilen.js` (`TEKEN`,
+`VLAG`, `KAARTEN`); opmaak `.ws-*` in `css/algemeen.css`. De Zeilnerd-modellen laden met `engine: ja`, `zeilvorm.js`,
+`wedstrijd.js` en `css/h10.css`.
+
 Klaar: **Grote schepen** (`grote-schepen.html`): beladen of onbeladen, en de zes gevaren uit het examen (zuiging, dode
 hoek, luwte, diepgang, manoeuvreerbaarheid, remweg), elk met een label "groter bij beladen/onbeladen".
 Interactief uit Zeilnerd *Grote schepen*, als aangepaste kopie (Zeilnerd zelf blijft ongewijzigd):
@@ -161,8 +172,7 @@ Interactief uit Zeilnerd *Grote schepen*, als aangepaste kopie (Zeilnerd zelf bl
 - Niet overgenomen: Zeilnerd 4.1 (oversteken).
 
 ## Geparkeerd
-- **VMG** hoort bij wedstrijdzeiltheorie (nog niet gebouwd). Klaar voor gebruik: `js/v11-1.js`, `js/wedstrijd.js`, `css/h10.css`
-  (samen met `js/zeilvorm.js`). De oude pagina-tekst staat in git: sectie `#v11-1` in het toenmalige `33-zwaardboot-3-snelheid.html`, commit 450a8ad.
+- (VMG staat nu op `programma/algemeen/wedstrijdzeilen.html#vmg`.)
 - **Zeilbalans** staat niet meer op de site (train je in de praktijk). `js/zeilbalans.js` wordt nergens geladen en blijft
   alleen staan om delen te hergebruiken bij de thema's.
 
