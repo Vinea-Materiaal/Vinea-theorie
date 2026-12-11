@@ -124,3 +124,31 @@ details.weten[open] summary { margin-bottom: 6px; }
 .duo h3 { margin: 0 0 4px; font-size: 1rem; }
 .duo ul { margin: 0; padding-left: 18px; }
 @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* Jachtetiquette: tegels, VOEL, vlaggenoefening */
+.tegels { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
+.tegel { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; }
+.tegel svg { width: 56px; height: 56px; display: block; margin-bottom: 4px; }
+.tegel h3 { margin: 0 0 4px; font-size: 1rem; color: var(--accent); }
+.tegel p { margin: 0; font-size: 0.93rem; }
+.voel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.voel div { background: var(--vlak-paars); border-radius: 12px; padding: 10px; text-align: center; }
+.voel b { display: block; font-size: 2rem; line-height: 1; color: var(--accent); }
+.voel span { font-size: 0.88rem; font-weight: 600; }
+@media (max-width: 520px) { .voel { grid-template-columns: 1fr 1fr; } }
+.vlag-veld { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 8px; }
+.vlagboot { width: 100%; max-width: 380px; height: auto; display: block; }
+.vlagboot .plek { cursor: pointer; }
+.vlagboot .plek .vak { fill: rgba(0,178,191,0.08); stroke: var(--teal); stroke-width: 2; stroke-dasharray: 5 4; }
+.vlagboot .plek:hover .vak, .vlagboot .plek:focus .vak { fill: rgba(0,178,191,0.25); }
+.vlagboot .plek:focus { outline: none; }
+.vlagboot .plek.goed .vak { stroke: #2e9e4f; stroke-dasharray: none; stroke-width: 3; }
+.vlagboot .plek.fout .vak { stroke: #e07a12; stroke-dasharray: none; stroke-width: 3; }
+.vlag-keuze { display: flex; flex-wrap: wrap; gap: 8px; }
+.vlag-keuze button { font: inherit; font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--fg); cursor: pointer; }
+.vlag-keuze button[aria-pressed="true"] { border-color: var(--accent); background: var(--vlak-paars); }
+.vlag-keuze svg { width: 30px; height: 20px; border: 1px solid #ccc; }
+.uitslag-vlag:empty { display: none; }
+.uitslag-vlag { border-left: 5px solid #2e9e4f; background: var(--vlak-groen); border-radius: 8px; padding: 10px 12px; margin: 8px 0 0; }
+.uitslag-vlag.fout { border-color: #e07a12; background: var(--vlak-oranje); }
+@media (max-width: 760px) { .vlag-veld { grid-template-columns: 1fr; } }

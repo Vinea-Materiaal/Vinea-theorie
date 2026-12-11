@@ -117,6 +117,12 @@ zelf". Per pagina: Dit moet je kunnen beantwoorden · kaarten per onderdeel met 
 (uitklap) · Oefenen (oefenvragen in examenstijl met "toon antwoord", plus een drill waar die echt oefent). EHBO volgt de
 Rode Kruis-site.
 
+Jachtetiquette en milieu (`programma/algemeen/jachtetiquette-en-milieu.html`, `js/etiquette.js`): indeling volgens de
+presentatie (wat is jachtetiquette, algemene etiquette in tegels, golfslag met link naar het filmpje uit de les,
+instructeursetiquette met VOEL en waarom, haven "zo doen wij het bij Vinea", vlaggen met plaat, milieu, materiaal).
+Drill: vlaggen op de juiste plek (boot van achteren, 6 situaties). KNRM, zij aan zij en nautisch alfabet onder Goed om
+te weten. Extra klassen in `css/algemeen.css`: `.duo`, `.tegels`, `.voel`, `.vlag-veld`.
+
 Vorm in de praktijk (voor alle volgende onderwerpen): `css/algemeen.css` met `.doelen` (Dit moet je kunnen beantwoorden),
 `.ak` (beeld + kern, op mobiel onder elkaar; `svg.klein` voor smalle tekeningen), `.kern`, `.tabel` in `.tabel-wrap`,
 `.stappen` (genummerde stappenkaart, ook `.paars`/`.oranje`), `details.weten` (Goed om te weten), `.oefen` met
