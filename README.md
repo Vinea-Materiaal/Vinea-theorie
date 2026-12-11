@@ -134,6 +134,15 @@ Script `js/motor.js`: `DELEN` (tekening en klikvlakken), `CHECKS` (= stappen 2�
 volgorde), `GEVALLEN` (situaties). Bron: handleidingen Honda BF4/5/6 en Tohatsu MFS 6/8/9.8 (choke, warmlopen ± 3 min
 stationair, controlegat, ontluchting, pompbal). E5/E10 en Aspen zijn eruit.
 
+Klaar: **EHBO** (`ehbo.html`, 11-12-2026), zelfde vorm. Rode Kruis-site is leidend (boven presentatie en examenverwachting),
+ingekaderd door de presentatie "EHBO instructeur": kernpunten (geen paniek, eigen veiligheid, veiligheid slachtoffer,
+zeilcoach), oestersnee (hoge waterschoenen), kruiskwal (zeewater, schrapen, pincet, ≤ 45 °C), hoofdletsel (helmen,
+altijd zeilcoach), onderkoeling (temperatuurschaal; *rilt nog* / *rilt niet meer*: geen warme douche, 112 bij sufheid),
+zonnesteek = hitteberoerte (intensief koelen, doeken elke 2 min, 112 bij suf/verward), 112 of zeilcoach (beslisschema).
+Reanimatie, verslikking, allergie, wonden en brandwonden staan er bewust niet op (kampstaf-EHBO, link Rode Kruis).
+Alle tekeningen eigen SVG in de pagina. Drill *Wat doe je?* in `js/ehbo.js` (`KAARTEN`: situatie, wie eerst
+112/zeilcoach/zelf, drie handelingen waarvan de eerste goed is, uitleg); zes oefenvragen. Oude `img/ehbo-*.svg` verwijderd.
+
 Klaar: **Grote schepen** (`grote-schepen.html`): beladen of onbeladen, en de zes gevaren uit het examen (zuiging, dode
 hoek, luwte, diepgang, manoeuvreerbaarheid, remweg), elk met een label "groter bij beladen/onbeladen".
 Interactief uit Zeilnerd *Grote schepen*, als aangepaste kopie (Zeilnerd zelf blijft ongewijzigd):

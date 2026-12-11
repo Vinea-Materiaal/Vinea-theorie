@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
-  <rect width="600" height="260" rx="12" fill="#f6f5f0"/>
-  <path fill="#ebb49b" d="M55 150h490v64H55z"/><path fill="#f3d09f" d="M55 190q40-12 80 0t80 0t80 0t80 0t80 0t90 0v30H55z"/><path fill="#b9e3eb" d="M175 149q72-122 153 0z"/><path fill="none" stroke="#ae705d" stroke-width="8" stroke-linecap="round" d="M55 149h120q72-122 153 0h217"/><g stroke="#435763" stroke-width="2" fill="none"><path d="M254 90l45-40h55"/><path d="M258 125l76-20h43"/></g><g fill="#25384a" font-family="sans-serif" font-size="18"><text x="362" y="55">Huidlaag</text><text x="385" y="111">Vocht</text></g>
-</svg>

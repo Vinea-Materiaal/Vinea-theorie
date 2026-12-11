@@ -105,3 +105,22 @@ details.weten[open] summary { margin-bottom: 6px; }
   .tabel th, .tabel td { padding: 6px 6px; }
 }
 .ak svg.klein { max-width: 430px; margin: 0 auto; }
+
+/* EHBO: drill "Wat doe je?" (casuskaarten) */
+.casus .verhaal { background: var(--vlak-oranje); border-left: 5px solid #f08a24; border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-weight: 600; }
+.casus .stap { font-weight: 800; margin: 10px 0 4px; }
+.casus .keuzes { display: grid; gap: 8px; }
+.casus .vraag1 .keuzes { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.casus .keuzes button { font: inherit; font-size: 0.93rem; text-align: left; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--border); background: #fff; cursor: pointer; color: var(--fg); }
+.casus .keuzes button:hover:not(:disabled) { border-color: var(--teal); }
+.casus .keuzes button:disabled { cursor: default; }
+.casus .keuzes button.goed { border-color: #2e9e4f; background: var(--vlak-groen); font-weight: 700; }
+.casus .keuzes button.fout { border-color: #e07a12; background: var(--vlak-oranje); }
+.casus .uitleg { border-left: 5px solid #2e9e4f; background: var(--vlak-groen); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+/* Twee kolommen naast elkaar (bijv. rilt nog / rilt niet meer) */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.duo > div { border-radius: 10px; padding: 10px 14px; background: var(--vlak-blauw); }
+.duo > div.alarm { background: #fde8e8; border-left: 5px solid #c8202f; }
+.duo h3 { margin: 0 0 4px; font-size: 1rem; }
+.duo ul { margin: 0; padding-left: 18px; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }

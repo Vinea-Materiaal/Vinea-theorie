@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
-  <rect width="600" height="260" rx="12" fill="#f6f5f0"/>
-  <path fill="#cfe9ef" d="M0 0h410q-70 70 0 170t-10 90H0z"/><path fill="#dbe4c8" d="M410 0h190v260H400q70-90 10-150T410 0"/><path fill="none" stroke="#fff" stroke-width="23" d="M600 176q-50-45-108-25"/><path fill="#bb9268" stroke="#654c3d" stroke-width="3" d="M333 133h144v19H333z"/><g fill="#fff" stroke="#27516a" stroke-width="3"><path d="M59 96q28 25 57 0z M87 91V44L62 91z"/><path d="M128 109q25 22 51 0z M152 104V65l-22 39z"/><path d="M210 169q32 29 66 0z M243 164v-47l-28 47z"/></g><g fill="#745994"><circle cx="251" cy="155" r="6"/><circle cx="262" cy="160" r="6"/></g><g fill="#25384a" font-family="sans-serif" font-size="17"><text x="58" y="139">Groep</text><text x="207" y="207">Cursist</text><text x="401" y="112">Opvangpunt</text></g><circle cx="448" cy="138" r="8" fill="#79548b"/>
-</svg>
