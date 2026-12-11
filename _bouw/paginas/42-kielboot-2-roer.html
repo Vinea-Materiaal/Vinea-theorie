@@ -1,0 +1,205 @@
+pad: programma/kielboot/roer.html
+titel: Het roer · Toepassing kielboot
+laag: programma
+css: basis.css, ah.css
+engine: ja
+js: v4-2.js, ah.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="../index.html">Theorieprogramma</a> › <a href="../index.html#sectie">Aero hydro toepassing · kielboot</a></p>
+  <h1>K2 · Het roer</h1>
+  <p class="vraag">Hoe stuurt het roer, waarom remt het, en wat maakt de plek van het roer uit?</p>
+  <nav class="bpr-nav" aria-label="Hoofdstukken toepassing kielboot">
+    <a href="gewicht.html">K1 Gewicht en de kiel</a>
+    <a href="roer.html" aria-current="page">K2 Het roer</a>
+    <a href="zeilen.html">K3 Zeilen</a>
+    <a href="weerstand-en-vlaag.html">K4 Weerstand en vlaag</a>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#ontbinden"><span class="nr">1</span>Roerkracht ontbinden</a>
+    <a href="#v4-2"><span class="nr">2</span>Roer (interactief)</a>
+    <a href="#plek"><span class="nr">3</span>Aangehangen of doorgestoken</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="vlak oranje" data-sectie="zwaardboot catamaran surf" style="margin-bottom:14px">
+    <p style="margin:0">Dit hoofdstuk hoort bij de <b>kielboot</b>. <button type="button" class="btn secondary" data-kies-sectie="kielboot">Kies kielboot</button></p>
+  </div>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>De <b>roerkracht</b> tekenen bij een roeruitslag en ontbinden in een <b>sturend</b> en een <b>remmend</b> deel.</li>
+          <li>Uitleggen wat een <b>grotere roeruitslag</b> doet met de krachten op het roer.</li>
+          <li>Met een tekening het verschil in <b>sturend moment</b> uitleggen tussen een <b>aangehangen</b> en een <b>doorgestoken</b> roer, en waarom.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je leert cursisten <b>rustig sturen</b>: kleine uitslagen, niet de helmstok tegen het boord.</li>
+          <li>Je weet dat het roer <b>vaart nodig heeft</b>. Zonder vaart stuur je met zeilen en gewicht (zie <a href="gewicht.html">K1</a>).</li>
+          <li>Je kunt uitleggen waarom het roer bij <b>deinzen</b> andersom werkt.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">Bouwt voort op de basis: <a href="../krachten.html">Krachten op je boot</a> (moment, ontbinden, draaipunt), <a href="../zeil.html">Hoe een zeil werkt</a> (liftprofiel, overtrekken) en <a href="../sturen.html#roer">Sturen</a> (het roer in hoofdlijn).</p>
+  </section>
+
+  <section class="blok" id="ontbinden">
+    <h2><span style="color:var(--teal-donker)">1</span> De roerkracht ontbinden</h2>
+    <figure class="figuur">
+      <div class="tk" data-ah="roerkracht"></div>
+      <figcaption>Het roer van bovenaf. De roerkracht staat ongeveer haaks op het roerblad. Het sturende deel staat dwars op de boot, het remmende deel langs de boot naar achteren.</figcaption>
+    </figure>
+    <div class="twee">
+      <div>
+        <p>Het roer is een klein <b>liftprofiel</b> onder water. Duw je de helmstok opzij, dan draait het roerblad de andere kant op en stroomt het water er schuin langs. Het water buigt af en duwt terug op het blad: de <b>roerkracht</b>. Die staat ongeveer haaks op het roerblad.</p>
+        <p>Ontbind je de roerkracht langs de boot en dwars op de boot, dan krijg je:</p>
+        <ul>
+          <li>een <b>sturend deel</b>, dwars op de boot. Dat duwt het achterschip opzij en draait de boot om het draaipunt;</li>
+          <li>een <b>remmend deel</b>, langs de boot naar achteren. Dat remt de boot af.</li>
+        </ul>
+      </div>
+      <div class="vlak">
+        <h3>Wat doet een grotere roeruitslag?</h3>
+        <ul style="margin:0">
+          <li><b>Een beetje meer roer</b>: de roerkracht wordt groter, en hij kantelt naar achteren. Het remmende deel groeit sneller dan het sturende.</li>
+          <li><b>Veel roer</b> (op de meeste boten vanaf ± 25 à 30°): de stroming laat aan de achterkant van het blad los, net als bij een overtrokken zeil. De roerkracht wordt kleiner, het sturende deel ook. Wat overblijft, remt vooral.</li>
+          <li>Hoe <b>harder</b> je vaart, hoe groter de roerkracht bij dezelfde uitslag. Zonder vaart doet het roer niets.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="viz" id="v4-2">
+    <h2><span class="nr">2</span>Roer</h2>
+    <p class="vraag">Hoe stuurt het roer, en wanneer remt het alleen nog?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Het roer staat scheef in de waterstroom. De kracht op het roer wordt ontbonden in een sturend deel (dwars op de boot) en een remmend deel (langs de boot). Het sturende deel maakt een moment: kracht × arm.</p>
+      <p><b>Probeer:</b> draai de roerhoek langzaam van 0 naar 45°. Waar is het sturende deel het grootst? Kies daarna <i>aangehangen</i> en <i>doorgestoken</i> bij dezelfde roerhoek en vergelijk de arm en het moment. Zet de bootsnelheid op 0. Kies tot slot <i>deinzen</i>.</p>
+      <p class="notitie">Dit onderdeel komt uit Zeilnerd en rekent het moment om het lateraalpunt Lp. Dat ligt dicht bij het draaipunt Dp uit de basis; voor het verschil tussen de twee roeren maakt het niet uit. De tekening is een zwaardboot van bovenaf.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="plek">
+    <h2><span style="color:var(--teal-donker)">3</span> Aangehangen of doorgestoken roer</h2>
+    <figure class="figuur">
+      <div class="tk" data-ah="roerarm"></div>
+      <figcaption>Hetzelfde sturende deel, op twee plekken. De arm is de loodrechte afstand van het draaipunt Dp tot de werklijn van het sturende deel.</figcaption>
+    </figure>
+    <div class="twee">
+      <div>
+        <p>Een <b>aangehangen roer</b> hangt achter aan de spiegel, buiten de romp. Een <b>doorgestoken roer</b> zit onder de romp en steekt door de bodem heen, een stuk vóór de spiegel. Op de Polyvalk hangt het roer aan de spiegel.</p>
+        <p>Het <b>sturend moment</b> is het sturende deel van de roerkracht maal de <b>arm</b>: de loodrechte afstand van het draaipunt tot de werklijn van die kracht.</p>
+        <ul>
+          <li>Het aangehangen roer zit verder naar achteren, dus verder van het draaipunt: <b>grotere arm</b>.</li>
+          <li>Bij hetzelfde sturende deel geeft het aangehangen roer daardoor een <b>groter sturend moment</b> dan het doorgestoken roer.</li>
+        </ul>
+      </div>
+      <div class="vlak">
+        <h3>Teken het zo</h3>
+        <ol style="margin:0;padding-left:20px">
+          <li>Twee boten van bovenaf, met het draaipunt ± 20 cm achter de mast.</li>
+          <li>Het roer: één keer achter de spiegel, één keer onder de romp ervoor.</li>
+          <li>Even lange pijlen voor het sturende deel, dwars op de boot.</li>
+          <li>De werklijnen, en de arm loodrecht vanaf het draaipunt.</li>
+          <li>Moment = kracht × arm: welk moment is groter?</li>
+        </ol>
+      </div>
+    </div>
+    <p class="notitie">Hier gaat het alleen om de arm. In het echt verschillen roeren ook in grootte, vorm en diepte, en dat verandert de roerkracht zelf. Wat dat betekent voor de draaicirkel van een boot, laten we buiten beschouwing.</p>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met het interactieve onderdeel.</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Toepassing · kielboot</span>
+        <h3><span class="nr">T1</span>De roerkracht</h3>
+        <p class="opdracht">Teken de roerkracht bij een roeruitslag en ontbind deze in een sturend en een remmend deel. Leg uit wat voor effect de roeruitslag heeft op de krachten op het roer.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken het achterschip van bovenaf, met het roerblad schuin (en de helmstok naar de andere kant).</li>
+            <li>Geef met pijlen de stroming van het water langs de boot aan.</li>
+            <li>Teken de roerkracht in het midden van het blad, haaks op het blad. Aan welke kant van het blad staat hij?</li>
+            <li>Ontbind hem met een parallellogram: één richting dwars op de boot, één langs de boot.</li>
+            <li>Benoem beide delen: sturend en remmend.</li>
+            <li>Teken ernaast een grotere uitslag en schrijf op wat er met beide delen gebeurt, en wat er bij heel veel roer met de stroming gebeurt.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v4-2">2. Roer</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Toepassing · kielboot</span>
+        <h3><span class="nr">T2</span>Aangehangen of doorgestoken</h3>
+        <p class="opdracht">Wat is het verschil in sturend moment tussen een aangehangen en een doorgestoken roer, en waarom? Gebruik een tekening.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken twee boten van bovenaf en zet in beide het draaipunt.</li>
+            <li>Teken in de ene een aangehangen roer, in de andere een doorgestoken roer. Let op waar ze zitten.</li>
+            <li>Teken in beide een even groot sturend deel, met de werklijn.</li>
+            <li>Teken de arm: loodrecht van het draaipunt tot de werklijn.</li>
+            <li>Schrijf de formule voor het moment erbij en trek je conclusie.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#v4-2">2. Roer</a> (wissel tussen aangehangen en doorgestoken).</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling.</p>
+    <div class="stelling" data-waar="ja">
+      <span>De roerkracht staat ongeveer haaks op het roerblad.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Het water drukt op het blad; die kracht ontbind je daarna in een sturend en een remmend deel.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Hoe meer roer je geeft, hoe sneller de boot draait.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Bij veel roer laat de stroming los: het sturende deel wordt kleiner en het roer remt vooral.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Ook bij een kleine roeruitslag remt het roer al een beetje.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De roerkracht kantelt naar achteren, dus er is altijd een remmend deel.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Bij hetzelfde sturende deel geeft een aangehangen roer meer sturend moment dan een doorgestoken roer.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Het zit verder van het draaipunt: de arm is groter, dus kracht × arm ook.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Zonder vaart kun je met het roer nog gewoon sturen.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Zonder stroming langs het blad is er geen roerkracht. Dan stuur je met zeilen en gewicht.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="gewicht.html">← K1. Gewicht en de kiel</a>
+  <a href="zeilen.html">K3. Zeilen →</a>
+</nav>

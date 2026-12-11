@@ -341,6 +341,215 @@
     paneel(450, 'Na het hijsen', 7, 'boot sneller: schijnbare wind voorlijker');
   };
 
+  /* ---------- Toepassing kielboot (Polyvalk) ---------- */
+
+  // Achteraanzicht van een Valk: brede romp met ronde kim, smalle kiel, mast.
+  function valkAchter(g, metKuip) {
+    lijn(g, 0, -22, 0, -150, K.fg, 3.5, null);
+    el('path', { d: 'M-8 26 L8 26 L5 82 L-5 82 Z', fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 2 }, g);
+    el('path', { d: 'M-72 -22 L72 -22 Q70 16 34 28 L-34 28 Q-70 16 -72 -22 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
+    if (metKuip) el('rect', { x: -52, y: -24, width: 104, height: 6, fill: '#e3ebf3', stroke: K.muted, 'stroke-width': 1 }, g);
+  }
+
+  /* Stabiliteit door de kiel: de Valk bij weinig, meer en veel helling. */
+  T.kielstabiel = (h) => {
+    const s = svg(h, 660, 360, 'Achteraanzicht van een Valk bij 15, 45 en 75 graden helling, met zwaartepunt, drukkingspunt en arm');
+    const WL = 160;
+    const paneel = (ox, hoek, Dx, kop, r1, r2) => {
+      titel(s, ox, 26, kop);
+      const g = el('g', { transform: `translate(${ox} ${WL}) rotate(${hoek})` }, s);
+      valkAchter(g, true);
+      el('rect', { x: ox - 108, y: WL, width: 216, height: 150, fill: K.water, opacity: 0.4 }, s);
+      lijn(s, ox - 108, WL, ox + 108, WL, '#5b9cc4', 2, null);
+      const [zx, zy] = rot(0, 22, hoek);          // Zw laag, door de kiel
+      const zw = [ox + zx, WL + zy], d = [ox + Dx, WL + 14];
+      pijl(s, zw[0], zw[1], zw[0], zw[1] + 62, K.kracht, 5);
+      pijl(s, d[0], d[1], d[0], d[1] - 72, K.drijf, 5);
+      punt(s, zw[0], zw[1], K.kracht, 6); punt(s, d[0], d[1], K.drijf, 6);
+      tekst(s, zw[0] - 9, zw[1] - 6, 'Zw', { k: K.kracht, s: 13, a: 'end' });
+      tekst(s, d[0] + 9, d[1] + 16, 'D', { k: K.drijf, s: 13, a: 'start' });
+      const ym = WL + 104;
+      lijn(s, zw[0], zw[1], zw[0], ym, K.muted, 1.5, '4 5');
+      lijn(s, d[0], d[1], d[0], ym, K.muted, 1.5, '4 5');
+      maat(s, zw[0], ym, d[0], ym, K.moment, 'arm', { dy: 20 });
+      tekst(s, ox, 326, r1, { s: 13, k: K.muted });
+      tekst(s, ox, 344, r2, { s: 13, k: K.muted });
+    };
+    paneel(110, 15, 44, '15° helling', 'vooral de brede romp:', 'D schuift ver naar lij');
+    paneel(330, 45, 40, '45° helling', 'de kiel zwaait naar loef:', 'Zw schuift mee, arm blijft groot');
+    paneel(550, 75, 26, '75° helling', 'nog steeds oprichtend,', 'maar de open kuip loopt vol');
+  };
+
+  /* Het roer van bovenaf: roerkracht ontbonden, kleine en grote uitslag. */
+  T.roerkracht = (h) => {
+    const s = svg(h, 620, 310, 'Roer van bovenaf bij een kleine en een grote roeruitslag, met de roerkracht ontbonden in een sturend en een remmend deel');
+    water(s, 620, 0, 310);
+    const paneel = (ox, hoek, F, los, kop, sub) => {
+      titel(s, ox, 26, kop);
+      // achterschip: spiegel bovenin, boeg buiten beeld omhoog
+      el('path', { d: `M${ox - 70} 40 L${ox - 64} 110 Q${ox} 124 ${ox + 64} 110 L${ox + 70} 40`, fill: '#fff', stroke: K.fg, 'stroke-width': 2.5 }, s);
+      tekst(s, ox, 58, '↑ boeg', { s: 12, k: K.muted });
+      // stroming langs de boot (van voor naar achter = naar beneden)
+      [-90, 90].forEach((dx) => pijl(s, ox + dx, 60, ox + dx, 110, K.stroom, 3));
+      // roerblad om de roerkoning
+      const P0 = [ox, 130], c = 80;
+      const T2 = [P0[0] + Math.sin(hoek * RAD) * c, P0[1] + Math.cos(hoek * RAD) * c];
+      lijn(s, P0[0], P0[1], T2[0], T2[1], K.fg, 9, null);
+      punt(s, P0[0], P0[1], K.fg, 5);
+      // helmstok naar de andere kant
+      lijn(s, P0[0], P0[1], P0[0] - Math.sin(hoek * RAD) * 70, P0[1] - Math.cos(hoek * RAD) * 70, '#8a6a3a', 5, null);
+      tekst(s, P0[0] - Math.sin(hoek * RAD) * 70 - 8, P0[1] - Math.cos(hoek * RAD) * 70 + 4, 'helmstok', { s: 12, k: K.muted, a: 'end' });
+      if (los) {
+        [[24, 30], [40, 52], [18, 66]].forEach(([dx, dy], i) => {
+          let d = '';
+          for (let t = 0; t <= 30; t++) {
+            const a = t * 0.4 + i, r = 2 + t * 0.35;
+            d += (t ? 'L' : 'M') + (T2[0] + dx + r * Math.cos(a)).toFixed(1) + ' ' + (P0[1] + dy + r * Math.sin(a)).toFixed(1);
+          }
+          el('path', { d, fill: 'none', stroke: K.stroom, 'stroke-width': 1.8 }, s);
+        });
+        tekst(s, T2[0] + 4, P0[1] + 104, 'stroming laat los', { s: 12, k: K.muted, a: 'start' });
+      }
+      // roerkracht haaks op het blad, in het midden van het blad
+      const M = [(P0[0] + T2[0]) / 2, (P0[1] + T2[1]) / 2];
+      const n = [-Math.cos(hoek * RAD), Math.sin(hoek * RAD)];
+      const E = [M[0] + n[0] * F, M[1] + n[1] * F];
+      lijn(s, E[0], E[1], E[0], M[1], K.muted, 2, '6 5');
+      lijn(s, E[0], E[1], M[0], E[1], K.muted, 2, '6 5');
+      pijl(s, M[0], M[1], E[0], E[1], K.res, 6);
+      pijl(s, M[0], M[1], E[0], M[1], K.kracht, 5);
+      pijl(s, M[0], M[1], M[0], E[1], K.muted, 5);
+      tekst(s, E[0] - 6, E[1] + 4, 'roerkracht', { k: K.res, s: 13, a: 'end' });
+      tekst(s, E[0] - 6, M[1] - 8, 'sturend', { k: K.kracht, s: 13, a: 'end' });
+      tekst(s, M[0] + 10, E[1] + 4, 'remmend', { k: K.muted, s: 13, a: 'start' });
+      tekst(s, ox, 296, sub, { s: 13, k: K.muted });
+    };
+    paneel(160, 15, 80, false, 'Kleine roeruitslag', 'veel sturend, weinig remmend');
+    paneel(460, 40, 70, true, 'Grote roeruitslag', 'roerkracht kleiner, het meeste remt');
+  };
+
+  /* Aangehangen en doorgestoken roer: zelfde kracht, andere arm tot het draaipunt. */
+  T.roerarm = (h) => {
+    const s = svg(h, 620, 400, 'Bovenaanzicht van twee boten: het aangehangen roer zit verder van het draaipunt dan het doorgestoken roer');
+    water(s, 620, 0, 400);
+    const paneel = (ox, roerY, kop, sub) => {
+      titel(s, ox, 24, kop);
+      const cy = 190, L = 260;
+      rompBoven(s, ox, cy, L, 96, 0);
+      const Dp = [ox, cy - 20];
+      punt(s, Dp[0], Dp[1], K.moment, 7);
+      tekst(s, Dp[0] - 12, Dp[1] + 5, 'Dp', { k: K.moment, s: 14, w: 700, a: 'end' });
+      el('rect', { x: ox - 5, y: roerY - 22, width: 10, height: 44, rx: 3, fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 1.5 }, s);
+      pijl(s, ox, roerY, ox + 74, roerY, K.kracht, 5);
+      tekst(s, ox + 40, roerY - 12, 'sturend deel', { k: K.kracht, s: 13 });
+      lijn(s, ox - 70, roerY, ox + 74, roerY, K.kracht, 1.5, '6 6');
+      maat(s, ox - 62, Dp[1], ox - 62, roerY, K.moment, 'arm', { a: 'end', dx: -10 });
+      lijn(s, ox - 70, Dp[1], ox, Dp[1], K.muted, 1.5, '4 5');
+      tekst(s, ox, 384, sub, { s: 13, k: K.muted });
+    };
+    paneel(160, 338, 'Aangehangen roer', 'aan de spiegel: lange arm');
+    paneel(460, 292, 'Doorgestoken roer', 'onder de romp: kortere arm');
+  };
+
+  /* Na de overstag: in één keer strak tegenover geleidelijk aantrekken. */
+  T.overstag = (h) => {
+    const s = svg(h, 640, 300, 'Doorsnede van het zeil vlak na de overstag: in één keer strak laat de stroming los, geleidelijk aangetrokken blijft ze langs het zeil');
+    const paneel = (ox, strak, kop, r1, r2) => {
+      titel(s, ox, 24, kop);
+      const x0 = ox - 120;
+      // zeil: strak = grote hoek met de wind
+      const eind = strak ? [ox + 70, 210] : [ox + 110, 150];
+      el('path', { d: `M${x0 + 60} 120 Q${(x0 + 60 + eind[0]) / 2} ${strak ? 120 : 96} ${eind[0]} ${eind[1]}`, fill: 'none', stroke: K.fg, 'stroke-width': 5, 'stroke-linecap': 'round' }, s);
+      punt(s, x0 + 60, 120, K.fg, 5);
+      // aanstroming
+      [70, 140, 200].forEach((y) => pijl(s, x0 - 10, y, x0 + 30, y + 6, K.stroom, 3));
+      if (strak) {
+        // lij: stroming laat los, wervels
+        el('path', { d: `M${x0 + 30} 92 C ${x0 + 90} 84, ${ox - 10} 80, ${ox + 40} 70`, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s);
+        [[ox + 20, 130], [ox + 50, 160], [ox - 10, 118]].forEach(([x, y], i) => {
+          let d = '';
+          for (let t = 0; t <= 34; t++) {
+            const a = t * 0.38 + i, r = 3 + t * 0.4;
+            d += (t ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1);
+          }
+          el('path', { d, fill: 'none', stroke: K.stroom, 'stroke-width': 1.8 }, s);
+        });
+        tekst(s, ox + 60, 112, 'wervels aan lij', { s: 12, k: K.muted, a: 'start' });
+      } else {
+        el('path', { d: `M${x0 + 30} 100 C ${x0 + 90} 86, ${ox} 82, ${ox + 120} 128`, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s);
+        el('path', { d: `M${x0 + 30} 140 C ${x0 + 90} 128, ${ox} 120, ${ox + 120} 166`, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s);
+        tekst(s, ox + 40, 190, 'stroming blijft langs het zeil', { s: 12, k: K.muted });
+      }
+      tekst(s, ox, 262, r1, { s: 13, k: K.muted });
+      tekst(s, ox, 280, r2, { s: 13, k: K.muted });
+    };
+    paneel(160, true, 'In één keer strak', 'aanvalshoek te groot: overtrokken', 'weinig lift, veel weerstand en helling');
+    paneel(480, false, 'Geleidelijk aantrekken', 'stroming legt zich aan: liftprofiel', 'boot komt op snelheid, dan pas strak');
+    tekst(s, 30, 300 - 4, 'wind →', { s: 12, k: K.schijn, a: 'start' });
+  };
+
+  /* Spinnaker en gennaker van bovenaf. */
+  T.spigen = (h) => {
+    const s = svg(h, 620, 360, 'Bovenaanzicht: spinnaker met spinnakerboom aan de loefkant, gennaker met de hals vast op de neus');
+    water(s, 620, 0, 360);
+    const paneel = (ox, spi, kop, r1, r2) => {
+      titel(s, ox, 24, kop);
+      const cy = 210;
+      rompBoven(s, ox, cy, 190, 66, 0);
+      const mast = [ox, cy - 30];
+      punt(s, mast[0], mast[1], K.fg, 5);
+      // grootzeil uit naar stuurboord (lij), wind van bakboord achter
+      lijn(s, mast[0], mast[1], mast[0] + 70, mast[1] + 70, K.fg, 4, null);
+      if (spi) {
+        const boom = [ox - 78, cy - 92];
+        lijn(s, mast[0], mast[1], boom[0], boom[1], '#8a6a3a', 5, null);
+        const schoot = [ox + 92, cy - 70];
+        el('path', { d: `M${boom[0]} ${boom[1]} Q${ox} ${cy - 210} ${schoot[0]} ${schoot[1]}`, fill: '#fde9d9', 'fill-opacity': 0.8, stroke: K.werk, 'stroke-width': 4 }, s);
+        tekst(s, boom[0] - 30, boom[1] + 22, 'spinnakerboom', { s: 12, k: '#8a6a3a', a: 'start' });
+        tekst(s, ox, cy - 168, 'symmetrisch', { s: 13, k: K.werk });
+      } else {
+        const neus = [ox, cy - 95], spriet = [ox, cy - 135];
+        lijn(s, neus[0], neus[1], spriet[0], spriet[1], '#8a6a3a', 5, null);
+        const schoot = [ox + 96, cy - 40];
+        el('path', { d: `M${spriet[0]} ${spriet[1]} Q${ox + 40} ${cy - 200} ${schoot[0]} ${schoot[1]}`, fill: '#fde9d9', 'fill-opacity': 0.8, stroke: K.werk, 'stroke-width': 4 }, s);
+        tekst(s, spriet[0] - 8, spriet[1] + 4, 'gennakerboom', { s: 12, k: '#8a6a3a', a: 'end' });
+        tekst(s, ox + 60, cy - 166, 'asymmetrisch', { s: 13, k: K.werk });
+      }
+      pijl(s, ox - 150, cy + 80, ox - 110, cy + 40, K.schijn, 5);
+      tekst(s, ox - 150, cy + 100, 'wind', { s: 12, k: K.schijn, a: 'start' });
+      tekst(s, ox, 334, r1, { s: 13, k: K.muted });
+      tekst(s, ox, 352, r2, { s: 13, k: K.muted });
+    };
+    paneel(160, true, 'Spinnaker', 'boom aan de loefkant, naar achteren', 'te draaien: ook recht voor de wind');
+    paneel(460, false, 'Gennaker', 'hals vast op de neus', 'halve tot ruime wind, niet recht voor de wind');
+  };
+
+  /* Nat oppervlak van een Valk: bemanning achterin of naar voren. */
+  T.natoppervlak = (h) => {
+    const s = svg(h, 620, 330, 'Zijaanzicht van een Valk: met de bemanning achterin sleept de spiegel, naar voren komt de spiegel vrij');
+    const paneel = (ox, trim, kop, r1, r2) => {
+      titel(s, ox, 24, kop);
+      const WL = 170;
+      const g = el('g', { transform: `translate(${ox} ${WL + 8}) rotate(${trim})` }, s);
+      // romp: spiegel links (achter), boeg rechts
+      el('path', { d: 'M-118 -30 L120 -30 Q128 -28 132 -34 L118 6 Q96 20 40 22 L-90 22 Q-114 18 -118 -4 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
+      el('path', { d: 'M-10 22 L22 22 L14 74 L-4 74 Z', fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 2 }, g);
+      lijn(g, 30, -30, 30, -120, K.fg, 3, null);
+      // bemanning
+      const cx = trim < 0 ? -80 : 0;
+      el('circle', { cx, cy: -46, r: 11, fill: '#f2c29b', stroke: K.fg, 'stroke-width': 1.5 }, g);
+      el('circle', { cx: cx + 24, cy: -46, r: 11, fill: '#f2c29b', stroke: K.fg, 'stroke-width': 1.5 }, g);
+      el('rect', { x: ox - 145, y: WL, width: 290, height: 110, fill: K.water, opacity: 0.4 }, s);
+      lijn(s, ox - 145, WL, ox + 145, WL, '#5b9cc4', 2, null);
+      tekst(s, ox - 120, WL - 44, 'spiegel', { s: 12, k: K.muted, a: 'start' });
+      tekst(s, ox + 130, WL - 44, 'boeg', { s: 12, k: K.muted, a: 'end' });
+      tekst(s, ox, 300, r1, { s: 13, k: K.muted });
+      tekst(s, ox, 318, r2, { s: 13, k: K.muted });
+    };
+    paneel(160, -6, 'Bemanning achterin', 'de spiegel sleept door het water:', 'groot nat oppervlak, veel wrijving');
+    paneel(460, 3, 'Bemanning naar voren', 'de spiegel komt vrij:', 'kleiner nat oppervlak, minder wrijving');
+  };
+
   const tekenAlles = () => {
     document.querySelectorAll('[data-ah]').forEach((h) => {
       const f = T[h.dataset.ah];

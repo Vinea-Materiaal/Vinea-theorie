@@ -62,6 +62,14 @@ interactief: `js/trapeze.js` (`#trapezelab`: draadlengte → lichaamshoek, arm, 
 vereenvoudigingen in de code en op de pagina). Uit Zeilnerd, ongewijzigd: v7-2, v6-1, v4-1, v9-2, v8-1, v8-2, v2-1,
 v11-1 (met `wedstrijd.js`, `css/h10.css`). Tekeningen in `js/ah.js`: zwaardkoersen, gennaker.
 
+## Aero hydro toepassing kielboot
+`programma/kielboot/`: K1 `gewicht.html` (sturen met helling en met gewicht voor/achter, combinatie, stabiliteit door de
+kiel en de open kuip), K2 `roer.html` (roerkracht ontbinden, effect van de roeruitslag, aangehangen vs. doorgestoken via
+de arm), K3 `zeilen.html` (na de overstag geleidelijk aantrekken, spinnaker of gennaker), K4 `weerstand-en-vlaag.html`
+(nat oppervlak en waterlijn, vlaag aan de wind: verwijst naar de basis). Geen nieuw interactief onderdeel. Uit Zeilnerd,
+ongewijzigd: v7-2, v4-2 (nieuw in de repo), v8-2. Tekeningen in `js/ah.js`: kielstabiel, roerkracht, roerarm, overstag,
+spigen, natoppervlak.
+
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
 Zeilnerd-boot: zwaardboot → Laser Vago, kielboot → Polyvalk, catamaran → Topaz 16, surf → (nog) Vago.
