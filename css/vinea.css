@@ -139,29 +139,26 @@ footer a { color: var(--muted); }
   .lagen a { white-space: nowrap; padding: 5px 10px; }
 }
 
-/* Rooster of the theory evenings (programma): week strip + detail panel. */
-.week-scroll { overflow-x: auto; margin: 12px -6px 0; padding: 0 6px 6px; scroll-snap-type: x proximity; }
-.week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(112px, 1fr)); gap: 8px; }
-.week .band { grid-column: 3 / 6; grid-row: 1; text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
-  color: var(--teal-donker); border: 2px solid var(--teal); border-bottom: 0; border-radius: 10px 10px 0 0; padding: 3px 6px 4px; margin-bottom: -6px; }
-.tegel { grid-row: 2; scroll-snap-align: start; --kleur: var(--teal); --vlak: var(--vlak-blauw); }
-.tegel.paars, .avond-detail.paars, .legenda .paars { --kleur: var(--accent); --vlak: var(--vlak-paars); }
-.tegel.oranje, .avond-detail.oranje, .legenda .oranje { --kleur: #e07a12; --vlak: var(--vlak-oranje); }
-.tegel.thuis, .avond-detail.thuis, .legenda .thuis { --kleur: var(--muted); --vlak: #f3f5f8; }
-.tegel button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; height: 100%;
-  padding: 10px 10px 12px; border-radius: 12px; background: var(--vlak); border: 2px solid transparent; border-top: 5px solid var(--kleur); transition: transform .12s, box-shadow .12s; }
-.tegel.thuis button { border-style: dashed; border-color: #c6cfdb; border-top: 5px solid var(--kleur); }
-.tegel button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20, 40, 70, 0.10); }
-.tegel button:focus-visible { outline: 3px solid var(--kleur); outline-offset: 2px; }
-.tegel button[aria-pressed="true"] { background: #fff; border-color: var(--kleur); box-shadow: 0 6px 16px rgba(20, 40, 70, 0.14); }
-.tegel svg { width: 34px; height: 34px; fill: none; stroke: var(--kleur); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
-.tegel .dag { font-size: 0.78rem; font-weight: 700; color: var(--kleur); text-transform: uppercase; letter-spacing: 0.03em; }
-.tegel .titel { font-family: "Poppins", system-ui, sans-serif; font-weight: 700; font-size: 0.92rem; line-height: 1.25; color: var(--ink, #1d2440); }
-.tegel .extra { overflow-wrap: anywhere; hyphens: manual; font-size: 0.8rem; color: var(--muted); line-height: 1.25; }
-.legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 12px; padding: 0; font-size: 0.82rem; color: var(--muted); }
-.legenda li { display: flex; align-items: center; gap: 6px; --kleur: var(--teal); }
+/* Rooster of the theory evenings (programma): one row per day, equal blocks, detail on click. */
+.week, .legenda { list-style: none; padding: 0; }
+.week { margin: 14px 0 0; border-top: 1px solid var(--border); }
+.dagrij { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.dagrij .dag { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.vakken { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vak, .avond-detail, .legenda li { --kleur: var(--teal); --vlak: var(--vlak-blauw); }
+.vak.paars, .avond-detail.paars, .legenda .paars { --kleur: var(--accent); --vlak: var(--vlak-paars); }
+.vak.oranje, .avond-detail.oranje, .legenda .oranje { --kleur: #e07a12; --vlak: var(--vlak-oranje); }
+.vak.thuis, .avond-detail.thuis { --kleur: var(--muted); --vlak: #eef1f5; }
+.vak { font: 600 0.92rem/1.3 "Poppins", system-ui, sans-serif; color: var(--fg); text-align: left; cursor: pointer; min-height: 46px; padding: 9px 12px;
+  background: var(--vlak); border: 1.5px solid transparent; border-left: 4px solid var(--kleur); border-radius: 8px; }
+.vak:hover { border-color: var(--kleur); }
+.vak:focus-visible { outline: 3px solid var(--kleur); outline-offset: 2px; }
+.vak[aria-expanded="true"] { background: #fff; border-color: var(--kleur); }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
+.legenda li { display: flex; align-items: center; gap: 6px; }
 .legenda li::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--kleur); }
-.avond-detail { --kleur: var(--teal); --vlak: var(--vlak-blauw); border-left: 5px solid var(--kleur); background: var(--vlak); border-radius: 10px; padding: 14px 18px; margin-top: 10px; }
+.week .avond-detail { grid-column: 1 / -1; margin-top: 2px; }
+.avond-detail { border-left: 5px solid var(--kleur); background: var(--vlak); border-radius: 10px; padding: 14px 18px; margin-top: 10px; }
 .avond-detail .wanneer { margin: 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--kleur); }
 .avond-detail h3 { margin: 2px 0 6px; font-size: 1.1rem; }
 .avond-detail p { margin: 0 0 8px; }
@@ -171,5 +168,9 @@ footer a { color: var(--muted); }
 .chip:hover { background: var(--kleur); color: #fff; }
 .js-rooster .avond-detail { animation: verschijn .18s ease-out; }
 @keyframes verschijn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@media (max-width: 900px) { .week { grid-template-columns: repeat(9, 128px); } }
-@media (prefers-reduced-motion: reduce) { .tegel button, .js-rooster .avond-detail { transition: none; animation: none; } }
+@media (max-width: 600px) {
+  .dagrij { grid-template-columns: minmax(0, 1fr); }
+  .vakken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vak { font-size: 0.84rem; padding: 9px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .js-rooster .avond-detail { animation: none; } }

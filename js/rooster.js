@@ -1,6 +1,7 @@
 /*
- * Rooster on the programma page: a week strip of tiles, one detail panel at a time.
- * Without JavaScript all panels stay visible under the strip.
+ * Rooster on the programma page: one row per day with a button per onderdeel.
+ * A click opens its toelichting right under that day; a second click closes it.
+ * Without JavaScript all panels stay visible under the rooster.
  */
 (() => {
   'use strict';
@@ -8,17 +9,18 @@
     const knoppen = [...document.querySelectorAll('[data-avond]')];
     if (!knoppen.length) return;
     document.body.classList.add('js-rooster');
-    const toon = (k, scroll) => {
-      knoppen.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.avond === k)));
-      document.querySelectorAll('.avond-detail').forEach((d) => { d.hidden = d.id !== 'avond-' + k; });
-      if (scroll) {
-        const d = document.getElementById('avond-' + k);
-        const r = d.getBoundingClientRect();
-        if (r.bottom > innerHeight) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    };
-    knoppen.forEach((b) => b.addEventListener('click', () => toon(b.dataset.avond, true)));
-    toon('thuis', false);
+    const panelen = knoppen.map((b) => document.getElementById('avond-' + b.dataset.avond));
+    panelen.forEach((d) => { d.hidden = true; });
+    knoppen.forEach((knop, i) => knop.addEventListener('click', () => {
+      const open = knop.getAttribute('aria-expanded') !== 'true';
+      knoppen.forEach((b, n) => { b.setAttribute('aria-expanded', 'false'); panelen[n].hidden = true; });
+      if (!open) return;
+      const d = panelen[i];
+      knop.closest('.dagrij').appendChild(d);
+      d.hidden = false;
+      knop.setAttribute('aria-expanded', 'true');
+      if (d.getBoundingClientRect().bottom > innerHeight) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }));
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

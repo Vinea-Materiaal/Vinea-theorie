@@ -55,7 +55,7 @@ AH.viz('v9-3', ({ root, stage, controls }) => {
     const g0 = Math.floor(gust), bestAt = (g) => AHZ.best(boat, windC.value, courseC.value, g).perf;
     const bestPerf = g0 >= AHZ.GUST ? bestAt(g0) : AH.lerp(bestAt(g0), bestAt(g0 + 1), gust - g0);
     const frac = AH.clamp(ev.perf / bestPerf, 0, 1);
-    mPerf.label(steer ? 'Snelheid naar de wind (VMG)' : 'Bootsnelheid');
+    mPerf.label(steer ? 'Snelheid naar de wind' : 'Bootsnelheid');
     mPerf.set(frac, `${Math.round(frac * 100)}%`);
     mHeel.set(ev.heel, `${Math.round(ev.heel / 10) * 10} Nm`, ev.heelRatio > 1.02 ? C.kracht : C.moment);
     const rud = ev.rudder;

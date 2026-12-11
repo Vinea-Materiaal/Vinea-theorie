@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/zeilnerd.css?v=3bdc36ce">
-<link rel="stylesheet" href="../css/vinea.css?v=de928967">
+<link rel="stylesheet" href="../css/vinea.css?v=e2fc11b0">
 <link rel="stylesheet" href="../css/basis.css?v=98089d19">
 <link rel="stylesheet" href="../css/ah.css?v=faa5b99a">
 <link rel="stylesheet" href="../css/h7.css?v=73070c62">
@@ -53,7 +53,7 @@
   </nav>
   <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
     <a href="#kennen">Wat moet je kennen?</a>
-    <a href="#zeilbalans"><span class="nr">1</span>Zeilbalans</a>
+    <a href="#zeilen"><span class="nr">1</span>Sturen met de zeilen</a>
     <a href="#roer"><span class="nr">2</span>Het roer</a>
     <a href="#tekenen">Teken het zelf</a>
     <a href="#v7-3">Uitdaging</a>
@@ -88,23 +88,13 @@
     <p class="notitie" style="margin-top:12px">Voorkennis: <a href="krachten.html">krachten op je boot</a> (zeilpunt, lateraalpunt, draaipunt, ontbinden) en uit de voorbereiding <a href="../voorbereiding/basis/index.html">moment = kracht × arm</a>. De interactieve onderdelen hieronder rekenen met de boot van jouw sectie; wissel bovenaan van sectie om de andere boten te zien.</p>
   </section>
 
-  <section class="viz" id="zeilbalans">
-    <h2><span class="nr">1</span>Zeilbalans</h2>
-    <p class="vraag">Waarom wil de boot vanzelf oploeven of afvallen?</p>
-    <div class="viz-body">
-      <div class="stage"></div>
-      <div class="controls"></div>
-    </div>
-    <details class="uitleg" open>
-      <summary>Uitleg</summary>
-      <p>De zeilen duwen de boot opzij in het zeilpunt (Zp). Het water houdt de boot tegen in het lateraalpunt (Lp). Liggen die twee niet op één lijn, dan ontstaat een moment: kracht × arm.
-      Ligt het Zp <b>achter</b> het Lp, dan draait de boeg de wind in: de boot is <b>loefgierig</b>. Ligt het Zp <b>ervoor</b>, dan valt de boot af: hij is <b>lijgierig</b>.</p>
-      <p>Grootzeil aantrekken of fok vieren schuift het Zp naar achteren: loefgieriger. Fok aantrekken of grootzeil vieren: lijgieriger.
-      <span data-sectie="zwaardboot surf">Haal je het zwaard op, dan draait het naar achteren en schuift het Lp mee: de boot wordt lijgieriger.</span>
-      <span data-sectie="kielboot catamaran">De kiel of de rompen kun je niet verschuiven. Het Lp verplaats je met de bemanning: zit je voorin, dan gaat de boeg dieper en schuift het Lp naar voren. De boot wordt loefgieriger.</span></p>
-      <p><b>Probeer:</b> zet het roer op <i>Loslaten</i> en kijk wat de boot doet. Lukt het je de boot met alleen de zeilen rechtdoor te laten varen?</p>
-      <p class="notitie">De tekening toont alleen het dwarse deel van de zeilkracht, dat deel dat de boot laat draaien. De getallen zijn verhoudingen, geen metingen.</p>
-    </details>
+  <section class="blok" id="zeilen">
+    <h2><span style="color:var(--teal-donker)">1</span> Sturen met de zeilen</h2>
+    <p>De zeilen duwen de boot opzij in het zeilpunt (Zp). Het water houdt de boot tegen in het lateraalpunt (Lp). Liggen die twee niet op één lijn, dan ontstaat een moment: kracht × arm.
+    Ligt het Zp <b>achter</b> het Lp, dan draait de boeg de wind in: de boot is <b>loefgierig</b>. Ligt het Zp <b>ervoor</b>, dan valt de boot af: hij is <b>lijgierig</b>.</p>
+    <p>Grootzeil aantrekken of fok vieren schuift het Zp naar achteren: loefgieriger. Fok aantrekken of grootzeil vieren: lijgieriger.
+    <span data-sectie="zwaardboot surf">Haal je het zwaard op, dan draait het naar achteren en schuift het Lp mee: de boot wordt lijgieriger.</span>
+    <span data-sectie="kielboot catamaran">De kiel of de rompen kun je niet verschuiven. Het Lp verplaats je met de bemanning: zit je voorin, dan gaat de boeg dieper en schuift het Lp naar voren. De boot wordt loefgieriger.</span></p>
   </section>
 
   <section class="blok" id="roer">
@@ -134,7 +124,7 @@
             <li>Geef met een boogpijl aan welke kant de boot op draait, en benoem dat.</li>
             <li>Doe hetzelfde voor het andere zeil.</li>
           </ol>
-          <p class="check-met">Controleer met <a href="#zeilbalans">1. Zeilbalans</a>: trek één zeil aan, laat het roer los en kijk wat de boot doet.</p>
+          <p class="check-met">Controleer met de <a href="#v7-3">uitdaging</a>: trek één zeil aan en kijk wat de boot doet.</p>
         </details>
       </div>
     </div>
@@ -191,7 +181,6 @@
 <footer><img src="../img/vinea-logo.svg" alt="" height="14" style="vertical-align:-2px;margin-right:6px">Vinea Watersport · Theorie instructeursopleiding · interactieve onderdelen op basis van Zeilnerd</footer>
 <script src="../js/core.js?v=e32f7508"></script>
 <script src="../js/model.js?v=3a0d9f13"></script>
-<script src="../js/zeilbalans.js?v=93285569"></script>
 <script src="../js/v7-3.js?v=9fdbe57b"></script>
 </body>
 </html>

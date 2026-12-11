@@ -12,7 +12,7 @@ Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-
 | Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing per sectie, algemene kennis (volgt de CWO B-eisen) |
 
 Uitgewerkt: **Aero hydro basis** (`programma/`, 7 hoofdstukken: krachten, wind, zeil, tegen-de-wind, stabiliteit,
-sturen, trim; zie hieronder), met in **Sturen** de eigen interactieve zeilbalans (`js/zeilbalans.js`), en
+sturen, trim; zie hieronder), en
 **Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht), de
 **Natuurkundige basis** (`voorbereiding/basis/`, 4 hoofdstukken + overzicht) en **Materiaal**
 (`voorbereiding/materiaal/`, 6 hoofdstukken + overzicht).
@@ -55,7 +55,7 @@ v5-1, v6-1, v6-2 (`css/h6.css`), v9-1, v9-3 (met `zeilvorm.js`, `zeilvorm-best.j
 Aero hydro toepassing per sectie komt in `programma/zwaardboot/`, `kielboot/`, `catamaran/`.
 
 ## Aero hydro toepassing zwaardboot
-`programma/zwaardboot/`: Z1 `gewicht.html` (sturen met helling, stabiliteit en omslaan, trapeze), Z2
+`programma/zwaardboot/`: Z1 `gewicht.html` (sturen met helling, rechtop blijven, trapeze), Z2
 `zwaard-en-trim.html` (zwaard per koers, neerhouder en onderlijkstrekker), Z3 `snelheid.html` (planeren, gennaker
 hijsen, voor de wind kruisen, spinnaker). Bij andere secties een melding met knop "Kies zwaardboot". Nieuw
 interactief: `js/trapeze.js` (`#trapezelab`: draadlengte → lichaamshoek, arm, oprichtend vs. hellend moment;
@@ -63,8 +63,7 @@ vereenvoudigingen in de code en op de pagina). Uit Zeilnerd, ongewijzigd: v7-2, 
 v11-1 (met `wedstrijd.js`, `css/h10.css`). Tekeningen in `js/ah.js`: zwaardkoersen, gennaker.
 
 ## Aero hydro toepassing kielboot
-`programma/kielboot/`: K1 `gewicht.html` (sturen met helling en met gewicht voor/achter, combinatie, stabiliteit door de
-kiel en de open kuip), K2 `roer.html` (roerkracht ontbinden, effect van de roeruitslag, aangehangen vs. doorgestoken via
+`programma/kielboot/`: K1 `gewicht.html` (sturen met helling en met gewicht voor/achter, combinatie, de kiel op het water), K2 `roer.html` (roerkracht ontbinden, effect van de roeruitslag, aangehangen vs. doorgestoken via
 de arm), K3 `zeilen.html` (na de overstag geleidelijk aantrekken, spinnaker of gennaker), K4 `weerstand-en-vlaag.html`
 (nat oppervlak en waterlijn, vlaag aan de wind: verwijst naar de basis). Geen nieuw interactief onderdeel. Uit Zeilnerd,
 ongewijzigd: v7-2, v4-2 (nieuw in de repo), v8-2. Tekeningen in `js/ah.js`: kielstabiel, roerkracht, roerarm, overstag,
@@ -72,13 +71,23 @@ spigen, natoppervlak.
 
 ## Aero hydro toepassing catamaran
 `programma/catamaran/`: C1 `gewicht.html` (sturen met helling via de weerstand van de zware romp, gewicht voor/achter,
-combineren, stabiliteit en omslaan, pitchpolen, drift zonder zwaard), C2 `mast-en-twist.html` (mast naar achteren:
+combineren, omslaan en duiken (pitchpolen), drift zonder zwaard), C2 `mast-en-twist.html` (mast naar achteren:
 zeilpunt t.o.v. draaipunt, zeillatten, twist zonder neerhouder), C3 `snelheid.html` (harder dan de wind, vlaag bij het
 afkruisen, minste weerstand). Nieuw interactief: `js/afkruisen.js` (`#afkruisen`, kopie van Zeilnerd 2.2 met eigen naam:
 Topaz 16 op een ruime koers door een vlaag, zeiler vaart de beste VMG-koers voor de gevoelde wind; vereenvoudigingen in de
-code en op de pagina). `js/zeilbalans.js` heeft een schuif *Mast* als de sectie `data-mast` heeft (alleen op C2).
+code en op de pagina).
 Uit Zeilnerd, ongewijzigd: v7-2, v9-2. Tekeningen in `js/ah.js`: cathelling, catomslaan, pitchpolen, catdrift, mastrake,
 latten, cattwist, harderdanwind, vliegen.
+
+## Geparkeerd
+- **VMG** hoort bij wedstrijdzeiltheorie (nog niet gebouwd). Klaar voor gebruik: `js/v11-1.js`, `js/wedstrijd.js`, `css/h10.css`
+  (samen met `js/zeilvorm.js`). De oude pagina-tekst staat in git: sectie `#v11-1` in `33-zwaardboot-3-snelheid.html`, commit 450a8ad.
+- **Zeilbalans** staat niet meer op de site (train je in de praktijk). `js/zeilbalans.js` wordt nergens geladen en blijft
+  alleen staan om delen te hergebruiken bij de thema's.
+
+## Rooster
+Bovenaan `programma/index.html`: een regel per dag, elk onderdeel een eigen blok van gelijke grootte (`js/rooster.js`,
+CSS in `css/vinea.css`). Stabiliteit per boot (omslaan, kiel, cat) staat in de basis: `stabiliteit.html#perboot`.
 
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
