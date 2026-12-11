@@ -174,3 +174,21 @@ footer a { color: var(--muted); }
   .vak { font-size: 0.84rem; padding: 9px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .js-rooster .avond-detail { animation: none; } }
+
+/* ---------- Aero hydro toepassing: thema's ---------- */
+/* Bootknop (js/bootknop.js): eigen boot standaard, de andere één klik. */
+.bootknop { display: inline-flex; gap: 0; margin: 8px 0 12px; border: 2px solid var(--teal-donker); border-radius: 999px; overflow: hidden; background: #fff; }
+.bootknop button { font: inherit; font-weight: 600; font-size: 0.9rem; border: 0; background: none; color: var(--teal-donker); padding: 6px 14px; cursor: pointer; }
+.bootknop button + button { border-left: 1px solid var(--border); }
+.bootknop button[aria-pressed="true"] { background: var(--teal-donker); color: #fff; }
+.bootknop button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+@media (max-width: 480px) { .bootknop button { padding: 6px 10px; font-size: 0.85rem; } }
+/* Label voor een onderdeel dat vooral bij één boot hoort. */
+.typisch { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--vlak-paars); color: var(--accent); text-transform: none; letter-spacing: 0; }
+/* Wegwijzer (js/wegwijzer.js). */
+.wegwijzer { border-radius: 10px; padding: 12px 16px; border-left: 5px solid var(--accent); background: var(--vlak-paars); margin: 0 0 14px; }
+.wegwijzer p { margin: 0; }
+.wegwijzer h3 { margin: 0 0 6px; font-size: 1rem; }
+.wegwijzer ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.thema-situatie > h3 { margin: 18px 0 6px; }
+.bpr-nav .volgt { padding: 4px 11px; border-radius: 999px; border: 1px dashed var(--border); color: var(--muted); font-weight: 600; font-size: 0.86rem; }

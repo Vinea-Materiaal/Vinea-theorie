@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gewicht en balans · Aero hydro toepassing · Vinea theorie</title>
+<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding en theorieprogramma (aero hydro basis, toepassing per sectie, algemene kennis). Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/zeilnerd.css?v=3bdc36ce">
+<link rel="stylesheet" href="../../css/vinea.css?v=08af1564">
+<link rel="stylesheet" href="../../css/basis.css?v=98089d19">
+<link rel="stylesheet" href="../../css/ah.css?v=faa5b99a">
+<link rel="stylesheet" href="../../css/h6.css?v=76f37fc9">
+<link rel="stylesheet" href="../../css/h7.css?v=73070c62">
+<script src="../../js/sectie.js?v=b0d98d84"></script>
+</head>
+<body>
+<div class="demo-band">In opbouw · versie 0.2 · opzet om met de opleiders te bespreken</div>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><img src="../../img/vinea-logo.svg" alt="Vinea"><small>Theorie instructeursopleiding</small></a>
+  <label class="sectie-top"><span>Sectie</span>
+    <select data-sectie-select>
+      <option value="zwaardboot">Zwaardboot</option>
+      <option value="kielboot">Kielboot</option>
+      <option value="catamaran">Catamaran</option>
+      <option value="surf">Surf</option>
+    </select>
+  </label>
+  <nav class="chapters-nav" aria-label="Onderdelen van de site">
+    <ul class="lagen">
+      <li><a href="../../voorbereiding/index.html">Voorbereiding</a></li>
+      <li><a href="../../programma/index.html" aria-current="page">Theorieprogramma</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="vlak oranje surf-band" style="max-width:1148px;margin:14px auto 0;">
+  <b>Surf:</b> de surfstof volgt. De interactieve onderdelen laten voorlopig de zwaardboot zien.
+</div>
+<header class="page-head">
+  <p class="kruimel"><a href="../index.html">Theorieprogramma</a> › <a href="index.html">Aero hydro toepassing</a></p>
+  <h1>Thema 1 · Gewicht en balans</h1>
+  <p class="vraag">Hoe stuur je met je gewicht, en hoe houd je de boot overeind?</p>
+  <nav class="bpr-nav" aria-label="Thema's aero hydro toepassing">
+    <a href="gewicht-en-balans.html" aria-current="page">1 Gewicht en balans</a>
+    <a href="sturen-en-onderwaterschip.html">2 Sturen en onderwaterschip</a>
+    <span class="volgt">3 Schijnbare wind in de praktijk · volgt</span>
+    <span class="volgt">4 Zeilvorm en twist · volgt</span>
+  </nav>
+  <nav class="onderdelen" aria-label="Onderdelen van dit thema">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#principe">Het principe</a>
+    <a href="#helling"><span class="nr">1</span>Sturen met helling</a>
+    <a href="#voorachter"><span class="nr">2</span>Gewicht voor of achter</a>
+    <a href="#koppel"><span class="nr">3</span>Hellend en oprichtend koppel</a>
+    <a href="#trapeze"><span class="nr">4</span>Trapeze</a>
+    <a href="#duiken"><span class="nr">5</span>Duiken</a>
+    <a href="#waterlijn"><span class="nr">6</span>Waterlijn</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+
+  <div data-wegwijzer="1"></div>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO B</h3>
+        <ul>
+          <li>Met tekeningen uitleggen wat <b>loefhelling</b> en <b>lijhelling</b> met de koers van je boot doen, en waarom. Op een catamaran werkt het anders dan op een boot met één romp.</li>
+          <li>Hetzelfde voor <b>gewicht naar voren</b> en <b>gewicht naar achteren</b>, en voor een <b>combinatie</b> van helling en gewicht.</li>
+          <li>Met tekeningen met vectoren uitleggen hoe je boot <b>stabiel</b> blijft, welke rol de <b>bemanning</b> (en bij een kielboot de <b>kiel</b>) speelt, en wanneer en waarom de boot <b>omslaat</b>. Gebruik de begrippen <b>hellend koppel</b> en <b>oprichtend koppel</b>.</li>
+          <li>Zwaardboot: het verschil tussen een <b>strakke</b> en een <b>losse trapeze</b>. Kielboot: wanneer het <b>natte oppervlak</b> het kleinst is.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je kunt het <b>voordoen</b>: een rondje met zo min mogelijk roer, alleen met helling en gewicht.</li>
+          <li>Je zet je cursisten <b>bewust neer</b>: waar de bemanning zit, bepaalt mee hoe de boot stuurt.</li>
+          <li>Je leert cursisten in een vlaag <b>eerst de schoot vieren</b>, en pas daarna verder uithangen.</li>
+          <li>Je kunt het ook uitleggen voor een <b>andere boot</b> dan die van je sectie.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="principe">
+    <h2>Het principe kort</h2>
+    <p>Alles in dit thema gaat over <b>koppels</b>: twee even grote, tegengestelde krachten die niet op één lijn liggen, laten de boot draaien. Met je gewicht verschuif je waar die krachten aangrijpen.</p>
+    <ul>
+      <li><b>Om de verticale as</b> (koers): voortstuwing en weerstand, of dwarskracht en lateraalkracht. Zie de basis <a href="../krachten.html">Krachten op je boot</a> en <a href="../sturen.html">Sturen</a>.</li>
+      <li><b>Om de lengteas</b> (helling): het hellend koppel van de zeilen tegen het oprichtend koppel van gewicht en drijfkracht. Zie de basis <a href="../stabiliteit.html">Stabiliteit</a>, ook <a href="../stabiliteit.html#perboot">per boot</a>.</li>
+    </ul>
+    <p class="notitie" style="margin:0">Hieronder pas je dat toe op een echte boot. De knoppen <b>Zwaardboot · Kielboot · Catamaran</b> staan standaard op de boot van je sectie; met één klik zie je dezelfde situatie op een andere boot.</p>
+  </section>
+
+  <div data-boten id="helling">
+    <section class="blok">
+      <h2><span style="color:var(--teal-donker)">1</span> Sturen met helling</h2>
+      <div data-bootknop-hier></div>
+      <div class="twee" data-boot="vago polyvalk">
+        <div>
+          <p>Van achteren gezien zit het zeilpunt Zp hoog in de zeilen. Helt de boot, dan zwaait Zp mee opzij. Van boven gezien liggen de <b>voortstuwing</b> (in Zp) en de <b>weerstand</b> van het water (in het midden van de romp) dan niet meer op één lijn: een <b>koppel</b>.</p>
+          <ul>
+            <li><b>Lijhelling</b>: Zp ligt aan lij buiten de romp. De boeg draait naar de wind: de boot <b>loeft op</b>.</li>
+            <li><b>Loefhelling</b>: Zp ligt aan de loefkant. De boeg draait van de wind af: de boot <b>valt af</b>.</li>
+          </ul>
+          <p style="margin:0">Bij lijhelling helpt de vorm van de romp mee: de romp ligt onder water scheef, en die scheve vorm duwt de boeg ook naar de wind.</p>
+        </div>
+        <div class="vlak groen">
+          <h3>In de praktijk</h3>
+          <p data-boot="vago">De Vago is licht: met een beetje helling stuur je al. Boei rond naar de wind: even lijhelling. Afvallen bij veel wind: loefhelling, dan heb je minder roer nodig.</p>
+          <p data-boot="polyvalk">De Valk is zwaar, maar Zp ligt ruim 3 meter hoog: een paar graden helling schuift het al flink opzij. Een Valk met lijhelling wil hard oploeven, en dat vang je op met veel roer. Dat remt.</p>
+          <p style="margin:0"><b>Vlak varen</b> is de basis: elke helling vraagt roer, en roer remt. Helling gebruik je bewust, om te draaien.</p>
+        </div>
+      </div>
+      <div class="twee" data-boot="topaz">
+        <div>
+          <p>Een cat helt veel minder: de mast blijft bijna rechtop, dus Zp schuift nauwelijks opzij. Wat wel verandert, is <b>welke romp het gewicht draagt</b>.</p>
+          <ul>
+            <li>De romp die het meeste gewicht draagt, ligt het diepst in het water en heeft de meeste <b>weerstand</b>.</li>
+            <li>De <b>voortstuwing</b> grijpt aan bij de mast, in het midden tussen de rompen.</li>
+            <li>Voortstuwing en weerstand liggen niet op één lijn: een <b>koppel</b>. De boot draait naar de romp met de meeste weerstand.</li>
+          </ul>
+          <p style="margin:0"><b>Lijhelling</b>: de boot <b>valt af</b>. <b>Loefhelling</b>: de boot <b>loeft op</b>. Precies andersom dan op een jol of een Valk.</p>
+        </div>
+        <div class="vlak groen">
+          <h3>In de praktijk</h3>
+          <p>Je merkt het het sterkst als de loefromp bijna loskomt: dan draagt de lijromp alles en wil de cat afvallen. Zakt de loefromp terug in het water, dan loeft hij op.</p>
+          <p style="margin:0">Leg het uit met <b>weerstand</b>, niet met een verschoven zeilpunt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz" id="v7-2" data-voorachter="nee">
+      <h2><span class="nr">1</span>Sturen met helling</h2>
+      <p class="vraag">Wat doet helling met de koers?</p>
+      <div class="viz-body">
+        <div class="stage"></div>
+        <div class="controls"></div>
+      </div>
+      <details class="uitleg" open>
+        <summary>Uitleg</summary>
+        <p>Links het achteraanzicht, rechts dezelfde boot van bovenaf, aan de wind.</p>
+        <p data-boot="vago polyvalk"><b>Probeer:</b> geef lijhelling en daarna loefhelling. Kies dan <i>Catamaran</i> bij dezelfde helling: waarom draait die de andere kant op?</p>
+        <p data-boot="topaz"><b>Probeer:</b> geef lijhelling en daarna loefhelling, en kijk welke romp het gewicht draagt. Kies dan <i>Zwaardboot</i> bij dezelfde helling: waarom draait die de andere kant op?</p>
+        <p class="notitie">Vereenvoudigd: vaste zeilen en snelheid. Bij de cat staat de helling voor de verdeling van het gewicht over de rompen, niet voor een echte hoek.</p>
+      </details>
+    </section>
+  </div>
+
+  <div data-boten id="voorachter">
+    <section class="blok">
+      <h2><span style="color:var(--teal-donker)">2</span> Gewicht naar voren of naar achteren</h2>
+      <div data-bootknop-hier></div>
+      <div class="twee">
+        <div>
+          <p>Van boven gezien grijpt de <b>dwarskracht</b> van de zeilen aan in Zp, en de <b>lateraalkracht</b> van het water in het lateraalpunt Lp. Liggen ze niet achter elkaar, dan vormen ze een koppel.</p>
+          <ul>
+            <li><b>Gewicht naar voren</b>: het voorschip gaat dieper, Lp schuift naar voren. Zp ligt erachter: de dwarskracht duwt het achterschip naar lij, de boot <b>loeft op</b>.</li>
+            <li><b>Gewicht naar achteren</b>: het achterschip gaat dieper, Lp schuift naar achteren. Zp ligt ervoor: de boot <b>valt af</b>.</li>
+          </ul>
+          <p style="margin:0">Dat werkt op elke boot hetzelfde, net als <a href="../sturen.html#zeilen">sturen met de zeilen</a>: alleen schuif je nu Lp in plaats van Zp.</p>
+          <p class="notitie" data-boot="polyvalk">Op de zware Valk verschuift de bemanning Lp minder dan op een jol: het effect is kleiner, maar wel te merken.</p>
+          <p class="notitie" data-boot="topaz">Op de lichte Topaz is de bemanning een groot deel van het gewicht: het effect is groot.</p>
+        </div>
+        <div class="vlak">
+          <h3>Combineren</h3>
+          <p>Effecten die dezelfde kant op werken, tellen op. Dan heb je bijna geen roer nodig.</p>
+          <ul data-boot="vago polyvalk">
+            <li><b>Afvallen</b>, bijvoorbeeld bij veel wind rond de bovenboei: <b>loefhelling</b> en <b>gewicht naar achteren</b>.</li>
+            <li><b>Oploeven</b>: <b>lijhelling</b> en <b>gewicht naar voren</b>.</li>
+          </ul>
+          <ul data-boot="topaz">
+            <li><b>Afvallen</b>, bijvoorbeeld bij veel wind rond de bovenboei: <b>lijhelling</b> (loefromp laten vliegen) en <b>gewicht naar achteren</b>. Meteen houd je de boegen uit het water.</li>
+            <li><b>Oploeven</b>: <b>loefhelling</b> (loefromp in het water laten zakken) en <b>gewicht naar voren</b>.</li>
+          </ul>
+          <p style="margin:6px 0 0">Werken ze tegen elkaar in, dan wint het grootste effect.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz" id="v7-2-voorachter" data-kopie-van="v7-2" data-voorachter="vinkje">
+      <h2><span class="nr">2</span>Sturen met helling en gewicht</h2>
+      <p class="vraag">Wat doen helling en gewicht samen met de koers?</p>
+      <div class="viz-body">
+        <div class="stage"></div>
+        <div class="controls"></div>
+      </div>
+      <details class="uitleg" open>
+        <summary>Uitleg</summary>
+        <p>Hetzelfde onderdeel als hierboven. Met het vinkje <i>Ook gewicht naar voren of achteren</i> komt de schuif <i>Bemanning</i> erbij: die schuift Lp naar voren of naar achteren.</p>
+        <p><b>Probeer:</b> zet de bemanning naar voren en naar achteren. Zoek daarna de combinatie van helling en bemanning waarmee de boot het sterkst afvalt. Is dat op de catamaran dezelfde combinatie?</p>
+      </details>
+    </section>
+  </div>
+
+  <div data-boten id="koppel">
+    <section class="blok">
+      <h2><span style="color:var(--teal-donker)">3</span> Hellend en oprichtend koppel op het water</h2>
+      <div data-bootknop-hier></div>
+      <p>Waarom je boot overeind blijft en wanneer hij omslaat, staat in de basis: <a href="../stabiliteit.html#perboot">Stabiliteit, per boot</a>. Hier: wat doe je ermee als er een vlaag komt?</p>
+      <div data-boot="vago">
+        <ol>
+          <li><b>Schoot vieren</b>: de zeilkracht en dus het hellend koppel worden meteen kleiner.</li>
+          <li><b>Oploeven</b> (aan de wind): even minder druk in het zeil.</li>
+          <li><b>Verder uithangen</b> of de trapeze in: een grotere arm voor het oprichtend koppel.</li>
+        </ol>
+        <p style="margin:0">Valt de wind weg terwijl je ver uithangt, kom dan meteen naar binnen: de Vago kan ook <b>naar loef</b> omgaan.</p>
+      </div>
+      <div data-boot="polyvalk">
+        <ul>
+          <li>De kiel houdt de Valk lang overeind: de arm van het oprichtend koppel blijft bij meer helling groot.</li>
+          <li>Wacht daar niet op. In een vlaag <b>eerst vieren</b> of oploeven: de Polyvalk heeft een <b>open kuip</b> en kan vollopen.</li>
+          <li>Laat de bemanning op de hoge kant zitten en houd de boot zo vlak mogelijk.</li>
+        </ul>
+      </div>
+      <div data-boot="topaz">
+        <ul>
+          <li>Het oprichtend koppel van een cat is het grootst op het moment dat de <b>loefromp loskomt</b>. Helt hij verder, dan wordt de arm kleiner en gaat het snel.</li>
+          <li><b>Bemanning naar loef</b>, in de trapeze: een grotere arm.</li>
+          <li><b>Grootschoot vieren</b> of de overloop uit: een kleiner hellend koppel.</li>
+          <li>Afvallen helpt aan de wind ook, maar op een ruime koers wordt de kans op <a href="#duiken">duiken over de boeg</a> groter.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="viz" id="v6-1">
+      <h2><span class="nr">3</span>Hellend en oprichtend koppel</h2>
+      <p class="vraag">Wanneer houdt de bemanning de boot niet meer rechtop?</p>
+      <div class="viz-body">
+        <div class="stage"></div>
+        <div class="controls"></div>
+      </div>
+      <details class="uitleg" open>
+        <summary>Uitleg</summary>
+        <p>De boot helt tot het hellend en het oprichtend koppel even groot zijn. Verplaats je de bemanning naar loef (op de rand, uithangen, in de trapeze), dan schuift het gezamenlijke zwaartepunt Zw naar loef en wordt de arm van het oprichtend koppel groter.</p>
+        <p><b>Probeer:</b> laat het harder waaien tot de boot omgaat. Wat helpt het meest: de bemanning verplaatsen of de schoot vieren? Kies daarna een andere boot bij dezelfde wind.</p>
+      </details>
+    </section>
+  </div>
+
+  <section class="blok" id="trapeze">
+    <h2><span style="color:var(--teal-donker)">4</span> Trapeze: strak of los <span class="typisch">Typisch zwaardboot</span></h2>
+    <div class="twee">
+      <div>
+        <p>In de trapeze staat de bemanning met de voeten op de rand en hangt ze met het lichaam naar buiten. De lengte van de trapezedraad bepaalt hoe:</p>
+        <ul>
+          <li><b>Los (lang)</b>: je hangt laag en bijna horizontaal. Je zwaartepunt ligt ver buiten de boot: de <b>arm is groot</b>, het oprichtend koppel ook. Voor <b>veel wind</b>.</li>
+          <li><b>Strak (kort)</b>: je hangt hoger en rechter op. De <b>arm is kleiner</b>. Voor <b>matige wind</b>, in <b>golven</b> (je raakt de golven niet) en bij <b>vlagerige wind</b> (je bent sneller weer binnen).</li>
+        </ul>
+        <p style="margin:0">Het moment is het gewicht van de bemanning (Fz in haar zwaartepunt) maal de arm tot het midden van de boot. Dezelfde persoon, een andere arm: een ander moment.</p>
+        <p class="notitie">Op de Topaz sta je ook in de trapeze. Het principe is hetzelfde.</p>
+      </div>
+      <div class="vlak">
+        <h3>Goed naar buiten hangen</h3>
+        <ul style="margin:0">
+          <li>Voeten op de rand, benen gestrekt.</li>
+          <li>Lijf in het verlengde van de benen: recht, niet in de knik.</li>
+          <li>De haak bij je heup draagt je gewicht; je handen zijn vrij voor de schoot.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="viz" id="trapezelab">
+    <h2><span class="nr">4</span>Trapeze</h2>
+    <p class="vraag">Hoe hang je bij deze wind?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Met de schuif <i>Trapeze</i> maak je de draad korter (strak) of langer (los). De bemanning hangt dan hoger of lager, en de arm van haar gewicht verandert. Het oprichtend moment (bemanning in de trapeze plus de stuurman die uithangt, lichtgrijs) vergelijk je met het hellend moment van de zeilen.</p>
+      <p><b>Probeer:</b> zoek bij 8, 11 en 14 knopen de stand waarbij de boot in balans is. Wat gebeurt er bij 18 knopen, zelfs met de trapeze helemaal los? Wat zou je dan in het echt doen?</p>
+      <p class="notitie">Vereenvoudigd: de boot staat rechtop, het drukkingspunt ligt in het midden, het gewicht van de boot zelf telt niet mee, je vaart aan de wind (schijnbare wind ± 1,3 × de werkelijke wind) en de zeilkracht groeit met de wind in het kwadraat zonder dat je trimt of viert. De maten van de Vago en de bemanning (70 kg en 75 kg) zijn schattingen.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="duiken">
+    <h2><span style="color:var(--teal-donker)">5</span> Duiken over de boeg <span class="typisch">Typisch catamaran</span></h2>
+    <figure class="figuur">
+      <div class="tk" data-ah="pitchpolen"></div>
+      <figcaption>Pitchpolen: omslaan over de boeg.</figcaption>
+    </figure>
+    <p>Een cat kan ook <b>voorover</b> omslaan. De voortstuwing grijpt hoog in de zeilen aan, de weerstand laag in het water. Steekt de lijboeg in een golf of krijgt de boot een vlaag op een ruime koers, dan krijgt die boeg veel weerstand. Voortstuwing en weerstand liggen ver boven elkaar: een groot koppel dat de boot over de kop draait.</p>
+    <p style="margin:0">Daarom gaat de bemanning bij veel wind op een ruime koers ruim <b>naar achteren</b>, en viert ze in een vlaag de schoot in plaats van af te vallen.</p>
+  </section>
+
+  <section class="blok" id="waterlijn">
+    <h2><span style="color:var(--teal-donker)">6</span> Waterlijn en nat oppervlak <span class="typisch">Typisch kielboot</span></h2>
+    <figure class="figuur">
+      <div class="tk" data-ah="natoppervlak"></div>
+      <figcaption>Bij weinig wind: met de bemanning achterin sleept de spiegel door het water, naar voren komt hij vrij.</figcaption>
+    </figure>
+    <div class="twee">
+      <div>
+        <p>Het <b>natte oppervlak</b> is het deel van romp, kiel en roer dat in het water zit. Langs dat oppervlak wrijft het water: <b>wrijvingsweerstand</b>. Bij <b>weinig wind</b> is dat bijna de enige weerstand, dus daar telt een klein nat oppervlak het meest.</p>
+        <p>Het natte oppervlak van een Valk is het kleinst als:</p>
+        <ul>
+          <li>de <b>spiegel vrij</b> is: de bemanning zit naar voren, zodat het brede achterschip niet door het water sleept;</li>
+          <li>de boot <b>een beetje</b> naar lij helt: <b>rond de 12°</b>, afhankelijk van de rompvorm. Rechtop ligt de brede bodem in het water; met een kleine helling ligt de Valk op zijn rondere kim, met minder romp in het water.</li>
+        </ul>
+        <p style="margin:0">Helt hij <b>verder</b>, dan gaat de zijkant van de romp het water in en wordt het natte oppervlak weer <b>groter</b>. Meer helling is dus niet steeds beter.</p>
+      </div>
+      <div class="vlak">
+        <h3>En bij veel wind?</h3>
+        <p>Bij hogere snelheid maakt de boot zelf golven: <b>golfweerstand</b>. Een Valk is te zwaar om te planeren; zijn rompsnelheid hangt af van de <b>lengte van de waterlijn</b> (± 6 knopen).</p>
+        <p style="margin:0">Bij veel wind duwt het zeil de boeg omlaag. Zet de bemanning dan <b>naar achteren</b>, zodat de boeg niet ingraaft, en vaar <b>vlak</b>: helling maakt de romp onder water scheef en vraagt roer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Op het examen teken je. Pak een vel papier en teken eerst zelf, voor je eigen boot. Daarna de <b>transfer</b>: dezelfde vraag voor een andere boot. Pas als je het voor allebei kunt uitleggen, snap je het echt. Kom je er niet uit, open dan het stappenplan, en controleer met de interactieve onderdelen (kies daar de andere boot).</p>
+    <div style="display:grid;gap:14px">
+
+      <div class="teken">
+        <span class="papier">Thema 1 · alle boten</span>
+        <h3><span class="nr">T1</span>Loefhelling en lijhelling</h3>
+        <p class="opdracht">Leg met tekeningen uit wat loefhelling en lijhelling met de koers van je boot doen, en waarom.</p>
+        <p class="opdracht"><b>Transfer:</b> vaar je een boot met één romp, doe het dan nu voor een catamaran; vaar je een cat, doe het dan voor een zwaardboot. Waarom draait de andere boot de andere kant op?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Boot met één romp: teken hem van achteren met lijhelling, en ernaast met loefhelling. Zet Zp hoog in de zeilen.</li>
+            <li>Teken onder elke tekening de boot van bovenaf, met Zp op de plek die bij die helling hoort.</li>
+            <li>Catamaran: teken hem twee keer van bovenaf en kleur de romp die het meeste gewicht draagt.</li>
+            <li>Teken de voortstuwing (in Zp, of bij de mast) en de weerstand (midden van de romp, of in de zware romp). Trek de werklijnen door.</li>
+            <li>Geef met een boogpijl aan welke kant het koppel de boot draait, en schrijf erbij: oploeven of afvallen.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#helling">1. Sturen met helling</a>: kies beide boten.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Thema 1 · alle boten</span>
+        <h3><span class="nr">T2</span>Gewicht voor en achter, en combineren</h3>
+        <p class="opdracht">Leg met tekeningen uit wat gewicht naar voren en gewicht naar achteren met de koers van een Valk doen, en waarom. Wat gebeurt er als je loefhelling combineert met gewicht naar achteren?</p>
+        <p class="opdracht"><b>Transfer:</b> je wilt met een Topaz bij veel wind afvallen rond de bovenboei, met zo min mogelijk roer. Welke combinatie van helling en gewicht kies je? Is dat dezelfde als op de Valk?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot twee keer van bovenaf, aan de wind, met de bemanning voorin en achterin.</li>
+            <li>Zet Zp in de zeilen en Lp onder water. Waar ligt Lp als de bemanning voorin zit, en waar als ze achterin zit?</li>
+            <li>Teken de dwarskracht in Zp en de lateraalkracht in Lp, en de draairichting met een boogpijl.</li>
+            <li>Zoek welke helling dezelfde kant op werkt als gewicht naar achteren. Let op: voor de cat is dat een andere helling.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#voorachter">2. Sturen met helling en gewicht</a>: kies Kielboot en daarna Catamaran.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Thema 1 · alle boten</span>
+        <h3><span class="nr">T3</span>Omslaan in een vlaag</h3>
+        <p class="opdracht">Teken een catamaran van achteren in een vlaag, met de loefromp net uit het water. Teken het hellend en het oprichtend koppel. Wanneer slaat hij om?</p>
+        <p class="opdracht"><b>Transfer:</b> doe nu hetzelfde voor een zwaardboot met de bemanning uithangend aan loef. Waar ligt het verschil, en kan die boot ook naar loef omgaan?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de boot van achteren met de helling die bij de vlaag hoort.</li>
+            <li>Zet het zwaartepunt Zw (boot en bemanning) en het drukkingspunt D erin. Bij de cat: waar zit alle drijfkracht als de loefromp los is?</li>
+            <li>Teken Fz en Fd en de arm tussen hun werklijnen: het oprichtend koppel.</li>
+            <li>Teken het hellend koppel: dwarskracht hoog in Zp, lateraalkracht laag in Lp.</li>
+            <li>Schrijf erbij wat er bij meer helling met de arm van het oprichtend koppel gebeurt, en wat de bemanning kan doen.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#koppel">3. Hellend en oprichtend koppel</a> en de basis <a href="../stabiliteit.html#perboot">Stabiliteit, per boot</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Typisch zwaardboot</span>
+        <h3><span class="nr">T4</span>Trapeze strak of los</h3>
+        <p class="opdracht">Leg met tekeningen met vectoren uit wat het verschil is tussen trapezestaan met een strakgetrokken en met een losse trapeze. Wanneer kies je voor welke?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken twee keer de boot van achteren met mast en trapezedraad: één keer een korte draad, één keer een lange.</li>
+            <li>Teken de bemanning als rechte lijn vanaf de voeten op de rand. Hoe hangt ze bij een korte en bij een lange draad?</li>
+            <li>Zet haar zwaartepunt erin en teken Fz.</li>
+            <li>Teken in beide tekeningen de arm tot het midden van de boot. Welke is groter?</li>
+            <li>Schrijf per tekening bij welke omstandigheden je zo hangt, en waarom.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#trapezelab">4. Trapeze</a>.</p>
+        </details>
+      </div>
+
+      <div class="teken">
+        <span class="papier">Typisch kielboot</span>
+        <h3><span class="nr">T5</span>Waterlijn en nat oppervlak</h3>
+        <p class="opdracht">Wanneer is het natte oppervlak van een Valk het kleinst? Leg uit wat dat betekent voor de weerstand van de boot.</p>
+        <p class="opdracht"><b>Transfer:</b> waar zet je op een Vago bij weinig wind de bemanning, en waarom?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de Valk van opzij met de waterlijn, één keer met de bemanning achterin en één keer voorin. Arceer het natte oppervlak.</li>
+            <li>Teken de Valk van achteren rechtop, met een kleine helling en met veel helling. Waar is het natte oppervlak het kleinst?</li>
+            <li>Schrijf op welke weerstand hiermee kleiner wordt, en bij welke wind dat het meest telt.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#waterlijn">6. Waterlijn en nat oppervlak</a>.</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. De stellingen gaan over alle boten door elkaar. Twijfel je? Ga terug naar het onderdeel en kies die boot.</p>
+    <div class="stelling" data-waar="ja">
+      <span>Met lijhelling wil een Vago oploeven.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Zp ligt aan lij buiten de romp; voortstuwing en weerstand draaien de boeg naar de wind.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Met lijhelling wil een catamaran oploeven, net als een jol.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De lijromp draagt het gewicht en heeft de meeste weerstand: de cat draait daarheen en valt af.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Gewicht naar voren laat een Valk afvallen.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Lp schuift naar voren, Zp komt erachter te liggen: de boot loeft op. Dat geldt voor elke boot.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Om op een Topaz met weinig roer af te vallen, combineer je lijhelling met gewicht naar achteren.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Op een cat laat lijhelling de boot afvallen, en gewicht naar achteren ook. Op een Valk zou je loefhelling kiezen.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Een cat is op zijn stabielst op het moment dat de loefromp loskomt.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Alle drijfkracht zit dan in de lijromp: de arm tussen Fz en Fd is maximaal. Verder hellen maakt hem kleiner.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Een zwaardboot kan alleen naar lij omslaan.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Valt de wind weg terwijl de bemanning ver uithangt, dan gaat hij naar loef om.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Met een losse (lange) trapeze is de arm van de bemanning groter dan met een strakke.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Je hangt lager en vlakker, dus je zwaartepunt ligt verder van het midden van de boot.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Hoe verder een Valk naar lij helt, hoe kleiner zijn natte oppervlak.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Alleen bij een kleine helling (rond de 12°, afhankelijk van de rompvorm). Daarna gaat de zijkant van de romp het water in en wordt het weer groter.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Bij een cat die dreigt te duiken, zet je de bemanning naar voren.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Juist naar achteren: dan steekt de boeg minder in en wordt het koppel van voortstuwing en weerstand kleiner.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pager">
+  <a href="index.html">← Aero hydro toepassing</a>
+  <a href="sturen-en-onderwaterschip.html">Thema 2. Sturen en onderwaterschip →</a>
+</nav>
+
+<footer><img src="../../img/vinea-logo.svg" alt="" height="14" style="vertical-align:-2px;margin-right:6px">Vinea Watersport · Theorie instructeursopleiding · interactieve onderdelen op basis van Zeilnerd</footer>
+<script src="../../js/core.js?v=e32f7508"></script>
+<script src="../../js/model.js?v=3a0d9f13"></script>
+<script src="../../js/bootknop.js?v=5231a1b0"></script>
+<script src="../../js/wegwijzer.js?v=cabb3d9b"></script>
+<script src="../../js/v7-2.js?v=a4b130f5"></script>
+<script src="../../js/v6-1.js?v=8f9d861b"></script>
+<script src="../../js/trapeze.js?v=2cd047b3"></script>
+<script src="../../js/ah.js?v=278acdf5"></script>
+</body>
+</html>

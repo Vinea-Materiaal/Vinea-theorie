@@ -82,6 +82,18 @@ AH.viz('v7-2', ({ root, stage, controls }) => {
   const heel = AH.slider(controls, { label: 'Helling', min: -20, max: 20, step: 1, value: 0, fmt: (v) => (v === 0 ? 'rechtop' : `${Math.abs(v)}° naar ${v > 0 ? 'lij' : 'loef'}`) });
   const crew = AH.slider(controls, { label: 'Bemanning', min: -1, max: 1, step: 0.1, value: 0, fmt: (v) => (Math.abs(v) < 0.05 ? 'midden' : v > 0 ? 'naar voren' : 'naar achteren') });
   const cat = AH.toggle(controls, { label: 'Catamaran', value: BT.cat });   // on when the Topaz is chosen
+  // Vinea thema's: with a bootknop (js/bootknop.js) the boat is chosen there, so no switch here.
+  // data-voorachter="nee": only heel; "vinkje": a tick box that adds the crew slider.
+  if (root.closest('[data-boten]')) cat.el.hidden = true;
+  const VA = root.dataset.voorachter;
+  if (VA) {
+    const va = VA === 'vinkje' ? AH.toggle(controls, { label: 'Ook gewicht naar voren of achteren', value: true }) : null;
+    controls.insertBefore(crew.el, null);
+    if (va) controls.insertBefore(va.el, crew.el);
+    const zet = () => { const aan = !!(va && va.value); crew.el.hidden = !aan; if (!aan) crew.value = 0; };
+    if (va) va.on(() => { zet(); update(); });
+    zet();
+  }
   const out = AH.readouts(controls);
   const rArm = out.add('Arm voortstuwing', C.moment);
   const rM = out.add('Moment', C.moment);
@@ -186,7 +198,7 @@ AH.viz('v7-2', ({ root, stage, controls }) => {
     rM.set(`${Math.round(Math.abs(M))} Nm`);
     const parts = [];
     if (!isCat && Math.abs(h) > 1) parts.push(h > 0 ? 'lijhelling' : 'loefhelling');
-    if (isCat && Math.abs(lee - 0.5) > 0.05) parts.push(lee > 0.5 ? 'lijromp sleept' : 'loefromp sleept');
+    if (isCat && Math.abs(lee - 0.5) > 0.05) parts.push(lee > 0.5 ? 'meeste gewicht op de lijromp' : 'meeste gewicht op de loefromp');
     if (Math.abs(c) > 0.05) parts.push(c > 0 ? 'bemanning voor' : 'bemanning achter');
     let why = parts.length ? parts.join(' en ') : (isCat ? 'beide rompen even diep' : 'rechtop');
     why = why[0].toUpperCase() + why.slice(1);

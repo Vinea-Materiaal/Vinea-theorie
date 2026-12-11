@@ -54,7 +54,32 @@ Interactief uit Zeilnerd, ongewijzigd: v1-1, v1-2, v2-1, v2-2, v3-1 (hulp), v3-2
 v5-1, v6-1, v6-2 (`css/h6.css`), v9-1, v9-3 (met `zeilvorm.js`, `zeilvorm-best.js`, `v9-view.js`, `css/h9.css`).
 Aero hydro toepassing per sectie komt in `programma/zwaardboot/`, `kielboot/`, `catamaran/`.
 
-## Aero hydro toepassing zwaardboot
+## Aero hydro toepassing: vier thema's (nieuw, vervangt de indeling per sectie)
+`programma/toepassing/`: overzicht `index.html` met de wegwijzer, en per thema één pagina voor alle boten.
+Klaar: **1 Gewicht en balans** (`gewicht-en-balans.html`) en **2 Sturen en onderwaterschip**
+(`sturen-en-onderwaterschip.html`). Thema 3 (schijnbare wind in de praktijk) en 4 (zeilvorm en twist) volgen; tot dan
+blijven de oude Z/K/C-pagina's staan.
+
+Themasjabloon (kopieer een bestaande themapagina): wegwijzer (`<div data-wegwijzer="nr">`) · Wat moet je kennen? ·
+Het principe kort (links naar de basis) · situaties met bootknop · onderdelen die bij één boot horen met
+`<span class="typisch">Typisch kielboot</span>` · Teken het zelf met **transfer** ("doe nu hetzelfde voor ...") ·
+Snelle check over alle boten door elkaar.
+
+- **Bootknop** `js/bootknop.js` (na `core.js`, vóór de `v*.js`): elk element met `data-boten` krijgt de knoppen
+  Zwaardboot · Kielboot · Catamaran (start op de boot van de sectie). `[data-boot="vago|polyvalk|topaz"]` daarbinnen
+  is alleen zichtbaar bij die boot; `.viz`-onderdelen daarbinnen worden met de gekozen boot opnieuw opgebouwd.
+  `[data-bootknop-hier]` zet de knoppen op die plek. `data-kopie-van="v7-2"` op een `.viz` met eigen id bouwt
+  hetzelfde onderdeel nog een keer.
+- **Wegwijzer** `js/wegwijzer.js`: kernpunten per sectie per thema. Bij een nieuwe examenversie alleen `KERN` aanpassen;
+  zet `klaar: true` bij een thema zodra de pagina er is.
+- `js/v7-2.js`: met een bootknop verdwijnt de schakelaar *Catamaran*; `data-voorachter="nee"` toont alleen helling,
+  `"vinkje"` een vinkje dat de schuif *Bemanning* toevoegt. Zonder die attributen werkt het als vroeger.
+- `js/trapeze.js`: tekening opnieuw (romp met kim, zeil, Zp/Lp, bemanning met benen, lijf en arm aan de draad,
+  stuurman lichtgrijs erachter); rekenwerk ongewijzigd.
+- `js/ah.js`: `zwaardkoersen` opnieuw getekend (aan de wind, halve wind, voor de wind, met ontbinding en
+  zijaanzicht van het zwaard); nieuw `roerachteruit` (vooruit en achteruit met dezelfde helmstok).
+
+## Aero hydro toepassing zwaardboot (oud, verdwijnt na thema 3 en 4)
 `programma/zwaardboot/`: Z1 `gewicht.html` (sturen met helling, rechtop blijven, trapeze), Z2
 `zwaard-en-trim.html` (zwaard per koers, neerhouder en onderlijkstrekker), Z3 `snelheid.html` (planeren, gennaker
 hijsen, voor de wind kruisen, spinnaker). Bij andere secties een melding met knop "Kies zwaardboot". Nieuw
