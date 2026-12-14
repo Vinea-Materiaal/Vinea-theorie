@@ -9,7 +9,13 @@
  */
 (() => {
   'use strict';
-  const THEMAS = {
+  const surf = window.SECTIE?.key === 'surf';
+  const THEMAS = surf ? {
+    1: { titel: 'Boardsturing', href: 'boardsturing.html', klaar: true },
+    2: { titel: 'Sturen rond de boei', href: 'sturen.html', klaar: true },
+    3: { titel: 'In planee komen en blijven', href: 'in-plane.html', klaar: true },
+    4: { titel: 'Vin en spin-out', href: 'vin-en-spin-out.html', klaar: true },
+  } : {
     1: { titel: 'Gewicht en balans', href: 'gewicht-en-balans.html', klaar: true },
     2: { titel: 'Sturen en onderwaterschip', href: 'sturen-en-onderwaterschip.html', klaar: true },
     3: { titel: 'Schijnbare wind in de praktijk', href: 'schijnbare-wind.html', klaar: true },
@@ -18,6 +24,12 @@
 
   // Per sectie, per thema: [tekst, anker op de themapagina].
   const KERN = {
+    surf: {
+      1: [['Met zwaard', 'zwaard'], ['Zonder zwaard bij weinig wind', 'zonder'], ['Voetsturing in planee', 'plane']],
+      2: [['Zeil en voeten', 'bocht'], ['Voor de wind', 'voordewind'], ['Om de boei', 'ronden']],
+      3: [['Mastvoetdruk', 'mastvoet'], ['Schijnbare wind in planee', 'wind'], ['Close the gap', 'gap']],
+      4: [['Lift en weerstand', 'vin'], ['Power railen', 'powerrailen'], ['Spin-out', 'spin-out']],
+    },
     zwaardboot: {
       1: [['Sturen met helling', 'helling'], ['Hellend en oprichtend koppel, omslaan', 'koppel'], ['Trapeze strak of los', 'trapeze']],
       2: [['Het zwaard per koers', 'zwaard']],
@@ -49,13 +61,13 @@
     const naam = window.SECTIE ? SECTIE.naam : 'Zwaardboot';
     const kern = KERN[sectie];
     el.classList.add('wegwijzer');
-    if (!kern) {
-      el.innerHTML = `<p><b>${naam}:</b> de surfstof volgt. Lees intussen mee met een van de boten.</p>`;
-      return;
-    }
     const nr = el.dataset.wegwijzer;
     if (nr) {
       const punten = kern[nr] || [];
+      if (surf) {
+        el.innerHTML = `<p><b>Surf?</b> Dit zijn in dit thema jouw kernpunten: ${punten.map(([t, a]) => link(nr, a, t, true)).join(' · ')}.</p>`;
+        return;
+      }
       el.innerHTML = punten.length
         ? `<p><b>${naam}?</b> Dit zijn in dit thema jouw kernpunten: ${punten.map(([t, a]) => link(nr, a, t, true)).join(' · ')}. De rest lees je om je begrip te toetsen: leg het uit voor een andere boot.</p>`
         : `<p><b>${naam}?</b> In dit thema zit voor jouw boot geen kernpunt. Lees het om je begrip te toetsen: kun je het uitleggen voor een andere boot?</p>`;

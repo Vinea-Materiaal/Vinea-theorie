@@ -1,0 +1,217 @@
+pad: programma/surf/krachten.html
+titel: Krachten op je plank · Aero hydro basis surf
+laag: programma
+css: basis.css, ah.css
+engine: ja
+js: ah.js, surf.js, surf-vooruit.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="../index.html">Theorieprogramma</a> › <a href="../index.html#basis">Aero hydro basis</a></p>
+  <h1>1 · Krachten op je plank</h1>
+  <p class="vraag">Je voelt het zeil aan je armen trekken. Welk deel van die kracht brengt je vooruit?</p>
+  {surf-nav}
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#pijl"><span class="nr">1</span>Krachten optellen</a>
+    <a href="#ontbinden"><span class="nr">2</span>Ontbinden</a>
+    <a href="#punten"><span class="nr">3</span>Aangrijpingspunten</a>
+    <a href="#moment"><span class="nr">4</span>Moment en koppel</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO IV Surf</h3>
+        <ul>
+          <li>Een <b>kracht</b> tekenen als pijl en krachten bij elkaar optellen.</li>
+          <li>Het <b>drukpunt</b> en het <b>draaipunt</b> op een tekening van een surfset aanwijzen.</li>
+          <li>De <b>zeilkracht ontbinden</b> in een voortstuwende kracht en een verleierkracht.</li>
+          <li>Een <b>moment</b> en een <b>koppel</b> tekenen met de werklijnen, de arm en de draairichting.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je kunt op je eigen surfset aanwijzen waar de wind en het water kracht uitoefenen.</li>
+          <li>Je geeft elke pijl een <b>naam</b> en een <b>aangrijpingspunt</b>. Je tekent alle krachten op dezelfde schaal.</li>
+          <li>Je kunt een cursist uitleggen waarom veel druk op de giek soms vooral vermoeiend is.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">Even opfrissen? Kijk in de voorbereiding bij <a href="{p}voorbereiding/basis/1-kracht.html">Kracht als pijl</a> en <a href="{p}voorbereiding/basis/2-draaien.html">Moment en koppel</a>.</p>
+  </section>
+
+  <section class="blok" id="pijl">
+    <h2><span style="color:var(--teal-donker)">1</span> Krachten optellen</h2>
+    <div class="twee">
+      <div>
+        <p>Je loopt met een cursist het water in. Jullie duwen allebei tegen de plank. Duw jij met 40 newton en je cursist met 20 newton dezelfde kant op, dan is dat samen <b>60 N</b>. Duw je tegen elkaar in, dan blijft er <b>20 N</b> over in jouw richting.</p>
+        <p>Een kracht teken je als een <b>vector</b>. De pijl begint waar de kracht aangrijpt. De punt geeft de richting aan en de lengte laat zien hoe groot de kracht is. Bij een schaal van 1 cm per 10 N teken je voor jouw duw dus een pijl van 4 cm.</p>
+      </div>
+      <div class="vlak groen">
+        <h3>En als je schuin duwt?</h3>
+        <ol style="margin:0;padding-left:20px">
+          <li>Teken de twee krachten vanuit hetzelfde punt.</li>
+          <li>Trek door elke pijlpunt een stippellijn evenwijdig aan de andere pijl.</li>
+          <li>Teken vanaf het beginpunt een pijl naar het snijpunt. Dat is de <b>resulterende kracht</b>, de diagonaal van het parallellogram.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="notitie">Duw jij bij de neus en je cursist bij de achterkant? Dan moet je ook kijken of de plank draait. Bewaar dus de plaats van beide krachten in je tekening.</p>
+  </section>
+
+  <section class="blok" id="ontbinden">
+    <h2><span style="color:var(--teal-donker)">2</span> De zeilkracht ontbinden</h2>
+    <div class="twee">
+      <div>
+        <p>De wind trekt je schuin vooruit. Je kunt die ene zeilkracht in twee richtingen tekenen. Dat heet <b>ontbinden</b>. Je begint nu met de diagonaal en zoekt de twee zijden van het parallellogram.</p>
+        <ul>
+          <li>De <b>voortstuwende kracht</b> werkt naar voren, langs de plank.</li>
+          <li>De <b>verleierkracht</b> of dwarskracht duwt je opzij, naar lij. Je vin en je zwaard beperken die zijwaartse beweging, de <b>drift</b>.</li>
+        </ul>
+        <p>Wijst de pijl vooral opzij? Dan kun je veel druk in het zeil voelen en toch weinig vaart maken.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="ontbinden"></div>
+        <figcaption>Trek vanuit de punt van F twee hulplijnen. Op je plank kies je de ene richting langs de plank en de andere er dwars op.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="viz" id="surf-kracht">
+    <h2><span class="nr">2</span>Vooruit of opzij?</h2>
+    <p class="vraag">Kun je de voortstuwing vergroten zonder de zeilkracht groter te maken?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>De donkerrode pijl is de zeilkracht. De groene en de rode pijl zijn samen precies diezelfde kracht. Je telt ze dus niet nog eens bij de donkerrode pijl op.</p>
+      <p><b>Probeer</b> de kracht op 150 N te houden en de hoek met de lengteas van 60° naar 30° te verkleinen. Welk deel is nu het grootst? Zet de hulplijnen uit en teken de twee delen zelf.</p>
+      <p class="notitie">Hier kun je de richting en de grootte los van elkaar kiezen. Op het water veranderen ze allebei als je het zeil aantrekt. Daar kom je op terug bij <a href="zeil.html">Hoe een zeil werkt</a>.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="punten">
+    <h2><span style="color:var(--teal-donker)">3</span> Waar grijpen de krachten aan?</h2>
+    <p>Neem jezelf, de plank en het tuig samen. De lucht werkt op het zeil en het water werkt op de plank, de vin en het zwaard. In een tekening vatten we de druk op een heel oppervlak samen in één pijl.</p>
+    <div class="twee">
+      <div class="vlak">
+        <h3>Boven water</h3>
+        <p>In het <b>zeilpunt (Zp)</b>, ook wel het drukpunt van het zeil, teken je de zeilkracht. Als je het tuig naar achteren kantelt, gaat het zeilpunt mee naar achteren.</p>
+      </div>
+      <div class="vlak paars">
+        <h3>Onder water</h3>
+        <p>In het <b>lateraalpunt (Lp)</b> teken je de zijdelingse kracht van het water. Met het zwaard omlaag ligt dat punt vaak dicht bij het zwaard. In planee speelt de vin achterop een grotere rol.</p>
+      </div>
+    </div>
+    <div class="twee">
+      <div>
+        <h3>Waar draait je board omheen?</h3>
+        <p>Het <b>draaipunt (Dp)</b> is het punt waar de plank tijdens het sturen omheen draait. Bij een lesplank met het zwaard omlaag ligt het ongeveer bij het zwaard. Het kan verschuiven als je harder gaat of je gewicht verplaatst.</p>
+        <p>Vaar je rechtdoor met constante snelheid, dan houden de krachten elkaar in evenwicht. Dwars op de plank compenseert de <b>lateraalkracht</b> de verleierkracht. In de lengterichting is de <b>weerstand</b> even groot als de voortstuwing. Hoe je dan toch een beetje opzij schuift, zie je bij <a href="vin-en-zwaard.html">Vin en zwaard</a>.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" id="surf-punten"></div>
+        <figcaption>Een lesplank van opzij. Wijs de drie punten aan op je eigen set. Welk punt verplaats je als je het zeil kantelt?</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="blok" id="moment">
+    <h2><span style="color:var(--teal-donker)">4</span> Moment en koppel</h2>
+    <p>Houd de plank in het water in het midden vast en laat je cursist de neus opzij duwen. De plank draait. Duwt je cursist met dezelfde kracht dichter bij je hand, dan voel je minder draaiing. De <b>arm</b> is kleiner geworden.</p>
+    <p>De <b>werklijn</b> is de lijn van de kracht, naar beide kanten doorgetrokken. De arm is de loodrechte afstand van het <b>draaipunt (Dp)</b> tot die werklijn. De draaiende werking heet het <b>moment</b>. Je berekent het met <b>kracht × arm</b>. Een duw van 40 N op een arm van 0,5 m geeft een moment van 20 Nm.</p>
+    <p>Duw jij de staart even hard in de andere richting als je cursist de neus? Die twee krachten vormen een <b>koppel</b>. De som van de krachten is nul en toch draait de plank. Bij een koppel meet je de arm tussen de twee evenwijdige werklijnen.</p>
+  </section>
+
+  <section class="viz" id="surf-moment">
+    <h2><span class="nr">4</span>Een duw tegen de plank</h2>
+    <p class="vraag">Waar moet je duwen om de neus de andere kant op te laten draaien?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>Het draaipunt ligt hier vast in het midden. Schuif de duw van de neus naar de staart en let op de paarse boogpijl. Op welke plek is de arm nul?</p>
+      <p><b>Probeer</b> een moment van 20 Nm te maken met twee verschillende combinaties van kracht en arm. Kies daarna het koppel. Wat verandert er aan de afstand tussen de werklijnen?</p>
+      <p class="notitie">Op het water kan het draaipunt verschuiven. Het zegt waar je plank omheen draait. Het lateraalpunt zegt waar het water de plank opzij duwt. Kijk voor het verschil bij <a href="zeilsturing.html#drukpunt">Zeilsturing</a>.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Pak een vel papier. Teken eerst zelf en open daarna het stappenplan om je tekening te controleren.</p>
+    <div style="display:grid;gap:14px">
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>De zeilkracht</h3>
+        <p class="opdracht">Je vaart aan de wind. Teken hoe de kracht op je zeil je tegelijk vooruit en naar lij duwt.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de plank van bovenaf, met de neus omhoog en de wind schuin van linksvoor.</li>
+            <li>Teken het zeil, zet het zeilpunt erin en teken daar de zeilkracht schuin naar rechtsvoor.</li>
+            <li>Trek vanuit de pijlpunt een lijn langs de plank en een lijn dwars erop.</li>
+            <li>Teken vanuit het zeilpunt de twee pijlen tot aan de hulplijnen. Schrijf bij elke pijl wat die kracht doet.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#surf-kracht">Vooruit of opzij?</a></p>
+        </details>
+      </div>
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T2</span>Twee even grote krachten</h3>
+        <p class="opdracht">Teken een duw van 40 N met een arm van 0,5 m. Teken ernaast hoe je met twee van die duwen een koppel van 40 Nm maakt.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken een plank van bovenaf met het draaipunt in het midden. Teken een duw opzij, 0,5 m voor dat punt. Geef de werklijn, de arm en de draairichting aan.</li>
+            <li>Teken de tweede plank. De arm van het koppel is 40 Nm gedeeld door 40 N, dus 1 m. Teken de ene werklijn 0,5 m vóór de stip en de andere 0,5 m erachter.</li>
+            <li>Teken twee even lange pijlen op de werklijnen, één naar links en één naar rechts.</li>
+            <li>Geef de arm aan en teken met een boogpijl de draairichting.</li>
+          </ol>
+          <p class="check-met">Kies <b>Koppel</b> bij <a href="#surf-moment">Een duw tegen de plank</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="nee">
+      <span>Twee krachten van 40 N geven samen altijd 80 N.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Dat geldt alleen als de pijlen dezelfde kant op wijzen. Werken ze tegen elkaar in, dan is de som nul.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Je kunt veel druk in het zeil hebben en toch weinig voortstuwing.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Kijk ook naar de richting van de zeilkracht. Een groot deel kan naar lij wijzen.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Bij een constante snelheid rechtdoor is de voortstuwing groter dan de weerstand.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De krachten zijn dan in evenwicht. Bij meer voortstuwing dan weerstand zou je versnellen.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Een kracht waarvan de werklijn door het draaipunt gaat, geeft geen moment om dat punt.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De arm is dan nul, hoe hard je ook duwt.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Een koppel van twee even grote krachten heeft geen draaiende werking.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De krachten wijzen tegengesteld en hun werklijnen liggen uit elkaar. De twee momenten werken juist dezelfde kant op.</p>
+    </div>
+  </section>
+</main>
+
+{surf-pager}

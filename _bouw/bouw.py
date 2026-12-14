@@ -38,7 +38,7 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}css/zeilnerd.css">
 <link rel="stylesheet" href="{p}css/vinea.css">
-{css}<script src="{p}js/sectie.js"></script>
+{css}<script src="{p}js/sectie.js"{wissel}></script>
 </head>
 <body>
 <header class="topbar">
@@ -54,9 +54,6 @@ HEAD = """<!doctype html>
     </ul>
   </nav>
 </header>
-<div class="vlak oranje surf-band" style="max-width:1148px;margin:14px auto 0;">
-  <b>Surf:</b> de surfstof volgt. De interactieve onderdelen laten voorlopig de zwaardboot zien.
-</div>
 """
 
 FOOT = """
@@ -185,6 +182,86 @@ def algemeen(html: str) -> str:
     return re.sub(r"\{algemeen-pager:([a-z-]+)\}", pager, html)
 
 
+# Eén lijst voor de hoofdstukken op de programmapagina, de hoofdstukbalk en vorige/volgende.
+SURF_BASIS = [
+    ("krachten", "Krachten op je plank", "ontbinden, moment en koppel, drukpunt en draaipunt"),
+    ("wind", "Wind", "werkelijke wind, vaartwind, schijnbare wind en vlagen"),
+    ("zeil", "Hoe een zeil werkt", "stroming, hoge en lage druk, lift en weerstand"),
+    ("vin-en-zwaard", "Vin en zwaard", "drift beperken, krachten ontbinden, tegen de wind in varen"),
+    ("planeren", "Planeren", "drijfkracht, lift, nat oppervlak en mastvoetdruk"),
+    ("zeilsturing", "Zeilsturing", "oploeven en afvallen, drukpunt en arm"),
+    ("trim", "Trim", "bolling en twist, neerhaler en uithaal bij zachte en harde wind"),
+]
+SURF_THEMAS = [
+    ("boardsturing", "Boardsturing", "met zwaard, zonder zwaard bij weinig wind en in planee"),
+    ("sturen", "Sturen rond de boei", "zeil en voeten combineren, sturen voor de wind"),
+    ("in-plane", "In planee komen en blijven", "mastvoetdruk, schijnbare wind en close the gap"),
+    ("vin-en-spin-out", "Vin en spin-out", "vinvorm, lift, power railen en grip terugkrijgen"),
+]
+
+
+def surf(html: str, pad: str) -> str:
+    def lijst(paginas, prefix):
+        return "\n".join(
+            f'      <li><span><a href="{prefix}{slug}.html">{i} {naam}</a> <span class="wat">· {tekst}</span></span></li>'
+            for i, (slug, naam, tekst) in enumerate(paginas, 1)
+        )
+
+    if "{surf-basis}" in html:
+        html = html.replace("{surf-basis}", lijst(SURF_BASIS, "surf/"))
+    if "{surf-themas}" in html:
+        html = html.replace("{surf-themas}", lijst(SURF_THEMAS, "surf/toepassing/" if pad == "programma/index.html" else ""))
+    if "{surf-nav}" not in html:
+        return html
+
+    thema = "/toepassing/" in pad
+    paginas = SURF_THEMAS if thema else SURF_BASIS
+    hier = [slug for slug, _, _ in paginas].index(Path(pad).stem)
+    label = "Thema’s aero hydro toepassing" if thema else "Hoofdstukken aero hydro basis"
+    links = []
+    for i, (slug, naam, _) in enumerate(paginas):
+        cur = ' aria-current="page"' if i == hier else ""
+        links.append(f'<a href="{slug}.html"{cur}>{i+1} {naam}</a>')
+    nav = f'<nav class="bpr-nav" aria-label="{label}">' + " ".join(links) + "</nav>"
+
+    def link(i, terug):
+        if i < 0:
+            href, naam = ("index.html", "Aero hydro toepassing") if thema else ("../index.html#basis", "Theorieprogramma")
+        elif i == len(paginas):
+            href, naam = ("../../index.html#algemeen", "Algemene kennis") if thema else ("toepassing/index.html", "Aero hydro toepassing")
+        else:
+            slug, titel, _ = paginas[i]
+            href, naam = slug + ".html", ("Thema " if thema else "") + f"{i+1}. {titel}"
+        tekst = "← " + naam if terug else naam + " →"
+        return f'<a href="{href}">{tekst}</a>'
+
+    pager = f'<nav class="pager">{link(hier-1, True)}{link(hier+1, False)}</nav>'
+    return html.replace("{surf-nav}", nav).replace("{surf-pager}", pager)
+
+
+def wisselpad(pad: str, p: str) -> str:
+    """Bij wisselen tussen boot en surf naar dezelfde les of de bijbehorende wegwijzer."""
+    if not pad.startswith("programma/"):
+        return ""
+    les = pad.removeprefix("programma/")
+    naar_boot = les.startswith("surf/")
+    les = les.removeprefix("surf/")
+    if les.startswith("toepassing/"):
+        doel = "toepassing/index.html"
+    elif "/" not in les and les != "index.html":
+        paar = {"tegen-de-wind.html": "vin-en-zwaard.html", "sturen.html": "zeilsturing.html"}
+        if naar_boot:
+            paar = {v: k for k, v in paar.items()}
+        doel = paar.get(les, les)
+        if les in ("stabiliteit.html", "planeren.html"):
+            return f' data-naar-{"boot" if naar_boot else "surf"}="{p}programma/index.html#basis"'
+    else:
+        return ""
+    if naar_boot:
+        return f' data-naar-boot="{p}programma/{doel}"'
+    return f' data-naar-surf="{p}programma/surf/{doel}"'
+
+
 def versies(html: str, p: str) -> str:
     """Add ?v=<hash of the file> to every local css/js link, so browsers fetch a changed file at once."""
     def vervang(m):
@@ -216,8 +293,8 @@ def bouw(bron: Path) -> Path:
         js += f'<script src="{p}js/core.js"></script>\n<script src="{p}js/model.js"></script>\n'
     js += "".join(f'<script src="{p}js/{j.strip()}"></script>\n' for j in meta.get("js", "").split(",") if j.strip())
 
-    html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen)
-    html += algemeen(inhoud.replace("{p}", p))
+    html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p))
+    html += surf(algemeen(inhoud.replace("{p}", p)), pad)
     html += FOOT.format(p=p, js=js)
     html = versies(html, p)
     uit = ROOT / pad

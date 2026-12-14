@@ -3,7 +3,7 @@
 Live: https://vinea-materiaal.github.io/Vinea-theorie/
 
 Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-engine
-(`js/core.js`, `js/model.js`, `js/vX-Y.js`), ongewijzigd overgenomen.
+(`js/core.js`, `js/model.js`, `js/vX-Y.js`). De surfonderdelen gebruiken dezelfde tekenstijl en bediening.
 
 ## Opbouw
 | Laag | Map | Voor |
@@ -51,8 +51,25 @@ Opmaak in `css/materiaal.css`; de zelftest komt uit `js/basis.js` (laad die ook)
 `trim.html`: gelijk voor zwaardboot, kielboot en catamaran, zonder dagindeling (het rooster bovenaan het programma is
 een globaal idee). Sjabloon zoals Sturen. Eigen SVG-tekeningen in `js/ah.js` (`data-ah="naam"`: punten, ontbinden,
 windendriehoek, liftprofiel, weerstand, tegendewind, stabiliteit, bolling), opmaak uit `css/basis.css` + `css/ah.css`.
-Interactief uit Zeilnerd, ongewijzigd: v1-1, v1-2, v2-1, v2-2, v3-1 (hulp), v3-2, v3-3, v3-4 (`css/h3.css`), v4-1,
+Interactief uit Zeilnerd: v1-1, v1-2, v2-1, v2-2, v3-1 (hulp), v3-2, v3-3, v3-4 (`css/h3.css`), v4-1,
 v5-1, v6-1, v6-2 (`css/h6.css`), v9-1, v9-3 (met `zeilvorm.js`, `zeilvorm-best.js`, `v9-view.js`, `css/h9.css`).
+
+## Aero hydro surf
+
+Kies **Surf** of open [het programma voor surf](https://vinea-materiaal.github.io/Vinea-theorie/programma/index.html?sectie=surf#basis).
+De zeven hoofdstukken in `programma/surf/` gaan over krachten, wind, het zeil, vin en zwaard, planeren,
+zeilsturing en trim. De vier thema’s in `programma/surf/toepassing/` zijn boardsturing, sturen rond de boei,
+in planee komen en blijven, en vin en spin-out. Ieder hoofdstuk bevat uitleg, interactieve oefeningen,
+tekenopdrachten en stellingen.
+
+- Bewerk de bronnen `_bouw/paginas/7*-surf-*.html` en `8*-surf-*.html`. De lijsten `SURF_BASIS` en
+  `SURF_THEMAS` in `_bouw/bouw.py` vullen het programma, `{surf-nav}` en `{surf-pager}`. De kernpunten en
+  ankers van de toepassing staan in `js/wegwijzer.js`.
+- De onderdelen gebruiken de kleuren, SVG-functies, bediening en animatielus van `core.js`. De gedeelde
+  tekening van bovenaf staat in `js/surf.js`. Zie ook `surf-vooruit.js`, `surf-vin.js`, `surf-plane.js`,
+  `surf-sturen.js`, `surf-trim.js` en `surf-boei.js`. De oefeningen met de plank zijn schematisch.
+  Het zeilmodel `v3-2.js` neemt bij surf het oppervlak in m² uit `data-zeiloppervlak` en gebruikt bij de boten
+  het bestaande zeiloppervlak van de gekozen boot.
 
 ## Aero hydro toepassing: vier thema's
 `programma/toepassing/`: overzicht `index.html` met de wegwijzer, en per thema één pagina voor alle boten.
@@ -195,7 +212,10 @@ CSS in `css/vinea.css`). Stabiliteit per boot (omslaan, kiel, cat) staat in de b
 
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
-Zeilnerd-boot: zwaardboot → Laser Vago, kielboot → Polyvalk, catamaran → Topaz 16, surf → (nog) Vago.
+Zeilnerd-boot: zwaardboot → Laser Vago, kielboot → Polyvalk, catamaran → Topaz 16. Surf heeft eigen aero-hydrolessen.
+Een directe link naar een surfles kiest Surf. Bij wisselen tussen de boot- en surflessen bepaalt
+`wisselpad` in `_bouw/bouw.py` de bijbehorende les of het overzicht. Gedeelde voorbeelden buiten
+aero hydro gebruiken voor surf de Vago. Als de browser geen opslag toestaat, gebruikt `core.js` de sectiekeuze op de pagina.
 `data-sectie="kielboot catamaran"` toont een element alleen voor die secties; de Zeilnerd-teksten
 gebruiken nog `data-voor="vago polyvalk topaz"`.
 

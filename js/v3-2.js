@@ -11,7 +11,7 @@ AH.viz('v3-2', ({ root, stage, controls }) => {
   const S = 230;                       // pixels per chord
   const LE = [205, 165];               // the mast (luff) on screen; the sail swings around it
   const AWS = 12;                      // schijnbare wind for the force numbers, knots
-  const AREA = AHM.P.mainArea + AHM.P.jibArea;
+  const AREA = Number(root.dataset.zeiloppervlak) || (AHM.P.mainArea + AHM.P.jibArea);
   const Q = 0.5 * AHM.RHO_AIR * Math.pow(AWS * AHM.KN, 2) * AREA;   // N per unit coefficient
   const FS = 0.36;                     // pixels per newton
   const SPEED = 0.36;                  // particle speed in chords per second
@@ -205,7 +205,7 @@ AH.viz('v3-2', ({ root, stage, controls }) => {
     const names = { klappert: 'klappert', goed: 'goed', overtrokken: 'overtrokken' };
     const colors = { klappert: '#7b3fbf', goed: C.vaart, overtrokken: C.kracht };
     stateLbl.textContent = names[k.state];
-    AH.attr(stateLbl, { x: Math.min(W - 70, te[0] + 40), y: Math.min(H - 20, te[1] + 40), fill: colors[k.state] });
+    AH.attr(stateLbl, { x: Math.min(narrowQ.matches ? 451 : W - 70, te[0] + 40), y: Math.min(H - 20, te[1] + 40), fill: colors[k.state] });
     AH.attr(handle, { cx: te[0], cy: te[1] });
     // Verdict, also warning before the edges like the tell-tales do.
     const a = st.alpha;
@@ -236,7 +236,7 @@ AH.viz('v3-2', ({ root, stage, controls }) => {
     AH.attr(zLuff, { x: 0, width: ch.X(luffEnd + 0.25) });
     AH.attr(zStall, { x: ch.X(stallStart - 0.25), width: Math.max(0, 240 - ch.X(stallStart - 0.25)) });
     AH.attr(zLuffT, { x: x0 + ch.X(luffEnd + 0.25) / 2 });
-    AH.attr(zStallT, { x: x0 + (ch.X(stallStart - 0.25) + 240) / 2 });
+    AH.attr(zStallT, { x: Math.min(259, x0 + (ch.X(stallStart - 0.25) + 240) / 2) });
     zStallT.style.display = stallStart <= 40 ? '' : 'none';
   }
 

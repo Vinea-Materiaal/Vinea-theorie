@@ -831,7 +831,7 @@
       return q;
     }
     try { const s = localStorage.getItem('ah-boot'); if (BOAT_NAMES[s]) return s; } catch (e) { /* no storage */ }
-    return 'vago';
+    return window.SECTIE?.boot || 'vago';
   })();
 
   // The boat picker in the page head (nav.boat-pick): mark the chosen boat, and show only the

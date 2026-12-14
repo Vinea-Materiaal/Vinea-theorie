@@ -74,7 +74,8 @@ js: rooster.js
       <div class="avond-detail teal" id="avond-za-basis">
         <p class="wanneer">Zaterdag</p>
         <h3>Aero hydro basis</h3>
-        <p data-sectie="zwaardboot kielboot catamaran">Eerst frissen we de natuurkundige basis op, voor wie dat thuis niet goed kon doen of niet helemaal begreep. Daarna: de krachten op je boot en waar ze aangrijpen, schijnbare wind in een vlaag en hoe een zeil kracht maakt.</p><p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p>
+        <p data-sectie="zwaardboot kielboot catamaran">Eerst frissen we de natuurkundige basis op, voor wie dat thuis niet goed kon doen of niet helemaal begreep. Daarna: de krachten op je boot en waar ze aangrijpen, schijnbare wind in een vlaag en hoe een zeil kracht maakt.</p>
+        <p data-sectie="surf">Hoe kom je vooruit op een surfplank? Je tekent de krachten op de plank, de schijnbare wind en de stroming langs het zeil.</p>
         <div class="chips"><span>Op de site:</span><a class="chip" href="{p}voorbereiding/basis/index.html">Natuurkundige basis</a><a class="chip" href="#basis">Aero hydro basis</a></div>
       </div>
       <div class="avond-detail paars" id="avond-bbm">
@@ -86,8 +87,9 @@ js: rooster.js
       <div class="avond-detail teal" id="avond-zo-basis">
         <p class="wanneer">Zondag</p>
         <h3>Aero hydro basis</h3>
-        <p data-sectie="zwaardboot kielboot catamaran">Hoe je schuin tegen de wind in vaart, stabiliteit, sturen met roer en zeilen, en trim: bolling en twist bij zachte en harde wind. Deze basis is voor zwaardboot, kielboot en catamaran gelijk.</p><p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p>
-        <div class="chips"><span>Op de site:</span><a class="chip" href="#basis">Aero hydro basis</a><a class="chip" href="stabiliteit.html">Stabiliteit</a><a class="chip" href="sturen.html">Sturen</a></div>
+        <p data-sectie="zwaardboot kielboot catamaran">Hoe je schuin tegen de wind in vaart, stabiliteit, sturen met roer en zeilen, en trim: bolling en twist bij zachte en harde wind. Deze basis is voor zwaardboot, kielboot en catamaran gelijk.</p>
+        <p data-sectie="surf">Hoe beperken vin en zwaard de drift? Je leert hoe je in planee komt, stuurt met je zeil en de bolling en twist aanpast aan de wind.</p>
+        <div class="chips"><span>Op de site:</span><a class="chip" href="#basis">Aero hydro basis</a><a class="chip" data-sectie="zwaardboot kielboot catamaran" href="stabiliteit.html">Stabiliteit</a><a class="chip" data-sectie="zwaardboot kielboot catamaran" href="sturen.html">Sturen</a><a class="chip" data-sectie="surf" href="surf/planeren.html">Planeren</a><a class="chip" data-sectie="surf" href="surf/zeilsturing.html">Zeilsturing</a><a class="chip" data-sectie="surf" href="surf/trim.html">Trim</a></div>
       </div>
       <div class="avond-detail paars" id="avond-haccp">
         <p class="wanneer">Zondag</p>
@@ -97,8 +99,9 @@ js: rooster.js
       <div class="avond-detail teal" id="avond-toepassing">
         <p class="wanneer">Maandag · per sectie</p>
         <h3>Aero hydro toepassing</h3>
-        <p data-sectie="zwaardboot kielboot catamaran">Van de trainers van je sectie. Je past de basis toe in vier thema's: tekenen op je eigen boot, aan elkaar uitleggen zoals je het later aan cursisten doet, en daarna hetzelfde voor een andere boot.</p><p data-sectie="surf">De invulling van aero hydro voor surf volgt.</p>
-        <div class="chips"><span>Op de site:</span><a class="chip" href="toepassing/index.html">Aero hydro toepassing</a></div>
+        <p data-sectie="zwaardboot kielboot catamaran">Van de trainers van je sectie. Je past de basis toe in vier thema's: tekenen op je eigen boot, aan elkaar uitleggen zoals je het later aan cursisten doet, en daarna hetzelfde voor een andere boot.</p>
+        <p data-sectie="surf">Je legt aan elkaar uit hoe je met je voeten stuurt, een boei rondt, in planee blijft en een spin-out voorkomt. Teken het eerst voor je eigen plank en daarna voor een andere situatie.</p>
+        <div class="chips"><span>Op de site:</span><a class="chip" data-sectie="zwaardboot kielboot catamaran" href="toepassing/index.html">Aero hydro toepassing</a><a class="chip" data-sectie="surf" href="surf/toepassing/index.html">Aero hydro toepassing</a></div>
       </div>
       <div class="avond-detail paars" id="avond-ehbo">
         <p class="wanneer">Dinsdag</p>
@@ -152,8 +155,8 @@ js: rooster.js
 
   <section class="blok" id="basis">
     <h2>Aero hydro basis</h2>
-    <p class="notitie">Gelijk voor zwaardboot, kielboot en catamaran. Surf krijgt een eigen basis. Bouwt voort op de <a href="{p}voorbereiding/basis/index.html">natuurkundige basis</a> uit de voorbereiding.</p>
-    <ul class="hoofdstukken">
+    <p class="notitie" data-sectie="zwaardboot kielboot catamaran">Gelijk voor zwaardboot, kielboot en catamaran. Bouwt voort op de <a href="{p}voorbereiding/basis/index.html">natuurkundige basis</a> uit de voorbereiding.</p>
+    <ul class="hoofdstukken" data-sectie="zwaardboot kielboot catamaran">
       <li><span><a href="krachten.html">1 Krachten op je boot</a> <span class="wat">· moment, koppel, ontbinden, draaipunt, lateraalpunt</span></span></li>
       <li><span><a href="wind.html">2 Wind</a> <span class="wat">· werkelijke wind, vaartwind, schijnbare wind, vlaag</span></span></li>
       <li><span><a href="zeil.html">3 Hoe een zeil werkt</a> <span class="wat">· liftprofiel, weerstandsprofiel, stroomlijnen, tell-tales</span></span></li>
@@ -162,21 +165,25 @@ js: rooster.js
       <li><span><a href="sturen.html">6 Sturen</a> <span class="wat">· sturen met de zeilen, het roer in hoofdlijn</span></span></li>
       <li><span><a href="trim.html">7 Trim</a> <span class="wat">· bolling en twist bij zachte en harde wind</span></span></li>
     </ul>
+    <p class="notitie" data-sectie="surf">Surf heeft een eigen basis. Je bouwt voort op de <a href="{p}voorbereiding/basis/index.html">natuurkundige basis</a> uit de voorbereiding. Teken bij elke kracht de pijl vanaf het aangrijpingspunt en zet de naam erbij.</p>
+    <ul class="hoofdstukken" data-sectie="surf">
+{surf-basis}
+    </ul>
   </section>
 
   <section class="blok" id="sectie">
     <h2>Aero hydro toepassing</h2>
-    <p class="notitie">Vier thema's voor zwaardboot, kielboot en catamaran samen, met op elke pagina de knoppen om van boot te wisselen. De kernpunten voor jouw sectie staan in de <a href="toepassing/index.html">wegwijzer</a>.</p>
+    <p class="notitie" data-sectie="zwaardboot kielboot catamaran">Vier thema's voor zwaardboot, kielboot en catamaran samen, met op elke pagina de knoppen om van boot te wisselen. De kernpunten voor jouw sectie staan in de <a href="toepassing/index.html">wegwijzer</a>.</p>
     <ul class="hoofdstukken" data-sectie="zwaardboot kielboot catamaran">
       <li><span><a href="toepassing/gewicht-en-balans.html">1 Gewicht en balans</a> <span class="wat">· helling en gewicht, hellend en oprichtend koppel, trapeze, duiken, waterlijn</span></span></li>
       <li><span><a href="toepassing/sturen-en-onderwaterschip.html">2 Sturen en onderwaterschip</a> <span class="wat">· roerkracht, zwaard per koers, drift, plek van het roer</span></span></li>
       <li><span><a href="toepassing/schijnbare-wind.html">3 Schijnbare wind in de praktijk</a> <span class="wat">· vlagen, gennaker en spinnaker, harder dan de wind, planeren</span></span></li>
       <li><span><a href="toepassing/zeilvorm-en-twist.html">4 Zeilvorm en twist</a> <span class="wat">· mast, zeillatten, neerhouder en onderlijk, twist, trimbord</span></span></li>
     </ul>
-    <div class="vlak oranje" data-sectie="surf">
-      <h3>Surf</h3>
-      <p>Volgt: drukpunt en draaipunt, boardsturing met en zonder zwaard, sturen in planee, de vin als liftprofiel, spin-out, schijnbare wind in planee.</p>
-    </div>
+    <p class="notitie" data-sectie="surf">Vier thema’s voor surf. Vergelijk een plank met en zonder zwaard en ontdek wat er verandert zodra je planeert. Je kernpunten staan in de <a href="surf/toepassing/index.html">wegwijzer</a>.</p>
+    <ul class="hoofdstukken" data-sectie="surf">
+{surf-themas}
+    </ul>
   </section>
 
   <section class="blok" id="algemeen">

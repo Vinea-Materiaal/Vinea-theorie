@@ -1,0 +1,188 @@
+pad: programma/surf/zeil.html
+titel: Hoe een zeil werkt · Aero hydro basis surf
+laag: programma
+css: basis.css, ah.css, h3.css
+engine: ja
+js: v3-1.js, v3-2.js, ah.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="../index.html">Theorieprogramma</a> › <a href="../index.html#basis">Aero hydro basis</a></p>
+  <h1>3 · Hoe een zeil werkt</h1>
+  <p class="vraag">Hoe kan je zeil je vooruit trekken als je de wind schuin van voren voelt?</p>
+  {surf-nav}
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#lift"><span class="nr">1</span>Liftprofiel</a>
+    <a href="#v3-2"><span class="nr">2</span>Zeil als vleugel</a>
+    <a href="#weerstand"><span class="nr">3</span>Weerstandsprofiel</a>
+    <a href="#koers"><span class="nr">4</span>Welke koers?</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+
+<main>
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO IV Surf</h3>
+        <ul>
+          <li>Uitleggen hoe je zeil kracht levert door de <b>stroming</b> van de lucht af te buigen.</li>
+          <li>De <b>stroomlijnen</b>, de gebieden met <b>hoge en lage druk</b> en de <b>zeilkracht</b> tekenen.</li>
+          <li>Een <b>liftprofiel</b> en een <b>weerstandsprofiel</b> herkennen en verklaren waarom je met alleen weerstand de wind niet kunt inhalen.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je kunt een cursist laten voelen wat er gebeurt als het zeil te ver open of te ver dicht staat.</li>
+          <li>Je kiest de zeilstand die past bij de <b>schijnbare wind</b>. Je kijkt daarbij naar de koers én de snelheid van je plank.</li>
+          <li>Je kunt uitleggen waarom je soms harder gaat door het zeil een beetje te openen.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notitie" style="margin-top:12px">In het vorige hoofdstuk tekende je de <a href="wind.html#drie">schijnbare wind</a>. Die pijl geeft nu aan hoe de lucht naar je zeil toe stroomt.</p>
+  </section>
+
+  <section class="blok" id="lift">
+    <h2><span style="color:var(--teal-donker)">1</span> Het zeil als liftprofiel</h2>
+    <div class="twee">
+      <div>
+        <p>Je vaart aan de wind. Stel je voor dat je ter hoogte van de giek een horizontale doorsnede van het zeil bekijkt. Wat gebeurt er met de lucht?</p>
+        <ol>
+          <li><b>Stroming.</b> Vanaf de mast stroomt de lucht aan beide kanten langs het gebogen zeil.</li>
+          <li><b>Afbuiging.</b> Het zeil buigt de lucht af. Kijk naar de stroomlijnen achter het zeil. Ze lopen nu een andere kant op.</li>
+          <li><b>Drukverschil.</b> Bij die afbuiging hoort een drukverschil. Aan de holle loefkant heerst relatief hoge druk en aan de bolle lijkant relatief lage druk.</li>
+          <li><b>Zeilkracht.</b> De lucht duwt het zeil van hoge naar lage druk. Het zeil buigt de lucht de ene kant op en de lucht duwt het zeil de andere kant op. Dit is de derde wet van Newton.</li>
+        </ol>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="liftprofiel"></div>
+        <figcaption>Bovenaanzicht. De lucht komt van links en buigt af naar beneden in de tekening. De zeilkracht wijst schuin omhoog in de tekening, naar de kant van de lage druk.</figcaption>
+      </figure>
+    </div>
+    <p>Het deel van de zeilkracht <b>loodrecht op de schijnbare wind</b> heet lift. Het deel met de luchtstroom mee heet weerstand. Op de plank wil je weten hoeveel van die totale zeilkracht je vooruithelpt. Daarvoor <a href="krachten.html#ontbinden">ontbind je de kracht</a> langs de plank en dwars erop.</p>
+    <div class="vlak oranje">
+      <h3>Moet de lucht aan lij een langere weg afleggen?</h3>
+      <p>De lucht stroomt aan lij vaak sneller. Die hogere snelheid hangt samen met de lagere druk, volgens de wet van Bernoulli. De luchtdeeltjes aan weerszijden van de mast hoeven elkaar bij het achterlijk helemaal niet terug te zien. Ook een dun zeil met aan beide kanten vrijwel dezelfde lengte kan lift leveren.</p>
+    </div>
+  </section>
+
+  <section class="viz" id="v3-2" data-zeiloppervlak="6">
+    <h2><span class="nr">2</span>Zeil als vleugel</h2>
+    <p class="vraag">Wat gebeurt er aan lij als je het zeil met je achterste hand te ver dichttrekt?</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>De <b>aanvalshoek</b> is de hoek tussen de schijnbare wind en de rechte lijn van de mast naar het achterlijk. Trek je aan met je achterste hand, dan wordt die hoek groter. De roze draadjes, de tell-tales, laten zien of de stroming het zeil volgt.</p>
+      <p><b>Probeer</b> bij 10% bolling achtereenvolgens 2°, 16° en 35°. Eerst klappert het zeil. Daarna loopt de lucht aan beide kanten mooi langs het zeil. Bij de grootste hoek laat de stroming aan lij los. Het zeil is <b>overtrokken</b>. Open het een beetje en kijk wat er met de lift gebeurt.</p>
+      <p class="notitie">Dit rekenvoorbeeld gebruikt 12 knopen schijnbare wind en een surfzeil van 6 m². Bij dezelfde wind en dezelfde vorm levert een groter zeil meer kracht. Let vooral op de verschillen tussen de standen.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="weerstand">
+    <h2><span style="color:var(--teal-donker)">3</span> Het zeil als weerstandsprofiel</h2>
+    <div class="twee">
+      <div>
+        <p>Vaar je recht voor de wind met het zeil dwars op de wind, dan duwt de lucht tegen het doek. Aan de kant waar de wind op staat, loopt de druk op. Achter het zeil laat de lucht los en ontstaan wervels. De kracht wijst met de wind mee.</p>
+        <p>Stel dat het <b>12 knopen</b> waait. Vaar je zelf 5 knopen, dan voelt je zeil nog 7 knopen van achteren. Bij 10 knopen vaart blijft er nog maar 2 over. Bij 12 knopen vaart heffen de werkelijke wind en de vaartwind elkaar precies op.</p>
+        <p>Zonder schijnbare wind is er geen duw meer. Zou je nog sneller gaan, dan kwam de lucht van voren en remde het zeil je af. Met alleen een weerstandsprofiel kun je dus op vlak water zonder stroming de wind niet inhalen. Door de weerstand van het water blijf je in de praktijk al eerder op een lagere snelheid steken.</p>
+      </div>
+      <figure class="figuur">
+        <div class="tk" data-ah="weerstand"></div>
+        <figcaption>Voor de wind. Het zeil staat dwars op de stroming. Rechts van het zeil zie je het gebied waar de lucht wervelt.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="blok" id="koers">
+    <h2><span style="color:var(--teal-donker)">4</span> Op welke koers ga je het hardst?</h2>
+    <p>Vaak ga je het hardst op een koers tussen <b>halve en ruime wind</b>. De zeilkracht heeft dan een groot deel naar voren en je kunt het zeil als liftprofiel blijven gebruiken. Zelfs als je net zo snel vaart als het waait, stroomt er nog lucht langs je zeil. Je kunt dus verder versnellen zolang de voortstuwing groter is dan de weerstand.</p>
+    <div class="tabel-scroll">
+      <table class="tabel">
+        <thead><tr><th>Koers</th><th>Profiel</th><th>Wat merk je?</th></tr></thead>
+        <tbody>
+          <tr><td>Aan de wind</td><td>Vooral lift</td><td>Veel druk opzij. Je vin en zwaard moeten veel tegendruk leveren.</td></tr>
+          <tr><td>Halve wind</td><td>Vooral lift</td><td>Je kunt goed versnellen. Trek het zeil gaandeweg dichter.</td></tr>
+          <tr><td>Ruime wind</td><td>Hangt af van je snelheid en zeilstand</td><td>Langzaam varend vang je veel wind van achteren. In planee komt de schijnbare wind naar voren en kun je weer veel lift gebruiken.</td></tr>
+          <tr><td>Recht voor de wind</td><td>Vooral weerstand</td><td>Het zeil staat dwars. Hoe sneller je vaart, hoe minder druk je overhoudt.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="twist">Ook de <b>hoogte</b> van de druk telt. Hoog in het zeil is de arm tot de plank groter. Dezelfde afname van de dwarskracht geeft bovenin dus meer vermindering van het hellend moment dan onderin. Hoe je het zeil bovenin laat opendraaien, zie je bij <a href="trim.html">Trim</a>.</p>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Maak eerst je eigen tekening. Dek de voorbeelden af en controleer daarna met het stappenplan.</p>
+    <div style="display:grid;gap:14px">
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T1</span>De lucht buigt af</h3>
+        <p class="opdracht">Je cursist voelt de giek trekken en wil weten hoe dat kan. Laat het zien met een tekening van het zeil van bovenaf.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de mast als stip, het zeil als gebogen lijn en de schijnbare wind als pijl.</li>
+            <li>Teken stroomlijnen met pijltjes die aan beide kanten langs het zeil lopen. Laat zien hoe de lucht afbuigt.</li>
+            <li>Schrijf aan de loefkant <b>hoge druk</b> en aan de lijkant <b>lage druk</b>.</li>
+            <li>Zet een punt in het zeil voor het drukpunt en teken de zeilkracht van hoge naar lage druk. Geef de pijl een naam.</li>
+            <li>Leg hardop uit hoe de stroming en de afbuiging samenhangen met het drukverschil.</li>
+          </ol>
+          <p class="check-met">Controleer met <a href="#lift">Het zeil als liftprofiel</a>.</p>
+        </details>
+      </div>
+      <div class="teken">
+        <span class="papier">Basis</span>
+        <h3><span class="nr">T2</span>De wind inhalen</h3>
+        <p class="opdracht">Je vaart voor de wind en daarna halve wind. Het waait 10 knopen. Op welke van de twee koersen kun je op eigen zeilkracht sneller dan 10 knopen varen?</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken voor beide koersen de windpijlen bij 10 knopen vaart.</li>
+            <li>Op welke koers blijft er schijnbare wind over? Teken hoe de lucht daar langs het zeil stroomt.</li>
+            <li>Teken voor de andere koers hoe het zeil werkt als je iets langzamer vaart. Waar zie je wervels?</li>
+            <li>Geef de twee profielen een naam en leg voor elk profiel uit of er nog voortstuwing is bij 10 knopen vaart.</li>
+          </ol>
+          <p class="check-met">Controleer met de <a href="wind.html#surf-wind">windendriehoek</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Twijfel je? Ga terug naar het onderdeel en draai aan de knoppen.</p>
+    <div class="stelling" data-waar="ja">
+      <span>Bij een goed werkend liftprofiel is de druk aan lij lager dan aan loef.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Het drukverschil hoort bij de afbuiging van de lucht. De zeilkracht wijst van hoge naar lage druk.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>De lucht aan loef en lij moet tegelijk bij het achterlijk aankomen.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Daar is geen reden voor. Ook een dun zeil kan de lucht afbuigen en lift leveren.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Een overtrokken zeil kan meer lift geven als je het een stukje opent.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> De aanvalshoek wordt kleiner en de stroming kan het zeil aan lij weer volgen.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Op ruime wind werkt het zeil altijd als weerstandsprofiel.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Bij veel vaart komt de schijnbare wind verder van voren. Het zeil kan dan prima als liftprofiel werken.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>Met een zeil dwars op de wind krijg je recht voor de wind steeds meer druk als je versnelt.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Je vaart met de wind mee. De schijnbare wind neemt af, dus de duw tegen het zeil ook.</p>
+    </div>
+  </section>
+</main>
+
+{surf-pager}

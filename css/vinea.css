@@ -126,8 +126,6 @@ table.draaiboek { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 @media (max-width: 680px) { .draaiboek td:first-child { white-space: normal; } }
 
 .notitie { font-size: 0.9rem; color: var(--muted); }
-.surf-band { display: none; }
-body.sectie-surf .surf-band { display: block; }
 
 footer { color: var(--muted); }
 footer a { color: var(--muted); }

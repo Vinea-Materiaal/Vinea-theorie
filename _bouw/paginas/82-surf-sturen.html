@@ -1,0 +1,183 @@
+pad: programma/surf/toepassing/sturen.html
+titel: Sturen rond de boei · Aero hydro toepassing surf
+laag: programma
+css: basis.css, ah.css
+engine: ja
+js: wegwijzer.js, surf.js, surf-boei.js
+---
+<header class="page-head">
+  <p class="kruimel"><a href="../../index.html">Theorieprogramma</a> › <a href="index.html">Aero hydro toepassing</a></p>
+  <h1>Thema 2 · Sturen rond de boei</h1>
+  <p class="vraag">Je cursist brengt het tuig naar voren, maar de plank valt nauwelijks af. Wat doen de voeten?</p>
+  {surf-nav}
+  <nav class="onderdelen" aria-label="Onderdelen van dit thema">
+    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#principe">Het principe</a>
+    <a href="#bocht"><span class="nr">1</span>Zeil en voeten</a>
+    <a href="#voordewind"><span class="nr">2</span>Voor de wind</a>
+    <a href="#ronden"><span class="nr">3</span>Om de boei</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Snelle check</a>
+  </nav>
+</header>
+<main>
+  <div data-wegwijzer="2"></div>
+
+  <section class="blok" id="kennen">
+    <h2>Wat moet je kennen?</h2>
+    <div class="twee">
+      <div class="vlak">
+        <h3>CWO IV Surf</h3>
+        <ul>
+          <li>Uitleggen welke kant de plank op draait met het <b>drukpunt</b>, het <b>draaipunt</b> en de <b>arm</b>.</li>
+          <li>De sturende werking van de waterweerstand laten zien met het <b>zwaard neer</b> en <b>in planee</b>.</li>
+          <li>Van twee momenten bepalen of ze elkaar versterken of tegenwerken.</li>
+        </ul>
+      </div>
+      <div class="vlak paars">
+        <h3>Wat wij als Vinea belangrijk vinden</h3>
+        <ul>
+          <li>Je ziet of de cursist druk in het zeil houdt en welke rail dieper ligt.</li>
+          <li>Je geeft één aanwijzing tegelijk. Laat de cursist de plank eerst vlak houden. Wat verandert er al?</li>
+          <li>Je kijkt door de bocht heen en kunt op de nieuwe koers weer rechtuit varen.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="principe">
+    <h2>Het principe kort</h2>
+    <p>Bij <a href="../zeilsturing.html">zeilsturing</a> verplaats je met het tuig de werklijn van de zeilkracht. Bij <a href="boardsturing.html">boardsturing</a> verander je met je voeten hoe het water op de plank en het zwaard werkt. Teken voor allebei een kracht, de loodrechte arm tot het draaipunt en een boogpijl.</p>
+    <p>Wijzen de boogpijlen dezelfde kant op, dan tel je de <a href="../krachten.html#moment">momenten</a> op. Zijn ze tegengesteld, dan bepaalt het grootste moment de draairichting. Bij twee even grote tegengestelde momenten blijft een plank die rechtuit vaart op koers.</p>
+  </section>
+
+  <section class="blok" id="bocht">
+    <h2><span style="color:var(--teal-donker)">1</span> Zeil en voeten in dezelfde bocht</h2>
+    <p>De wind komt van links. Je vaart halve wind naar de boei en wilt afvallen. De neus moet dus naar rechts. Welke rail druk je in om je zeil te helpen?</p>
+    <div class="bootknop" role="group" aria-label="Kies hoe je vaart">
+      <button type="button" aria-pressed="true" data-plank="zwaard">Met zwaard</button>
+      <button type="button" aria-pressed="false" data-plank="vin">Alleen vin</button>
+      <button type="button" aria-pressed="false" data-plank="planee">In planee</button>
+    </div>
+    <div class="twee">
+      <div>
+        <div data-uitleg="zwaard">
+          <h3>Lesplank met het zwaard neer</h3>
+          <p>Breng het tuig naar voren. Houd druk in het zeil. De dwarskracht vóór het draaipunt duwt de neus naar rechts. Druk je ook de <b>loefrail</b> links in, dan kantelt het zwaard naar rechts. Daar remt het water, dus de neus draait nog makkelijker naar rechts.</p>
+          <p>Zie je bij je cursist juist de <b>lijrail</b> wegzakken? Het zwaard remt dan links en werkt de bocht tegen. Vraag de cursist de plank eerst vlak te houden.</p>
+        </div>
+        <div data-uitleg="vin" hidden>
+          <h3>Alleen een vin, weinig wind</h3>
+          <p>Houd de plank <b>vlak</b> en stuur met het zeil. Breng het drukpunt naar voren. Laat de giek met je achterste hand iets naar buiten gaan zodat je druk houdt terwijl je afvalt.</p>
+          <p>De vin heeft bij weinig snelheid nog weinig grip. Druk op een rail verandert hier vooral hoeveel je <a href="boardsturing.html#zonder">opzij schuift</a>. Een cursist die met de voeten probeert te draaien, verliest zo makkelijk vaart.</p>
+        </div>
+        <div data-uitleg="planee" hidden>
+          <h3>Op snelheid, zwaard opgeklapt</h3>
+          <p>Kijk waar je heen wilt en druk met je tenen de <b>lijrail</b> rechts in. De kracht van het water op de gekantelde bodem duwt de plank de bocht in. Houd druk op de mastvoet en laat het tuig de bocht volgen.</p>
+          <p>Blijft de cursist op de hakken hangen? Dan kantelt de plank naar loef en wil hij juist oploeven. Laat de cursist met de knieën de bocht in bewegen.</p>
+        </div>
+      </div>
+      <figure class="figuur">
+        <div class="tk" id="stuurbeeld"></div>
+        <figcaption>Van bovenaf. De rode pijl is de dwarskracht van het zeil. Waar het water meestuurt, zie je dat aan de groene pijl. De paarse boog geeft de draairichting aan.</figcaption>
+      </figure>
+    </div>
+    <div class="vlak groen" style="margin-top:12px">
+      <h3>Na de boei</h3>
+      <p style="margin:0">Kijk naar een vast punt op je nieuwe koers. Maak de plank weer vlak en breng het tuig terug in balans. Draai je nog door? Stuur kort tegen en ontspan zodra de neus op koers ligt.</p>
+    </div>
+  </section>
+
+  <section class="blok" id="voordewind">
+    <h2><span style="color:var(--teal-donker)">2</span> De volgende boei ligt recht voor de wind</h2>
+    <p>Je vaart rustig met het zeil dwars op de plank. De wind komt van achteren. Nu wijst de kracht in het zeil vooral vooruit. Waar ligt de werklijn van die kracht ten opzichte van het draaipunt?</p>
+    <div class="twee">
+      <div class="vlak">
+        <h3>Naar links</h3>
+        <p>Breng het drukpunt rechts van de middenlijn. De rechterkant wordt vooruitgeduwd. De neus draait naar links.</p>
+      </div>
+      <div class="vlak paars">
+        <h3>Naar rechts</h3>
+        <p>Breng het drukpunt links van de middenlijn. De linkerkant wordt vooruitgeduwd. De neus draait naar rechts.</p>
+      </div>
+    </div>
+    <p>Probeer dit in de <a href="../zeilsturing.html#zeillab">basis bij Voor de wind</a>. Laat de cursist het drukpunt eerst opzij brengen en daarna weer boven de middenlijn. Wat gebeurt er met de arm?</p>
+  </section>
+
+  <section class="viz" id="ronden">
+    <h2><span class="nr">3</span>Om de boei</h2>
+    <p class="vraag">Krijg je de plank door het groene poortje? Kies wat je met je zeil en je voeten doet.</p>
+    <div class="viz-body">
+      <div class="stage"></div>
+      <div class="controls"></div>
+    </div>
+    <details class="uitleg" open>
+      <summary>Uitleg</summary>
+      <p>De oranje pijl geeft aan waar de wind naartoe waait. Kies je stuurbeweging en klik op <b>Vaar</b>. Vergelijk het spoor met je voorspelling. Probeer dezelfde beweging met het zwaard neer en in planee. Kies daarna <b>Volgende situatie</b> om de wind van de andere kant te krijgen.</p>
+      <p class="notitie">Je oefent de eerste stuurbeweging. De bochten zijn schematisch. In de oefening heffen tegengestelde stuurmomenten elkaar precies op. Op het water hangt dat af van de grootte van de krachten en hun armen.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="tekenen">
+    <h2>Teken het zelf</h2>
+    <p>Teken de twee situaties zonder de uitleg erbij. Wissel daarna van plank of van koers en leg aan je buur uit welke pijl verandert.</p>
+    <div style="display:grid;gap:14px">
+      <div class="teken">
+        <span class="papier">Toepassing</span>
+        <h3><span class="nr">T1</span>Twee manieren om af te vallen</h3>
+        <p class="opdracht">Je nadert de boei op een lesplank met zwaard. De wind komt van rechts. Laat met twee krachten zien hoe je zeil en je voeten elkaar kunnen helpen bij het afvallen.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de neus omhoog, de wind van rechts en het draaipunt bij het zwaard.</li>
+            <li>Zet het drukpunt vóór het draaipunt en teken daar de dwarskracht naar links. Zet de arm erbij.</li>
+            <li>Druk de rechterrail in. Het zwaard kantelt naar links. Teken links van het draaipunt de waterweerstand naar achteren en geef de arm aan.</li>
+            <li>Beide boogpijlen draaien naar links. Controleer of elke kracht een naam heeft.</li>
+          </ol>
+          <p class="check-met"><b>Transfer.</b> Doe nu hetzelfde in planee. Je drukt de linkerrail in. Teken de zijwaartse waterkracht vóór het draaipunt naar links. Vergelijk met <a href="boardsturing.html#boardlab">Boardsturing</a>.</p>
+        </details>
+      </div>
+      <div class="teken">
+        <span class="papier">Toepassing</span>
+        <h3><span class="nr">T2</span>De plank draait de verkeerde kant op</h3>
+        <p class="opdracht">Recht voor de wind wil je links langs de boei. Je cursist houdt het drukpunt links. Teken wat er gebeurt en laat zien wat je hem laat veranderen.</p>
+        <details>
+          <summary>Stappenplan</summary>
+          <ol>
+            <li>Teken de wind en de kracht in het zeil allebei naar voren. Geef het drukpunt en het draaipunt aan.</li>
+            <li>De kracht links van de middenlijn duwt links vooruit. Teken de arm dwars op de plank en een boog naar rechts.</li>
+            <li>Teken het drukpunt nu rechts van de middenlijn. De kracht wijst nog steeds naar voren. De draairichting keert om.</li>
+          </ol>
+          <p class="check-met"><b>Transfer.</b> Zet de wind nu dwars op de plank. In welke richting moet je het drukpunt verplaatsen om dan te sturen? Controleer met <a href="../zeilsturing.html#zeillab">Sturen met je zeil</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="check">
+    <h2>Snelle check</h2>
+    <p class="notitie">Klik per stelling. Leg aan een cursist uit welke kant de neus op draait.</p>
+    <div class="stelling" data-waar="nee">
+      <span>Twee even grote krachten op de plank hebben altijd hetzelfde sturende effect.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Kijk ook naar de arm en naar de kant waar de kracht de neus heen draait.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Met het zwaard neer kun je het oploeven door je zeil versterken door de lijrail in te drukken.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Het zwaard kantelt naar loef. De weerstand aan die kant draait de neus naar de wind.</p>
+    </div>
+    <div class="stelling" data-waar="nee">
+      <span>In planee druk je dezelfde rail in om op te loeven als met het zwaard neer op een lesplank.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> In planee stuur je naar de ingedrukte rail toe. Voor oploeven druk je dus de loefrail in.</p>
+    </div>
+    <div class="stelling" data-waar="ja">
+      <span>Voor de wind kan een kracht recht vooruit de plank toch laten draaien.</span>
+      <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
+      <p class="uitkomst"><b></b> Links of rechts van het draaipunt heeft de voorwaartse kracht een arm.</p>
+    </div>
+  </section>
+</main>
+
+{surf-pager}

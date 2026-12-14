@@ -3,3 +3,8 @@ table.tabel { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin
 table.tabel th, table.tabel td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.tabel thead th { background: #f3f7f9; font-weight: 700; }
 .tabel-scroll { overflow-x: auto; }
+
+/* Op een smal scherm passen lange vaktermen beter boven de antwoordknoppen. */
+@media (max-width: 440px) {
+  .stelling { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+}
