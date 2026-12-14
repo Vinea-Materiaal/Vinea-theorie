@@ -15,7 +15,7 @@ Uitgewerkt: **Aero hydro basis** (`programma/`, 7 hoofdstukken: krachten, wind, 
 sturen, trim; zie hieronder), en
 **Vaarregels (BPR)** in de voorbereiding (`voorbereiding/bpr/`, 7 hoofdstukken + overzicht), de
 **Natuurkundige basis** (`voorbereiding/basis/`, 4 hoofdstukken + overzicht) en **Materiaal**
-(`voorbereiding/materiaal/`, 6 hoofdstukken + overzicht).
+(`voorbereiding/materiaal/`, overzicht en 6 hoofdstukken voor boten, 7 voor surf).
 
 ## Vaarregels (BPR)
 Volgt hoofdstuk 6 van *Het Zeilboek* (nummering regels 1–9 en engtes A–G), in eigen woorden, afgestemd op de
@@ -39,12 +39,26 @@ Bron: theorie-handout instructeursopleiding (deel 2) en de werkwijze in het Clau
 
 ## Materiaal
 `voorbereiding/materiaal/`: overzicht + 6 hoofdstukken (rompen · tuigage · lijnen · ankers · onderhoud · onderdelen van
-jouw boot), ± 1,5 uur, extra in de voorbereiding. Voor zwaardboot, kielboot en catamaran; surf krijgt alleen een
-melding dat de surfversie volgt. Tekst in eigen woorden, inhoudelijk getoetst tegen *CWO IV Bootkennis* (met
+jouw boot), ± 1,5 uur, extra in de voorbereiding. Voor zwaardboot, kielboot en catamaran. Tekst in eigen woorden, inhoudelijk getoetst tegen *CWO IV Bootkennis* (met
 verbeteringen). Eigen SVG-tekeningen en twee interactieve onderdelen in `js/materiaal.js` (`data-mat="naam"`):
 `#ankerlab` (waterdiepte en lengte ankerlijn → hoek met de bodem → grijpt of krabt; Danforth/klapdreg, wind) en
 `#onderdelen` (Vago, Polyvalk of Topaz 16 met genummerde onderdelen: verkennen, "welk onderdeel?", "waar zit het?").
 Opmaak in `css/materiaal.css`; de zelftest komt uit `js/basis.js` (laad die ook).
+
+### Materiaal surf
+
+[Materiaal voor Surf](https://vinea-materiaal.github.io/Vinea-theorie/voorbereiding/materiaal/surf/index.html)
+bevat zeven hoofdstukken met per les vijf stellingen. Boards, vinnen en voetbanden, tuig en trapeze,
+disciplines, ankers, onderhoud en de onderdelen van de surfset nemen samen ongeveer 1 uur en 45 minuten.
+De lessen zijn uitgewerkt op basis van *Windsurfen Materialen en bouwvormen* en de Vinea-presentatie
+*Windsurf materiaal, bouwvormen en toepassing*. De voorbeeldmaten en de keuzehulp voor het volume zijn richtlijnen.
+
+- Bewerk `_bouw/paginas/14-surf-*.html` en de modellen in `js/mat-*.js`. De gezamenlijke ankerles voor boot
+  en surf staat in `_bouw/ankerles.html`. Het ankermodel en de onderdelenoefening (ook voor de surfset)
+  staan in `js/materiaal.js`.
+- `SURF_MATERIAAL` in `_bouw/bouw.py` vult de lijst op Voorbereiding, `{surfmat-nav}` en `{surfmat-pager}`.
+  Het overzicht staat in `14-surf-0.html`. Bij het wisselen van sectie zoekt `wisselpad` het bijbehorende
+  hoofdstuk. De les Lijnen blijft ook via Schiemannen voor alle secties beschikbaar.
 
 ## Aero hydro basis
 `programma/krachten.html`, `wind.html`, `zeil.html`, `tegen-de-wind.html`, `stabiliteit.html`, `sturen.html`,
@@ -212,7 +226,7 @@ CSS in `css/vinea.css`). Stabiliteit per boot (omslaan, kiel, cat) staat in de b
 
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
-Zeilnerd-boot: zwaardboot → Laser Vago, kielboot → Polyvalk, catamaran → Topaz 16. Surf heeft eigen aero-hydrolessen.
+Zeilnerd-boot: zwaardboot → Laser Vago, kielboot → Polyvalk, catamaran → Topaz 16. Surf heeft eigen lessen over materiaal en aero hydro.
 Een directe link naar een surfles kiest Surf. Bij wisselen tussen de boot- en surflessen bepaalt
 `wisselpad` in `_bouw/bouw.py` de bijbehorende les of het overzicht. Gedeelde voorbeelden buiten
 aero hydro gebruiken voor surf de Vago. Als de browser geen opslag toestaat, gebruikt `core.js` de sectiekeuze op de pagina.

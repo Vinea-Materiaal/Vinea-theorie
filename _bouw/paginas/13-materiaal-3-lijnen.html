@@ -6,9 +6,13 @@ js: basis.js, materiaal.js
 ---
 <header class="page-head">
   <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1>3 · Lijnen</h1>
+  <h1><span data-sectie="zwaardboot kielboot catamaran">3 · </span>Lijnen</h1>
   <p class="vraag">Welke lijn gebruik je waarvoor, en waarom?</p>
-  <nav class="bpr-nav" aria-label="Hoofdstukken materiaal">
+  <nav class="bpr-nav" data-sectie="surf" aria-label="Terug naar de lessen">
+    <a href="surf/index.html">Materiaal</a>
+    <a href="{p}programma/algemeen/schiemannen.html">Schiemannen</a>
+  </nav>
+  <nav data-sectie="zwaardboot kielboot catamaran" class="bpr-nav" aria-label="Hoofdstukken materiaal">
     <a href="index.html">Overzicht</a>
     <a href="1-rompen.html">1 Rompen</a>
     <a href="2-tuigage.html">2 Tuigage</a>
@@ -20,8 +24,6 @@ js: basis.js, materiaal.js
 </header>
 
 <main>
-  <section class="vlak oranje" data-sectie="surf"><p style="margin:0"><b>Surf:</b> de surfversie volgt. Hieronder staat de stof voor zwaardboot, kielboot en catamaran.</p></section>
-
   <section class="blok">
     <h2>Waarom?</h2>
     <div class="twee">
@@ -135,7 +137,11 @@ js: basis.js, materiaal.js
   </section>
 </main>
 
-<nav class="pager">
+<nav class="pager" data-sectie="surf">
+  <a href="{p}programma/algemeen/schiemannen.html">← Schiemannen</a>
+  <a href="surf/index.html">Materiaal →</a>
+</nav>
+<nav class="pager" data-sectie="zwaardboot kielboot catamaran">
   <a href="2-tuigage.html">← 2. Tuigage</a>
   <a href="4-ankers.html">4. Ankers →</a>
 </nav>

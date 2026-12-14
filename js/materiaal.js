@@ -2,7 +2,7 @@
  * Materiaal (voorbereiding): eigen tekeningen en twee interactieve onderdelen.
  *  - <div class="tk" data-mat="naam"></div> krijgt de tekening `naam` (SVG, zelf getekend).
  *  - <section id="ankerlab"> : diepte en lengte van de ankerlijn → hoek met de bodem → grijpt of krabt.
- *  - <section id="onderdelen"> : de boot van jouw sectie met genummerde onderdelen (verkennen en oefenen).
+ *  - <section id="onderdelen"> : jouw boot of surfset met genummerde onderdelen (verkennen en oefenen).
  * Zelfde helpers en kleuren als js/basis.js. De zelftest komt uit basis.js (laad die ook).
  */
 (() => {
@@ -486,9 +486,9 @@
     L(164, 58, 300, 66, 'stok', 'start');
     L(114, 100, 300, 108, 'schacht', 'start');
     L(146, 160, 300, 170, 'arm', 'start');
-    L(110, 168, 230, 216, 'kruis', 'start');
-    L(50, 130, 40, 170, 'vloei', 'end');
-    L(55, 101, 40, 84, 'neut', 'end');
+    L(110, 168, 230, 207, 'kruis', 'start');
+    L(50, 130, 57, 170, 'vloei', 'end');
+    L(55, 101, 57, 84, 'neut', 'end');
   };
 
   /* =========================================================
@@ -535,12 +535,86 @@
   };
 
   /* =========================================================
-   * Hoofdstuk 6 · Onderdelen van jouw boot
+   * Onderdelen van jouw boot of surfset
    * Elke boot: teken(g) tekent hem en geeft per onderdeel de vorm (data-deel); delen = lijst.
    * ========================================================= */
   function deel(g, id) { return el('g', { 'data-deel': id }, g); }
 
   const BOTEN = {
+    surf: {
+      naam: 'Surfset', w: 440, h: 527,
+      teken(g) {
+        water(g, -1000, 425, 2440, 102);
+        lijn(g, -1000, 425, 1440, 425, K.waterd, 2);
+        // Lesboard met neergeklapt zwaard. De rail loopt door van nose naar tail.
+        pad(deel(g, 'zwaard'), 'M217 421 H255 L285 500 Q287 509 269 504 Q237 476 217 421Z', { fill: '#f5f8fc' });
+        pad(deel(g, 'vin'), 'M352 421 H387 Q385 452 404 479 Q370 475 352 421Z', { fill: K.tealL });
+        pad(g, 'M19 388 Q85 406 155 403 L391 403 Q409 403 418 409 V424 Q398 432 338 432 H155 Q45 431 19 388Z', { fill: '#fff' });
+        const rail = deel(g, 'rail');
+        pad(rail, 'M25 393 Q75 412 157 411 H417 L417 422 Q406 426 349 427 H149 Q52 422 25 393Z', { fill: K.teal, stroke: K.teal });
+        pad(deel(g, 'nose'), 'M19 388 Q45 395 68 397 L77 413 Q40 409 19 388Z', { fill: K.paars });
+        pad(deel(g, 'tail'), 'M393 403 Q407 403 418 409 V424 L393 429 L385 413Z', { fill: K.paars });
+        lijn(g, 148, 403, 210, 403, K.alu, 5);
+        lijn(g, 264, 402, 392, 402, K.oranje, 4);
+        const band = deel(g, 'voetband');
+        pad(band, 'M271 399 Q287 369 307 399 M346 399 Q365 369 381 399', { 'stroke-width': 7 });
+        // Een breed bovenlijk, voorlijk langs de gebogen mast en venster onder de latten.
+        pad(g, 'M206 42 L264 34 Q332 107 366 278 Q301 336 189 363 Q150 178 206 42Z', { fill: K.tealL });
+        pad(g, 'M206 42 L264 34 Q283 55 297 79 L196 97Z', { fill: K.teal, stroke: 'none' });
+        pad(g, 'M193 158 L279 143 L343 271 Q284 309 204 327Z', { fill: '#fff', stroke: K.waterd });
+        pad(g, 'M193 158 L245 344 Q224 353 189 363Z M366 278 L332 252 L325 309 Q344 297 366 278Z', { fill: K.paars, stroke: 'none' });
+        pad(g, 'M297 79 L312 106 L278 111 L219 93Z', { fill: K.oranje, stroke: 'none' });
+        const lat = deel(g, 'zeillat');
+        pad(lat, 'M191 98 L297 79 M179 161 L328 139 M176 222 L349 201 M182 298 L360 275', { stroke: K.teal, 'stroke-width': 5 });
+        const mast = deel(g, 'mast');
+        pad(mast, 'M180 391 Q139 173 206 42', { 'stroke-width': 7 });
+        pad(mast, 'M180 381 L175 352', { stroke: K.alu, 'stroke-width': 9 });
+        pad(deel(g, 'voorlijk'), 'M188 363 Q149 175 209 43', { stroke: K.paars, 'stroke-width': 8 });
+        pad(deel(g, 'bovenlijk'), 'M206 42 L264 34', { 'stroke-width': 4 });
+        pad(deel(g, 'achterlijk'), 'M264 34 Q332 107 366 278', { 'stroke-width': 4 });
+        pad(deel(g, 'onderlijk'), 'M366 278 Q301 336 189 363', { 'stroke-width': 4 });
+        // De schoothoek en de lijn naar het achterstuk van de giek.
+        const giek = deel(g, 'giek');
+        pad(giek, 'M164 259 Q285 248 394 276 L394 286 Q279 278 164 259', { stroke: K.alu, 'stroke-width': 5 });
+        pad(giek, 'M164 259 Q279 278 394 286', { 'stroke-width': 7 });
+        punt(giek, 164, 259, K.fg, 7);
+        const uit = deel(g, 'uithaal');
+        punt(uit, 362, 277, K.alu, 5);
+        pad(uit, 'M362 277 L394 280 L362 274 M394 280 Q398 294 407 295', { stroke: K.oranje, 'stroke-width': 3 });
+        const koord = deel(g, 'trapezekoorden');
+        pad(koord, 'M237 270 C241 322 278 324 286 277', { 'stroke-width': 5 });
+        pad(koord, 'M244 295 Q260 325 279 298', { stroke: K.teal, 'stroke-width': 6 });
+        pad(deel(g, 'optreklijn'), 'M164 259 C125 260 121 374 175 384', { stroke: K.paars, 'stroke-width': 5, 'stroke-dasharray': '7 4' });
+        const neer = deel(g, 'neerhaler');
+        pad(neer, 'M183 383 L189 357 L189 384 L194 358 L195 384Z', { stroke: K.oranje, 'stroke-width': 3 });
+        lijn(neer, 181, 384, 196, 384, K.fg, 4);
+        lijn(neer, 188, 358, 194, 358, K.fg, 4);
+        const voet = deel(g, 'baseplate');
+        pad(voet, 'M180 387 L180 400', { 'stroke-width': 10 });
+        pad(voet, 'M162 402 L164 395 H196 L198 402Z', { fill: K.alu });
+      },
+      // Eindpunt van de aanwijslijn na de uitleg. De nummers blijven naast de smalle onderdelen staan.
+      delen: [
+        ['nose', 41, 353, 'De neus van de plank. De opwaartse kromming voorin helpt je om over een golfje te varen.', 43, 398],
+        ['rail', 99, 460, 'De zijkant van je board. In planee stuur je door een rail in het water te drukken.', 112, 417],
+        ['tail', 408, 363, 'De achterkant van het board. Een brede tail geeft veel steun onder je achterste voet.', 407, 414],
+        ['voetband', 323, 358, 'De lus waar je voet in schuift. Zo houd je contact met het board als je op snelheid over golfjes vaart.', 292, 386],
+        ['vin', 340, 483, 'Het blad onder de tail. Het levert een zijwaartse kracht in het water en beperkt de drift.', 382, 459],
+        ['zwaard', 218, 484, 'Het grotere blad in het midden van een lesplank. Bij weinig snelheid helpt het je om minder naar lij te drijven.', 253, 462],
+        ['baseplate', 112, 370, 'Dit deel van de mastvoet zet je vast in de mastrail op het dek. Het gewricht erboven laat het tuig alle kanten op kantelen.', 174, 399],
+        ['mast', 105, 211, 'De buigzame buis in de mastslurf. Door de buiging van de mast krijgt het zeil de bedoelde vorm.', 164, 211],
+        ['giek', 213, 237, 'De beugel aan weerszijden van het zeil. Met je handen aan de giek stuur je het tuig en trek je het zeil aan.', 217, 267],
+        ['trapezekoorden', 220, 309, 'De lussen onder de giek. Je haakt je trapeze erin om de kracht van het zeil met je lichaam op te vangen.', 255, 308],
+        ['optreklijn', 86, 306, 'De lijn die van de giekkop naar de mastvoet loopt. Hiermee trek je het zeil uit het water.', 135, 308],
+        ['neerhaler', 240, 377, 'De lijn door de blokken bij de halshoek en de mastverlenger. Je spant er het voorlijk mee en buigt de mast.', 191, 373],
+        ['uithaal', 404, 242, 'Deze lijn trekt de schoothoek naar de achterkant van de giek. Meer spanning maakt het onderste deel van het zeil meestal vlakker.', 382, 278],
+        ['zeillat', 258, 124, 'Een lat in een zak op het zeil. De lat ondersteunt het profiel en helpt het zeil zijn vorm te houden.', 265, 148],
+        ['voorlijk', 138, 108, 'De voorste rand van het zeil. Langs deze rand loopt de mastslurf waar je de mast in schuift.', 186, 120],
+        ['bovenlijk', 185, 26, 'De korte bovenrand van een zeil met een brede top. Hij loopt van de masttop naar het achterlijk.', 235, 38],
+        ['achterlijk', 363, 117, 'De vrije rand die van de top naar de schoothoek loopt. Bij een vlaag kan het bovenste stuk opendraaien.', 330, 147],
+        ['onderlijk', 361, 326, 'De onderrand van het zeil. Die loopt van de halshoek bij de mastvoet naar de schoothoek bij het uiteinde van de giek.', 308, 318],
+      ],
+    },
     zwaardboot: {
       naam: 'Laser Vago', w: 640, h: 540, vb: '70 45 550 478',
       teken(g) {
@@ -848,9 +922,10 @@
         }
       }
       // meetwaarden
-      const ratio = st.lengte / st.diepte;
+      const ratio = st.lengte / h;
       ro.innerHTML = `<div class="readout"><span>Hoek met de bodem</span><b>${hoek == null ? '–' : Math.round(hoek) + '°'}</b></div>` +
-        `<div class="readout"><span>Lijn : diepte</span><b>${ratio.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} : 1</b></div>`;
+        `<div class="readout"><span>Boeg tot bodem</span><b>${m(h)}</b></div>` +
+        `<div class="readout"><span>Lijn / hoogte</span><b>${ratio.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} : 1</b></div>`;
       const tk = {
         grijpt: ['goed', 'Het anker grijpt. De lijn trekt bijna vlak over de bodem, zodat de vloeien zich ingraven.'],
         matig: ['matig', st.anker === 'klapdreg'
@@ -859,7 +934,7 @@
         krabt: ['fout', st.anker === 'klapdreg'
           ? 'Het anker krabt. Een klapdreg heeft kleine vloeien en houdt in zand of modder nauwelijks, zeker bij harde wind.'
           : 'Het anker krabt. De lijn trekt te steil omhoog: de vloeien komen los uit de bodem en het anker sleept mee.'],
-        los: ['fout', 'De lijn is korter dan de diepte: het anker raakt de bodem niet eens.'],
+        los: ['fout', 'De lijn is te kort om het anker op de bodem te laten liggen.'],
       }[staat];
       oordeel.className = 'anker-oordeel ' + tk[0];
       oordeel.textContent = tk[1];
@@ -869,7 +944,7 @@
       const hard = st.wind === 'hard';
       // Richtwaarden: rustig grijpt hij tot ± 12° (5 × de diepte), bij harde wind tot ± 8,5° (7 ×).
       if (st.anker === 'klapdreg') return (!hard && hoek <= 12.5) ? 'matig' : 'krabt';
-      const [goed, net] = hard ? [8.5, 12.5] : [12.5, 20];
+      const [goed, net] = hard ? [Math.asin(1 / 7) / RAD, 12.5] : [Math.asin(1 / 5) / RAD, 20];
       if (hoek <= goed) return 'grijpt';
       if (hoek <= net) return 'matig';
       return 'krabt';
@@ -903,21 +978,23 @@
   function onderdelen(sec) {
     const key = (window.SECTIE && window.SECTIE.key) || 'zwaardboot';
     const stage = sec.querySelector('.stage'), ctr = sec.querySelector('.controls');
-    const boot = BOTEN[key];
-    if (!boot) {
-      stage.innerHTML = '<div class="vlak oranje"><p>De surfuitwerking volgt. Kies bovenaan een andere sectie om de boten te zien.</p></div>';
-      return;
-    }
+    const boot = BOTEN[key] || BOTEN.zwaardboot;
     sec.querySelectorAll('.boot-naam-mat').forEach((e) => { e.textContent = boot.naam; });
     const s = svg(stage, boot.w, boot.h, `${boot.naam} van opzij met genummerde onderdelen`);
+    s.setAttribute('role', 'group');
     if (boot.vb) s.setAttribute('viewBox', boot.vb);
     const tg = el('g', {}, s);
     boot.teken(tg);
     const mg = el('g', {}, s);
-    const delen = boot.delen.map(([id, x, y, uitleg], i) => ({ id, x, y, uitleg, nr: i + 1 }));
+    const delen = boot.delen.map(([id, x, y, uitleg, tx, ty], i) => ({ id, x, y, uitleg, tx, ty, nr: i + 1 }));
     const marker = {};
     delen.forEach((d) => {
-      const m = el('g', { class: 'mk', tabindex: 0, role: 'button', 'data-id': d.id }, mg);
+      const m = el('g', { class: 'mk', tabindex: 0, role: 'button', 'aria-label': 'Onderdeel ' + d.nr, 'data-id': d.id }, mg);
+      if (d.tx != null) {
+        lijn(m, d.x, d.y, d.tx, d.ty, K.muted, 1.5);
+        // Groter aanraakvlak voor de kleine rondjes op een telefoon.
+        el('rect', { x: d.x - 22, y: d.y - 22, width: 44, height: 44, fill: 'transparent' }, m);
+      }
       el('circle', { cx: d.x, cy: d.y, r: 11 }, m);
       const t = el('text', { x: d.x, y: d.y + 4.5, 'text-anchor': 'middle' }, m);
       t.textContent = d.nr;
@@ -928,9 +1005,9 @@
     const modus = document.createElement('div'); modus.className = 'ctl';
     modus.innerHTML = '<span class="top"><span>Wat wil je doen?</span></span><div class="seg"><button type="button" data-m="leer" aria-pressed="true">Verkennen</button><button type="button" data-m="naam" aria-pressed="false">Welk onderdeel?</button><button type="button" data-m="waar" aria-pressed="false">Waar zit het?</button></div>';
     ctr.appendChild(modus);
-    const vraag = document.createElement('div'); vraag.className = 'od-vraag'; ctr.appendChild(vraag);
+    const vraag = document.createElement('div'); vraag.className = 'od-vraag'; vraag.setAttribute('aria-live', 'polite'); ctr.appendChild(vraag);
     const keuzes = document.createElement('div'); keuzes.className = 'od-keuzes'; ctr.appendChild(keuzes);
-    const terug = document.createElement('p'); terug.className = 'od-terug'; ctr.appendChild(terug);
+    const terug = document.createElement('p'); terug.className = 'od-terug'; terug.setAttribute('aria-live', 'polite'); ctr.appendChild(terug);
     const stand = document.createElement('div'); stand.className = 'readouts'; ctr.appendChild(stand);
     const verder = document.createElement('button'); verder.type = 'button'; verder.className = 'btn'; verder.textContent = 'Volgende'; verder.hidden = true; ctr.appendChild(verder);
 
@@ -944,6 +1021,7 @@
     const zet = (m) => {
       mode = m; klaar = false;
       modus.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+      Object.values(marker).forEach((el) => { el.setAttribute('tabindex', m === 'naam' ? -1 : 0); });
       s.classList.toggle('blind', m === 'waar');
       s.classList.toggle('vraagmodus', m !== 'leer');
       licht(null); keuzes.replaceChildren(); terug.textContent = ''; terug.className = 'od-terug'; verder.hidden = true;
@@ -960,7 +1038,7 @@
       licht(null); keuzes.replaceChildren(); terug.textContent = ''; terug.className = 'od-terug'; verder.hidden = true;
       if (i >= RONDE) {
         klaar = true;
-        vraag.innerHTML = `<p><b>${goed} van ${RONDE} goed.</b> ${goed >= 9 ? 'Sterk: je kent je boot.' : 'Kijk bij Verkennen nog eens naar de onderdelen die je miste en probeer het opnieuw.'}</p>`;
+        vraag.innerHTML = `<p><b>${goed} van ${RONDE} goed.</b> ${goed >= 9 ? 'Sterk, je kent de onderdelen.' : 'Kijk bij Verkennen nog eens naar de onderdelen die je miste en probeer het opnieuw.'}</p>`;
         verder.textContent = 'Nieuwe ronde'; verder.hidden = false;
         stand.innerHTML = '';
         return;
@@ -990,7 +1068,7 @@
       }
       licht(beurt.id, ok ? 'goed' : 'fout');
       terug.className = 'od-terug ' + (ok ? 'goed' : 'fout');
-      terug.innerHTML = `<b>${ok ? 'Goed.' : 'Niet goed.'}</b> ${mode === 'waar' && !ok ? 'Het oplichtende onderdeel is de ' + beurt.id + '. ' : ''}${beurt.uitleg}`;
+      terug.innerHTML = `<b>${ok ? 'Goed.' : 'Niet goed.'}</b> ${mode === 'waar' && !ok ? 'Kijk naar het oplichtende onderdeel. ' : ''}${beurt.uitleg}`;
       i++;
       stand.innerHTML = `<div class="readout"><span>Vraag</span><b>${i} van ${RONDE}</b></div><div class="readout"><span>Goed</span><b>${goed}</b></div>`;
       verder.hidden = false;

@@ -239,8 +239,66 @@ def surf(html: str, pad: str) -> str:
     return html.replace("{surf-nav}", nav).replace("{surf-pager}", pager)
 
 
+# Net als bij de boten komt Materiaal terug in zowel de voorbereiding als het programma.
+SURF_MATERIAAL = [
+    ("1-boards", "Boards", "opbouw, volume, scoop en rocker, bodem, rails en tail"),
+    ("2-vinnen", "Vinnen en voetbanden", "lengte en vorm van de vin, plaats van de voetbanden"),
+    ("3-tuig", "Tuig en trapeze", "zeil, mast, mastvoet, giek en trapezekoorden"),
+    ("4-disciplines", "Disciplines", "welk board, zeil en welke vin passen bij elkaar?"),
+    ("5-ankers", "Ankers", "zes soorten ankers, de rescueboot en de lengte van de ankerlijn"),
+    ("6-onderhoud", "Onderhoud", "schade voorkomen, afspoelen en opbergen"),
+    ("7-onderdelen", "Jouw surfset", "onderdelen van board en tuig aanwijzen en benoemen · interactief"),
+]
+
+
+def surfmateriaal(html: str, pad: str) -> str:
+    if "{ankerles}" in html:
+        html = html.replace("{ankerles}", (SRC.parent / "ankerles.html").read_text(encoding="utf-8").strip("\n"))
+    if "{surfmat-lijst}" in html:
+        regels = [
+            f'      <li><span><a href="materiaal/surf/{slug}.html">{naam}</a> <span class="wat">· {tekst}</span></span></li>'
+            for slug, naam, tekst in SURF_MATERIAAL
+        ]
+        html = html.replace("{surfmat-lijst}", "\n".join(regels))
+    if "{surfmat-nav}" not in html:
+        return html
+
+    paginas = [("index", "Overzicht")] + [(s, n) for s, n, _ in SURF_MATERIAAL]
+    hier = [s for s, _ in paginas].index(Path(pad).stem)
+    links = []
+    for i, (slug, naam) in enumerate(paginas):
+        cur = ' aria-current="page"' if i == hier else ""
+        nummer = f"{i} " if i else ""
+        links.append(f'<a href="{slug}.html"{cur}>{nummer}{naam}</a>')
+    nav = '<nav class="bpr-nav" aria-label="Hoofdstukken materiaal">' + " ".join(links) + "</nav>"
+
+    def link(i, terug):
+        if 0 <= i < len(paginas):
+            slug, naam = paginas[i]
+            if i:
+                naam = f"{i}. {naam}"
+        else:
+            slug, naam = "../../index", "Voorbereiding"
+        tekst = "← " + naam if terug else naam + " →"
+        return f'<a href="{slug}.html">{tekst}</a>'
+
+    pager = f'<nav class="pager">{link(hier-1, True)}{link(hier+1, False)}</nav>'
+    return html.replace("{surfmat-nav}", nav).replace("{surfmat-pager}", pager)
+
+
 def wisselpad(pad: str, p: str) -> str:
     """Bij wisselen tussen boot en surf naar dezelfde les of de bijbehorende wegwijzer."""
+    if pad.startswith("voorbereiding/materiaal/"):
+        # Lijnen is ook vanuit Schiemannen voor alle secties bereikbaar.
+        paar = {"index": "index", "1-rompen": "1-boards", "2-tuigage": "3-tuig",
+                "4-ankers": "5-ankers", "5-onderhoud": "6-onderhoud", "6-jouw-boot": "7-onderdelen"}
+        les = Path(pad).stem
+        if "/surf/" in pad:
+            doel = {v: k for k, v in paar.items()}.get(les, "index")
+            return f' data-naar-boot="../{doel}.html"'
+        if les in paar:
+            return f' data-naar-surf="surf/{paar[les]}.html"'
+        return ""
     if not pad.startswith("programma/"):
         return ""
     les = pad.removeprefix("programma/")
@@ -294,6 +352,7 @@ def bouw(bron: Path) -> Path:
     js += "".join(f'<script src="{p}js/{j.strip()}"></script>\n' for j in meta.get("js", "").split(",") if j.strip())
 
     html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p))
+    inhoud = surfmateriaal(inhoud, pad)
     html += surf(algemeen(inhoud.replace("{p}", p)), pad)
     html += FOOT.format(p=p, js=js)
     html = versies(html, p)

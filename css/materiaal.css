@@ -66,3 +66,19 @@ table.mat { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-widt
 .lijst-twee { columns: 2; column-gap: 28px; }
 @media (max-width: 680px) { .lijst-twee { columns: 1; } }
 .twee > .vlak, .vier > .vlak { align-self: start; }
+
+/* Op een smal scherm passen de knoppen beter onder de stelling. */
+@media (max-width: 520px) {
+  .stelling { grid-template-columns: minmax(0, 1fr); }
+  .od-keuzes { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+  .od-keuzes button { overflow-wrap: anywhere; }
+}
+.sectie-surf #onderdelen .stage svg { max-height: 640px; }
+.sectie-surf #onderdelen .mk.aan line,
+.sectie-surf #onderdelen .mk.goed line,
+.sectie-surf #onderdelen .mk.fout line { stroke: var(--fg); stroke-width: 3; }
+@media (max-width: 680px) {
+  .sectie-surf #onderdelen .mk circle { r: 16; }
+  .sectie-surf #onderdelen .mk text { font-size: 17px; }
+  .sectie-surf #onderdelen svg.vraagmodus .mk circle { r: 13; }
+}
