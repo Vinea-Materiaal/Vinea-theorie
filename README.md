@@ -176,6 +176,10 @@ en oefening *Krimpt of ruimt hij?* (`js/meteo-oefen.js`), *Wind en land* (afland
 *Onweer* met tekening flits–donder (≈ 1 km per 3 s, KNMI) en misverstand. `w1-1.js`: rij "kracht op het zeil" weg,
 boot groter. `w4-2.js`: regengebieden met regenarcering en label. Tekeningen: `_bouw/tekeningen_meteorologie.py`
 (gebruikt `_bouw/tekenhulp.py`). Bewust geen oefening "gaan we het water op": dat beslist de zeilcoach.
+Later op 15-12: eigen zeilboot in `w1-1.js` (achteraanzicht: romp, zwaard, mast, gevierd zeil als wig, bemanning hangt
+uit met de windkracht; vervangt `AHWE.rearBoat` op deze pagina). Onder de wolkenoefening twee **eigen foto's van
+Tobias** uit de presentatie Meteorologie 2024 (`img/wolken-bui-boven-meer.jpg`, `img/wolken-weersomslag-oudega.jpg`).
+Niet gebruikt: de andere wolkenfoto's uit die presentatie (herkomst onzeker; één met watermerk Weer & Radar).
 
 Vorm in de praktijk (voor alle volgende onderwerpen): `css/algemeen.css` met `.doelen` (Dit moet je kunnen beantwoorden),
 `.ak` (beeld + kern, op mobiel onder elkaar; `svg.klein` voor smalle tekeningen), `.kern`, `.tabel` in `.tabel-wrap`,

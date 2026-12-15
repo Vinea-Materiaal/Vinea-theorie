@@ -56,7 +56,46 @@ AH.viz('w1-1', ({ root, stage, controls }) => {
   const streakList = Array.from({ length: 26 }, () => ({ x: Math.random() * W, y: HOR + 10 + Math.random() * (H - HOR - 10), e: AH.el('line', {}, streaks) }));
 
   const boatG = AH.el('g', {}, s);
-  const boat = AHWE.rearBoat(boatG, { s: 34 });
+  // Eigen tekening (achteraanzicht): romp, zwaard, mast en een gevierd zeil dat je van achteren als wig ziet.
+  // Wind van links: de boot helt naar rechts en de bemanning hangt links uit.
+  const boat = (() => {
+    const S = 34;
+    const g = AH.el('g', {}, boatG);
+    const svgEl = (tag, attrs) => AH.el(tag, attrs, g);
+    svgEl('path', { d: `M${-0.06 * S} ${0.42 * S} h${0.12 * S} l${-0.02 * S} ${1.0 * S} h${-0.08 * S} Z`, fill: '#3d4a5e' });
+    svgEl('path', { d: `M${-0.85 * S} ${-0.28 * S} C ${-0.82 * S} ${0.3 * S}, ${-0.4 * S} ${0.5 * S}, 0 ${0.5 * S} C ${0.4 * S} ${0.5 * S}, ${0.82 * S} ${0.3 * S}, ${0.85 * S} ${-0.28 * S} Z`, fill: '#ffffff', stroke: '#6c2888', 'stroke-width': 3 });
+    svgEl('path', { d: `M${-0.8 * S} ${-0.06 * S} C ${-0.6 * S} ${0.26 * S}, ${0.6 * S} ${0.26 * S}, ${0.8 * S} ${-0.06 * S}`, fill: 'none', stroke: '#6c2888', 'stroke-width': 4 });
+    svgEl('path', { d: `M0 ${-0.28 * S} V${-4.1 * S}`, stroke: '#3d4a5e', 'stroke-width': 3.5, 'stroke-linecap': 'round' });
+    const zeil = svgEl('path', { fill: '#f7f9fb', stroke: '#8a9bb0', 'stroke-width': 1.6, 'stroke-linejoin': 'round' });
+    const giek = svgEl('path', { stroke: '#3d4a5e', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    const crew = [0, 1].map((i) => ({
+      lijf: svgEl('path', { stroke: i ? '#00848e' : '#c8202f', 'stroke-width': 0.26 * S, 'stroke-linecap': 'round', fill: 'none' }),
+      hoofd: svgEl('circle', { r: 0.15 * S, fill: '#f1c7a5', stroke: '#c89a7a', 'stroke-width': 1.2 }),
+      vest: svgEl('path', { stroke: '#f08a24', 'stroke-width': 0.1 * S, 'stroke-linecap': 'round', fill: 'none' }),
+    }));
+    return {
+      set(heel, r, pos) {
+        AH.attr(g, { transform: `translate(${pos[0]} ${pos[1]}) rotate(${Math.abs(heel)})` });
+        // Zeil van achteren: van de mast naar het giekuiteinde aan lij, met wat bolling.
+        const uit = 1.05 + 0.25 * Math.min(1, r);
+        const ex = uit * S, ey = -0.9 * S;
+        AH.attr(giek, { d: `M0 ${-0.9 * S} L${ex} ${ey}` });
+        AH.attr(zeil, { d: `M0 ${-4.0 * S} Q ${0.85 * S} ${-2.2 * S} ${ex} ${ey} L0 ${-0.9 * S} Z` });
+        const out = AH.clamp(r, 0, 1.2);
+        crew.forEach((c, i) => {
+          const hx = -(0.55 + 0.3 * Math.min(1, out * 1.4)) * S - i * 0.3 * S;
+          const hy = -0.3 * S;
+          const lean = out > 0.55 ? Math.min(1, (out - 0.55) / 0.5) : 0;
+          const sx = hx - 0.75 * lean * S, sy = hy - (0.75 - 0.45 * lean) * S;
+          AH.attr(c.lijf, { d: `M${hx} ${hy} L${sx} ${sy}` });
+          AH.attr(c.vest, { d: `M${hx + (sx - hx) * 0.35} ${hy + (sy - hy) * 0.35} L${hx + (sx - hx) * 0.75} ${hy + (sy - hy) * 0.75}` });
+          const len = Math.hypot(sx - hx, sy - hy) || 1;
+          AH.attr(c.hoofd, { cx: sx + (sx - hx) / len * 0.2 * S, cy: sy + (sy - hy) / len * 0.2 * S });
+        });
+        return this;
+      },
+    };
+  })();
   const windArrow = AH.arrow(s, { color: C.werkelijk, width: 5, label: 'wind', side: 1 });
   const guessCover = AH.el('g', { display: 'none' }, s);
   AH.el('rect', { x: 0, y: 0, width: W, height: 100, fill: '#fff' }, guessCover);
