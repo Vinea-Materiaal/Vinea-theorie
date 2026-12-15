@@ -168,6 +168,15 @@ Materiaal kort, met link naar Materiaal · Onderhoud (per sectie). Oefenvragen z
 foto's/sociale media bewust niet opgenomen. **Tekeningen 15-12 opnieuw** (golfslag met V-hekgolf, haven met tassen/lijnen/stootwillen, milieu volledig
 bovenaanzicht, ruimte met brug, remmingwerk en jacht) met de vaste figuren uit `_bouw/tekenhulp.py`.
 
+**Meteorologie herzien 15-12-2026 (feedback Tobias):** opent met *Waarom?* en *Na dit onderwerp kun je*, rode regel
+*Onweer* (`.altijd`). Opmaakfout bij onweer hersteld (lijst stond in `div.stappen`, nu `ol.stappen`). Weg: de grafiek
+*Gemiddelde wind en windstoten* (`w1-2.js` niet meer geladen) en *Verder oefenen*. Nieuw: *Vlagen en windstoten*
+(tekening vlaag op het water, misverstand "4 Bft dus rustig"), *Krimpen en ruimen* met "wat betekent het voor je les"
+en oefening *Krimpt of ruimt hij?* (`js/meteo-oefen.js`), *Wind en land* (aflandig/aanlandig, lagerwal, zeewind),
+*Onweer* met tekening flits–donder (≈ 1 km per 3 s, KNMI) en misverstand. `w1-1.js`: rij "kracht op het zeil" weg,
+boot groter. `w4-2.js`: regengebieden met regenarcering en label. Tekeningen: `_bouw/tekeningen_meteorologie.py`
+(gebruikt `_bouw/tekenhulp.py`). Bewust geen oefening "gaan we het water op": dat beslist de zeilcoach.
+
 Vorm in de praktijk (voor alle volgende onderwerpen): `css/algemeen.css` met `.doelen` (Dit moet je kunnen beantwoorden),
 `.ak` (beeld + kern, op mobiel onder elkaar; `svg.klein` voor smalle tekeningen), `.kern`, `.tabel` in `.tabel-wrap`,
 `.stappen` (genummerde stappenkaart, ook `.paars`/`.oranje`), `details.weten` (Goed om te weten), `.oefen` met

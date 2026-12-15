@@ -17,6 +17,10 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
 
   const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Kaart met een lagedrukgebied en fronten die over jouw meer trekken, een doorsnede van de lucht, en daaronder de windrichting, de windkracht en de regen over 30 uur' });
   AH.el('rect', { x: 0, y: 0, width: W, height: MAPH, fill: '#e7efd9' }, s);
+  const defs = AH.el('defs', {}, s);
+  const pat = AH.el('pattern', { id: 'w42-regen', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(18)' }, defs);
+  AH.el('rect', { width: 9, height: 9, fill: '#d3e3f1' }, pat);
+  AH.el('line', { x1: 2, y1: 0, x2: 2, y2: 6, stroke: '#4f7fb0', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, pat);
   AH.el('path', { d: AHWE.smoothPath([[LX - 30, LY - 14], [LX + 10, LY - 22], [LX + 34, LY - 4], [LX + 12, LY + 16], [LX - 26, LY + 12]]), fill: C.water, stroke: '#7fb6d6' }, s);
   AH.el('circle', { cx: LX, cy: LY, r: 6, fill: C.accent, stroke: '#fff', 'stroke-width': 2 }, s);
   AH.text(s, LX + 10, LY + 30, 'jouw meer', { cls: 'lbl', fill: C.accent, anchor: 'start' });
@@ -151,9 +155,13 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
     AH.attr(lowG, { transform: `translate(${low[0]} ${low[1]})` });
     const occluded = gap(t) <= 0.5;
     // Rain on the map: ahead of the warm front, and a band behind the cold front.
-    const band = (x0, x1, op) => AH.el('rect', { x: Math.min(x0, x1), y: 60, width: Math.abs(x1 - x0), height: MAPH - 60, rx: 24, fill: '#7b8aa3', opacity: op }, rainMap);
-    band(xw(t), xw(t) + 180, 0.14);
-    if (!occluded) band(xc(t) - 40, xc(t), 0.22);
+    const band = (x0, x1, op) => {
+      AH.el('rect', { x: Math.min(x0, x1), y: 60, width: Math.abs(x1 - x0), height: MAPH - 60, rx: 40, fill: 'url(#w42-regen)', opacity: op }, rainMap);
+      const mid = (x0 + x1) / 2;
+      if (mid > 20 && mid < W - 20) AH.text(rainMap, mid, 80, 'regen', { cls: 'lbl small', fill: '#2f5f8f' });
+    };
+    band(xw(t), xw(t) + 180, 0.7);
+    if (!occluded) band(xc(t) - 40, xc(t), 0.95);
     if (occluded) drawFront(frontPath(xw(t), low), 'occ');
     else { drawFront(frontPath(xw(t), low), 'warm'); drawFront(frontPath(xc(t), low), 'koud'); }
 

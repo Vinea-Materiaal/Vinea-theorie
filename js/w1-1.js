@@ -56,7 +56,7 @@ AH.viz('w1-1', ({ root, stage, controls }) => {
   const streakList = Array.from({ length: 26 }, () => ({ x: Math.random() * W, y: HOR + 10 + Math.random() * (H - HOR - 10), e: AH.el('line', {}, streaks) }));
 
   const boatG = AH.el('g', {}, s);
-  const boat = AHWE.rearBoat(boatG, { s: 30 });
+  const boat = AHWE.rearBoat(boatG, { s: 34 });
   const windArrow = AH.arrow(s, { color: C.werkelijk, width: 5, label: 'wind', side: 1 });
   const guessCover = AH.el('g', { display: 'none' }, s);
   AH.el('rect', { x: 0, y: 0, width: W, height: 100, fill: '#fff' }, guessCover);
@@ -68,7 +68,6 @@ AH.viz('w1-1', ({ root, stage, controls }) => {
   const rBft = out.add('Windkracht');
   const rKmh = out.add('In km/u');
   const rRule = out.add('Vuistregel Bft × 5 − 5');
-  const rForce = out.add('Kracht op het zeil', C.kracht);
   const what = AH.htmlEl('p', { class: 'wat-zie-je' }, controls);
   const guessBox = AH.htmlEl('div', { class: 'raad' }, controls);
   const guessBtn = AH.button(guessBox, { label: 'Raad de windkracht', secondary: true });
@@ -193,13 +192,12 @@ AH.viz('w1-1', ({ root, stage, controls }) => {
     AH.attr(markTxt, { x: AH.clamp(bx(kn), 60, W - 60), text: `${kn} kn · ${b.bft} Bft` });
     marker.style.display = guessing ? 'none' : '';
     markTxt.style.display = guessing ? 'none' : '';
-    boat.set(AHWE.heelFor(r), r, [560, 330]);
+    boat.set(AHWE.heelFor(r), r, [560, 360]);
     windArrow.set([380, 130], [380 + 40 + Math.min(80, kn * 2.2), 130]);
     windArrow.show(kn >= 1);
     rBft.set(`${b.bft} · ${b.name}`);
     rKmh.set(`${Math.round(AHWE.kmh(kn))} km/u`);
     rRule.set(`${AHWE.ruleKn(b.bft)} kn`);
-    rForce.set(kn >= 1 ? `× ${AH.fmt(Math.pow(kn / 10, 2), 1)} van 10 kn` : '—');
     what.innerHTML = `<b>Land:</b> ${b.land} <b>Water:</b> ${b.water}`;
     if (AH.reduceMotion) drawWater(0);
   }
