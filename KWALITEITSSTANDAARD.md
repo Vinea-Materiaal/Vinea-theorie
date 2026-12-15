@@ -32,6 +32,19 @@ Klik op de les om te zien wat de cursist doet. De bron ernaast laat zien hoe het
 - **Gebruik de bestaande vormgeving.** Sluit aan bij typografie, kleuren, SVG-tekeningen en bediening van de gekozen voorbeeldles. Geef een model een duidelijke vraag, leesbare labels en eenheden. Speel de getallen uit de uitleg na. Elke genoemde waarde moet instelbaar zijn. Geef ook tekstuele feedback en maak de bediening bereikbaar met het toetsenbord.
 - **Maak de eigen sectie herkenbaar.** Gebruik de Vago voor zwaardboot, de Polyvalk voor kielboot, de Topaz 16 voor catamaran en de surfset voor Surf. Benoem bij een gedeeld model welk vaartuig je ziet en wat er op het eigen vaartuig anders is.
 
+### Beelden: de lat ligt hoog
+
+Tobias wil dat de tekeningen echt goed zijn, niet alleen "het principe klopt". Gebruik de nieuwste tekeningen bij [EHBO](_bouw/paginas/70-algemeen-ehbo.html), de [buitenboordmotor](_bouw/paginas/70-algemeen-buitenboordmotor.html) en [jachtetiquette](_bouw/paginas/70-algemeen-jachtetiquette.html) als minimumniveau.
+
+- **Eén perspectief per tekening.** Bovenaanzicht of zijaanzicht, nooit door elkaar in één beeld.
+- **Herkenbare vaste figuren.** Gebruik voor boten in bovenaanzicht de lesboot en de rib uit [`_bouw/tekenhulp.py`](_bouw/tekenhulp.py). Geen blokjes, pijlen of vijfhoeken als boot. Mensen hebben een hoofd en een lijf.
+- **Laat het verschijnsel zelf zien.** Een hekgolf is een V-vormig golfpatroon, een schommelende boot staat scheef met stootstreepjes. Een label alleen is niet genoeg.
+- **Alles wat de tekst noemt, staat in de tekening.** Noemt de tekst tassen, lijnen of stootwillen, dan teken je ze.
+- **Fout en goed naast elkaar** in dezelfde scène, zodat alleen het verschil opvalt.
+- **Leesbaar.** Geen tekst over lijnen of figuren, en leiderlijnen kruisen niets belangrijks. Rood alleen voor fout of gevaar, groen voor goed, oranje voor touw.
+- **Controleer vergroot.** Maak van elke tekening een schermafbeelding op ware grootte en vergroot, en verbeter tot er niets meer overlapt, afgesneden is of de verkeerde kant op wijst. Pas dan opleveren.
+- Dit geldt ook voor tekeningen in presentaties en handouts die bij de site horen.
+
 ### Voorbeeld van een overdraagbare oefening
 
 Bij [Lijnen](_bouw/paginas/13-materiaal-3-lijnen.html) kun je vragen “Je ligt aan een drukke steiger. Welke lijn kies je om af te meren en waarom?” Laat de cursist eerst kiezen en uitleggen hoe de lijn een ruk opvangt. Vraag daarna “Zou je dezelfde lijn als schoot gebruiken?” Laat de feedback ingaan op rek en zeiltrim. Accepteer de verschillende materialen die de les onderbouwt. Verwijs voor de knoop naar [Schiemannen](_bouw/paginas/70-algemeen-schiemannen.html).
