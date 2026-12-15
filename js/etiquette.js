@@ -131,4 +131,74 @@
   }
 
   document.querySelectorAll('[data-etiquette="vlaggen"]').forEach(init);
+
+  // ---------- Instructeursetiquette: "Wat doe je?" ----------
+  // [situatie, [goed, fout, fout], uitleg met waarom]
+  const WAT_SITUATIES = [
+    ['Verderop is een jol omgeslagen en de bemanning krijgt hem niet overeind. Je eigen groep van zes boten zeilt richting de haven.',
+      ['Je laat je groep bij elkaar komen of draagt hem over aan een collega, en gaat dan helpen.', 'Je vaart meteen naar de jol; je groep redt zich wel even.', 'Je zeilt door: het is niet jouw groep.'],
+      '<b>Omgeving helpen, zolang het veilig kan.</b> Helpen is goed zeemanschap, maar je groep blijft je eerste verantwoordelijkheid. Eerst je groep veilig, dan helpen.'],
+    ['Het is avond. Je cursisten spelen harde muziek op de steiger bij de accommodatie. In de boot naast jullie zit een gezin te eten.',
+      ['Je vraagt je cursisten vriendelijk de muziek uit te zetten en legt uit waarom.', 'Je laat het: ze hebben vakantie.', 'Je zet de muziek zelf uit zonder iets te zeggen.'],
+      '<b>Rust en Vinea trots uitstralen.</b> Mensen beoordelen Vinea op het gedrag van jouw groep. Door het uit te leggen leren je cursisten waarom het niet kan.'],
+    ['De havenmeester zegt dat jullie boten in de weg liggen. Je collega antwoordt: "Dat zoeken jullie zelf maar uit."',
+      ['Je biedt vriendelijk je excuses aan en legt de boten samen met je groep anders neer.', 'Je steunt je collega: jullie waren er eerst.', 'Je doet alsof je het niet hoort en gaat lunchen.'],
+      '<b>Vinea trots uitstralen.</b> Je bent lopende reclame. Een goede band met de havenmeester zorgt er ook voor dat Vinea volgend jaar weer welkom is.'],
+    ['Je groep wil een wedstrijdje doen, vlak langs een rietkraag met nesten.',
+      ['Je kiest een plek verder van de oever en houdt het rustig bij het riet.', 'Prima, zolang niemand omslaat.', 'Je doet zelf mee en vaart voorop langs het riet.'],
+      '<b>Voorbeeldfunctie en milieu.</b> Golfslag en lawaai beschadigen de oever en verstoren de vogels. Jouw keuze laat zien wat normaal is.'],
+    ['Bij aankomst in een vreemde haven liggen de lijnen en tassen van je groep kriskras over de steiger.',
+      ['Je laat je cursisten de lijnen opschieten, de tassen in de boot leggen en alle boten op dezelfde manier vastmaken.', 'Je ruimt het na de lunch wel op.', 'Je laat het liggen: de steiger is voor iedereen.'],
+      '<b>Proactief en Vinea-afspraak in de haven.</b> Een vrije steiger is veilig voor iedereen, en alle boten op dezelfde manier maakt jullie herkenbaar en netjes.'],
+    ['Je vaart met je groep de haven uit. Bij twee boten hangen de stootwillen nog buiten.',
+      ['Je laat ze binnenhalen zodra jullie varen.', 'Laten hangen: dan hoeven ze straks niet opnieuw.', 'Je laat ze hangen en haalt ze zelf binnen als jullie terug zijn.'],
+      '<b>Een net schip.</b> Stootwillen buitenboord tijdens het varen staan slordig en kunnen haken. Het is een kleine gewoonte die iedereen in de haven ziet.'],
+    ['In een volle haven wil een boot naast je aanleggen. De bemanning heeft moeite om bij de steiger te komen.',
+      ['Je neemt een lijn aan en helpt ze vastmaken.', 'Je gaat er even bij staan kijken.', 'Je maakt je eigen lijn alvast vast aan hun reling, dat scheelt tijd.'],
+      '<b>Helpen bij aanleggen.</b> Zo help je een andere watersporter en voorkom je schade aan beide boten. Maak nooit ongevraagd vast aan andermans boot.'],
+    ['Je groep wacht voor een brug. Je boten liggen verspreid over de hele wachtplaats en een deel ligt in de vaargeul.',
+      ['Je laat je groep compact aan één kant in een rij wachten, zodat de vaargeul vrij blijft.', 'Het is een korte wachttijd, dus het maakt niet uit.', 'Je vaart zelf alvast vooraan, dan volgen ze vanzelf.'],
+      '<b>Ruimte voor anderen en proactief.</b> Andere schepen moeten er ook langs. Een groep die de hele wachtplaats bezet, is een bekende ergernis over zeilscholen.'],
+    ['Aan de kant zit een visser met twee hengels uit. Je groep kruist vlak langs de oever, tussen hem en zijn dobbers door.',
+      ['Je laat je groep verder van de kant overstag gaan, zodat ze ruim langs de visser varen.', 'Je laat ze doorvaren: het water is van iedereen.', 'Je roept naar de visser dat hij zijn lijnen moet inhalen.'],
+      '<b>Ruimte voor anderen.</b> Je lijnen of je zwaard kunnen in zijn vislijn haken. Je voorkomt overlast door ruim afstand te houden.'],
+    ['Je vraagt je cursisten hun zwemvest aan te doen. Jij hebt de jouwe nog in de tas, want je gaat "alleen even" de motorboot pakken.',
+      ['Je doet zelf ook je zwemvest aan.', 'Je doet hem straks aan, als je echt gaat varen.', 'Voor instructeurs is het minder belangrijk, die kunnen goed zwemmen.'],
+      '<b>Voorbeeldfunctie.</b> Cursisten doen na wat jij doet, niet wat je zegt.'],
+  ];
+
+  function watDoeJe(box) {
+    const verhaal = box.querySelector('.verhaal');
+    const v1 = box.querySelector('.vraag1');
+    const uitleg = box.querySelector('.uitleg');
+    const teller = box.querySelector('.info');
+    const nieuw = box.querySelector('[data-casus="nieuw"]');
+    let stapel = [], gehad = 0, score = 0;
+    const hussel = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    function volgende() {
+      if (!stapel.length) stapel = hussel(WAT_SITUATIES);
+      const sit = stapel.pop();
+      verhaal.textContent = sit[0];
+      uitleg.hidden = true; nieuw.hidden = true;
+      const k = v1.querySelector('.keuzes');
+      k.innerHTML = hussel(sit[1].map((t, i) => [String(i), t])).map(([id, t]) => `<button type="button" data-id="${id}">${t}</button>`).join('');
+      k.onclick = (e) => {
+        const b = e.target.closest('button[data-id]');
+        if (!b || b.disabled) return;
+        k.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+        const goed = b.dataset.id === '0';
+        b.classList.add(goed ? 'goed' : 'fout');
+        if (!goed) k.querySelector('button[data-id="0"]').classList.add('goed');
+        gehad += 1; if (goed) score += 1;
+        uitleg.innerHTML = `${goed ? 'Goed. ' : 'Niet de beste keuze. '}${sit[2]}`;
+        uitleg.hidden = false; nieuw.hidden = false; nieuw.focus();
+        teller.textContent = `${score} van ${gehad} goed`;
+      };
+    }
+    nieuw.addEventListener('click', () => { volgende(); v1.querySelector('button').focus(); });
+    volgende();
+  }
+  const startWat = () => document.querySelectorAll('[data-etiquette="watdoeje"]').forEach(watDoeJe);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startWat);
+  else startWat();
 })();

@@ -211,3 +211,9 @@ svg[data-knoop] { display: block; width: 100%; height: auto; }
 .altijd { margin: 0 0 12px; padding: 10px 12px 10px 44px; border-radius: 10px; background: #fde8e8; border-left: 5px solid #c8202f; position: relative; }
 .altijd::before { content: "!"; position: absolute; left: 10px; top: 9px; width: 22px; height: 22px; border-radius: 50%; background: #c8202f; color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 0.9rem; }
 .altijd b { color: #a3141f; }
+
+/* Eerst zelf nadenken: inhoud achter een knop */
+details.onthul > summary { display: inline-block; cursor: pointer; list-style: none; font-weight: 800; color: #fff; background: var(--teal-donker); border-radius: 999px; padding: 7px 16px; margin: 4px 0 10px; }
+details.onthul > summary::-webkit-details-marker { display: none; }
+details.onthul[open] > summary { background: var(--vlak-blauw); color: var(--teal-donker); }
+[data-etiquette="watdoeje"] .vraag1 .keuzes { grid-template-columns: 1fr; }
