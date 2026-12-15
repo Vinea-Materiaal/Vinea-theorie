@@ -175,14 +175,19 @@ Script `js/motor.js`: `DELEN` (tekening en klikvlakken), `CHECKS` (= stappen 2�
 volgorde), `GEVALLEN` (situaties). Bron: handleidingen Honda BF4/5/6 en Tohatsu MFS 6/8/9.8 (choke, warmlopen ± 3 min
 stationair, controlegat, ontluchting, pompbal). E5/E10 en Aspen zijn eruit.
 
-Klaar: **EHBO** (`ehbo.html`, 11-12-2026), zelfde vorm. Rode Kruis-site is leidend (boven presentatie en examenverwachting),
-ingekaderd door de presentatie "EHBO instructeur": kernpunten (geen paniek, eigen veiligheid, veiligheid slachtoffer,
-zeilcoach), oestersnee (hoge waterschoenen), kruiskwal (zeewater, schrapen, pincet, ≤ 45 °C), hoofdletsel (helmen,
-altijd zeilcoach), onderkoeling (temperatuurschaal; *rilt nog* / *rilt niet meer*: geen warme douche, 112 bij sufheid),
-zonnesteek = hitteberoerte (intensief koelen, doeken elke 2 min, 112 bij suf/verward), 112 of zeilcoach (beslisschema).
-Reanimatie, verslikking, allergie, wonden en brandwonden staan er bewust niet op (kampstaf-EHBO, link Rode Kruis).
-Alle tekeningen eigen SVG in de pagina. Drill *Wat doe je?* in `js/ehbo.js` (`KAARTEN`: situatie, wie eerst
-112/zeilcoach/zelf, drie handelingen waarvan de eerste goed is, uitleg); zes oefenvragen. Oude `img/ehbo-*.svg` verwijderd.
+Klaar: **EHBO** (`ehbo.html`, herzien 15-12-2026 naar de didactiek van de surflessen Materiaal). Rode Kruis-site is
+leidend (gecontroleerd 15-12-2026). Opbouw: *Waarom?* met een herkenbare situatie en *Na dit onderwerp kun je* (links,
+anker `#kennen` blijft) · *Eerst: wat doe je altijd?* (kernpunten + tekening taakverdeling met drie ribs) · *112 of de
+zeilcoach?* (beslisschema) · vijf letsels in vaste vorm: links tekening + paars vlak met een misverstand
+(`.misverstand`), rechts bovenaan een rode regel *Bel 112 als…* (`.bel112`, op elke plek dezelfde vorm), daarna
+herkennen en stappen. **Correctie 15-12:** zonnesteek is niet hetzelfde als hitteberoerte. Zonnesteek = hitte-uitputting
+(38–40 °C, zweet, nog helder); suf, verward of wankel = hitteberoerte (> 40 °C, 112). Temperatuurbalk 32–42 °C en een
+tweeluik *Is hij nog helder?*. Onderkoeling: tekening van het verloop (rilt hevig → minder → niet meer en suf).
+Oefening *Op het water met je groep* (`js/ehbo.js`): een kaart is een rij momenten `[situatie, wie, [goed, fout, fout],
+uitleg]`; vier kaarten hebben twee momenten (kwal → allergische reactie, klap → later suf, onderkoeling → stopt met
+rillen, zonnesteek → hitteberoerte) met de knop *Wat gebeurt er daarna?*. *Schrijf het zelf* S1: het telefoontje naar
+112 (stappenplan). Oefenvragen zonder punten. Reanimatie, verslikking, allergie, wonden en brandwonden staan er bewust
+niet op (kampstaf-EHBO, link Rode Kruis). Alle tekeningen eigen SVG in de pagina; CSS in `css/algemeen.css`.
 
 Klaar: **Schiemannen** (`schiemannen.html`, 11-12-2026), zelfde vorm, indeling volgens de presentatie: de 8 knopen en
 steken (achtknoop, twee halve steken de eerste slippend, platte knoop, mastworp, slipsteek, paalsteek, enkele en dubbele
