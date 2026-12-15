@@ -19,7 +19,7 @@
 AH.viz('s2-1', ({ root, stage, controls }) => {
   const { C, V } = AH;
   let W = 760;                                     // 420 on a phone
-  const H = 400, TOP_H = 225;
+  const H = 440, TOP_H = 225, GAP = 14;            // twee panelen: van boven, en de doorsnede
   const S = 3.4;                                   // px per metre in the top view
   const FAST = 6;                                  // animation speed-up
   const BT = AHM.BOATS[AH.boatKey];
@@ -37,16 +37,19 @@ AH.viz('s2-1', ({ root, stage, controls }) => {
   const ship = AHS.top(shipG, { s: S });
   const trail = AH.el('polyline', { fill: 'none', stroke: C.kracht, 'stroke-width': 2, 'stroke-dasharray': '3 4' }, s);
   const boatG = AH.el('g', {}, s);
-  const boat = AH.boatTop(boatG, { s: S * 1.5, type: AH.boatKey, crew: 2 });   // drawn a bit larger
+  const boat = AH.boatTop(boatG, { s: S * 2.6, type: AH.boatKey, crew: 2 });   // groter getekend dan op schaal
   boat.set({ sail: 0, jib: 0, bulge: 0.02 });
   const pull = AH.arrow(s, { color: C.kracht, width: 4, label: 'zuiging', side: -1 });
-  const fastTxt = AH.text(s, W - 10, 16, `${FAST}× versneld`, { cls: 'lbl small', fill: C.muted, anchor: 'end' });
+  const fastTxt = AH.text(s, W - 10, 16, `${FAST}× versneld · jouw boot groter getekend`, { cls: 'lbl small', fill: C.muted, anchor: 'end' });
+  AH.text(s, 12, 18, 'Van boven', { cls: 'lbl', fill: C.title, anchor: 'start' });
   const dirTxt = AH.text(s, 0, 0, 'vaarrichting →', { cls: 'lbl small', fill: C.fg, anchor: 'start' });
 
   // Cross-section at the place of your boat
-  const SEC_Y = TOP_H + 30, SEC_H = H - SEC_Y - 10;
-  AH.el('rect', { x: 0, y: TOP_H, width: 760, height: H - TOP_H, class: 'sky' }, s);
-  AH.text(s, 12, TOP_H + 16, 'doorsnede bij jouw boot · waterdaling 5× groter getekend', { cls: 'lbl small', fill: C.muted, anchor: 'start' });
+  const SEC_Y = TOP_H + GAP + 40, SEC_H = H - SEC_Y - 10;
+  AH.el('rect', { x: 0, y: TOP_H, width: 760, height: GAP, fill: '#fff' }, s);
+  AH.el('rect', { x: 0, y: TOP_H + GAP, width: 760, height: H - TOP_H - GAP, class: 'sky' }, s);
+  const secTitle = AH.text(s, W - 10, TOP_H + GAP + 18, 'Doorsnede bij jouw boot', { cls: 'lbl', fill: C.title, anchor: 'end' });
+  const secNote = AH.text(s, W - 10, TOP_H + GAP + 34, 'waterdaling 5× groter getekend', { cls: 'lbl small', fill: C.muted, anchor: 'end' });
   const secWater = AH.el('path', { fill: C.water }, s);
   const secBed = AH.el('path', { fill: '#c9b48a', stroke: '#8a7650', 'stroke-width': 1.5 }, s);
   const secLevel = AH.el('line', { stroke: C.muted, 'stroke-width': 1.2, 'stroke-dasharray': '5 5' }, s);
@@ -156,7 +159,10 @@ AH.viz('s2-1', ({ root, stage, controls }) => {
     bankTopTxt.style.display = bankY < TOP_H - 10 ? '' : 'none';
     ship.set({ kind: 'vracht', load: load.value });
     ship.pose([X(st.xs), yShip - sh.B / 2 * S], 90);
-    AH.attr(dirTxt, { x: Math.max(8, X(st.xs + sh.L / 2) + 8), y: yShip - sh.B * S / 2 });
+    // Vaarrichting rechts van de boeg; past dat niet, dan boven het schip.
+    const bowX = X(st.xs + sh.L / 2) + 8;
+    if (bowX + 95 < W) AH.attr(dirTxt, { x: Math.max(8, bowX), y: yShip - sh.B * S / 2 });
+    else AH.attr(dirTxt, { x: Math.max(110, Math.min(W - 95, bowX - 100)), y: yShip - sh.B * S - 8 });
     // Return current along the ship, the bow wave pushing out ahead of it.
     flows.forEach((a, i) => {
       const col = i % 6, row = Math.floor(i / 6);
@@ -228,6 +234,8 @@ AH.viz('s2-1', ({ root, stage, controls }) => {
     W = n ? 420 : 760;
     s.setAttribute('viewBox', `0 0 ${W} ${H}`);
     AH.attr(fastTxt, { x: W - 10 });
+    AH.attr(secTitle, { x: W - 10 });
+    AH.attr(secNote, { x: W - 10 });
     if (st) draw();
   });
   [load, speed, gap].forEach((c) => c.on(() => restart()));

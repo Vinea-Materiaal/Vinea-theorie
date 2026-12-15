@@ -42,21 +42,23 @@ AH.viz('s2-2', ({ stage, controls }) => {
     g.textContent = '';
     for (let i = 0; i <= n; i++) AH.el('stop', { offset: i / n, 'stop-color': '#fff', 'stop-opacity': f(i / n).toFixed(3) }, g);
   };
-  const streaks = AH.windStreaks(s, { box: [0, 0, W, H], n: 30, color: C.werkelijk });
+  // Windpijlen in een vast raster: in de luwte worden ze korter en lichter, zo zie je de luwte zelf.
+  const arrowsG = AH.el('g', { fill: C.werkelijk, stroke: C.werkelijk }, s);
   AH.arrow(s, { color: C.werkelijk, width: 6, label: 'wind', side: -1 }).set([W - 30, 8], [W - 30, 58]);
   const shipG = AH.el('g', {}, s);
   const ship = AHS.top(shipG, { s: S });
   const lij = AH.text(s, 0, 0, 'lijkant: luwte', { cls: 'lbl', fill: C.fg });
   const loef = AH.text(s, 0, 0, 'loefkant', { cls: 'lbl', fill: C.fg });
   const meG = AH.el('g', {}, s);
-  const me = AH.boatTop(meG, { s: S * 1.6, type: AH.boatKey, crew: 2 });
-  const hit = AH.el('circle', { r: 26, fill: '#fff', opacity: 0.01 }, meG);
+  const me = AH.boatTop(meG, { s: S * 2.8, type: AH.boatKey, crew: 2 });   // groter dan op schaal
+  const hit = AH.el('circle', { r: 30, fill: '#fff', opacity: 0.01 }, meG);
+  AH.text(s, 10, H - 10, 'jouw boot groter getekend', { cls: 'lbl small', fill: C.fg, anchor: 'start' });
   const meLbl = AH.text(s, 0, 0, 'jij', { cls: 'lbl big', fill: C.title });
   const hint = AHS.dragHint(s, { text: 'sleep mij' });
 
   /* ---------- Controls ---------- */
   const kind = { value: 'vracht' };
-  const load = AH.choice(controls, { label: 'Vrachtschip', value: 0, options: [{ value: 0, label: 'onbeladen' }, { value: 1, label: 'beladen' }] });
+  const load = AH.choice(controls, { label: 'Lading', value: 0, options: [{ value: 1, label: 'beladen' }, { value: 0, label: 'onbeladen' }] });
   const windC = AH.choice(controls, { label: 'Wind', value: 'matig', options: Object.entries(AHZ.WINDS).map(([k, w]) => ({ value: k, label: `${w.name} ${w.tws10} kn` })) });
   const out = AH.readouts(controls);
   const rH = out.add('Schip boven water');
@@ -118,8 +120,9 @@ AH.viz('s2-2', ({ stage, controls }) => {
     const v = AHW.SITE.polar(w * (1 - f)).at(90);
     AHW.poseBoat(me, toMap(me_), 90, 0, { w: w * (1 - f) });
     AH.attr(hit, { cx: toMap(me_)[0], cy: toMap(me_)[1] });   // the handle sits on your boat
-    AH.attr(meLbl, { x: toMap(me_)[0], y: toMap(me_)[1] - 26 });
-    hint.at(toMap(me_)[0], toMap(me_)[1] + 30);
+    AH.attr(meLbl, { x: toMap(me_)[0], y: toMap(me_)[1] - 34 });
+    hint.at(toMap(me_)[0], toMap(me_)[1] + 38);
+    drawArrows();
     rH.set(`${AH.fmt(sh.top, 1)} m`);
     rWind.set(`${Math.round((1 - f) * 100)}%`);
     rV.set(`${AH.fmt(v / KN, 1)} kn (vrij ${AH.fmt(free / KN, 1)} kn)`);
@@ -132,9 +135,22 @@ AH.viz('s2-2', ({ stage, controls }) => {
     else verdict.set(me_[1] < 0 ? 'Aan de loefkant houd je je wind. Wel: niet te dichtbij, door de zuiging.' : 'Vrije wind. Hoe hoger het schip boven het water uitsteekt, hoe verder de luwte reikt.', 'good');
   }
 
+  function drawArrows() {
+    arrowsG.textContent = '';
+    const shipA = toMap([-sh.L / 2 - 4, -sh.B - 4]), shipB = toMap([sh.L / 2 + 4, 4]);
+    const meP = toMap(me_);
+    for (let y = 26; y < H - 10; y += 46) {
+      for (let x = 26 + (Math.round(y / 46) % 2) * 26; x < W - 10; x += 52) {
+        if (x > shipA[0] && x < shipB[0] && y > shipA[1] - 22 && y < shipB[1] + 34) continue;   // niet over het schip
+        if (x > W - 110 && y < 150) continue;                                         // niet over de windpijl
+        if (x < 200 && y > H - 36) continue;                                         // niet over de tekst onderin
+        if (Math.hypot(x - meP[0], y - meP[1]) < 40) continue;                       // niet over jouw boot
+        const f = 1 - deficit(fromMap([x, y]));
+        const len = 6 + 20 * f;
+        AH.el('path', { d: `M${x} ${y - len / 2}V${y + len / 2 - 5}M${x - 4} ${y + len / 2 - 6}L${x} ${y + len / 2}L${x + 4} ${y + len / 2 - 6}Z`, 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: (0.3 + 0.6 * f).toFixed(2) }, arrowsG);
+      }
+    }
+  }
   [load, windC].forEach((c) => c.on(update));
   update();
-  const flow = [0, 45];
-  if (!AH.reduceMotion) AH.loop(stage.closest('.viz'), (dt) => streaks.update(dt, flow));
-  else streaks.update(0, flow);
 });

@@ -19,7 +19,7 @@ AH.viz('s1-2', ({ stage, controls }) => {
   const g = AH.el('g', {}, s);
 
   /* ---------- Controls ---------- */
-  const load = AH.slider(controls, { label: 'Lading', min: 0, max: 100, step: 5, value: 0, fmt: (v) => (v === 0 ? 'onbeladen' : v === 100 ? 'beladen' : `${v}%`) });
+  const load = AH.choice(controls, { label: 'Lading', value: 0, options: [{ value: 100, label: 'beladen' }, { value: 0, label: 'onbeladen' }] });
   const lift = AH.slider(controls, { label: 'Stuurhut omhoog', min: 0, max: AHS.TYPES.vracht.lift, step: 0.5, value: 0, fmt: (v) => (v === 0 ? 'laag' : `${AH.fmt(v, 1)} m`) });
   const dist = AH.slider(controls, { label: 'Jouw afstand tot de boeg', min: 5, max: AHEAD, step: 5, value: 90, fmt: (v) => `${v} m` });
   const out = AH.readouts(controls);
@@ -86,9 +86,19 @@ AH.viz('s1-2', ({ stage, controls }) => {
     D.blindTxt.textContent = b0 > 25 ? 'dode hoek' : '';
     // Your boat.
     const d = dist.value, px = bx + d * SX;
-    let lx = bx + Math.min(b0, AHEAD) * SX * 0.5;
-    if (Math.abs(lx - px) < 80) lx = px + (lx > px ? 85 : -85);
-    AH.attr(D.blindTxt, { x: AH.clamp(lx, bx + 40, W - 50), y: WL - 8 });
+    // Label in het rode vlak, waar het dik genoeg is; anders net boven de zichtlijn. Nooit op je boot.
+    // De gestippelde lijnen lopen van de schipper naar je boot: het label staat dus vóór je boot,
+    // of, als daar geen plek is, onder de waterlijn.
+    const end = Math.min(far, W - 10);
+    let lx, ly;
+    if (end - px >= 100) {
+      lx = AH.clamp((px + 34 + end) / 2, px + 70, W - 50);
+      ly = WL - yAt(lx) > 22 ? WL - 6 : yAt(lx) - 8;
+    } else {
+      lx = AH.clamp((bx + px) / 2, bx + 40, px - 70);
+      ly = WL + 42;
+    }
+    AH.attr(D.blindTxt, { x: lx, y: ly });
     AH.attr(D.boatG, { transform: `translate(${px} ${WL})` });
     AH.attr(D.boatLbl, { x: px, y: WL - MAST * SY - 12 });
     D.hint.at(px, WL + 37);

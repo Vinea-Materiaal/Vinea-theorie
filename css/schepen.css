@@ -35,3 +35,23 @@
 /* Vinea-theorie: label per gevaar (beladen of onbeladen). */
 .lading { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.01em; background: #fdeaea; color: #a01c1c; border: 1px solid #f3c3c3; }
 .viz .controls > .notitie { font-size: 0.85rem; margin: 4px 0 0; }
+
+/* Beladen of onbeladen: de zes gevaren onder de tekening, in twee kolommen op een breed scherm. */
+.gevaren.onder { margin-top: 14px; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.gevaren.onder .rij { grid-template-columns: 8.6em 1fr 4.6em; }
+.gevaren.onder .notitie { grid-column: 1 / -1; margin: 4px 0 0; }
+@media (max-width: 640px) { .gevaren.onder { grid-template-columns: 1fr; } }
+
+/* Foto's beladen en onbeladen, en de passagiersfoto. */
+.schipfotos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 4px; align-items: start; }
+.schipfotos figure, .schipfoto { margin: 0; }
+.schipfotos img, .schipfoto img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.schipfotos img { aspect-ratio: 5 / 2; object-fit: cover; }
+.schipfotos figcaption, .schipfoto figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+.schipfoto { margin-top: 12px; }
+@media (max-width: 640px) { .schipfotos { grid-template-columns: 1fr; } }
+.blok > .misverstand { margin-top: 14px; }
+.oefen-kop { margin: 22px 0 8px; }
+/* Herken het schip */
+.herken .schip-fig svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 8px 0; border-radius: 10px; }
+.herken .vr { font-weight: 700; margin: 8px 0 6px; }

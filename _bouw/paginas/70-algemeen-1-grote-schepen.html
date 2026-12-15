@@ -1,9 +1,9 @@
 pad: programma/algemeen/grote-schepen.html
 titel: Grote schepen · Algemene kennis
 laag: programma
-css: basis.css, ah.css, schepen.css
+css: basis.css, algemeen.css, ah.css, schepen.css
 engine: ja
-js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-3.js, s3-1.js, s3-2.js
+js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-3.js, s3-1.js, s3-2.js, schepen-oefen.js
 ---
 <header class="page-head">
   <p class="kruimel"><a href="../index.html">Theorieprogramma</a> › <a href="../index.html#algemeen">Algemene kennis</a></p>
@@ -11,7 +11,7 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
   <h1>Grote schepen</h1>
   <p class="vraag">Wat maakt een groot schip gevaarlijk voor jou en je cursisten, en hoe blijf je er veilig bij weg?</p>
   <nav class="onderdelen" aria-label="Onderdelen van dit onderwerp">
-    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#waarom">Waarom?</a>
     <a href="#beladen">Beladen of onbeladen</a>
     <a href="#zuiging"><span class="nr">1</span>Zuiging</a>
     <a href="#dode-hoek"><span class="nr">2</span>Dode hoek</a>
@@ -27,24 +27,23 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
 
 <main>
 
-  <section class="blok" id="kennen">
-    <h2>Wat moet je kennen?</h2>
+  <section class="blok" id="waarom">
+    <h2>Waarom?</h2>
     <div class="twee">
-      <div class="vlak">
-        <h3>CWO B</h3>
-        <ul>
-          <li>De <b>zes gevaren</b> van een groot schip noemen: zuiging, dode hoek, luwte, diepgang, manoeuvreerbaarheid en remweg.</li>
-          <li>Elk gevaar in je eigen woorden <b>uitleggen</b>: wat gebeurt er, en waarom.</li>
-          <li>Per gevaar zeggen of het groter is bij een <b>beladen</b> of bij een <b>onbeladen</b> schip.</li>
-        </ul>
+      <div id="wat">
+        <p>Je zeilt met je groep op het Prinses Margrietkanaal. Achter je komt een vrachtschip van 110 meter aan. Je cursisten letten op hun zeilen en hebben het niet gezien. Jij wel, hopelijk op tijd.</p>
+        <p>Een groot schip kan niet uitwijken en niet snel stoppen, en de schipper ziet je vaak niet. Of het schip <b>beladen</b> of <b>onbeladen</b> is, bepaalt welk gevaar het grootst is. Wie dat ziet, weet wat hij moet doen: afstand houden, uit de vaargeul blijven en de groep bij elkaar houden.</p>
       </div>
-      <div class="vlak paars">
-        <h3>Wat wij als Vinea belangrijk vinden</h3>
-        <ul>
-          <li>Je ziet aan een schip of het <b>beladen of onbeladen</b> is, en weet dan welke gevaren het grootst zijn.</li>
-          <li>Je weet waar je grote schepen tegenkomt: het <b>Prinses Margrietkanaal</b> en het <b>Veerse Meer</b>.</li>
-          <li>Je houdt je groep <b>uit de vaargeul en bij elkaar</b>, en je weet wat je doet als er toch een schip aankomt.</li>
+      <div class="vlak" id="kennen">
+        <h3>Na dit onderwerp kun je</h3>
+        <ul class="kort">
+          <li><a href="#beladen">aan een schip zien of het beladen of onbeladen is</a></li>
+          <li><a href="#zuiging">de zes gevaren noemen: zuiging, dode hoek, luwte, diepgang, manoeuvreerbaarheid en remweg</a></li>
+          <li>elk gevaar in je eigen woorden uitleggen, en zeggen of het groter is bij beladen of onbeladen</li>
+          <li><a href="#diepgang">zeggen waar je grote schepen tegenkomt: het Prinses Margrietkanaal en het Veerse Meer</a></li>
+          <li><a href="#praktijk">je groep veilig houden als er een groot schip aankomt</a></li>
         </ul>
+        <p class="tijd" style="margin-top:8px">± 45 minuten</p>
       </div>
     </div>
   </section>
@@ -55,12 +54,32 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
       <div>
         <p>Bijna alle gevaren van een groot schip hangen af van één vraag: is het schip <b>beladen</b> of <b>onbeladen</b>? Kijk naar de romp. Zie je weinig romp boven het water, dan ligt het schip diep en is het beladen. Steekt de romp hoog boven het water uit en zie je misschien de rode onderkant, dan is het onbeladen.</p>
         <p>Een <b>beladen</b> schip ligt diep en is zwaar. Het duwt veel water weg, kan alleen in de vaargeul varen en heeft een lange remweg.</p>
-        <p>Een <b>onbeladen</b> schip ligt hoog. De schipper ziet minder van het water voor de boeg, het schip vangt veel wind en maakt aan de lijkant een grote luwte.</p>
+        <p>Een <b>onbeladen</b> schip ligt hoog. De schipper ziet minder van het water voor de boeg, het schip vangt veel wind, maakt aan de lijkant een grote luwte en glijdt in bochten weg.</p>
       </div>
       <div class="vlak">
         <h3>Op de zeilschool</h3>
         <p>De meeste schepen die je tegenkomt zijn <b>vrachtschepen</b>: een lang ruim met luiken, achterop de stuurhut. Daar gaat deze pagina over. Bij een <b>containerschip</b> is het voor de dode hoek andersom: met containers erop ziet de schipper juist minder. Een <b>passagiersschip</b> ligt vol of leeg ongeveer even diep.</p>
       </div>
+    </div>
+    <div class="schipfotos">
+      <figure><img src="{p}img/schip-beladen.jpg" alt="Een beladen vrachtschip van opzij. De romp ligt diep: er steekt weinig boven het water uit." width="785" height="275" loading="lazy"><figcaption><b>Beladen.</b> Weinig romp boven water, de luikenkap ligt vlak boven de waterlijn.</figcaption></figure>
+      <figure><img src="{p}img/schip-onbeladen.jpg" alt="Een onbeladen vrachtschip schuin van voren. De zwarte romp steekt hoog boven het water uit." width="811" height="336" loading="lazy"><figcaption><b>Onbeladen.</b> Een hoge romp. De boeg steekt ver boven het water uit.</figcaption></figure>
+    </div>
+    <p class="notitie">Eigen foto’s van Tobias Verspeek.</p>
+    <div class="vlak paars misverstand">
+      <h3>Een leeg schip is minder gevaarlijk?</h3>
+      <p>Nee, het is anders gevaarlijk. Zuiging, diepgang en remweg zijn kleiner. Maar de dode hoek en de luwte zijn groter, en in een bocht of bij zijwind glijdt een leeg schip weg.</p>
+    </div>
+
+    <h3 class="oefen-kop">Herken het schip</h3>
+    <div class="drill casus herken" data-schepen="herken">
+      <p class="info" aria-live="polite">Kijk naar de romp. Kies eerst of het schip beladen is, daarna waar je op let.</p>
+      <div class="schip-fig"></div>
+      <div class="vraag1"><p class="vr">Is dit schip beladen of onbeladen?</p><div class="keuzes"></div></div>
+      <p class="uitleg uitleg1" hidden aria-live="polite"></p>
+      <div class="vraag2" hidden><p class="vr">Welke gevaren zijn bij dit schip het grootst?</p><div class="keuzes"></div></div>
+      <p class="uitleg uitleg2" hidden aria-live="polite"></p>
+      <div class="knoprij"><button type="button" class="knop" data-casus="nieuw" hidden>Volgend schip</button></div>
     </div>
   </section>
 
@@ -73,11 +92,11 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
     </div>
     <details class="uitleg" open>
       <summary>Uitleg</summary>
-      <p>Een binnenvaartschip van 110 m van opzij. De balken rechts zijn de zes gevaren uit deze pagina.</p>
+      <p>Een binnenvaartschip van 110 m van opzij. De balken zijn de zes gevaren uit deze pagina.</p>
       <p><b>Probeer:</b></p>
       <ul>
-        <li>Schuif de lading van beladen naar onbeladen. Welke drie balken worden korter, welke drie langer?</li>
-        <li>Kies het containerschip en zet er containers op. Wat gebeurt er met de dode hoek?</li>
+        <li>Wissel van beladen naar onbeladen. Welke drie balken worden korter, welke drie langer?</li>
+        <li>Kies het containerschip, beladen en onbeladen. Wat gebeurt er met de dode hoek?</li>
         <li>Kies het passagiersschip. Waarom verandert er bijna niets?</li>
       </ul>
       <p class="notitie"><b>Wat het model vereenvoudigt:</b> de hoogtes zijn 2× groter getekend dan de lengtes. Gewicht, remweg en drift zijn schattingen voor een schip van 110 × 11,4 m. De balken laten zien wat groter en kleiner wordt, het zijn geen exacte waarden.</p>
@@ -102,6 +121,10 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
         <p class="notitie">Hetzelfde wegzakken van het water laat het schip zelf ook dieper zinken als het hard vaart: de <b>inzinking</b>.</p>
       </div>
     </div>
+    <div class="vlak paars misverstand">
+      <h3>Vlak langs varen kan, het schip vaart toch rechtdoor?</h3>
+      <p>Nee. Naast het schip zakt het water weg. Je glijdt naar het schip toe en de retourstroom neemt je mee naar achteren, richting de schroef. Hoe dichterbij, hoe sterker. Afstand is je enige bescherming.</p>
+    </div>
   </section>
 
   <section class="viz" id="s2-1">
@@ -113,7 +136,7 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
     </div>
     <details class="uitleg" open>
       <summary>Uitleg</summary>
-      <p>Boven zie je het schip en jouw boot van bovenaf, onder een doorsnede van het kanaal op de plek van jouw boot.</p>
+      <p>Twee tekeningen: boven het schip en jouw boot van bovenaf, onder een doorsnede van het kanaal op de plek van jouw boot. Jouw boot is groter getekend dan op schaal.</p>
       <p><b>Probeer:</b></p>
       <ul>
         <li>Laat het schip op 10 m passeren. Hoe ver word je naar het schip getrokken, en hoe ver naar achteren?</li>
@@ -137,6 +160,10 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
         <p>Je mast steekt hoger uit en is soms nog wel te zien. Maar aan een mast ziet de schipper niet waar je boot precies ligt.</p>
       </div>
     </div>
+    <div class="vlak paars misverstand">
+      <h3>Ik zie de schipper staan, dus hij ziet mij?</h3>
+      <p>Dan <i>kan</i> hij je zien. Of hij ook kijkt, weet je niet. Ga ervan uit dat hij je niet heeft gezien, en blijf uit de vaargeul.</p>
+    </div>
   </section>
 
   <section class="viz" id="s1-2">
@@ -148,7 +175,7 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
     </div>
     <details class="uitleg" open>
       <summary>Uitleg</summary>
-      <p>De blauwe lijn is de zichtlijn van de schipper, het rode vlak eronder de dode hoek. De gestippelde lijnen gaan naar je romp, je ogen en je masttop.</p>
+      <p>De paarse lijn is de zichtlijn van de schipper, het rode vlak eronder de dode hoek. De gestippelde lijnen gaan naar je romp, je ogen en je masttop.</p>
       <p><b>Probeer:</b></p>
       <ul>
         <li>Sleep je boot naar voren. Vanaf welke afstand ziet de schipper je romp bij een onbeladen schip? En bij een beladen schip?</li>
@@ -170,6 +197,10 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
         <h3>Dus</h3>
         <p>Blijf aan de <b>loefkant</b> van een groot schip, of houd veel afstand. Wil je achter een schip langs, wacht dan tot het een eind voorbij is.</p>
       </div>
+    </div>
+    <div class="vlak paars misverstand">
+      <h3>Achter het schip langs is rustig?</h3>
+      <p>Nee. Achter het schip zit de luwte, komt het weggezakte water terug en volgt de hekgolf. Wacht tot het schip een eind voorbij is.</p>
     </div>
   </section>
 
@@ -206,7 +237,12 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
           <li><b>Prinses Margrietkanaal</b> (Friesland): veel beroepsvaart, met een geul voor de beroepsvaart en een voor de pleziervaart. Je komt het tegen op een dagtocht of als je het oversteekt.</li>
           <li><b>Veerse Meer</b> (Zeeland): een vaargeul, een sluis waar veel boten tegelijk uitkomen, en snelvaargebieden waar snelle motorboten varen.</li>
         </ul>
+        <figure class="schipfoto"><img src="{p}img/schip-passagier-veerse-meer.jpg" alt="Een groot wit passagiersschip met twee dekken vaart over het Veerse Meer." width="1110" height="340" loading="lazy"><figcaption>Een passagiersschip op het Veerse Meer. Eigen foto van Tobias Verspeek.</figcaption></figure>
       </div>
+    </div>
+    <div class="vlak paars misverstand">
+      <h3>In de vaargeul is het diep, dus daar zeil je het makkelijkst?</h3>
+      <p>De vaargeul is er voor de beroepsvaart: die kan nergens anders heen. Jij wel. Vaar erbuiten en steek alleen over als het vrij is.</p>
     </div>
   </section>
 
@@ -222,7 +258,7 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
       <p>Een doorsnede van een kanaal met in het midden de vaargeul en aan beide kanten een recreatiegeul. Het groene vlak is waar het grote schip kan varen; de groene streep aan het wateroppervlak is waar jij kunt varen.</p>
       <p><b>Probeer:</b></p>
       <ul>
-        <li>Schuif van beladen naar onbeladen. Hoe breed wordt het gebied waar het schip kan varen?</li>
+        <li>Wissel van beladen naar onbeladen. Hoe breed wordt het gebied waar het schip kan varen?</li>
         <li>Sleep je boot naar de recreatiegeul. Kan het grote schip daar komen?</li>
         <li data-sectie="zwaardboot">Zet je zwaard op. Waar kun je nu nog meer varen, en wat is het nadeel?</li>
       </ul>
@@ -231,16 +267,21 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
   </section>
 
   <section class="blok" id="manoeuvreren">
-    <h2><span class="nr">5</span>Manoeuvreerbaarheid <span class="lading">lastiger bij onbeladen</span></h2>
+    <h2><span class="nr">5</span>Manoeuvreerbaarheid <span class="lading">meer ruimte bij onbeladen</span></h2>
     <div class="twee">
       <div>
         <p>Een groot schip stuurt traag en heeft veel ruimte nodig. Het draait om een punt in het voorschip, dus in een bocht <b>zwaait het achterschip naar buiten</b>. Het veegt zo een baan die veel breder is dan het schip zelf.</p>
-        <p>Een <b>onbeladen</b> schip steekt weinig diep en vangt veel wind. Bij zijwind <b>drijft het af</b> (verlijeren): het vaart een beetje scheef en heeft nog meer ruimte nodig. Een beladen schip drijft minder af, maar reageert trager op het roer.</p>
+        <p>Een <b>onbeladen</b> schip steekt weinig diep. Onder water heeft het weinig om tegen te leunen, dus in een bocht <b>glijdt het weg</b> en zwaait het achterschip verder uit. Boven water vangt de hoge romp veel wind: bij zijwind <b>drijft het af</b> (verlijeren) en heeft het nog meer ruimte nodig.</p>
+        <p>Een <b>beladen</b> schip ligt diep en glijdt weinig weg. Maar het is zwaar en reageert <b>trager op het roer</b>: de schipper moet een bocht eerder inzetten. In ondiep water, met weinig water onder de kiel, stuurt het nog slechter.</p>
       </div>
       <div class="vlak groen">
         <h3>Dus</h3>
         <p>Lig nooit stil in een <b>bocht</b> of bij een <b>havenmond</b> of sluis. Daar heeft het schip alle ruimte nodig, en kan het niet voor jou uitwijken.</p>
       </div>
+    </div>
+    <div class="vlak paars misverstand">
+      <h3>Een leeg schip is licht, dus wendbaar?</h3>
+      <p>Het reageert sneller op het roer, maar het glijdt weg. In een bocht zwaait het achterschip verder uit en bij zijwind drijft het af. Een leeg schip heeft juist meer ruimte nodig.</p>
     </div>
   </section>
 
@@ -256,11 +297,12 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
       <p>Bovenaanzicht van een bocht in een kanaal. Het rode vlak is de baan die het schip veegt. Sleep je boot naar een plek in de bocht en druk op <i>Vaar de bocht</i>.</p>
       <p><b>Probeer:</b></p>
       <ul>
-        <li>Maak de bocht krapper. Hoe breed wordt de baan?</li>
+        <li>Vaar de bocht beladen en daarna onbeladen, zonder wind. Welk schip zwaait verder uit, en waarom?</li>
         <li>Kies onbeladen en zet de harde wind aan. Wat doet het schip nu?</li>
+        <li>Maak de bocht krapper. Hoe breed wordt de baan?</li>
         <li>Zoek een plek in de bocht waar je veilig ligt. Is die er?</li>
       </ul>
-      <p class="notitie"><b>Wat het model vereenvoudigt:</b> het draaipunt ligt op een derde van de lengte vanaf de boeg. De extra draai in de bocht en de drift door de wind zijn schattingen.</p>
+      <p class="notitie"><b>Wat het model vereenvoudigt:</b> het draaipunt ligt op een derde van de lengte vanaf de boeg. De extra draai in de bocht (onbeladen ongeveer twee keer zo groot als beladen) en de drift door de wind zijn schattingen. Jouw boot is groter getekend dan op schaal.</p>
     </details>
   </section>
 
@@ -276,6 +318,10 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
         <p>Ga er nooit van uit dat een groot schip voor jou <b>stopt of uitwijkt</b>. Dat kan het niet, ook niet als het wil.</p>
       </div>
     </div>
+    <div class="vlak paars misverstand">
+      <h3>Als ik toeter of zwaai, stopt hij wel?</h3>
+      <p>Ook als de schipper je ziet en meteen vol achteruit slaat, vaart een beladen schip nog zo’n 240 m door. Ligt jouw boot dichterbij, dan haalt het dat niet.</p>
+    </div>
   </section>
 
   <section class="viz" id="s3-2">
@@ -287,10 +333,11 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
     </div>
     <details class="uitleg" open>
       <summary>Uitleg</summary>
-      <p>Zes voertuigen maken tegelijk een noodstop, elk vanaf zijn eigen snelheid.</p>
+      <p>Vier voertuigen maken tegelijk een noodstop, elk vanaf zijn eigen snelheid. Jouw boot ligt 150 m voor de boeg van de schepen.</p>
       <p><b>Probeer:</b></p>
       <ul>
         <li>Druk op <i>Noodstop!</i>. Waar staat de vrachtwagen stil, en waar is het beladen schip dan?</li>
+        <li>Welk schip staat op tijd stil voor jouw boot? Met hoeveel meter over?</li>
         <li>Vergelijk het beladen en het onbeladen schip. Waarom remt het onbeladen schip sneller, terwijl het harder vaart?</li>
       </ul>
       <p class="notitie"><b>Wat het model vereenvoudigt:</b> de kracht van de schroef en de weerstand van het water zijn schattingen voor een schip van 110 m met een motor van ongeveer 1500 kW. De auto en de vrachtwagen remmen op een droge weg. De animatie loopt vijf keer sneller dan in het echt.</p>
@@ -314,6 +361,15 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
         <p>Jij bent het die het schip als eerste moet zien: kijk regelmatig om, ook naar achteren. Je cursisten letten op hun zeilen, niet op de beroepsvaart.</p>
         <p class="notitie">De vaarregels voor grote schepen (wie wijkt, geluidsseinen, betonning) staan in de <a href="{p}voorbereiding/bpr/index.html">voorbereiding: vaarregels</a>.</p>
       </div>
+    </div>
+
+    <h3 class="oefen-kop">Wat doe je?</h3>
+    <div class="drill casus" data-schepen="watdoeje">
+      <p class="info" aria-live="polite">Lees de situatie en kies wat je doet. Lees daarna waarom.</p>
+      <p class="verhaal" aria-live="polite"></p>
+      <div class="vraag1"><div class="keuzes"></div></div>
+      <p class="uitleg" hidden aria-live="polite"></p>
+      <div class="knoprij"><button type="button" class="knop" data-casus="nieuw" hidden>Volgende situatie</button></div>
     </div>
   </section>
 
@@ -384,9 +440,9 @@ js: zeilvorm.js, wedstrijd.js, schip.js, s1-1.js, s2-1.js, s1-2.js, s2-2.js, s2-
       <p class="uitkomst"><b></b> Aan de lijkant zit je in de luwte: je verliest je snelheid en kunt niet meer sturen, terwijl de zuiging je naar het schip trekt. Blijf aan de loefkant.</p>
     </div>
     <div class="stelling" data-waar="ja">
-      <span>In een bocht heeft een groot schip een baan nodig die veel breder is dan het schip zelf.</span>
+      <span>Ook zonder wind zwaait het achterschip van een onbeladen schip in een bocht verder uit dan van een beladen schip.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Het achterschip zwaait naar buiten, en een onbeladen schip drijft bij zijwind ook nog af.</p>
+      <p class="uitkomst"><b></b> Een onbeladen schip steekt weinig diep en heeft onder water weinig om tegen te leunen. Het glijdt in de bocht weg. Met wind erbij drijft het ook nog af.</p>
     </div>
     <div class="stelling" data-waar="nee">
       <span>Als een schipper je ziet, kan hij altijd op tijd stoppen.</span>

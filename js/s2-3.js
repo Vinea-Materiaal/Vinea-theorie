@@ -60,7 +60,7 @@ AH.viz('s2-3', ({ stage, controls }) => {
   const hint = AHS.dragHint(s);
 
   /* ---------- Controls ---------- */
-  const load = AH.slider(controls, { label: 'Lading van het schip', min: 0, max: 100, step: 5, value: 100, fmt: (v) => (v === 0 ? 'onbeladen' : v === 100 ? 'beladen' : `${v}%`) });
+  const load = AH.choice(controls, { label: 'Lading van het schip', value: 100, options: [{ value: 100, label: 'beladen' }, { value: 0, label: 'onbeladen' }] });
   const zw = DRAFT.down !== DRAFT.up
     ? AH.choice(controls, { label: 'Zwaard', value: 'down', options: [{ value: 'down', label: 'neer' }, { value: 'up', label: 'op' }] })
     : { value: 'down', on() { return this; } };

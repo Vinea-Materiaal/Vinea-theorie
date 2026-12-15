@@ -13,11 +13,18 @@
  * whole area the ship sweeps; the band around them is drawn from the outermost corners. Drag
  * your boat: is it in the way? A run takes about four seconds.
  * The drift angle is an estimate from the wind on the hull and the draught.
+ *
+ * Vinea-theorie (feedback Tobias): beladen en onbeladen verschillen ook zonder wind. Een onbeladen
+ * schip steekt weinig diep en heeft onder water weinig om tegen te leunen: het glijdt in de bocht
+ * meer zijwaarts weg, dus de extra draai in de bocht is groter (factor (Tvol/T)^0,55, ongeveer 2).
+ * Een beladen schip reageert trager op het roer: de draai bouwt zich langzamer op. Het schip is nu
+ * een herkenbaar vrachtschip van boven (AHS.top), de bocht staat groter in beeld en jouw boot is
+ * groter getekend dan op schaal.
  */
 AH.viz('s3-1', ({ root, stage, controls }) => {
   const { C, V } = AH;
   let W = 760;                                      // 420 on a phone
-  const H = 440, PAD = 30, RUN = 4;                 // RUN: seconds for one run
+  const H = 440, PAD = 14, RUN = 4;                 // RUN: seconds for one run
   const CANAL = 75;                                 // width of the canal (m)
 
   const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Bovenaanzicht van een bocht met een schip dat het achterschip naar buiten zwaait' });
@@ -30,10 +37,11 @@ AH.viz('s3-1', ({ root, stage, controls }) => {
   const pivot = AH.point(s, { label: 'draaipunt', color: C.accent, r: 4 }).labelPos(8, -8, 'start');
   const windA = AH.arrow(s, { color: C.werkelijk, width: 5, label: 'wind', side: 1 });
   const meG = AH.el('g', {}, s);
-  const me = AH.boatTop(meG, { s: 2.2, type: AH.boatKey, crew: 2 });
+  const me = AH.boatTop(meG, { s: 6, type: AH.boatKey, crew: 2 });   // groter dan op schaal
   me.set({ sail: 0, jib: 0, bulge: 0.02 });
   const hit = AH.el('circle', { r: 18, fill: '#fff', opacity: 0.01 }, meG);
   const meLbl = AH.text(s, 0, 0, 'jij', { cls: 'lbl big', fill: C.title });
+  const scaleTxt = AH.text(s, 12, H - 10, 'jouw boot groter getekend', { cls: 'lbl small', fill: C.muted, anchor: 'start' });
   const hint = AHS.dragHint(s);
 
   /* ---------- Controls ---------- */
@@ -47,6 +55,7 @@ AH.viz('s3-1', ({ root, stage, controls }) => {
   const out = AH.readouts(controls);
   const rSweep = out.add('Breedte van de baan', C.kracht);
   const rOut = out.add('Achterschip zwaait uit');
+  const rRoer = out.add('Op het roer');
   const rDrift = out.add('Drift door de wind');
   const verdict = AH.verdict(controls);
 
@@ -54,7 +63,7 @@ AH.viz('s3-1', ({ root, stage, controls }) => {
   let P = null;                                     // the path and its scale
   function path() {
     const R = radius.value, th = angle.value * Math.PI / 180, L = len.value;
-    const S1 = L + 60, S2 = L + 80, arc = R * th;
+    const S1 = L * 0.9, S2 = L + 20, arc = R * th;
     const total = S1 + arc + S2;
     // Middle of the canal in metres: start going right, bend to the left (upwards).
     const at = (sd) => {
@@ -68,17 +77,18 @@ AH.viz('s3-1', ({ root, stage, controls }) => {
     };
     // Fit to the drawing.
     let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-    for (let sd = 0; sd <= total; sd += 5) {
+    const ext = total + L / 3 + 5;                  // the bow sticks out a third of the length past the end
+    for (let sd = 0; sd <= ext; sd += 5) {
       const q = at(sd).p;
       minX = Math.min(minX, q[0]); maxX = Math.max(maxX, q[0]); minY = Math.min(minY, q[1]); maxY = Math.max(maxY, q[1]);
     }
-    const m = CANAL / 2 + 20;
+    const m = CANAL / 2 + 6;
     const sc = Math.min((W - 2 * PAD) / (maxX - minX + 2 * m), (H - 2 * PAD) / (maxY - minY + 2 * m));
     const ox = PAD + (W - 2 * PAD - (maxX - minX + 2 * m) * sc) / 2 - (minX - m) * sc;
     const oy = PAD + (H - 2 * PAD - (maxY - minY + 2 * m) * sc) / 2 - (minY - m) * sc;
     const toMap = (q) => [ox + q[0] * sc, oy + q[1] * sc];
     const line = [];
-    for (let x = 0; x <= total; x += 2) line.push(at(x));
+    for (let x = 0; x <= ext; x += 2) line.push(at(x));
     return { R, th, L, S1, arc, total, at, sc, toMap, line };
   }
   // Drift angle (deg) with the wind straight from the side: wind on the hull against the water
@@ -148,10 +158,13 @@ AH.viz('s3-1', ({ root, stage, controls }) => {
   // It builds up over half a ship length, and fades over half a ship length after the bend.
   const bendTurn = (sd) => {
     const sm = (t) => { const c = AH.clamp(t, 0, 1); return c * c * (3 - 2 * c); };
-    const ramp = P.L / 2;
-    return 12 * P.L / P.R * sm((sd - P.S1) / ramp) * (1 - sm((sd - P.S1 - P.arc) / ramp));
+    const sh = AHS.ship('vracht', load.value), T = AHS.TYPES.vracht;
+    const slide = Math.pow(T.Tvol / sh.T, 0.55);     // onbeladen: weinig onder water, glijdt meer weg
+    const r = P.L * (0.4 + 0.3 * load.value);        // beladen: de draai bouwt zich trager op
+    return 12 * slide * P.L / P.R * sm((sd - P.S1) / r) * (1 - sm((sd - P.S1 - P.arc) / r));
   };
 
+  let shipTop = null;
   let me_ = null, sd = 0, maxW = 0, maxOut = 0, hitMe = false, hitBank = false, polys = [];
   // With reduced motion only the button animates; a change of the settings shows the end.
   function restart(animate = !AH.reduceMotion) {
@@ -162,7 +175,7 @@ AH.viz('s3-1', ({ root, stage, controls }) => {
     sd = P.L * 0.7;                                 // the stern starts inside the canal
     // The canal and its middle.
     const pts = [];
-    for (let x = 0; x <= P.total; x += 4) pts.push(P.toMap(P.at(x).p));
+    for (let x = 0; x <= P.total + P.L / 3 + 5; x += 4) pts.push(P.toMap(P.at(x).p));
     AH.attr(canal, { d: AH.pathD(pts), 'stroke-width': CANAL * P.sc });
     AH.attr(mid, { d: AH.pathD(pts) });
     if (!me_) {
@@ -195,23 +208,28 @@ AH.viz('s3-1', ({ root, stage, controls }) => {
   function draw() {
     const a = P.at(sd);
     const poly = corners(a.p, a.h + drift(a.h) - bendTurn(sd), P.L, 11.4);
-    shipG.textContent = '';
-    AH.el('path', { d: AH.pathD(poly.map(P.toMap), true), fill: '#2b3550', stroke: C.hullLine, 'stroke-width': 1.5 }, shipG);
+    // Het schip zelf: een vrachtschip van boven, met het midden op de goede plek.
+    const hd = a.h + drift(a.h) - bendTurn(sd);
+    const midW = V.add(a.p, V.mul(V.dir(hd), P.L / 3 - P.L / 2));
+    if (!shipTop || shipTop.s !== P.sc) { shipG.textContent = ''; shipTop = AHS.top(shipG, { s: P.sc }); }
+    shipTop.set({ kind: 'vracht', load: load.value }).pose(P.toMap(midW), hd);
     drawBand();
     pivot.set(P.toMap(a.p));
+    if (P.toMap(a.p)[0] > W - 100) pivot.labelPos(-8, -8, 'end'); else pivot.labelPos(8, -8, 'start');   // niet van de tekening af
     windA.show(wind.value);
     if (wind.value) windA.set([W - 70, 20], [W - 70, 70]);
     me.pose(P.toMap(me_), 0);
     AH.attr(hit, { cx: P.toMap(me_)[0], cy: P.toMap(me_)[1] });   // the handle sits on your boat
-    AH.attr(meLbl, { x: P.toMap(me_)[0], y: P.toMap(me_)[1] - 20 });
-    hint.at(P.toMap(me_)[0], P.toMap(me_)[1] + 24);
+    AH.attr(meLbl, { x: P.toMap(me_)[0], y: P.toMap(me_)[1] - 22 });
+    hint.at(P.toMap(me_)[0], P.toMap(me_)[1] - 42);
     rSweep.set(`${Math.round(maxW)} m (schip 11 m, kanaal ${CANAL} m)`);
     rOut.set(`${Math.round(maxOut)} m`);
+    rRoer.set(load.value ? 'traag, maar glijdt weinig weg' : 'sneller, maar glijdt weg');
     rDrift.set(wind.value ? `tot ${AH.fmt(driftMax(), 0)}°` : '–');
     const done = sd >= P.total;
     if (hitBank) verdict.set(`Het schip raakt de oever: het heeft een baan van ${Math.round(maxW)} m breed nodig. Zo'n krappe bocht kan dit schip in een kanaal van ${CANAL} m niet varen.`, 'bad');
     else if (hitMe) verdict.set('Het schip veegt over jouw plek. Hier lig je in de weg.', 'bad');
-    else if (done) verdict.set(`Het schip had een baan van ${Math.round(maxW)} m breed nodig. Jouw plek bleef vrij.`, 'good');
+    else if (done) verdict.set(`Het schip had een baan van ${Math.round(maxW)} m breed nodig. ${load.value ? 'Beladen ligt het diep en glijdt het weinig weg.' : 'Onbeladen glijdt het in de bocht meer weg: het achterschip zwaait verder uit.'}${wind.value && !load.value ? ' De wind duwt het hoge schip ook nog opzij.' : ''} Jouw plek bleef vrij.`, 'good');
     else verdict.set('Het schip vaart de bocht…');
   }
 

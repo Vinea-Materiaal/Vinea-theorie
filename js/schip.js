@@ -206,6 +206,9 @@
           for (let x = 8; x < L - 12; x += 4.2) R(x, x + 2.4, fb * 0.5, fb * 0.8, { fill: '#9cc3e6', stroke: C().hullLine, 'stroke-width': lw * 0.6, rx: 0.3 * sx }, deco);
           AH.el('path', { d: AH.pathD([P(0, fb), P(L, fb + br)]), stroke: C().hullLine, 'stroke-width': lw, fill: 'none' }, deco);
         } else {
+          // Onbeladen komt de rode onderkant boven water: van de waterlijn tot waar die beladen ligt.
+          const red = Math.min(s.k.Tvol - T, fb * 0.45);
+          if (red > 0.15) AH.el('path', { d: AH.pathD([P(1.4, 0), P(L - 2.6, 0), P(L - 1.2 - 1.4 * red / fb, red), P(0.4 + 0.4 * red / fb, red)], true), fill: BOTTOM, stroke: C().hullLine, 'stroke-width': lw * 0.6 }, deco);
           // A light stripe under the deck edge and the anchor at the bow.
           line([[0.2, fb - 0.35], [L - 7, fb - 0.35], [L - 6.6, fb + br - 0.35], [L - 0.4, fb + br - 0.35]], { stroke: '#c9d3e6', 'stroke-width': Math.max(1, 0.25 * sy) }, deco);
           AH.el('circle', { cx: (L - 3.2) * sx, cy: -(fb * 0.55) * sy, r: Math.max(1.5, 0.45 * sy), fill: '#5b6785', stroke: C().hullLine, 'stroke-width': lw * 0.6 }, deco);
@@ -297,7 +300,17 @@
         const P = (x, y) => [y * s, (hl - x) * s];          // x from the stern, y to starboard
         const outline = [P(0, -hb + 0.6), P(0.5, -hb), P(L - 9, -hb), P(L - 3, -hb * 0.7), P(L, -hb * 0.25), P(L, hb * 0.25), P(L - 3, hb * 0.7), P(L - 9, hb), P(0.5, hb), P(0, hb - 0.6)];
         AH.el('path', { d: AH.pathD(outline, true), fill: HULL, stroke: C().hullLine, 'stroke-width': 1.2 }, inner);
-        if (kind === 'vracht') AH.el('path', { d: AH.pathD([P(16, -hb + 1), P(L - 9, -hb + 1), P(L - 9, hb - 1), P(16, hb - 1)], true), fill: '#6f7a94' }, inner);
+        if (kind === 'vracht') {
+          // Luikenkap: losse luiken dwars over het ruim, zodat je het schip herkent als vrachtschip.
+          AH.el('path', { d: AH.pathD([P(16, -hb + 1), P(L - 9, -hb + 1), P(L - 9, hb - 1), P(16, hb - 1)], true), fill: '#7d889f', stroke: C().hullLine, 'stroke-width': 0.8 }, inner);
+          const n = Math.round((L - 25) / 6.5);
+          for (let i = 1; i < n; i++) {
+            const x = 16 + i * (L - 25) / n;
+            AH.el('path', { d: AH.pathD([P(x, -hb + 1), P(x, hb - 1)]), stroke: '#55607a', 'stroke-width': Math.max(0.6, s * 0.25), fill: 'none' }, inner);
+          }
+          // Opbouw achterop (woning) onder de stuurhut.
+          AH.el('path', { d: AH.pathD([P(0.8, -hb + 1), P(11, -hb + 1), P(11, hb - 1), P(0.8, hb - 1)], true), fill: '#e9edf5', stroke: C().hullLine, 'stroke-width': 0.8 }, inner);
+        }
         if (kind === 'container' && sh.tiers > 0) {
           for (let x = 16; x + 12 <= L - 9; x += 12.2) {
             for (let r = 0; r < 4; r++) {
@@ -339,7 +352,13 @@
         // Hatches, containers or decks on top.
         const tp = sh.boxes[1][2];
         const w = kind === 'container' ? hb - 0.6 : hb - 1;
-        if (tp > fb) AH.el('rect', { x: -w * s, y: -tp * s, width: 2 * w * s, height: (tp - fb) * s, fill: kind === 'container' ? '#d9534f' : kind === 'passagier' ? '#f4f6fb' : '#6f7a94', stroke: C().hullLine, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, g);
+        const ns = { stroke: C().hullLine, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' };
+        if (tp > fb && kind === 'vracht') {
+          // Luikenkap in doorsnede: een opstaande rand langs het gangboord en een licht gebold dak.
+          const c = fb + (tp - fb) * 0.45;
+          AH.el('path', { d: AH.pathD([P(-w, fb), P(w, fb), P(w, c), P(w * 0.8, tp - 0.15), P(0, tp), P(-w * 0.8, tp - 0.15), P(-w, c)], true), fill: '#7d889f', ...ns }, g);
+          AH.el('path', { d: AH.pathD([P(-w, c), P(w, c)]), fill: 'none', ...ns, stroke: '#55607a' }, g);
+        } else if (tp > fb) AH.el('rect', { x: -w * s, y: -tp * s, width: 2 * w * s, height: (tp - fb) * s, fill: kind === 'container' ? '#d9534f' : kind === 'passagier' ? '#f4f6fb' : '#6f7a94', ...ns }, g);
         api.ship = sh;
         api.T = T;
         return api;

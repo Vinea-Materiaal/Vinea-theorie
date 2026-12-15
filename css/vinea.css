@@ -50,6 +50,7 @@ a { color: var(--teal-donker); }
 .labels li.teal { background: var(--vlak-blauw); color: var(--teal-donker); }
 
 .viz h2 .nr, .onderdelen .nr, .chapters .nr { color: var(--teal-donker); }
+.blok h2 .nr { color: var(--teal-donker); margin-right: 8px; }
 .viz .vraag { color: var(--teal-donker); font-weight: 600; }
 .ctl input[type="range"] { accent-color: var(--teal); }
 .seg button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); }
@@ -120,7 +121,7 @@ a { color: var(--teal-donker); }
   border: 0;
   border-radius: 7px;
 }
-.page-head details .nr { color: var(--ink); margin: 0; font-weight: 700; }
+.page-head details .nr { color: var(--ink); margin: 0 6px 0 0; font-weight: 700; }
 .page-head details nav a:not([aria-current]):is(:hover, :focus-visible) { background: var(--licht); }
 .lesmenu nav a[aria-current] { background: var(--ink); color: white; }
 .lesmenu nav a[aria-current] .nr { color: inherit; }

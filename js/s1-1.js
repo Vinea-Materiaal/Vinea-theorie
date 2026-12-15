@@ -33,12 +33,13 @@ AH.viz('s1-1', ({ stage, controls }) => {
   const kind = AH.choice(controls, { label: 'Soort schip', value: 'vracht', options: [
     { value: 'vracht', label: 'vrachtschip' }, { value: 'container', label: 'containerschip' }, { value: 'passagier', label: 'passagiersschip' },
   ] });
-  const load = AH.slider(controls, { label: 'Lading', min: 0, max: 100, step: 5, value: 100, fmt: (v) => (v === 0 ? 'onbeladen' : v === 100 ? 'beladen' : `${v}%`) });
+  const load = AH.choice(controls, { label: 'Lading', value: 100, options: [{ value: 100, label: 'beladen' }, { value: 0, label: 'onbeladen' }] });
   const out = AH.readouts(controls);
   const rT = out.add('Diepgang', C.kracht);
   const rH = out.add('Boven water', C.accent);
   const rM = out.add('Gewicht');
-  const bars = AH.htmlEl('div', { class: 'gevaren', 'aria-label': 'Gevaren' }, controls);
+  // De balken staan onder de tekening: zo valt er geen leeg vlak naast de bediening.
+  const bars = AH.htmlEl('div', { class: 'gevaren onder', 'aria-label': 'De zes gevaren' }, stage);
   const bar = (name, max, fmt) => {
     const row = AH.htmlEl('div', { class: 'rij' }, bars);
     AH.htmlEl('span', { class: 'naam', text: name }, row);
@@ -56,9 +57,9 @@ AH.viz('s1-1', ({ stage, controls }) => {
   const bD = bar('Dode hoek', 250, m);
   const bL = bar('Luwte', 12, (v) => `${AH.fmt(v, 1)} m`);
   const bT = bar('Diepgang', 3.5, (v) => `${AH.fmt(v, 1)} m`);
-  const bW = bar('Drift', 900, (v) => (v < 315 ? 'weinig' : v < 585 ? 'matig' : 'veel'));
+  const bW = bar('Manoeuvreren', 900, (v) => (v < 315 ? 'goed' : v < 585 ? 'matig' : 'lastig'));
   const bR = bar('Remweg', 320, m);
-  AH.htmlEl('p', { class: 'notitie', text: 'Zuiging: waterdaling bij 13 km/u in een kanaal. Dode hoek: voor een boot van 1 m hoog. Luwte: hoogte boven water. Drift: wind op de romp tegenover het water onder de romp. Remweg: noodstop vanaf 13 km/u.' }, controls);
+  AH.htmlEl('p', { class: 'notitie', text: 'Zuiging: waterdaling bij 13 km/u in een kanaal. Dode hoek: voor een boot van 1 m hoog. Luwte: hoogte boven water. Manoeuvreren: wind op de romp tegenover het water onder de romp; hoe minder onder water, hoe meer het schip wegglijdt en afdrijft. Remweg: noodstop vanaf 13 km/u.' }, bars);
   const verdict = AH.verdict(controls);
 
   function update() {
@@ -92,9 +93,14 @@ AH.viz('s1-1', ({ stage, controls }) => {
     else if (kind.value === 'container' && sh.tiers >= 3) verdict.set(`Met ${sh.tiers} lagen containers ziet de schipper ${Math.round(blind)} m voor de boeg niets, ook met de stuurhut helemaal omhoog. Het schip is zwaar en vangt veel wind.`, 'bad');
     else if (kind.value === 'container' && sh.tiers > 0) verdict.set(`Met ${sh.tiers === 1 ? 'één laag' : 'twee lagen'} containers moet de stuurhut omhoog, anders ziet de schipper niets voor de boeg. Het schip vangt veel wind.`, 'bad');
     else if (l >= 70) verdict.set('Beladen: het schip ligt diep. Veel zuiging, veel diepgang en een lange remweg.', 'bad');
-    else if (l <= 30) verdict.set('Leeg: het schip ligt hoog. Een grote dode hoek, veel luwte en veel drift door de wind op de romp.', 'bad');
+    else if (l <= 30) verdict.set('Onbeladen: het schip ligt hoog. Een grote dode hoek, veel luwte, en het glijdt in bochten en bij zijwind weg.', 'bad');
     else verdict.set('Half beladen: van alles een beetje.');
   }
+  // Breed scherm: de balken onder de tekening. Telefoon: in de bediening, want daar blijft de tekening staan.
+  AHS.narrow(stage, (n) => {
+    if (n) controls.insertBefore(bars, controls.querySelector('.verdict') || null);
+    else stage.appendChild(bars);
+  });
   [kind, load].forEach((c) => c.on(update));
   update();
 });

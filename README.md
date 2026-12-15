@@ -298,3 +298,13 @@ Kopbalk en voettekst komen uit `_bouw/bouw.py`. Na een wijziging:
 ## Publiceren
 Repository met deze map als root, Pages aan op de main-branch. `.nojekyll` staat erin.
 Video's (50–180 MB) niet in de repo: als niet-openbare YouTube-video's insluiten.
+
+**Grote schepen herzien (december 2026, Claude).** Nummers in de kopjes met spatie (`.blok h2 .nr`, ook in het
+menu *In dit onderwerp*; geldt site-breed). Beladen/onbeladen overal met dezelfde twee knoppen. Bochten (`s3-1.js`):
+beladen en onbeladen verschillen nu ook zonder wind; onbeladen glijdt in de bocht meer weg (extra draai
+×(Tvol/T)^0,55), beladen bouwt de draai trager op; herkenbaar vrachtschip van boven (`AHS.top`, nu met luiken en
+woning). Zuiging (`s2-1.js`) in twee panelen (van boven, doorsnede). Luwte (`s2-2.js`) met windpijlen in een raster die
+in de luwte korter en lichter worden. Remweg (`s3-2.js`) zonder duwbak en tanker, met herkenbare voertuigen, jouw boot
+op 150 m en een telefoonversie. Zijaanzicht (`AHS.side`): rode onderkant boven water bij onbeladen; doorsnede met
+luikenkap. Nieuw `js/schepen-oefen.js`: *Herken het schip* en *Wat doe je?* (8 situaties). Misverstanden per gevaar.
+Eigen foto's van Tobias: `img/schip-beladen.jpg`, `img/schip-onbeladen.jpg`, `img/schip-passagier-veerse-meer.jpg`.
