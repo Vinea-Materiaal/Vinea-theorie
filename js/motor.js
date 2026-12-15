@@ -19,7 +19,7 @@
   <text x="690" y="186" text-anchor="end" font-size="12" fill="#8a748f" font-weight="700">boot</text>
   <text x="404" y="326" font-size="11" fill="#8a748f" text-anchor="middle">spiegel</text>
   <!-- tank, slang en pompbal -->
-  <path d="M378 206 C 396 214, 410 160, 446 178 S 500 254, 530 262 S 570 280, 590 280" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+  <path d="M352 188 C 356 222, 412 226, 446 196 S 500 254, 530 262 S 570 280, 590 280" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
   <ellipse cx="530" cy="262" rx="13" ry="8" fill="#222" transform="rotate(25 530 262)"/>
   <rect x="590" y="250" width="100" height="48" rx="8" fill="#c8202f"/>
   <rect x="602" y="238" width="22" height="12" rx="3" fill="#333"/>
@@ -43,8 +43,8 @@
   <path d="M410 171 C 404 196, 424 200, 416 214 C 410 226, 430 232, 424 246" fill="none" stroke="#c8202f" stroke-width="2.5" stroke-dasharray="4 2"/>
   <!-- schakelhendel, choke, brandstofkoppeling, controlegat -->
   <path d="M300 188 L 318 160" stroke="#222" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="188" r="6" fill="#222"/>
-  <rect x="242" y="172" width="16" height="12" rx="3" fill="#e9eef3" stroke="#222" stroke-width="2"/><path d="M258 178 H264" stroke="#222" stroke-width="4"/>
-  <circle cx="378" cy="198" r="8" fill="#e9eef3" stroke="#222" stroke-width="2"/>
+  <rect x="370" y="176" width="15" height="11" rx="3" fill="#e9eef3" stroke="#222" stroke-width="2"/><path d="M385 181.5 H391" stroke="#222" stroke-width="4"/>
+  <circle cx="352" cy="186" r="8" fill="#e9eef3" stroke="#222" stroke-width="2"/>
   <circle cx="238" cy="194" r="4" fill="#111"/>
   <path d="M234 194 C 216 196, 202 214, 198 240" fill="none" stroke="#3aa6d8" stroke-width="3" stroke-linecap="round"/>
   <!-- staart, plaat, onderwaterhuis, schroef -->
@@ -65,8 +65,8 @@
     ['helmstok', 'Helmstok met gasgreep', 'Sturen en gas geven. Draaien aan de greep regelt het toerental.', '<path d="M384 150 L 566 126 L 568 158 L 388 178 Z"/>', [572, 104, 'start'], [548, 132], 'Helmstok met|gasgreep'],
     ['stop', 'Stopknop met dodemansclip', 'Clip eraf = motor uit. Het koord zit vast aan de bestuurder.', '<rect x="398" y="148" width="24" height="26" rx="5"/><path d="M402 174 H434 V250 H402 Z"/>', [472, 190, 'start'], [420, 206]],
     ['schakel', 'Schakelhendel', 'Vooruit, neutraal, achteruit. Alleen schakelen bij stationair toerental.', '<rect x="290" y="152" width="36" height="44" rx="6"/>', [150, 128, 'end'], [314, 164]],
-    ['choke', 'Choke', 'Uittrekken = rijker mengsel. Voor een koude start.', '<rect x="236" y="166" width="32" height="24" rx="5"/>', [150, 160, 'end'], [244, 178]],
-    ['koppeling', 'Brandstofkoppeling', 'Hier klikt de benzineslang vast op de motor.', '<circle cx="378" cy="198" r="13"/>', [358, 254, 'middle'], [376, 206], 'Brandstof-|koppeling'],
+    ['choke', 'Choke', 'Uittrekken = rijker mengsel. Voor een koude start. Zit op onze Honda\'s en Tohatsu\'s vlak bij de stopknop.', '<rect x="364" y="170" width="32" height="24" rx="5"/>', [380, 254, 'middle'], [377, 189]],
+    ['koppeling', 'Brandstofkoppeling', 'Hier klikt de benzineslang vast op de motor.', '<circle cx="352" cy="186" r="13"/>', [318, 254, 'middle'], [350, 194], 'Brandstof-|koppeling'],
     ['controlegat', 'Controlegat koelwater', 'Hier spuit koelwater uit zolang de waterpomp werkt.', '<path d="M228 184 H248 V204 H228 Z M190 200 H222 V244 H190 Z"/>', [150, 226, 'end'], [200, 230]],
     ['staart', 'Staart', 'Brengt de aandrijving naar de schroef. Kort of lang: past bij de spiegel.', '<path d="M280 206 H326 L322 326 H286 Z"/>', [150, 262, 'end'], [284, 262]],
     ['plaat', 'Anti-ventilatieplaat', 'Voorkomt dat de schroef lucht van boven aanzuigt.', '<rect x="244" y="322" width="120" height="14" rx="3"/>', [150, 296, 'end'], [252, 328]],
@@ -116,7 +116,7 @@
         svg.classList.remove('raden');
         bezig = false;
         opdr.textContent = 'Klik op "Wijs aan" om te oefenen.';
-        status.textContent = 'Alle namen staan in de tekening. De plek van choke, schakelhendel en controlegat verschilt per motor: zoek ze op jouw motor op.';
+        status.textContent = 'Alle namen staan in de tekening. Op onze Honda\'s en Tohatsu\'s zit de choke vlak bij de stopknop. De plek van schakelhendel en controlegat verschilt per motor: zoek ze op jouw motor op.';
       }
     }
     function naamVan(id) { return DELEN.find((d) => d[0] === id)[1]; }

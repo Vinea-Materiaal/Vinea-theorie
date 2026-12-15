@@ -174,6 +174,13 @@ na de vaart en winter; 8 oefenvragen. Storingen meld je bij de zeilcoach (geen v
 Script `js/motor.js`: `DELEN` (tekening en klikvlakken), `CHECKS` (= stappen 2–10 van het stappenplan, zelfde
 volgorde), `GEVALLEN` (situaties). Bron: handleidingen Honda BF4/5/6 en Tohatsu MFS 6/8/9.8 (choke, warmlopen ± 3 min
 stationair, controlegat, ontluchting, pompbal). E5/E10 en Aspen zijn eruit.
+**Herzien 15-12-2026 (feedback Tobias):** opent met *Waarom?* (koude start, groep op het water) en *Na dit onderwerp kun
+je*; rode regel *Altijd* (`.altijd`: dodemanskoord om, zwemmer bij de boot = motor uit). Tekening: **choke naast de
+stopknop** (op alle Vinea-Honda's en -Tohatsu's) en de brandstofkoppeling hoger. Misverstanden bij choke en warmlopen.
+*Varen en manoeuvreren* is korter, met de tekening **vooruit = duwen (kar), achteruit = trekken**: achteruit trekt de
+schroef het hek direct mee, dus je manoeuvreert preciezer (boeg waait wel weg). De oude zin "achteruit stuurt veel
+slechter" is weg. Starten en *Hij start niet* verwijzen naar elkaar. Oefenvragen zonder punten. Varen zelf oefenen
+pi's in het praktijkblok van de opleiding.
 
 Klaar: **EHBO** (`ehbo.html`, herzien 15-12-2026 naar de didactiek van de surflessen Materiaal). Rode Kruis-site is
 leidend (gecontroleerd 15-12-2026). Opbouw: *Waarom?* met een herkenbare situatie en *Na dit onderwerp kun je* (links,
