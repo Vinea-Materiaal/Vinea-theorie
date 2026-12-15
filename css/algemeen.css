@@ -196,3 +196,13 @@ svg[data-knoop] { display: block; width: 100%; height: auto; }
 .knoopdrill .beeld { margin: 8px auto; max-width: 420px; }
 .knoopdrill .vraag1 .keuzes { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 @media (max-width: 520px) { .knoopkaart { grid-template-columns: 1fr; gap: 2px; } .knoopkaart dd { margin-bottom: 6px; } }
+
+/* EHBO: kleine letsels als kaarten */
+.klein-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.klein-kaart { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.klein-kaart > svg { display: block; width: 100%; max-width: 240px; height: auto; margin-bottom: 6px; }
+.klein-kaart h3 { margin: 4px 0 6px; }
+.kort-stappen { margin: 0; padding-left: 20px; }
+.kort-stappen li + li { margin-top: 4px; }
+.klein-kaart .coach { margin: 10px 0 6px; padding: 8px 10px; border-radius: 8px; background: var(--vlak-blauw); border-left: 4px solid var(--teal); font-size: 0.94rem; }
+@media (max-width: 760px) { .klein-grid { grid-template-columns: 1fr; } }

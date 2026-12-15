@@ -186,8 +186,13 @@ tweeluik *Is hij nog helder?*. Onderkoeling: tekening van het verloop (rilt hevi
 Oefening *Op het water met je groep* (`js/ehbo.js`): een kaart is een rij momenten `[situatie, wie, [goed, fout, fout],
 uitleg]`; vier kaarten hebben twee momenten (kwal → allergische reactie, klap → later suf, onderkoeling → stopt met
 rillen, zonnesteek → hitteberoerte) met de knop *Wat gebeurt er daarna?*. *Schrijf het zelf* S1: het telefoontje naar
-112 (stappenplan). Oefenvragen zonder punten. Reanimatie, verslikking, allergie, wonden en brandwonden staan er bewust
-niet op (kampstaf-EHBO, link Rode Kruis). Alle tekeningen eigen SVG in de pagina; CSS in `css/algemeen.css`.
+112 (stappenplan). Oefenvragen zonder punten. **Aanvulling 15-12 (besluit Tobias):** ook *Ernstige allergische reactie* (noodpen alleen
+eigen pen, als de cursist dat aangeeft), *Verslikking* (5 rugslagen en 5 buikstoten afwisselen; tekening) en het blok
+*Wonden, brandwonden, bloedneus en blaren* (`#klein`, kaarten `.klein-kaart` met wanneer de zeilcoach erbij moet). Alleen
+reanimatie en AED staan er niet op: instructeurs leren die niet, bij niet reageren/niet normaal ademen 112 en de
+meldkamer volgen. Vinea houdt altijd de richtlijnen van het Rode Kruis aan (staat bij *Waarom?*). Hoofdletsel heeft een
+tekening van een cursist met hoofdpijn en sterretjes. Oefening: 12 situaties, waarvan 6 met twee momenten.
+Alle tekeningen eigen SVG in de pagina; CSS in `css/algemeen.css`.
 
 Klaar: **Schiemannen** (`schiemannen.html`, 11-12-2026), zelfde vorm, indeling volgens de presentatie: de 8 knopen en
 steken (achtknoop, twee halve steken de eerste slippend, platte knoop, mastworp, slipsteek, paalsteek, enkele en dubbele
