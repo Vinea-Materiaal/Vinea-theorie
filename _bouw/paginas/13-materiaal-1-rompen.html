@@ -5,22 +5,24 @@ css: basis.css, materiaal.css
 js: basis.js, materiaal.js
 ---
 <header class="page-head">
-  <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1>1 · Rompen</h1>
+  <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
+  {lesmenu}
+  <h1>Rompen</h1>
   <p class="vraag">Waar is je boot van gemaakt, en waarom heeft hij deze vorm?</p>
-  <nav class="bpr-nav" aria-label="Hoofdstukken materiaal">
-    <a href="index.html">Overzicht</a>
-    <a href="1-rompen.html" aria-current="page">1 Rompen</a>
-    <a href="2-tuigage.html">2 Tuigage</a>
-    <a href="3-lijnen.html">3 Lijnen</a>
-    <a href="4-ankers.html">4 Ankers</a>
-    <a href="5-onderhoud.html">5 Onderhoud</a>
-    <a href="6-jouw-boot.html">6 Jouw boot</a>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#waarom">Waarom?</a>
+    <a href="#materialen">Rompmaterialen</a>
+    <a href="#rompen">Enkel- of meerromp</a>
+    <a href="#spanten">Spantvormen</a>
+    <a href="#drift">Kiel en zwaard</a>
+    <a href="#roer">Roer</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Zelftest</a>
   </nav>
 </header>
 
 <main>
-  <section class="blok">
+  <section class="blok" id="waarom">
     <h2>Waarom?</h2>
     <div class="twee">
       <div>
@@ -40,7 +42,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="materialen">
     <h2>Rompmaterialen</h2>
     <p>Kunststoffen verdelen we in twee groepen. Die indeling verklaart meteen veel van de voor- en nadelen.</p>
     <div class="twee" style="margin-top:10px">
@@ -67,7 +69,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="rompen">
     <h2>Enkel- of meerromp</h2>
     <div class="twee">
       <div>
@@ -91,7 +93,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="spanten">
     <h2>Spantvormen</h2>
     <p>De spantvorm is de vorm van de romp in <b>dwarsdoorsnede</b>: alsof je de boot doorzaagt en er van achteren tegenaan kijkt. Hij bepaalt voor een groot deel hoe stabiel, snel en wendbaar een boot is.</p>
     <figure class="figuur breed"><div class="tk" data-mat="spanten"></div></figure>
@@ -108,7 +110,7 @@ js: basis.js, materiaal.js
     <p class="notitie">Veel moderne boten zijn een mengvorm. Kijk eens naar de romp van een Vago: onderin rond, met een knik naar de zijkant.</p>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="drift">
     <h2>Kiel, zwaard en andere driftbeperkende middelen</h2>
     <div class="twee">
       <div>

@@ -5,14 +5,20 @@ css: basis.css, materiaal.css
 js: basis.js, materiaal.js
 ---
 <header class="page-head">
-  <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1>7 · Onderdelen van jouw surfset</h1>
+  <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
+  {lesmenu}
+  <h1>Onderdelen van jouw surfset</h1>
   <p class="vraag">Kun je alles op je board en aan je tuig aanwijzen en uitleggen waar het voor dient?</p>
-  {surfmat-nav}
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#waarom">Waarom?</a>
+    <a href="#onderdelen">Je surfset van opzij</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Zelftest</a>
+  </nav>
 </header>
 
 <main>
-  <section class="blok">
+  <section class="blok" id="waarom">
     <h2>Waarom?</h2>
     <div class="twee">
       <div>

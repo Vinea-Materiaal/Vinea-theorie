@@ -42,7 +42,8 @@ Bron: theorie-handout instructeursopleiding (deel 2) en de werkwijze in het Clau
 
 ## Materiaal
 `voorbereiding/materiaal/`: overzicht + 6 hoofdstukken (rompen · tuigage · lijnen · ankers · onderhoud · onderdelen van
-jouw boot), ± 1,5 uur, extra in de voorbereiding. Voor zwaardboot, kielboot en catamaran. Tekst in eigen woorden, inhoudelijk getoetst tegen *CWO IV Bootkennis* (met
+jouw boot), ± 1,5 uur. Materiaal hoort bij de voorbereiding en is ook te vinden via Algemene kennis.
+Voor zwaardboot, kielboot en catamaran. Tekst in eigen woorden, inhoudelijk getoetst tegen *CWO IV Bootkennis* (met
 verbeteringen). Eigen SVG-tekeningen en twee interactieve onderdelen in `js/materiaal.js` (`data-mat="naam"`):
 `#ankerlab` (waterdiepte en lengte ankerlijn → hoek met de bodem → grijpt of krabt; Danforth/klapdreg, wind) en
 `#onderdelen` (Vago, Polyvalk of Topaz 16 met genummerde onderdelen: verkennen, "welk onderdeel?", "waar zit het?").
@@ -59,7 +60,7 @@ De lessen zijn uitgewerkt op basis van *Windsurfen Materialen en bouwvormen* en 
 - Bewerk `_bouw/paginas/14-surf-*.html` en de modellen in `js/mat-*.js`. De gezamenlijke ankerles voor boot
   en surf staat in `_bouw/ankerles.html`. Het ankermodel en de onderdelenoefening (ook voor de surfset)
   staan in `js/materiaal.js`.
-- `SURF_MATERIAAL` in `_bouw/bouw.py` vult de lijst op Voorbereiding, `{surfmat-nav}` en `{surfmat-pager}`.
+- `SURF_MATERIAAL` in `_bouw/bouw.py` vult de lijst op Voorbereiding, `{lesmenu}` en `{surfmat-pager}`.
   Het overzicht staat in `14-surf-0.html`. Bij het wisselen van sectie zoekt `wisselpad` het bijbehorende
   hoofdstuk. De les Lijnen blijft ook via Schiemannen voor alle secties beschikbaar.
 
@@ -80,7 +81,7 @@ in planee komen en blijven, en vin en spin-out. Ieder hoofdstuk bevat uitleg, in
 tekenopdrachten en stellingen.
 
 - Bewerk de bronnen `_bouw/paginas/7*-surf-*.html` en `8*-surf-*.html`. De lijsten `SURF_BASIS` en
-  `SURF_THEMAS` in `_bouw/bouw.py` vullen het programma, `{surf-nav}` en `{surf-pager}`. De kernpunten en
+  `SURF_THEMAS` in `_bouw/bouw.py` vullen het programma, `{lesmenu}` en `{surf-pager}`. De kernpunten en
   ankers van de toepassing staan in `js/wegwijzer.js`.
 - De onderdelen gebruiken de kleuren, SVG-functies, bediening en animatielus van `core.js`. De gedeelde
   tekening van bovenaf staat in `js/surf.js`. Zie ook `surf-vooruit.js`, `surf-vin.js`, `surf-plane.js`,
@@ -143,9 +144,8 @@ Niet meer op de site, wel in de repo: `js/v8-2.js` (Zeilnerd 8.2, gewicht voor o
 ## Algemene kennis
 `programma/algemeen/`: per onderwerp één pagina, gelijk voor alle secties. Geen eigen overzichtspagina: je komt er vanaf
 de programmapagina (`programma/index.html#algemeen`); het oude `algemeen/index.html` stuurt daarheen door (`VERHUISD` in
-`_bouw/bouw.py`). Kruimel, onderwerpenbalk en vorige/volgende komen uit `bouw.py`: zet `{algemeen-nav:slug}` en
-`{algemeen-pager:slug}` in de bronpagina; volgorde en links staan in de lijst `ALGEMEEN` (Materialen linkt naar de
-voorbereiding; een onderwerp zonder pagina, staat grijs). Voeg een nieuw onderwerp daar toe.
+`_bouw/bouw.py`). Gebruik `{lesmenu}` en `{algemeen-pager:slug}` in de bronpagina. Volgorde en links staan
+in de lijst `ALGEMEEN`. Voeg een nieuw onderwerp daar toe en zet in `15-programma.html` een link met steekwoorden.
 
 Opbouw (plan 11-12-2026, wordt per onderwerp doorgevoerd): algemene kennis is kennisstof en naslag, dus geen "Teken het
 zelf". Per pagina: Dit moet je kunnen beantwoorden · kaarten per onderdeel met een beeld en korte kern · Goed om te weten
@@ -223,9 +223,19 @@ Interactief uit Zeilnerd *Grote schepen*, als aangepaste kopie (Zeilnerd zelf bl
 - **Zeilbalans** staat niet meer op de site (train je in de praktijk). `js/zeilbalans.js` wordt nergens geladen en blijft
   alleen staan om delen te hergebruiken bij de thema's.
 
-## Rooster
-Bovenaan `programma/index.html`: een regel per dag, elk onderdeel een eigen blok van gelijke grootte (`js/rooster.js`,
-CSS in `css/vinea.css`). Stabiliteit per boot (omslaan, kiel, cat) staat in de basis: `stabiliteit.html#perboot`.
+## Navigatie en rooster
+Plaats `{lesmenu}` boven de lestitel. De bouwer bepaalt de positie en de andere hoofdstukken, thema’s
+of onderwerpen uit `LESSEN`. Laat de titel zelf ongenummerd. Plaats onder de lesvraag een
+`<nav class="onderdelen">` met lokale ankerlinks. De bouwer maakt hiervan de uitklapbare inhoudsopgave.
+Behoud de ankers als de nummering verandert. Oefeningen bij een paragraaf krijgen een ongenummerde `h3`.
+
+Vanuit Algemene kennis krijgen links naar Materiaal `?via=algemeen`. Binnen de lessen beheert
+`js/sectie.js` de terugweg via de URL en de links met `data-uitgang`. Zonder deze ingang leidt de
+terugweg naar `voorbereiding/index.html#materiaal`. Test ook het wisselen tussen de twee ankerlessen.
+
+Op `programma/index.html#rooster` staan de voorbereiding, een voorbeeld van een vaardag en de examens.
+Het BPR-examen duurt 60 minuten en het theorie-examen CWO B voor alle secties 90 minuten.
+De aanklikbare avondvakken staan bij `#avonden` (`js/rooster.js` en `css/vinea.css`).
 
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de

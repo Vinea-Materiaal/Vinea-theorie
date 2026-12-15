@@ -5,22 +5,26 @@ css: basis.css, materiaal.css
 js: basis.js, materiaal.js
 ---
 <header class="page-head">
-  <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1>2 · Tuigage</h1>
+  <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
+  {lesmenu}
+  <h1>Tuigage</h1>
   <p class="vraag">Wat houdt je mast overeind, en welke zeilen hangen eraan?</p>
-  <nav class="bpr-nav" aria-label="Hoofdstukken materiaal">
-    <a href="index.html">Overzicht</a>
-    <a href="1-rompen.html">1 Rompen</a>
-    <a href="2-tuigage.html" aria-current="page">2 Tuigage</a>
-    <a href="3-lijnen.html">3 Lijnen</a>
-    <a href="4-ankers.html">4 Ankers</a>
-    <a href="5-onderhoud.html">5 Onderhoud</a>
-    <a href="6-jouw-boot.html">6 Jouw boot</a>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#waarom">Waarom?</a>
+    <a href="#rondhouten">Rondhouten</a>
+    <a href="#masttypen">Masttypen</a>
+    <a href="#want">Staand en lopend want</a>
+    <a href="#hoeken">Hoeken en randen</a>
+    <a href="#zeilen">Soorten zeilen</a>
+    <a href="#reven">Reven</a>
+    <a href="#tuigvormen">Tuigvormen</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Zelftest</a>
   </nav>
 </header>
 
 <main>
-  <section class="blok">
+  <section class="blok" id="waarom">
     <h2>Waarom?</h2>
     <div class="twee">
       <div>
@@ -41,7 +45,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="rondhouten">
     <h2>Rondhouten</h2>
     <p>Rondhouten heten zo omdat ze vroeger rond en van hout waren. Het zijn de <b>mast</b>, de <b>giek</b>, de <b>gaffel</b> (Valk), de <b>spriet</b> (Optimist), de <b>spinnakerboom</b> en de <b>gennakerboom</b>.</p>
     <div class="tabel-wrap">
@@ -56,7 +60,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="masttypen">
     <h2>Masttypen</h2>
     <div class="twee">
       <div>
@@ -71,7 +75,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="want">
     <h2>Staand en lopend want</h2>
     <div class="twee">
       <div>
@@ -93,13 +97,13 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="hoeken">
     <h2>Hoeken en randen van een zeil</h2>
     <p>Een driehoekig zeil heeft drie hoeken en drie randen (lijken). Een gaffelzeil heeft er vier: bovenaan zit het aan de gaffel, met de <b>klauwhoek</b> bij de mast en de <b>nokhoek</b> aan het eind van de gaffel. <b>Zeillatten</b> in het achterlijk houden het zeil in model.</p>
     <figure class="figuur breed"><div class="tk" data-mat="zeil"></div></figure>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="zeilen">
     <h2>Soorten zeilen</h2>
     <p>Het <b>grootzeil</b> staat achter de mast. Alles wat voor de mast staat, is een <b>voorzeil</b>.</p>
     <figure class="figuur breed"><div class="tk" data-mat="voorzeilen"></div></figure>
@@ -123,7 +127,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="reven">
     <h2>Reven</h2>
     <div class="twee">
       <div>
@@ -136,7 +140,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="tuigvormen">
     <h2>Tuigvormen</h2>
     <figure class="figuur breed"><div class="tk" data-mat="tuigen"></div></figure>
     <div class="twee" style="margin-top:10px">

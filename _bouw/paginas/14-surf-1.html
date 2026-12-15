@@ -5,14 +5,24 @@ css: basis.css, materiaal.css
 js: basis.js, mat-board.js
 ---
 <header class="page-head">
-  <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1>1 · Boards</h1>
+  <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
+  {lesmenu}
+  <h1>Boards</h1>
   <p class="vraag">Op welke plank kan je cursist het zeil makkelijk optrekken, en waarom?</p>
-  {surfmat-nav}
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#waarom">Waarom?</a>
+    <a href="#bouw">Wat zit er onder je voeten?</a>
+    <a href="#volume">Hoeveel liter heb je nodig?</a>
+    <a href="#boardlab">Hoeveel houd je over?</a>
+    <a href="#vorm">Bekijk een board van twee kanten</a>
+    <a href="#bodem">De bodem en de rails</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Zelftest</a>
+  </nav>
 </header>
 
 <main>
-  <section class="blok">
+  <section class="blok" id="waarom">
     <h2>Waarom?</h2>
     <div class="twee">
       <div>

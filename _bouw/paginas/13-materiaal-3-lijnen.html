@@ -5,26 +5,22 @@ css: basis.css, materiaal.css
 js: basis.js, materiaal.js
 ---
 <header class="page-head">
-  <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1><span data-sectie="zwaardboot kielboot catamaran">3 · </span>Lijnen</h1>
+  <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a data-sectie="zwaardboot kielboot catamaran" href="index.html">Materiaal</a><a data-sectie="surf" href="surf/index.html">Materiaal</a></p>
+  <div data-sectie="zwaardboot kielboot catamaran">{lesmenu}</div>
+  <a class="terug-les" data-sectie="surf" href="{p}programma/algemeen/schiemannen.html#weten">← Schiemannen</a>
+  <h1>Lijnen</h1>
   <p class="vraag">Welke lijn gebruik je waarvoor, en waarom?</p>
-  <nav class="bpr-nav" data-sectie="surf" aria-label="Terug naar de lessen">
-    <a href="surf/index.html">Materiaal</a>
-    <a href="{p}programma/algemeen/schiemannen.html">Schiemannen</a>
-  </nav>
-  <nav data-sectie="zwaardboot kielboot catamaran" class="bpr-nav" aria-label="Hoofdstukken materiaal">
-    <a href="index.html">Overzicht</a>
-    <a href="1-rompen.html">1 Rompen</a>
-    <a href="2-tuigage.html">2 Tuigage</a>
-    <a href="3-lijnen.html" aria-current="page">3 Lijnen</a>
-    <a href="4-ankers.html">4 Ankers</a>
-    <a href="5-onderhoud.html">5 Onderhoud</a>
-    <a href="6-jouw-boot.html">6 Jouw boot</a>
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#waarom">Waarom?</a>
+    <a href="#opbouw">Hoe is een lijn gemaakt?</a>
+    <a href="#eigenschappen">Eigenschappen en materialen</a>
+    <a href="#keuze">Welke lijn waarvoor?</a>
+    <a href="#check">Zelftest</a>
   </nav>
 </header>
 
 <main>
-  <section class="blok">
+  <section class="blok" id="waarom">
     <h2>Waarom?</h2>
     <div class="twee">
       <div>
@@ -43,7 +39,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="opbouw">
     <h2>Hoe is een lijn gemaakt?</h2>
     <figure class="figuur breed"><div class="tk" data-mat="lijnbouw"></div></figure>
     <div class="twee" style="margin-top:10px">
@@ -63,7 +59,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="eigenschappen">
     <h2>Eigenschappen en materialen</h2>
     <p>Bij het kiezen van een lijn let je op vijf dingen: <b>rek</b>, <b>breeksterkte</b>, <b>slijtvastheid</b>, <b>wateropname</b> en <b>UV-bestendigheid</b>. En soms ook: <b>drijft hij of zinkt hij?</b></p>
     <div class="tabel-wrap">
@@ -79,7 +75,7 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
-  <section class="blok">
+  <section class="blok" id="keuze">
     <h2>Welke lijn waarvoor?</h2>
     <div class="vier">
       <div class="vlak">
@@ -103,7 +99,7 @@ js: basis.js, materiaal.js
         <p class="notitie">Drijft, dus de kans is kleiner dat hij in de schroef van je rescueboot komt. Wel minder sterk en minder UV-bestendig: controleer hem vaak.</p>
       </div>
     </div>
-    <p class="notitie" style="margin-top:10px">Over knopen en het opschieten van lijnen gaat de les schiemannen op de opleiding. Hoe je lijnen onderhoudt, staat in <a href="5-onderhoud.html">hoofdstuk 5</a>.</p>
+    <p class="notitie" style="margin-top:10px">Oefen het knopen en opschieten van lijnen bij <a href="{p}programma/algemeen/schiemannen.html#weten">Schiemannen</a>. Lees hoe je de lijnen verzorgt bij <a data-sectie="zwaardboot kielboot catamaran" href="5-onderhoud.html">Onderhoud</a><a data-sectie="surf" href="surf/6-onderhoud.html">Onderhoud</a>.</p>
   </section>
 
   <section class="blok" id="check">
@@ -138,7 +134,7 @@ js: basis.js, materiaal.js
 </main>
 
 <nav class="pager" data-sectie="surf">
-  <a href="{p}programma/algemeen/schiemannen.html">← Schiemannen</a>
+  <a href="{p}programma/algemeen/schiemannen.html#weten">← Schiemannen</a>
   <a href="surf/index.html">Materiaal →</a>
 </nav>
 <nav class="pager" data-sectie="zwaardboot kielboot catamaran">
