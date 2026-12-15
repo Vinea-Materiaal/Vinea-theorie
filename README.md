@@ -2,6 +2,9 @@
 
 Live: https://vinea-materiaal.github.io/Vinea-theorie/
 
+**Samenwerken met Claude en Codex** — Gebruik de [gezamenlijke kwaliteitsstandaard](KWALITEITSSTANDAARD.md)
+voor de voorbeeldlessen, taakverdeling, controles en overdracht. Deze README beschrijft de bestaande techniek en lesinhoud.
+
 Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-engine
 (`js/core.js`, `js/model.js`, `js/vX-Y.js`). De surfonderdelen gebruiken dezelfde tekenstijl en bediening.
 
