@@ -144,10 +144,9 @@ def verhuisd(pad: str) -> Path:
     return uit
 
 
-# Topics of algemene kennis, in the order of the programme page. Pages use {algemeen-nav:slug} and
-# {algemeen-pager:slug}; a topic without a page yet (href None) is shown greyed out.
+# Onderwerpen in de volgorde van de programmapagina voor {lesmenu} en {algemeen-pager:slug}.
 ALGEMEEN = [
-    ("materialen", "Materialen", "../../voorbereiding/materiaal/index.html"),
+    ("materialen", "Materiaal", "../../voorbereiding/materiaal/index.html?via=algemeen"),
     ("buitenboordmotor", "Buitenboordmotor", "buitenboordmotor.html"),
     ("schiemannen", "Schiemannen", "schiemannen.html"),
     ("grote-schepen", "Grote schepen", "grote-schepen.html"),
@@ -159,17 +158,6 @@ ALGEMEEN = [
 
 
 def algemeen(html: str) -> str:
-    def nav(m):
-        hier = m.group(1)
-        delen = []
-        for slug, naam, href in ALGEMEEN:
-            if href is None:
-                delen.append(f'<span class="nog" title="Volgt">{naam}</span>')
-            else:
-                cur = ' aria-current="page"' if slug == hier else ""
-                delen.append(f'<a href="{href}"{cur}>{naam}</a>')
-        return '<nav class="bpr-nav" aria-label="Onderwerpen algemene kennis">' + " ".join(delen) + "</nav>"
-
     def pager(m):
         hier = m.group(1)
         mét = [a for a in ALGEMEEN if a[2]]
@@ -178,7 +166,6 @@ def algemeen(html: str) -> str:
         volgende = f'<a href="{mét[i+1][2]}">{mét[i+1][1]} →</a>' if i + 1 < len(mét) else '<a href="../index.html#algemeen">Theorieprogramma →</a>'
         return f'<nav class="pager">{vorige}{volgende}</nav>'
 
-    html = re.sub(r"\{algemeen-nav:([a-z-]+)\}", nav, html)
     return re.sub(r"\{algemeen-pager:([a-z-]+)\}", pager, html)
 
 
@@ -211,18 +198,12 @@ def surf(html: str, pad: str) -> str:
         html = html.replace("{surf-basis}", lijst(SURF_BASIS, "surf/"))
     if "{surf-themas}" in html:
         html = html.replace("{surf-themas}", lijst(SURF_THEMAS, "surf/toepassing/" if pad == "programma/index.html" else ""))
-    if "{surf-nav}" not in html:
+    if "{surf-pager}" not in html:
         return html
 
     thema = "/toepassing/" in pad
     paginas = SURF_THEMAS if thema else SURF_BASIS
     hier = [slug for slug, _, _ in paginas].index(Path(pad).stem)
-    label = "Thema’s aero hydro toepassing" if thema else "Hoofdstukken aero hydro basis"
-    links = []
-    for i, (slug, naam, _) in enumerate(paginas):
-        cur = ' aria-current="page"' if i == hier else ""
-        links.append(f'<a href="{slug}.html"{cur}>{i+1} {naam}</a>')
-    nav = f'<nav class="bpr-nav" aria-label="{label}">' + " ".join(links) + "</nav>"
 
     def link(i, terug):
         if i < 0:
@@ -236,7 +217,7 @@ def surf(html: str, pad: str) -> str:
         return f'<a href="{href}">{tekst}</a>'
 
     pager = f'<nav class="pager">{link(hier-1, True)}{link(hier+1, False)}</nav>'
-    return html.replace("{surf-nav}", nav).replace("{surf-pager}", pager)
+    return html.replace("{surf-pager}", pager)
 
 
 # Net als bij de boten komt Materiaal terug in zowel de voorbereiding als het programma.
@@ -251,6 +232,12 @@ SURF_MATERIAAL = [
 ]
 
 
+def materiaal_uitgang(href: str, terug: bool) -> str:
+    kant = "vorige" if terug else "volgende"
+    tekst = "← Voorbereiding" if terug else "Voorbereiding →"
+    return f'<a data-uitgang="{kant}" href="{href}#materiaal">{tekst}</a>'
+
+
 def surfmateriaal(html: str, pad: str) -> str:
     if "{ankerles}" in html:
         html = html.replace("{ankerles}", (SRC.parent / "ankerles.html").read_text(encoding="utf-8").strip("\n"))
@@ -260,17 +247,11 @@ def surfmateriaal(html: str, pad: str) -> str:
             for slug, naam, tekst in SURF_MATERIAAL
         ]
         html = html.replace("{surfmat-lijst}", "\n".join(regels))
-    if "{surfmat-nav}" not in html:
+    if "{surfmat-pager}" not in html:
         return html
 
     paginas = [("index", "Overzicht")] + [(s, n) for s, n, _ in SURF_MATERIAAL]
     hier = [s for s, _ in paginas].index(Path(pad).stem)
-    links = []
-    for i, (slug, naam) in enumerate(paginas):
-        cur = ' aria-current="page"' if i == hier else ""
-        nummer = f"{i} " if i else ""
-        links.append(f'<a href="{slug}.html"{cur}>{nummer}{naam}</a>')
-    nav = '<nav class="bpr-nav" aria-label="Hoofdstukken materiaal">' + " ".join(links) + "</nav>"
 
     def link(i, terug):
         if 0 <= i < len(paginas):
@@ -278,12 +259,83 @@ def surfmateriaal(html: str, pad: str) -> str:
             if i:
                 naam = f"{i}. {naam}"
         else:
-            slug, naam = "../../index", "Voorbereiding"
+            return materiaal_uitgang("../../index.html", terug)
         tekst = "← " + naam if terug else naam + " →"
         return f'<a href="{slug}.html">{tekst}</a>'
 
     pager = f'<nav class="pager">{link(hier-1, True)}{link(hier+1, False)}</nav>'
-    return html.replace("{surfmat-nav}", nav).replace("{surfmat-pager}", pager)
+    return html.replace("{surfmat-pager}", pager)
+
+
+# De volgorde in het hoofdstukmenu bepaalt ook de positie boven de lestitel.
+# Een overzicht telt niet als les. De algemene onderwerpen hebben geen nummer in hun naam.
+LESSEN = {
+    "voorbereiding/bpr": [
+        ("1-begrippen.html", "Begrippen"), ("2-zeemanschap.html", "Zeemanschap en de schipper"),
+        ("3-vaarregels.html", "Vaarregels"), ("4-lichten-dagtekens.html", "Lichten en dagtekens"),
+        ("5-geluidsseinen.html", "Geluidsseinen"), ("6-borden-bruggen-sluizen.html", "Borden, bruggen en sluizen"),
+        ("7-betonning.html", "Betonning"),
+    ],
+    "voorbereiding/basis": [
+        ("1-kracht.html", "Kracht als pijl"), ("2-draaien.html", "Draaien"),
+        ("3-omvallen.html", "Waarom je boot niet omvalt"), ("4-schijnbare-wind.html", "Schijnbare wind"),
+    ],
+    "voorbereiding/materiaal": [
+        ("1-rompen.html", "Rompen"), ("2-tuigage.html", "Tuigage"), ("3-lijnen.html", "Lijnen"),
+        ("4-ankers.html", "Ankers"), ("5-onderhoud.html", "Onderhoud"), ("6-jouw-boot.html", "Jouw boot"),
+    ],
+    "voorbereiding/materiaal/surf": [(slug + ".html", naam) for slug, naam, _ in SURF_MATERIAAL],
+    "programma": [
+        ("krachten.html", "Krachten op je boot"), ("wind.html", "Wind"), ("zeil.html", "Hoe een zeil werkt"),
+        ("tegen-de-wind.html", "Tegen de wind in"), ("stabiliteit.html", "Stabiliteit"),
+        ("sturen.html", "Sturen"), ("trim.html", "Trim"),
+    ],
+    "programma/surf": [(slug + ".html", naam) for slug, naam, _ in SURF_BASIS],
+    "programma/toepassing": [
+        (T1, "Gewicht en balans"), (T2, "Sturen en onderwaterschip"),
+        (T3, "Schijnbare wind in de praktijk"), (T4, "Zeilvorm en twist"),
+    ],
+    "programma/surf/toepassing": [(slug + ".html", naam) for slug, naam, _ in SURF_THEMAS],
+    "programma/algemeen": [(href, naam) for _, naam, href in ALGEMEEN if href],
+}
+
+
+def lesnavigatie(html: str, pad: str) -> str:
+    """Houd wisselen van les en springen binnen de les uit elkaar, ook zonder scripts."""
+    if "{lesmenu}" not in html:
+        return html
+    mapnaam, bestand = pad.rsplit("/", 1)
+    lessen = LESSEN[mapnaam]
+    soort, meervoud = "hoofdstuk", "hoofdstukken"
+    if mapnaam.endswith("/toepassing"):
+        soort, meervoud = "thema", "thema’s"
+    elif mapnaam == "programma/algemeen":
+        soort, meervoud = "onderwerp", "onderwerpen"
+
+    def link(href, naam):
+        hier = ' aria-current="page"' if href == bestand else ""
+        return f'<a href="{href}"{hier}>{naam}</a>'
+
+    links = []
+    if pad.startswith("voorbereiding/"):
+        links.append(link("index.html", "Overzicht"))
+    for i, (href, naam) in enumerate(lessen, 1):
+        nummer = "" if soort == "onderwerp" else f'<span class="nr">{i}</span> '
+        links.append(link(href, nummer + naam))
+
+    positie = "Overzicht"
+    if bestand != "index.html":
+        nummer = [href for href, _ in lessen].index(bestand) + 1
+        positie = f"{soort.capitalize()} {nummer} van {len(lessen)}"
+    menu = ('<details class="lesmenu" name="lesnavigatie">\n'
+            f'    <summary><span class="positie">{positie}</span> Alle {meervoud}</summary>\n'
+            f'    <nav class="bpr-nav" aria-label="Alle {meervoud}">{" ".join(links)}</nav>\n'
+            '  </details>')
+    html = html.replace("{lesmenu}", menu)
+    # De bron bepaalt de korte namen en de volgorde van de lokale links.
+    return re.sub(r'(<nav class="onderdelen".*?</nav>)',
+                  rf'<details class="inhoudsopgave" name="lesnavigatie"><summary>In dit {soort}</summary>\n  \1\n  </details>',
+                  html, flags=re.S)
 
 
 def wisselpad(pad: str, p: str) -> str:
@@ -353,7 +405,8 @@ def bouw(bron: Path) -> Path:
 
     html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p))
     inhoud = surfmateriaal(inhoud, pad)
-    html += surf(algemeen(inhoud.replace("{p}", p)), pad)
+    inhoud = surf(algemeen(inhoud.replace("{p}", p)), pad)
+    html += lesnavigatie(inhoud, pad)
     html += FOOT.format(p=p, js=js)
     html = versies(html, p)
     uit = ROOT / pad

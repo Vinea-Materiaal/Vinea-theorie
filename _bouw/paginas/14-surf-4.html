@@ -5,14 +5,23 @@ css: basis.css, materiaal.css
 js: basis.js, mat-disciplines.js
 ---
 <header class="page-head">
-  <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1>4 · Disciplines</h1>
+  <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
+  {lesmenu}
+  <h1>Disciplines</h1>
   <p class="vraag">Welke surfset kies je voor je eerste les, een sprong of een wedstrijd?</p>
-  {surfmat-nav}
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#waarom">Waarom?</a>
+    <a href="#kiezen">Wat wil je leren?</a>
+    <a href="#vergelijken">Freestyle en race/slalom</a>
+    <a href="#sets">Welke van de twee?</a>
+    <a href="#andere">Welke sets kom je nog meer tegen?</a>
+    <a href="#tekenen">Teken het zelf</a>
+    <a href="#check">Zelftest</a>
+  </nav>
 </header>
 
 <main>
-  <section class="blok">
+  <section class="blok" id="waarom">
     <h2>Waarom?</h2>
     <div class="twee">
       <div>

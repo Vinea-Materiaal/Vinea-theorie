@@ -5,20 +5,47 @@ js: rooster.js
 ---
 <header class="page-head">
   <h1>Theorieprogramma</h1>
-  <p class="vraag">Wat krijg je wanneer, en waar vind je de stof? Jouw sectie: <span class="sectie-naam">zwaardboot</span>.</p>
+  <p class="vraag">Wanneer heb je theorie en wat oefen je voor <span class="sectie-naam">zwaardboot</span>?</p>
+  <nav class="snel-naar" aria-label="Onderdelen van het theorieprogramma">
+    <a href="#rooster">Planning</a>
+    <a href="#avonden">Theorieavonden</a>
+    <a href="#basis">Aero hydro basis</a>
+    <a href="#sectie">Aero hydro toepassing</a>
+    <a href="#algemeen">Algemene kennis</a>
+  </nav>
 </header>
 
 <main>
   <section class="blok" id="rooster">
-    <h2>Zo ziet je week eruit</h2>
-    <p>De theorie krijg je 's avonds, overdag ben je op het water. Klik op een onderdeel voor een korte toelichting.</p>
+    <h2>Van voorbereiding tot examen</h2>
+    <ol class="tijdlijn">
+      <li><b>3–4 weken vooraf</b>Begin thuis met de <a href="{p}voorbereiding/index.html">voorbereiding</a>. Oefen de vaarregels, de natuurkundige basis en Materiaal.</li>
+      <li><b>Selectieweekend</b>Hier of in je eerste opleidingsweekend komen we terug op de basis. Neem je vragen uit de oefenlessen mee.</li>
+      <li><b>Eerste vrijdagavond</b>Na het vragenuur doe je het <a href="{p}voorbereiding/bpr/index.html#examen">BPR-examen</a>. Je hebt hiervoor 60 minuten.</li>
+      <li><b>Tweede vrijdagavond</b>Het theorie-examen CWO B duurt 90 minuten. Ook de eventuele BPR-herkansing is die avond.</li>
+    </ol>
+    <details class="dagindeling">
+      <summary>Hoe ziet een opleidingsdag eruit?</summary>
+      <dl>
+        <dt>Ochtend</dt><dd>Je bespreekt de omstandigheden en wat je gaat oefenen. Daarna ga je het water op.</dd>
+        <dt>Middag</dt><dd>Na de lunch oefen je verder. Kies één situatie die je ’s avonds aan je groep wilt uitleggen.</dd>
+        <dt>Na het varen</dt><dd>Je ruimt het materiaal op en bespreekt hoe de oefeningen gingen.</dd>
+        <dt>Avond</dt><dd>In de theorieles koppel je wat je op het water merkte aan de uitleg en de opdrachten.</dd>
+      </dl>
+      <p class="notitie">Dit is een voorbeeld van een vaardag. Volg voor de precieze tijden en de afspraken over het selectieweekend de planning van je eigen groep.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="avonden">
+    <h2>Theorieavonden</h2>
+    <p>Kies een vak om te zien wat je die avond doet en meteen de les te openen.</p>
     <ol class="week">
       <li class="dagrij">
         <span class="dag">Thuis</span>
         <div class="vakken"><button type="button" class="vak thuis" data-avond="thuis" aria-controls="avond-thuis" aria-expanded="false">Voorbereiding</button></div>
       </li>
       <li class="dagrij">
-        <span class="dag">Vrijdag</span>
+        <span class="dag">Vrijdag 1</span>
         <div class="vakken"><button type="button" class="vak oranje" data-avond="opening" aria-controls="avond-opening" aria-expanded="false">Opening</button><button type="button" class="vak oranje" data-avond="bpr" aria-controls="avond-bpr" aria-expanded="false">BPR</button></div>
       </li>
       <li class="dagrij">
@@ -46,7 +73,7 @@ js: rooster.js
         <div class="vakken"><button type="button" class="vak paars" data-avond="schepen" aria-controls="avond-schepen" aria-expanded="false">Grote schepen</button><button type="button" class="vak paars" data-avond="etiquette" aria-controls="avond-etiquette" aria-expanded="false">Etiquette</button><button type="button" class="vak paars" data-avond="vragen" aria-controls="avond-vragen" aria-expanded="false">Vragenuur</button></div>
       </li>
       <li class="dagrij">
-        <span class="dag">Vrijdag</span>
+        <span class="dag">Vrijdag 2</span>
         <div class="vakken"><button type="button" class="vak oranje" data-avond="examen" aria-controls="avond-examen" aria-expanded="false">Theorie-examen</button></div>
       </li>
     </ol>
@@ -57,18 +84,18 @@ js: rooster.js
       <div class="avond-detail thuis" id="avond-thuis">
         <p class="wanneer">Thuis · 3–4 weken vooraf</p>
         <h3>Voorbereiding</h3>
-        <p>Voordat je komt, bestudeer je de vaarregels en de natuurkundige basis. Materiaal is extra. Zo begin je de week met dezelfde basis als de rest.</p>
+        <p>Bereid alle drie de vakken voor. Maak de oefenvragen en schrijf op wat je tijdens het weekend wilt bespreken.</p>
         <div class="chips"><span>Op de site:</span><a class="chip" href="{p}voorbereiding/bpr/index.html">Vaarregels (BPR)</a><a class="chip" href="{p}voorbereiding/basis/index.html">Natuurkundige basis</a><a class="chip" data-sectie="zwaardboot kielboot catamaran" href="{p}voorbereiding/materiaal/index.html">Materiaal</a><a class="chip" data-sectie="surf" href="{p}voorbereiding/materiaal/surf/index.html">Materiaal</a></div>
       </div>
       <div class="avond-detail oranje" id="avond-opening">
-        <p class="wanneer">Vrijdag · aankomst</p>
+        <p class="wanneer">Eerste vrijdag · aankomst</p>
         <h3>Opening</h3>
         <p>Kennismaking met de trainers en de opleiding.</p>
       </div>
       <div class="avond-detail oranje" id="avond-bpr">
-        <p class="wanneer">Vrijdag</p>
-        <h3>BPR</h3>
-        <p>Een vragenuur over de vaarregels. Je sluit de avond af met het BPR-examen.</p>
+        <p class="wanneer">Eerste vrijdagavond</p>
+        <h3>Vragenuur en BPR-examen</h3>
+        <p>Stel je laatste vragen over de vaarregels. Daarna heb je 60 minuten voor het BPR-examen.</p>
         <div class="chips"><span>Op de site:</span><a class="chip" href="{p}voorbereiding/bpr/index.html">Vaarregels (BPR)</a></div>
       </div>
       <div class="avond-detail teal" id="avond-za-basis">
@@ -146,9 +173,10 @@ js: rooster.js
         <div class="chips"><span>Op de site:</span><a class="chip" data-sectie="zwaardboot kielboot catamaran" href="{p}voorbereiding/materiaal/index.html">Materiaal</a><a class="chip" data-sectie="surf" href="{p}voorbereiding/materiaal/surf/index.html">Materiaal</a></div>
       </div>
       <div class="avond-detail oranje" id="avond-examen">
-        <p class="wanneer">Vrijdag</p>
-        <h3>Theorie-examen</h3>
-        <p>Het examen gaat over alle stof van deze site: aero hydro basis, aero hydro toepassing en de algemene kennis.</p>
+        <p class="wanneer">Tweede vrijdagavond</p>
+        <h3>Theorie-examen CWO B · 90 minuten</h3>
+        <p>Je legt de basis uit, past die toe op <span data-sectie="zwaardboot kielboot catamaran">je boot</span><span data-sectie="surf">je surfplank</span> en beantwoordt vragen over algemene kennis, waaronder Materiaal. Als je het BPR-examen moet herkansen, doe je dat ook deze avond.</p>
+        <div class="chips"><a class="chip" href="#basis">Aero hydro basis</a><a class="chip" href="#sectie">Aero hydro toepassing</a><a class="chip" href="#algemeen">Algemene kennis</a></div>
       </div>
     </div>
   </section>
@@ -165,7 +193,7 @@ js: rooster.js
       <li><span><a href="sturen.html">6 Sturen</a> <span class="wat">· sturen met de zeilen, het roer in hoofdlijn</span></span></li>
       <li><span><a href="trim.html">7 Trim</a> <span class="wat">· bolling en twist bij zachte en harde wind</span></span></li>
     </ul>
-    <p class="notitie" data-sectie="surf">Surf heeft een eigen basis. Je bouwt voort op de <a href="{p}voorbereiding/basis/index.html">natuurkundige basis</a> uit de voorbereiding. Teken bij elke kracht de pijl vanaf het aangrijpingspunt en zet de naam erbij.</p>
+    <p class="notitie" data-sectie="surf">Surf heeft een eigen basis. Je bouwt voort op de <a href="{p}voorbereiding/basis/index.html">natuurkundige basis</a> uit de voorbereiding.</p>
     <ul class="hoofdstukken" data-sectie="surf">
 {surf-basis}
     </ul>
@@ -180,7 +208,7 @@ js: rooster.js
       <li><span><a href="toepassing/schijnbare-wind.html">3 Schijnbare wind in de praktijk</a> <span class="wat">· vlagen, gennaker en spinnaker, harder dan de wind, planeren</span></span></li>
       <li><span><a href="toepassing/zeilvorm-en-twist.html">4 Zeilvorm en twist</a> <span class="wat">· mast, zeillatten, neerhouder en onderlijk, twist, trimbord</span></span></li>
     </ul>
-    <p class="notitie" data-sectie="surf">Vier thema’s voor surf. Vergelijk een plank met en zonder zwaard en ontdek wat er verandert zodra je planeert. Je kernpunten staan in de <a href="surf/toepassing/index.html">wegwijzer</a>.</p>
+    <p class="notitie" data-sectie="surf">Vier thema’s voor surf. Vergelijk een plank met en zonder zwaard en ontdek wat er verandert zodra je planeert.</p>
     <ul class="hoofdstukken" data-sectie="surf">
 {surf-themas}
     </ul>
@@ -189,14 +217,14 @@ js: rooster.js
   <section class="blok" id="algemeen">
     <h2>Algemene kennis</h2>
     <ul class="hoofdstukken">
-      <li data-sectie="zwaardboot kielboot catamaran"><span><a href="{p}voorbereiding/materiaal/index.html">Materialen</a> <span class="wat">· ankers, onderhoud, lijnen, spantvormen, rompmaterialen, onderdelen van je boot</span></span></li>
-      <li data-sectie="surf"><span><a href="{p}voorbereiding/materiaal/surf/index.html">Materialen</a> <span class="wat">· boards, vinnen, voetbanden, tuig, disciplines, ankers, onderhoud en onderdelen van je surfset</span></span></li>
-      <li><span><a href="algemeen/buitenboordmotor.html">Buitenboordmotor</a></span></li>
-      <li><span><a href="algemeen/schiemannen.html">Schiemannen</a> <span class="wat">· knopen, lijnen</span></span></li>
+      <li data-sectie="zwaardboot kielboot catamaran"><span><a href="{p}voorbereiding/materiaal/index.html?via=algemeen">Materiaal</a> <span class="wat">· rompen, tuigage, lijnen, ankers, onderhoud, onderdelen van je boot</span></span></li>
+      <li data-sectie="surf"><span><a href="{p}voorbereiding/materiaal/surf/index.html?via=algemeen">Materiaal</a> <span class="wat">· boards, vinnen, voetbanden, tuig, disciplines, ankers, onderhoud, onderdelen van je surfset</span></span></li>
+      <li><span><a href="algemeen/buitenboordmotor.html">Buitenboordmotor</a> <span class="wat">· onderdelen, starten, veilig varen, storingen</span></span></li>
+      <li><span><a href="algemeen/schiemannen.html">Schiemannen</a> <span class="wat">· knopen kiezen, beleggen, lijnen opschieten</span></span></li>
       <li><span><a href="algemeen/grote-schepen.html">Gevaren grote schepen</a> <span class="wat">· zuiging, dode hoek, luwte, diepgang, manoeuvreerbaarheid, remweg</span></span></li>
-      <li><span><a href="algemeen/ehbo.html">EHBO</a> <span class="wat">· oestersnee, kruiskwal, hoofdletsel, onderkoeling, zonnesteek, 112 of zeilcoach</span></span></li>
-      <li><span><a href="algemeen/wedstrijdzeilen.html">Wedstrijdzeilen</a></span></li>
-      <li><a href="algemeen/meteorologie.html">Meteorologie</a></li>
+      <li><span><a href="algemeen/ehbo.html">EHBO</a> <span class="wat">· letsel herkennen, hitte en kou, hulp inschakelen</span></span></li>
+      <li><span><a href="algemeen/wedstrijdzeilen.html">Wedstrijdzeilen</a> <span class="wat">· startlijn, vlaggen, voorrangsregels, boeiruimte, tactiek</span></span></li>
+      <li><span><a href="algemeen/meteorologie.html">Meteorologie</a> <span class="wat">· windkracht, windrichting, onweer, weerbericht</span></span></li>
       <li><span><a href="algemeen/jachtetiquette-en-milieu.html">Jachtetiquette en milieu</a> <span class="wat">· haven, instructeursetiquette, vlaggen, milieu, materiaal</span></span></li>
     </ul>
   </section>

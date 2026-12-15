@@ -5,14 +5,24 @@ css: basis.css, materiaal.css
 js: basis.js, mat-onderhoud.js
 ---
 <header class="page-head">
-  <p class="kruimel"><a href="{p}voorbereiding/index.html">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
-  <h1>6 · Onderhoud</h1>
+  <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
+  {lesmenu}
+  <h1>Onderhoud</h1>
   <p class="vraag">Hoe zorg je dat de volgende groep met dezelfde surfset het water op kan?</p>
-  {surfmat-nav}
+  <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
+    <a href="#waarom">Waarom?</a>
+    <a href="#spoelen">Afspoelen met zoet water</a>
+    <a href="#schade">Schade voorkomen op de kant</a>
+    <a href="#controle">Een rondje langs de surfset</a>
+    <a href="#opbergen">Opruimen en schade melden</a>
+    <a href="#oefenen">Op de kant met je groep</a>
+    <a href="#tekenen">Schrijf het zelf</a>
+    <a href="#check">Zelftest</a>
+  </nav>
 </header>
 
 <main>
-  <section class="blok">
+  <section class="blok" id="waarom">
     <h2>Waarom?</h2>
     <div class="twee">
       <div>
