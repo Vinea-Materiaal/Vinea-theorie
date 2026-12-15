@@ -157,6 +157,15 @@ presentatie (wat is jachtetiquette, algemene etiquette in tegels, golfslag met l
 instructeursetiquette met VOEL en waarom, haven "zo doen wij het bij Vinea", vlaggen met plaat, milieu, materiaal).
 Drill: vlaggen op de juiste plek (boot van achteren, 6 situaties). KNRM, zij aan zij en nautisch alfabet onder Goed om
 te weten. Extra klassen in `css/algemeen.css`: `.duo`, `.tegels`, `.voel`, `.vlag-veld`.
+**Herzien 15-12-2026 (feedback Tobias):** opent met *Waarom?* (dagtocht een jachthaven in, definitie: traditie en
+overlast voorkomen) en *Na dit onderwerp kun je*; het losse blok *Wat is jachtetiquette?* met de groettekening is weg.
+De vijf punten staan achter *Toon de vijf punten* (`details.onthul`), zodat pi's eerst zelf nadenken. Nieuw blok
+*Ruimte voor anderen* (`#ruimte`: groep compact bij brug/sluis met tekening, vissers, zwemmers en (kite)surfers,
+wedstrijden). Instructeursetiquette **zonder VOEL** (besluit Tobias), met de oefening *Wat doe je?*
+(`data-etiquette="watdoeje"`, `WAT_SITUATIES` in `js/etiquette.js`: 10 situaties, keuze en waarom). In de haven
+ook *een net schip* (stootwillen binnen) en *help bij aanleggen*. Misverstanden bij golfslag, vlaggen en milieu.
+Materiaal kort, met link naar Materiaal · Onderhoud (per sectie). Oefenvragen zonder punten. Portofoon/marifoon en
+foto's/sociale media bewust niet opgenomen.
 
 Vorm in de praktijk (voor alle volgende onderwerpen): `css/algemeen.css` met `.doelen` (Dit moet je kunnen beantwoorden),
 `.ak` (beeld + kern, op mobiel onder elkaar; `svg.klein` voor smalle tekeningen), `.kern`, `.tabel` in `.tabel-wrap`,
