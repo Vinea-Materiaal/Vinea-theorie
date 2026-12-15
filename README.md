@@ -177,9 +177,12 @@ en oefening *Krimpt of ruimt hij?* (`js/meteo-oefen.js`), *Wind en land* (afland
 boot groter. `w4-2.js`: regengebieden met regenarcering en label. Tekeningen: `_bouw/tekeningen_meteorologie.py`
 (gebruikt `_bouw/tekenhulp.py`). Bewust geen oefening "gaan we het water op": dat beslist de zeilcoach.
 Later op 15-12: eigen zeilboot in `w1-1.js` (achteraanzicht: romp, zwaard, mast, gevierd zeil als wig, bemanning hangt
-uit met de windkracht; vervangt `AHWE.rearBoat` op deze pagina). Onder de wolkenoefening twee **eigen foto's van
-Tobias** uit de presentatie Meteorologie 2024 (`img/wolken-bui-boven-meer.jpg`, `img/wolken-weersomslag-oudega.jpg`).
-Niet gebruikt: de andere wolkenfoto's uit die presentatie (herkomst onzeker; één met watermerk Weer & Radar).
+uit met de windkracht; vervangt `AHWE.rearBoat` op deze pagina). Cumulonimbus in `weer.js` (`cloud('cumulonimbus')`) opnieuw: toren van bolle koppen
+met schaduwboogjes en aambeeld; de knop *Lage bewolking ervoor* in `w3-1.js` is weg. Onder de wolkenoefening een
+raster met **eigen foto's van Tobias** uit de presentatie Meteorologie 2024 (`img/wolk-cumulus.jpg`,
+`wolk-cumulonimbus.jpg`, `wolk-shelfcloud-weiland.jpg`, `wolk-shelfcloud-stad.jpg`) en de foto van een bui met lage
+bewolking ervoor (`img/wolken-bui-lage-bewolking.jpg`; daar onweerde het echt). Niet gebruikt: de nimbostratusfoto uit
+de presentatie (watermerk Weer & Radar); een eigen nimbostratusfoto kan er later bij.
 
 Vorm in de praktijk (voor alle volgende onderwerpen): `css/algemeen.css` met `.doelen` (Dit moet je kunnen beantwoorden),
 `.ak` (beeld + kern, op mobiel onder elkaar; `svg.klein` voor smalle tekeningen), `.kern`, `.tabel` in `.tabel-wrap`,

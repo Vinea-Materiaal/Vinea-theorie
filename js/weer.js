@@ -144,17 +144,37 @@
       AH.el('rect', { x: -64, y: -4, width: 136, height: 4, fill: '#dfe7ef' }, g);
     } else if (kind === 'cumulonimbus') {
       if (rain) for (let i = -4; i <= 4; i++) AH.el('line', { x1: i * 12, y1: 4, x2: i * 12 - 8, y2: 70, stroke: '#7b8aa3', 'stroke-width': 3, opacity: 0.6 }, g);
-      // The anvil on top, spreading out with the wind.
-      AH.el('path', { d: 'M-60 -178 C-110 -182 -150 -190 -160 -198 C-120 -214 -40 -222 40 -222 C110 -222 170 -214 190 -202 C160 -192 110 -184 60 -178 Z', fill: '#eef1f5', stroke: '#b5c0cf', 'stroke-width': 1.5 }, g);
-      // The tower: cauliflower heads, wider near the base.
+      // Het aambeeld: breed uitwaaierend bovenin, met zachte randen.
+      AH.el('path', { d: 'M-70 -186 C-120 -188 -165 -194 -178 -204 C-150 -222 -60 -232 30 -232 C120 -232 185 -222 200 -208 C180 -196 120 -190 70 -186 Z', fill: '#eef1f5', stroke: '#c3ccd8', 'stroke-width': 1.5 }, g);
+      AH.el('path', { d: 'M-178 -204 C-150 -214 -60 -220 30 -220 C120 -220 180 -214 200 -208 C180 -202 120 -198 70 -196 L-70 -196 C-120 -197 -160 -200 -178 -204 Z', fill: '#dde3ea' }, g);
+      // De toren: bolle koppen zoals bij een cumulus, die naar boven toe opstapelen.
       const T = [];
-      for (let i = 0; i < 9; i++) {
-        const y = -26 - i * 18, w = 92 - i * 5;
-        T.push([-w * 0.5, y, 32 - i * 1.1], [0, y - 6, 38 - i * 1.2], [w * 0.5, y + 2, 32 - i * 1.1]);
+      const rnd = (i) => (Math.sin(i * 12.9898) * 43758.5453) % 1;
+      for (let row = 0; row < 8; row++) {
+        const y = -22 - row * 22;
+        const half = 70 - row * 5;
+        const n = 4;
+        for (let j = 0; j < n; j++) {
+          const t = j / (n - 1);
+          const x = -half + t * 2 * half + rnd(row * 7 + j) * 8;
+          const r = 24 + Math.abs(rnd(row * 3 + j * 5)) * 12 - row * 0.8 + (j === 0 || j === n - 1 ? 3 : 0);
+          T.push([x, y - Math.abs(rnd(row + j)) * 8, r]);
+        }
       }
-      blob(T, '#d2d9e2').setAttribute('transform', 'translate(4 3)');
-      blob(T, '#eef1f5');
-      AH.el('path', { d: 'M-80 0 C-82 -18 -60 -30 -30 -32 C10 -36 60 -34 82 -16 L84 0 Z', fill: '#5b6785' }, g);
+      // Bovenste koppen die in het aambeeld uitlopen.
+      T.push([-30, -196, 26], [10, -204, 30], [46, -194, 24]);
+      blob(T, '#c3ccd8').setAttribute('transform', 'translate(6 5)');
+      blob(T, '#f6f8fb');
+      // Zachte schaduwboogjes onder een deel van de koppen: de bloemkoolvorm van een stapelwolk.
+      const arcs = AH.el('g', { fill: 'none', stroke: '#d3dae3', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, g);
+      T.forEach(([x, y, r], i) => {
+        if (i % 3 !== 1 || y < -200) return;
+        AH.el('path', { d: `M${x - r * 0.6} ${y + r * 0.35} Q ${x} ${y + r * 0.75} ${x + r * 0.6} ${y + r * 0.35}` }, arcs);
+      });
+      // Licht van linksboven: een paar heldere koppen.
+      blob(T.filter((_, i) => i % 4 === 0).map(([x, y, r]) => [x - r * 0.25, y - r * 0.25, r * 0.55]), '#ffffff');
+      // Donkere, vlakke onderkant.
+      AH.el('path', { d: 'M-104 0 C-108 -16 -84 -28 -46 -30 C0 -34 72 -32 100 -16 L106 0 Z', fill: '#5b6785' }, g);
       AH.el('path', { d: 'M-8 4 L-18 32 L-6 30 L-14 58', fill: 'none', stroke: '#ffd23f', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g);
     } else if (kind === 'shelf') {
       if (rain) for (let i = 0; i <= 8; i++) AH.el('line', { x1: -20 - i * 12, y1: 0, x2: -28 - i * 12, y2: 60, stroke: '#7b8aa3', 'stroke-width': 3, opacity: 0.55 }, g);
@@ -173,7 +193,7 @@
   // Short texts about the four clouds of the presentation.
   const CLOUDS = {
     cumulus: { name: 'Cumulus', means: 'Mooi weer', text: 'Losse witte stapelwolken met een vlakke onderkant. Geen neerslag. Onder elke wolk kan de wind wat aantrekken.' },
-    cumulonimbus: { name: 'Cumulonimbus', means: 'Onweer', text: 'Een buienwolk die hoog de lucht in groeit, vaak met een aambeeld bovenop. Hagel, onweer en zware windstoten. Lage bewolking kan hem verbergen.' },
+    cumulonimbus: { name: 'Cumulonimbus', means: 'Onweer', text: 'Een buienwolk die als een toren van stapelwolken hoog de lucht in groeit, vaak met een aambeeld bovenop. Onweer, hagel en zware windstoten. Lage bewolking kan hem verbergen: zie de foto hieronder.' },
     shelf: { name: 'Shelfcloud (arcus)', means: 'Windstoten', text: 'Een lage, donkere plank aan de voorkant van een bui. Onder de rand komen zware windstoten, vlak erachter de regen.' },
     nimbostratus: { name: 'Nimbostratus', means: 'Regen', text: 'Een lage, brede grijze laag. Hoeft niet donker te zijn. Geeft lang regen, zonder harde windstoten.' },
   };

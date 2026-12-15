@@ -1,8 +1,6 @@
 /*
  * 3.1 Welke wolk? Four clouds above a lake: cumulus, cumulonimbus, shelfcloud and
- * nimbostratus (the clouds of the CWO presentation). Tap one for what it brings. "Lage
- * bewolking" slides a grey layer in front of the cumulonimbus: you no longer see it, but it
- * is still there. "Raad de wolk" shows one cloud: what is going to happen?
+ * nimbostratus (the clouds of the CWO presentation). Tap one for what it brings. (Lage bewolking: zie de foto onder de oefening.) "Raad de wolk" shows one cloud: what is going to happen?
  */
 AH.viz('w3-1', ({ stage, controls }) => {
   const { C } = AH;
@@ -35,12 +33,6 @@ AH.viz('w3-1', ({ stage, controls }) => {
     g.addEventListener('click', () => pick(k));
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(k); } });
   }
-  // Low clouds in front of the cumulonimbus.
-  const low = AH.el('g', { opacity: 0 }, s);
-  AH.el('path', { d: `${AHWE.puff(170, 420, 250, 40, 6, 0.9)}`, fill: '#b7c1cf' }, low);
-  AH.el('rect', { x: 170, y: 120, width: 250, height: 130, fill: '#b7c1cf' }, low);
-  AH.el('path', { d: AHWE.puff(150, 440, 140, 30, 7, 1.4), fill: '#c4cdd9' }, low);
-  AH.text(low, 295, 190, 'lage bewolking', { cls: 'lbl', fill: C.fg });
   const tapHint = AH.text(s, W / 2, 22, 'tik op een wolk', { cls: 'lbl hint', fill: C.accent });
 
   // The quiz: one big cloud.
@@ -48,7 +40,6 @@ AH.viz('w3-1', ({ stage, controls }) => {
 
   /* ---------- Controls ---------- */
   const info = AH.htmlEl('div', { class: 'wolk-info' }, controls);
-  const lowT = AH.toggle(controls, { label: 'Lage bewolking ervoor', value: false });
   const guessBtn = AH.button(controls, { label: 'Raad de wolk', secondary: true });
   const quizBox = AH.htmlEl('div', { class: 'raad', hidden: '' }, controls);
   const answer = AH.choice(quizBox, { label: 'Wat gaat er gebeuren?', value: null, options: KINDS.map((k) => ({ value: k, label: AHWE.CLOUDS[k].means.toLowerCase() })) });
@@ -63,10 +54,6 @@ AH.viz('w3-1', ({ stage, controls }) => {
   }
   info.innerHTML = '<p>Tik op een wolk om te zien wat hij brengt.</p>';
 
-  lowT.on((on) => {
-    low.setAttribute('opacity', on ? 0.97 : 0);
-    if (on) info.innerHTML = '<h3>Verstopt</h3><p>Lage bewolking kan een cumulonimbus verbergen. Je ziet alleen een donkere onderkant en regen. Twijfel je bij een donkere wolk? Kijk op de onweerradar en bij het KNMI.</p>';
-  });
 
   let quizKind = null;
   function newQuiz() {
@@ -87,7 +74,6 @@ AH.viz('w3-1', ({ stage, controls }) => {
     quiz.setAttribute('display', on ? '' : 'none');
     guessBtn.textContent = on ? 'Stop met raden' : 'Raad de wolk';
     info.hidden = on;
-    lowT.el.hidden = on;
     if (on) newQuiz();
   });
   nextBtn.addEventListener('click', newQuiz);
