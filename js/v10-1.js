@@ -107,7 +107,7 @@ AH.viz('v10-1', ({ stage, controls }) => {
     rGain.set(fav === null ? '–' : `${Math.round(diff)} m`);
     const inside = T.every((t, i) => Math.abs(AH.angDiff(V.bearing(V.sub(m, pts[i])), wind)) <= P.up.twa);
     if (fav === null) verdict.set('De lijn ligt haaks op de wind: overal starten is even goed.');
-    else if (inside) verdict.set(`De wind komt van de kant van ${fav === 'boei' ? 'de boei' : 'het startschip'}. Daar ligt de lijn dichter bij de bovenboei: je wint ${Math.round(diff)} m.`);
+    else if (inside) verdict.set(`De wind komt van de kant van ${fav === 'boei' ? 'de boei' : 'het startschip'}. Daar begin je verder naar loef. Je wint ${Math.round(diff)} m.`);
     else verdict.set(`De bovenboei ligt ver opzij, buiten de laylijn. Vanaf ${fav === 'boei' ? 'de boei' : 'het startschip'} is de weg korter: je wint ${Math.round(diff)} m.`);
   }
 

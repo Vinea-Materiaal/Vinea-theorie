@@ -243,7 +243,7 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
       const c = V.lerp(before, now, k);
       const along = V.dot(V.sub(c, PIN), V.norm(V.sub(SHIP, PIN))) / V.len(V.sub(SHIP, PIN));
       if (along >= 0 && along <= 1 && !game.ocs) {
-        game.cross = { t: tPrev + dt * k, p: c, twa, tack: a >= 0 ? 'bakboord' : 'stuurboord' };
+        game.cross = { t: tPrev + dt * k, p: c, twa, windzijde: AHW.tackOf(game.h, wind) };
         verdict.set('Gestart! Vaar door: over tien seconden wordt de start gemeten.', 'good');
       }
     }
@@ -314,7 +314,7 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
     sSpeed.set(`${Math.round(Math.max(0, speed) * 100)}% op het schot`);
     const dTwa = c.twa - POLAR.twa;
     const course = Math.abs(dTwa) <= 8 ? 'aan de wind' : dTwa < 0 ? 'te hoog' : 'te ruim';
-    sCourse.set(`${course}, over ${c.tack}`);
+    sCourse.set(`${course}, wind van ${c.windzijde}`);
     sPlace.set(most < 0.5 ? 'lijn is recht' : `${gain >= 0 ? '+' : '−'}${AH.fmt(Math.abs(gain), 0)} m, best +${AH.fmt(most, 0)} m`);
     sTotal.set(`${Math.round(behind)} m`);
     const prev = loadBest();
@@ -328,7 +328,7 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
     else if (speed < 0.7) tip = 'Je had te weinig snelheid op het schot. Trek de schoten eerder aan en val iets af om snelheid te maken.';
     else if (lost.tijd >= lost.plaats) tip = `Je was ${AH.fmt(late, 1)} s te laat. Daarmee verloor je ongeveer ${Math.round(lost.tijd)} m.`;
     else tip = `Aan de kant van ${favEnd() === PIN ? 'de boei' : 'het startschip'} had je ${Math.round(lost.plaats)} m meer gewonnen.`;
-    if (c.tack === 'bakboord') tip += ' Over bakboord moet je uitwijken voor boten over stuurboord.';
+    if (c.windzijde === 'bakboord') tip += ' Wind van bakboord en grootzeil rechts? Blijf vrij van boten met de wind van stuurboord (regel 10).';
     verdict.set((record ? 'Nieuwe beste start! ' : '') + tip, behind < 8 ? 'good' : null);
   }
 

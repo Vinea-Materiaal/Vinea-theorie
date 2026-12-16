@@ -1,0 +1,91 @@
+/* Drie routes binnen de les, elk met een keuze op het water. */
+.ws-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.ws-routes a {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--vlak-blauw);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--fg);
+}
+.ws-routes a:nth-child(2) { background: var(--vlak-paars); }
+.ws-routes a:nth-child(3) { background: var(--vlak-groen); }
+.ws-routes span, .ws-stap {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: #006971;
+  text-transform: uppercase;
+}
+.ws-routes a:nth-child(2) span { color: var(--accent); }
+.ws-routes a:nth-child(3) span { color: #1d683a; }
+.ws-routes small { font-size: .88rem; }
+.ws-routes a:hover small { text-decoration: underline; }
+.ws-proef { margin: 18px 0; align-items: center; scroll-margin-top: 12px; }
+.ws-proef svg { max-height: 340px; }
+.ws-proef figcaption { text-align: center; }
+.ws-proef .ws-stap { margin: 0 0 4px; }
+.ws-proef h3 { margin: 0 0 12px; font-size: 1.12rem; }
+.ws-proef button, [data-ws-drill] button { min-height: 44px; }
+.ws-proef button[aria-disabled] { cursor: default; }
+.ws-feedback:not(:empty) {
+  background: var(--vlak-groen);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: .95rem;
+}
+.ws-feedback.ws-fout { background: var(--vlak-oranje); }
+.ws-volgende {
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: #006f78;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.ws-routes a:focus-visible, .casus button:focus-visible, .ws-keus h3:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.ws-regels svg { max-height: 220px; }
+#start .weten .ak { margin-top: 12px; }
+@media (max-width: 760px) {
+  .ws-routes { grid-template-columns: 1fr; gap: 8px; }
+  .ws-routes a { padding: 10px 13px; gap: 2px; }
+  .ws-proef { gap: 10px; }
+  .ws-proef svg { max-height: 252px; }
+}
+.ws-mini { display: none; }
+.ws-routes b { font-size: 1.03rem; }
+#boei .ws-proef svg { max-height: 390px; }
+.ws-proef figcaption { max-width: 48ch; margin-inline: auto; }
+@media (max-width: 600px) {
+  #procedure .ws-tijdlijn-wrap { display: none; }
+  #procedure .tabel, #procedure tbody { display: block; }
+  #procedure tr:first-child { position: absolute; clip-path: inset(50%); }
+  #procedure tr:not(:first-child) {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 4px 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #procedure td { padding: 0; border: 0; font-size: .92rem; }
+  #procedure td:first-child { grid-row: span 2; color: var(--accent); white-space: nowrap; }
+  #procedure td:nth-child(2) { font-weight: 700; }
+  .ws-mini { display: block; margin-top: 6px; }
+}
+.ws-regels + details { margin-bottom: 12px; }
+[data-ws-drill] .knop:disabled { opacity: .65; cursor: default; }
+[data-ws="vmg"] { max-height: 360px; }

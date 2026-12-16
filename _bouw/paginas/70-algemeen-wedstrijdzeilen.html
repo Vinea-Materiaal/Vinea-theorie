@@ -1,39 +1,231 @@
 pad: programma/algemeen/wedstrijdzeilen.html
 titel: Wedstrijdzeilen · Algemene kennis
 laag: programma
-css: basis.css, ah.css, h10.css, algemeen.css
+css: basis.css, ah.css, h10.css, algemeen.css, wedstrijdzeilen.css
 engine: ja
-js: zeilvorm.js, wedstrijd.js, wedstrijdzeilen.js, v10-1.js, v11-1.js, v10-2.js, v11-2.js, v11-3.js, v11-4.js
+js: basis.js, zeilvorm.js, wedstrijd.js, wedstrijdzeilen.js, v10-1.js, v11-1.js, v10-2.js, v11-2.js, v11-3.js, v11-4.js
 ---
 <header class="page-head"><p class="kruimel"><a href="../index.html">Theorieprogramma</a> › <a href="../index.html#algemeen">Algemene kennis</a></p>
 {lesmenu}
-  <h1>Wedstrijdzeilen</h1><p class="vraag">Hoe start je goed, wie heeft voorrang, en hoe kom je het snelst bij de volgende boei?</p>
-<nav class="onderdelen" aria-label="Onderdelen"><a href="#kennen">Dit moet je kunnen</a><a href="#vormen">Wedstrijdvormen</a><a href="#banen">Banen</a><a href="#start">Een goede start</a><a href="#procedure">Startprocedure</a><a href="#vlaggen">Vlaggen</a><a href="#regels">Regels</a><a href="#boei">Ruimte bij de boei</a><a href="#vmg">VMG</a><a href="#tactiek">Tactiek</a><a href="#verder">Verder oefenen</a><a href="#weten">Goed om te weten</a><a href="#oefenen">Oefenen</a></nav></header>
+  <h1>Wedstrijdzeilen</h1><p class="vraag">Je zet een wedstrijdje uit voor je groep. Hoe leg je de start uit en waar let je onderweg op?</p>
+<nav class="onderdelen" aria-label="Onderdelen">
+  <a href="#kennen">Kies een onderdeel</a>
+  <a href="#start"><span class="nr">1</span>Starten</a>
+  <a href="#procedure">Startprocedure</a>
+  <a href="#vlaggen">Vlaggen oefenen</a>
+  <a href="#regels"><span class="nr">2</span>Ontmoeten en ronden</a>
+  <a href="#boei">Ruimte bij de boei</a>
+  <a href="#surfregels">Windsurfen</a>
+  <a href="#vmg"><span class="nr">3</span>Tactiek en VMG</a>
+  <a href="#vormen">Wedstrijdvormen</a>
+  <a href="#banen">Banen</a>
+  <a href="#tekenen">Teken het zelf</a>
+  <a href="#check">Zelftest</a>
+  <a href="#oefenen">Open vragen</a>
+  <a href="#verder">Verder oefenen</a>
+  <a href="#weten">Goed om te weten</a>
+</nav></header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Bovenaanzicht uit _bouw/tekenhulp.py. Het zeil wordt per koers getekend. -->
+    <g id="ws-romp"><g transform="translate(0 0) rotate(0) scale(1.0)"><path d="M0 -26 C 9 -17, 10 -2, 9 18 L 7 25 L -7 25 L -9 18 C -10 -2, -9 -17, 0 -26 Z" fill="#fff" stroke="currentColor" stroke-width="2.6"/><rect x="-5.5" y="-4" width="11" height="25" rx="3" fill="#eef2f6"/><path d="M0 25 V31" stroke="#3d4a5e" stroke-width="2.4" stroke-linecap="round"/><path d="M0 22 V12" stroke="#8a6a3d" stroke-width="1.6" stroke-linecap="round"/></g></g>
+    <g id="ws-rib"><g transform="translate(0 0) rotate(0) scale(1.0)"><path d="M0 -28 C 9 -26, 12 -16, 12 -6 V18 Q 12 24 6 24 H-6 Q -12 24 -12 18 V-6 C -12 -16, -9 -26, 0 -28 Z" fill="#7c8798" stroke="#3d4a5e" stroke-width="2"/><path d="M0 -20 C 5 -19, 7 -12, 7 -5 V17 H-7 V-5 C -7 -12, -5 -19, 0 -20 Z" fill="#cdd4dd"/><rect x="-4" y="-4" width="8" height="7" rx="1.5" fill="#3d4a5e"/><circle cx="0" cy="9" r="3.4" fill="#00848e"/><rect x="-4" y="24" width="8" height="8" rx="2" fill="#26314a"/></g></g>
+  </defs>
+</svg>
 <main>
 
 <section class="blok" id="kennen">
-  <h2>Dit moet je kunnen beantwoorden</h2>
-  <ol class="doelen">
-    <li><a href="#start">Waar op een schuine startlijn start je het best, en waarom?</a></li>
-    <li><a href="#procedure">Wat betekenen de klassevlag en de P-vlag, en hoeveel minuten voor de start gaan ze omhoog?</a></li>
-    <li><a href="#vlaggen">Welke vlaggen zie je nog meer bij een start?</a></li>
-    <li><a href="#regels">Wie moet vrij blijven: regels 10 tot en met 13?</a></li>
-    <li><a href="#boei">Welke boot moet ruimte geven bij de boei, en waarom?</a></li>
-    <li><a href="#rondingskant">Aan welke kant rond je een boei?</a></li>
-    <li><a href="#vmg">Wat is VMG en waarom is het belangrijk?</a></li>
-    <li><a href="#vormen">Welke wedstrijdvormen en banen zijn er?</a></li>
+  <h2>Waarom?</h2>
+  <p>Alle zes de boten willen tegelijk langs het startschip. Eén cursist roept dat hij voorrang heeft. Een ander valt stil en komt klem te liggen. Hoe zorg je dat je groep de volgende keer met vaart én met genoeg ruimte start?</p>
+  <h3>Na dit onderwerp kun je</h3>
+  <div class="ws-routes">
+    <a href="#start"><span>01 · Starten</span><b>een startplek kiezen en de seinen uitleggen</b><small>Wind, startlijn en vlaggen →</small></a>
+    <a href="#regels"><span>02 · Ontmoeten en ronden</span><b>aanwijzen wie vrij blijft en wie ruimte geeft</b><small>Koers, overlap en boeiruimte →</small></a>
+    <a href="#vmg"><span>03 · Tactiek</span><b>laten zien welke koers de meeste hoogte oplevert</b><small>Vaart, VMG en vrije wind →</small></a>
+  </div>
+  <p>Kies eerst zelf en leg je keuze daarna uit aan een cursist. Ken je de situaties al? Ga naar de <a href="#tekenen">tekenopdracht</a>, de <a href="#check">zelftest</a> of de <a href="#oefenen">acht open vragen</a>.</p>
+  <div class="vlak paars"><h3>Wat wij als Vinea belangrijk vinden</h3>
+    <p>Laat je groep vóór het losvaren aanwijzen waar de <a href="#banen">baan</a> loopt en aan welke kant de boei blijft. Spreek af wat je doet als het te druk wordt. Laat de cursisten zelf twee startplekken aanwijzen en hun keuze uitleggen.</p>
+    <p data-sectie="zwaardboot">Je oefent de start en de snelheid met de Laser Vago. Houd ruimte om na een manoeuvre weer vaart te maken.</p>
+    <p data-sectie="kielboot">Je oefent met de Polyvalk. Geef de zwaardere boot tijd om op snelheid te komen vóór het startsein.</p>
+    <p data-sectie="catamaran">Je oefent met de Topaz 16. Houd bij het kiezen van een gat in de vloot rekening met de breedte van beide rompen samen.</p>
+    <p data-sectie="surf">De bootmodellen gebruiken de Vago. Op je plank heb je ook ruimte voor je tuig nodig. Bekijk daarna de <a href="#surfregels">eigen regels voor windsurfen</a>.</p>
+  </div>
+</section>
+
+<section class="blok" id="start">
+  <h2>1 · Starten</h2>
+  <p>Je start aan de wind. De bovenboei ligt recht boven het midden van de lijn. Je moet erheen kruisen. Aan beide uiteinden heb je vrije wind en evenveel ruimte. Waar win je al bij de start hoogte?</p>
+  <div class="ws-proef ak casus" data-proef="lijn">
+    <figure><svg role="img" aria-label="Startboei links en startschip rechts."></svg><figcaption></figcaption></figure>
+    <div class="ws-keus">
+      <p class="ws-stap"></p><h3 tabindex="-1"></h3>
+      <div class="keuzes"></div>
+      <div role="status" class="ws-feedback"></div>
+      <button type="button" class="knop ws-volgende" hidden>Verder</button>
+    </div>
+  </div>
+  <p class="notitie">Even opfrissen? <b>Loef</b> is de kant waar de wind vandaan komt. De windpijl wijst waar de lucht naartoe stroomt.</p>
+  <h3>Vijf dingen om vóór het sein te checken</h3>
+  <p>Nu liggen er zes boten bij het gunstige uiteinde. Waar kun je nog versnellen zonder in de vuile wind van een ander te belanden?</p>
+  <ol class="stappen ws-vijf">
+    <li><span><b>Koers</b>Kies bij een kruisrak een koers aan de wind. Veel boten starten met de wind van stuurboord. Kijk bij <a href="#regels">regel 10</a> waarom.</span></li>
+    <li><span><b>Snelheid</b>Op het startsein mét vaart over de lijn, niet stilliggend.</span></li>
+    <li><span><b>Tijd</b>Precies op het startsein bij de lijn: niet te vroeg, niet te laat.</span></li>
+    <li><span><b>Plaats op de lijn</b>Bij het startschip of bij de startboei: welke kant is gunstig?</span></li>
+    <li><span><b>Positie ten opzichte van je directe tegenstander</b>Vrije wind, en ruimte om af te vallen en vaart te maken.</span></li>
   </ol>
-  <div class="vlak paars" style="margin-top:14px"><h3>Wat wij als Vinea belangrijk vinden</h3>
-    <p>Een wedstrijdje is een van de leukste manieren om cursisten te laten oefenen: starten, keren en boeien ronden worden ineens spannend. Jij legt de start en de voorrangsregels zo uit dat iedereen veilig en eerlijk kan varen. En: <b>een aanvaring voorkomen gaat altijd voor</b>, ook als je zelf voorrang hebt.</p></div>
-  <p data-sectie="surf" style="margin-top:10px">De modellen op deze pagina rekenen met een zwaardboot. De regels, vlaggen en tactiek gelden net zo voor surfers.</p>
+  <details class="weten"><summary>En als de lijn zelf schuin ligt?</summary>
+  <div class="ak">
+    <figure><svg data-ws="startlijn" role="img" aria-label="Bovenaanzicht van een schuine startlijn. Het startschip ligt verder naar de wind toe dan de startboei. Daar is het gunstig om te starten."></svg><figcaption>Bovenaanzicht. Hier ligt het startschip verder naar loef.</figcaption></figure>
+    <div><ul class="kern">
+      <li>Ligt de lijn <b>haaks op de wind</b>, dan begin je overal even hoog.</li>
+      <li>Ligt hij <b>schuin</b>, dan ligt één uiteinde <b>verder naar loef</b>, dus verder tegen de wind in. Wie daar start, heeft al hoogte gewonnen vóór de eerste slag.</li>
+      <li>Zo check je het: ga in het midden van de lijn met je <b>neus in de wind</b> liggen. Het uiteinde dat het meest vóór je ligt, is gunstig.</li>
+      <li>Iedereen wil naar de gunstige kant: daar is het druk. Een goede plek iets ernaast, met vrije wind, is vaak beter dan in de drukte.</li>
+    </ul></div>
+  </div>
+</details>
+</section>
+
+<section class="viz" id="v10-1"><h2>Controleer je lijnkeuze</h2><p>Laat de schuif voor de bovenboei op ‘recht’ staan. Vergelijk 8° naar rechts met 8° naar links. Wat zie je bij 0°? De gekleurde balk laat zien hoeveel meter voorsprong je hebt per plek op de lijn. Zoek de wind waarbij het voordeel omslaat naar de andere kant, en zet het vinkje <i>Neus in de wind</i> aan om de check van hierboven te zien.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div><p>Ga naar de <a href="#procedure">startseinen</a> of terug naar je <a href="#tekenen">eigen schets</a>.</p></section>
+
+<section class="blok" id="procedure">
+  <h2>De startprocedure</h2>
+  <p>We oefenen een start aan de wind met het 5–4–1–0-schema en de P-vlag. Controleer altijd de wedstrijdbepalingen. Er zijn ook andere voorbereidingsseinen en startprocedures. Een geluid trekt je aandacht, maar <b>de vlag telt</b>. Zet je horloge op het waarschuwingssein en tel mee.</p>
+  <figure class="ws-tijdlijn-wrap" style="margin:8px 0 0"><svg data-ws="tijdlijn" class="ws-tijdlijn" role="img" aria-label="Tijdlijn: op 5 minuten gaat de klassevlag omhoog, op 4 minuten de P-vlag, op 1 minuut gaat de P-vlag omlaag en bij de start gaat de klassevlag omlaag."></svg></figure>
+  <div class="tabel-wrap" style="margin-top:8px"><table class="tabel">
+    <tr><th>Tijd</th><th>Sein</th><th>Wat betekent het?</th></tr>
+    <tr><td><b>5:00</b><span class="ws-mini" aria-hidden="true" data-vlag="K" data-w="35"></span></td><td>Klassevlag omhoog</td><td><b>Waarschuwingssein</b>: de procedure voor jouw klasse begint.</td></tr>
+    <tr><td><b>4:00</b><span class="ws-mini" aria-hidden="true" data-vlag="P" data-w="35"></span></td><td>P-vlag omhoog</td><td><b>Voorbereidingssein</b>: vanaf nu ben je in wedstrijd.</td></tr>
+    <tr><td><b>1:00</b><span class="ws-mini" aria-hidden="true" data-vlag="P" data-w="35"></span></td><td>P-vlag omlaag (lang geluid)</td><td>Nog één minuut. Vanaf nu: tijd, plaats en vaart.</td></tr>
+    <tr><td><b>0:00</b><span class="ws-mini" aria-hidden="true" data-vlag="K" data-w="35"></span></td><td>Klassevlag omlaag</td><td><b>Startsein</b>: over de lijn, richting de eerste boei.</td></tr>
+  </table></div>
+</section>
+
+<section class="blok" id="vlaggen">
+  <h2>Vlaggen bij de start</h2>
+  <div class="ws-vlaggen">
+    <div class="ws-vk"><span data-vlag="K"></span><div><h3>Klassevlag</h3><p>Per klasse een eigen vlag (hier een voorbeeld). Omhoog op 5 minuten, omlaag bij de start.</p></div></div>
+    <div class="ws-vk"><span data-vlag="P"></span><div><h3>P-vlag</h3><p>Blauw met een wit vlak. Voorbereidingssein: omhoog op 4, omlaag op 1 minuut.</p></div></div>
+    <div class="ws-vk"><span data-vlag="X"></span><div><h3>X: individuele terugroep</h3><p>Eén of enkele boten waren te vroeg. Wie te vroeg was, vaart terug achter de lijn en start opnieuw.</p></div></div>
+    <div class="ws-vk"><span data-vlag="V1"></span><div><h3>Eerste vervangwimpel: algemene terugroep</h3><p>De klasse start opnieuw, bijvoorbeeld als de te vroeg gestarte boten niet allemaal te herkennen zijn.</p></div></div>
+    <div class="ws-vk"><span data-vlag="AP"></span><div><h3>AP: uitstel</h3><p>De start wordt uitgesteld, bijvoorbeeld door te weinig of draaiende wind.</p></div></div>
+    <div class="ws-vk"><span data-vlag="B"></span><div><h3>Protestvlag</h3><p>Een boot roept bij een incident op het water doorgaans meteen “Protest!”. Bij een romplengte van meer dan 6 meter moet hij in de regel ook een rode vlag tonen.</p></div></div>
+  </div>
+
+  <div class="drill casus" data-ws-drill style="margin-top:16px">
+    <h3>Oefening: vlaggen en aftellen</h3>
+    <p class="info">Je ligt bij de start. Lees het sein en kies wat het betekent.</p>
+    <div class="verhaal ws-kaart"></div>
+    <div class="keuzes"></div>
+    <div class="uitleg" role="status" hidden></div>
+    <div class="knoprij"><button type="button" class="knop" data-actie="volgende">Volgende kaart</button><span class="teller info" aria-live="polite" style="align-self:center"></span></div>
+  </div>
+  <p>Leg aan je groep uit wat je ziet als er nog 30 seconden zijn. <a href="#procedure">Controleer de vlaggen</a> en ga door naar <a href="#regels">de eerste ontmoeting</a>.</p>
+</section>
+
+<section class="blok" id="regels">
+  <h2>2 · Ontmoeten en ronden</h2>
+  <p>Twee wedstrijdzeilers kruisen elkaar op open water. Kijk vanaf de achtersteven in de vaarrichting. Aan welke kant voel je de wind? Waar staat het grootzeil?</p>
+  <p class="notitie">Hier oefenen we de wedstrijdregels van World Sailing tussen deelnemers. Kom je een recreatievaarder tegen, dan gelden de plaatselijke vaarregels, bijvoorbeeld het <a href="{p}voorbereiding/bpr/3-vaarregels.html#regels">BPR</a>. Een wedstrijd geeft je geen voorrang op ander verkeer.</p>
+  <p class="altijd"><b>Voorkom contact.</b> Doe ook met voorrang wat redelijkerwijs mogelijk is om een aanvaring te vermijden.</p>
+  <div class="ws-regels">
+    <figure><svg data-ws="regel10" role="img" aria-label="A heeft de wind van bakboord en het zeil rechts. B heeft de wind van stuurboord en het zeil links. A blijft vrij."></svg><figcaption><b>10 · Wind van verschillende kanten</b><br>A krijgt de wind van bakboord en heeft het grootzeil aan stuurboord. A blijft vrij van B. Bij B komt de wind van stuurboord en staat het grootzeil aan bakboord.</figcaption></figure>
+    <figure><svg data-ws="regel11" role="img" aria-label="A ligt aan loef naast B. A blijft vrij."></svg><figcaption><b>11 · Naast elkaar</b><br>Dezelfde boeg en overlap? De loefboot A blijft vrij van de lijboot B.</figcaption></figure>
+    <figure><svg data-ws="regel12" role="img" aria-label="A ligt vrij achter B. A blijft vrij."></svg><figcaption><b>12 · Achter elkaar</b><br>Dezelfde boeg zonder overlap? A ligt vrij achter en blijft vrij van B.</figcaption></figure>
+    <figure><svg data-ws="regel13" role="img" aria-label="A gaat overstag bij B. Na het passeren van de wind blijft A vrij tot de boot aan de wind ligt."></svg><figcaption><b>13 · Overstag</b><br>Zodra de boeg van A door de wind is, blijft A vrij tot A op een koers aan de wind ligt.</figcaption></figure>
+  </div>
+  <details class="weten"><summary>Wissel A en B om. B krijgt nu de wind van links en A van rechts. Wie blijft vrij?</summary>
+    <p>B. De wind komt bij B van bakboord en het grootzeil staat rechts. Kijk altijd vanuit de boot zelf. Ook als A voorrang heeft, moet A bij een koerswijziging B ruimte geven om vrij te blijven.</p></details>
+  <div class="vlak paars misverstand"><h3>“Ik heb voorrang, dus ik mag het gat dichtvaren.”</h3>
+    <p>Verander je van koers, geef de ander dan ruimte om vrij te blijven. Regel 14 gaat over het vermijden van contact. Bij een boei kan daarnaast regel 18 je verplichten om de ander ruimte te geven om te ronden.</p></div>
+</section>
+
+<section class="blok" id="boei">
+  <h2>Wie krijgt ruimte bij de benedenboei?</h2>
+  <p>A en B varen met de wind mee op dezelfde boeg, van boven naar beneden. Ze moeten de boei allebei aan bakboord houden. Beide hebben voldoende ruimte om uit te wijken. De paarse cirkel markeert de zone van drie romplengtes. De korte stippellijn laat zien waar boot A ophoudt.</p>
+  <div class="ws-proef ak casus" data-proef="ronden">
+    <figure><svg role="img" aria-label="Twee boten op weg naar de benedenboei."></svg><figcaption></figcaption></figure>
+    <div class="ws-keus">
+      <p class="ws-stap"></p><h3 tabindex="-1"></h3>
+      <div class="keuzes"></div>
+      <div role="status" class="ws-feedback"></div>
+      <button type="button" class="knop ws-volgende" hidden>Verder</button>
+    </div>
+  </div>
+  <h3>Zo lees je de tekening</h3>
+  <ul class="kern">
+    <li><b>Overlap.</b> Trek een dwarslijn door het achterste punt van de voorste boot, inclusief de uitrusting in normale positie. Hier is dat het roer. Ligt de andere boot met romp en uitrusting in normale positie helemaal achter die lijn? Dan ligt hij vrij achter. Anders is er in dit voorbeeld overlap.</li>
+    <li><b>Zone.</b> Meet met de romplengte van de boot die het dichtst bij het merkteken is. Kijk zodra het eerste stukje romp de zone bereikt.</li>
+    <li><b>Regel 18.2.</b> Met overlap geeft de buitenboot de binnenboot merktekenruimte. Zonder overlap geeft de boot die de zone nog niet heeft bereikt de andere ruimte. Later ontstane overlap verandert dat hier niet.</li>
+    <li><b>Merktekenruimte.</b> Geef genoeg plek om naar het merkteken te varen als dat nodig is, het aan de voorgeschreven kant te ronden en het achter je te laten. De gewone voorrangsregels blijven van belang. Bekijk ook de <a href="#weten">uitzonderingen</a>.</li>
+  </ul>
+</section>
+
+<section class="blok" id="surfregels">
+  <h2>Wat verandert er op een surfplank?</h2>
+  <p>In een windsurf-vlootwedstrijd verandert <b>Appendix B</b> een aantal regels. Leg de twee situaties naast elkaar.</p>
+  <div class="twee">
+    <div class="vlak"><h3>Boot in de gewone vlootwedstrijd</h3>
+      <p>Kijk bij deze benedenboei wie overlap heeft zodra de eerste romp de zone bereikt. Je mag de te ronden boei niet raken.</p>
+    </div>
+    <div class="vlak paars"><h3>Surf in een vlootwedstrijd</h3>
+      <p>Er is geen zone van drie romplengtes. Kijk wanneer de eerste surfer volgens zijn juiste koers de manoeuvre voor het ronden of passeren moet beginnen. Denk daarbij de andere boards weg. Je mag de boei aanraken, maar niet vasthouden.</p>
+    </div>
+  </div>
+  <details class="weten"><summary>Op drie planklengtes ligt B nog achter. Bij het begin van de ronding is er overlap en ligt B aan de binnenkant. Wie geeft ruimte?</summary>
+    <p>A geeft B ruimte als buitenste plank. Op het beslissende moment is er overlap en A kan ruimte geven. Was B op dat moment nog vrij achter, dan moest B juist A ruimte geven.</p></details>
+  <details class="weten"><summary>Hoe herken je de boeg bij Surf?</summary>
+    <p>Welke hand zou bij een normale houding met ongekruiste armen het dichtst bij de mast zitten? Links betekent <i>port tack</i>, rechts <i>starboard tack</i>. Bij tegengestelde boegen blijft de surfer met de linkerhand bij de mast vrij van de surfer met de rechterhand bij de mast. Na het passeren van de wind bij overstag blijft een board vrij tot het zeil weer gevuld is.</p></details>
+  <p class="notitie">Controleer de <a href="#boei">bootsituatie</a> en leg het verschil uit. Ga daarna naar <a href="#vmg">tactiek</a>.</p>
+</section>
+
+<section class="blok" id="vmg">
+  <h2>3 · Tactiek en VMG</h2>
+  <p>Twee gelijke boten starten naast elkaar. De wind komt van de bovenboei. De ene vaart hoger, de andere harder. Welke wint in één minuut de meeste hoogte? We vergelijken bij matige wind zonder extra voorzeil.</p>
+  <div class="ws-proef ak casus" data-proef="hoogte">
+    <figure><svg role="img" aria-label="Twee koersen ten opzichte van de wind."></svg><figcaption></figcaption></figure>
+    <div class="ws-keus">
+      <p class="ws-stap"></p><h3 tabindex="-1"></h3>
+      <div class="keuzes"></div>
+      <div role="status" class="ws-feedback"></div>
+      <button type="button" class="knop ws-volgende" hidden>Verder</button>
+    </div>
+  </div>
+  <h3>Welk deel van je vaart brengt je naar de boei?</h3>
+  <div class="ak">
+    <figure><svg data-ws="vmg" role="img" aria-label="Bij matige wind levert 45 graden in dit voorbeeld meer hoogte op dan 30 of 65 graden. Van elke snelheid telt alleen het deel recht naar de boei."></svg><figcaption>Volg de stippellijnen naar links. Hoe hoger het punt op de verticale pijl, hoe meer hoogte je per minuut wint. Van deze drie koersen levert 45° de meeste hoogte op.</figcaption></figure>
+    <div><ul class="kern">
+      <li><b>VMG</b> (<i>velocity made good</i>) is de snelheid waarmee je <b>echt dichter bij je doel</b> komt. Ligt de bovenboei recht in de wind, dan is het je snelheid tegen de wind in.</li>
+      <li>Je kunt <b>heel hoog</b> varen: je wijst naar de boei, maar gaat langzaam.</li>
+      <li>Je kunt <b>laag</b> varen: je gaat snel, maar ook veel opzij.</li>
+      <li>De <b>beste VMG</b> is de middenweg: daar kom je het snelst bij de boei. Voor de wind geldt hetzelfde: iets schuiner dan recht voor de wind is vaak sneller.</li>
+      <li><b>Waarom belangrijk?</b> Bij gelijke omstandigheden win je met de beste VMG de meeste hoogte per minuut. Een extra overstagmanoeuvre of vuile wind kan die winst weer kosten.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="viz" id="v11-1"><h2>Probeer: hoog en langzaam of laag en snel?</h2><p>Zet de wind op matig en laat het extra zeil uit. Vergelijk 45° en 65°. Lees bij beide de snelheid én de VMG af. Op een telefoon wissel je tussen Polar en VMG. Schuif de koers van hoog naar laag en zoek de top van de lijn: dat is de beste koers aan de wind. Kijk ook wat er voor de wind gebeurt, en wat het extra voorzeil doet. <a href="#vmg">Terug naar je voorspelling</a>.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
+
+<section class="blok" id="tactiek">
+  <h2>Tactiek</h2>
+  <p>Tactiek is kiezen waar je vaart: ten opzichte van de wind, de baan en je tegenstanders.</p>
+  <div class="tegels">
+    <div class="tegel"><h3>Aanvallen of verdedigen</h3><p>Lig je voor, dan blijf je tussen je tegenstanders en de volgende boei. Lig je achter, dan zoek je een eigen kans.</p></div>
+    <div class="tegel"><h3>Vlagen en winddraaiingen</h3><p>Waar in het veld staat meer wind? Een draai van de wind maakt de ene boeg gunstiger dan de andere.</p></div>
+    <div class="tegel"><h3>Vuile wind</h3><p>Achter en aan lij van een andere boot is de wind verstoord. Zoek vrije wind, ook als dat een paar meter omweg kost.</p></div>
+    <div class="tegel"><h3>Laylijn</h3><p>De lijn vanaf waar je de boei in één slag haalt. Ga je te vroeg overstag, dan haal je hem niet; te laat, dan vaar je te ver.</p></div>
+  </div>
+  <p style="margin-top:10px">Leg je groep in één zin uit waarom de snelste boot hoogte kan verliezen. Bekijk de <a href="#banen">banen</a> of ga direct naar <a href="#tekenen">je tekenopdracht</a>.</p>
 </section>
 
 <section class="blok" id="vormen">
   <h2>Wedstrijdvormen</h2>
-  <p>Je zeilt <b>offshore</b> (buiten de kust, vaak dagen achter elkaar) of <b>onshore</b> (in het kustgebied of op een meer). Onshore zijn er drie vormen:</p>
+  <p>Waar vaar je en tegen wie? Op een meer kun je met je groep tegelijk starten, twee boten tegen elkaar laten varen of teams maken.</p>
   <div class="tegels">
     <div class="tegel"><svg data-icoon="offshore" aria-hidden="true"></svg><h3>Offshore</h3><p>Lange afstand op open zee, zoals de Ocean Race of de Vendée Globe.</p></div>
-    <div class="tegel"><svg data-icoon="fleet" aria-hidden="true"></svg><h3>Fleet race</h3><p>Een grote vloot boten tegelijk tegen elkaar. Wie eerst finisht, wint. De meest gebruikte vorm.</p></div>
+    <div class="tegel"><svg data-icoon="fleet" aria-hidden="true"></svg><h3>Fleet race</h3><p>Een grote vloot boten tegelijk tegen elkaar. Bij gelijke boten zonder straffen wint wie het eerst finisht. De meest gebruikte vorm.</p></div>
     <div class="tegel"><svg data-icoon="match" aria-hidden="true"></svg><h3>Match race</h3><p>Een korte wedstrijd één tegen één, zoals de America's Cup.</p></div>
     <div class="tegel"><svg data-icoon="team" aria-hidden="true"></svg><h3>Team race</h3><p>Teams van 2, 3 of 4 boten. Het team met samen het laagste resultaat wint, dus je helpt je teamgenoten.</p></div>
   </div>
@@ -48,169 +240,102 @@ js: zeilvorm.js, wedstrijd.js, wedstrijdzeilen.js, v10-1.js, v11-1.js, v10-2.js,
     <figure><svg data-ws="innerouter" role="img" aria-label="Inner-outerbaan: vier boeien in een trapezium, met een binnenlus en een buitenlus."></svg><figcaption><b>Inner/outer</b> · een trapezium met een binnen- en een buitenlus. Zo varen twee wedstrijden (vaak twee klassen) tegelijk.</figcaption></figure>
   </div>
   <div class="vlak" id="rondingskant" style="margin-top:12px"><h3>Aan welke kant rond je een boei?</h3>
-    <p>Aan de kant die in de wedstrijdbepalingen staat. Meestal is dat <b>bakboord</b>: je houdt de boei links van je en vaart er tegen de klok in omheen. Een boei mag je <b>niet raken</b>.</p></div>
+    <p>Aan de kant die in de wedstrijdbepalingen staat. Meestal is dat <b>bakboord</b>: je houdt de boei links van je en vaart er tegen de klok in omheen. Bij de gewone bootwedstrijd mag je dit merkteken niet raken. Voor <a href="#surfregels">Surf</a> geldt een uitzondering.</p></div>
 </section>
 
-<section class="blok" id="start">
-  <h2>Een goede start</h2>
-  <p>Een goede start levert je vrije wind en een voorsprong op, en die geef je moeilijk nog weg. Wat zijn de vijf eisen? Bedenk ze eerst zelf.</p>
-  <ol class="stappen ws-vijf">
-    <li><span><b>Koers</b>Aan de wind, over de boeg die je het best naar de bovenboei brengt. Over stuurboord heb je voorrang op bakboordboten (regel 10); daarom starten de meeste boten over stuurboord.</span></li>
-    <li><span><b>Snelheid</b>Op het startsein mét vaart over de lijn, niet stilliggend.</span></li>
-    <li><span><b>Tijd</b>Precies op het startsein bij de lijn: niet te vroeg, niet te laat.</span></li>
-    <li><span><b>Plaats op de lijn</b>Bij het startschip of bij de startboei: welke kant is gunstig?</span></li>
-    <li><span><b>Positie ten opzichte van je directe tegenstander</b>Vrije wind, en ruimte om af te vallen en vaart te maken.</span></li>
-  </ol>
-  <h3 style="margin-top:18px">Welke kant van de lijn is gunstig?</h3>
-  <div class="ak">
-    <figure><svg data-ws="startlijn" role="img" aria-label="Bovenaanzicht van een schuine startlijn. Het startschip ligt verder naar de wind toe dan de startboei. Daar is het gunstig om te starten."></svg><figcaption>Bovenaanzicht. Hier ligt het startschip verder naar loef.</figcaption></figure>
-    <div><ul class="kern">
-      <li>Ligt de lijn <b>haaks op de wind</b>, dan maakt het niet uit waar je start.</li>
-      <li>Ligt hij <b>schuin</b>, dan ligt één uiteinde <b>verder naar loef</b>, dus dichter bij de bovenboei. Wie daar start, heeft al hoogte gewonnen vóór de eerste slag.</li>
-      <li>Zo check je het: ga in het midden van de lijn met je <b>neus in de wind</b> liggen. Het uiteinde dat het meest vóór je ligt, is gunstig.</li>
-      <li>Iedereen wil naar de gunstige kant: daar is het druk. Een goede plek iets ernaast, met vrije wind, is vaak beter dan in de drukte.</li>
-    </ul></div>
+<section class="blok" id="tekenen">
+  <h2>Teken het zelf</h2>
+  <div class="teken">
+    <h3><span class="nr">T1</span>De wind draait vlak voor het sein</h3>
+    <p class="opdracht">Teken een schuine startlijn tussen een boei en een startschip. Zet de windpijl erbij en teken waar jij wilt starten. Laat de lijn liggen en draai de wind zodat de andere kant gunstiger wordt. Wat doe je als daar al vier boten liggen?</p>
+    <details><summary>Controleer je schets in vier stappen</summary>
+      <ol>
+        <li>Wijs aan waar de wind vandaan komt. De pijl wijst met de luchtstroom mee.</li>
+        <li>Trek door het midden van de startlijn een hulplijn haaks op de windpijl. Het uiteinde aan de loefkant van de hulplijn geeft de meeste hoogte.</li>
+        <li>Teken bij de nieuwe windpijl een nieuwe loodlijn. Het andere uiteinde moet nu verder naar loef liggen.</li>
+        <li>Laat zien waar je vóór het sein ruimte hebt om vaart te maken. Leg uit wanneer je iets aan hoogte opgeeft voor vrije wind.</li>
+      </ol>
+      <p class="check-met">Controleer de wisseling met <a href="#v10-1">het startlijnmodel</a>. Draai alleen de wind.</p>
+    </details>
   </div>
 </section>
 
-<section class="viz" id="v10-1"><h2>Probeer: welke kant van de startlijn?</h2><p>Draai de wind terwijl de lijn blijft liggen. De gekleurde balk laat zien hoeveel meter voorsprong je hebt per plek op de lijn. Zoek de wind waarbij het voordeel omslaat naar de andere kant, en zet het vinkje <i>Neus in de wind</i> aan om de check van hierboven te zien.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
-
-<section class="blok" id="procedure">
-  <h2>De startprocedure</h2>
-  <p>Het aftellen gaat met vlaggen. Een geluid trekt je aandacht, maar <b>de vlag telt</b>. Zet je horloge op het waarschuwingssein en tel mee.</p>
-  <figure class="ws-tijdlijn-wrap" style="margin:8px 0 0"><svg data-ws="tijdlijn" class="ws-tijdlijn" role="img" aria-label="Tijdlijn: op 5 minuten gaat de klassevlag omhoog, op 4 minuten de P-vlag, op 1 minuut gaat de P-vlag omlaag en bij de start gaat de klassevlag omlaag."></svg></figure>
-  <div class="tabel-wrap" style="margin-top:8px"><table class="tabel">
-    <tr><th>Tijd</th><th>Sein</th><th>Wat betekent het?</th></tr>
-    <tr><td><b>5:00</b></td><td>Klassevlag omhoog</td><td><b>Waarschuwingssein</b>: de procedure voor jouw klasse begint.</td></tr>
-    <tr><td><b>4:00</b></td><td>P-vlag omhoog</td><td><b>Voorbereidingssein</b>: vanaf nu gelden de regels voor de start.</td></tr>
-    <tr><td><b>1:00</b></td><td>P-vlag omlaag (lang geluid)</td><td>Nog één minuut. Vanaf nu: tijd, plaats en vaart.</td></tr>
-    <tr><td><b>0:00</b></td><td>Klassevlag omlaag</td><td><b>Startsein</b>: over de lijn, richting de eerste boei.</td></tr>
-  </table></div>
-</section>
-
-<section class="blok" id="vlaggen">
-  <h2>Vlaggen bij de start</h2>
-  <div class="ws-vlaggen">
-    <div class="ws-vk"><span data-vlag="K"></span><div><h3>Klassevlag</h3><p>Per klasse een eigen vlag (hier een voorbeeld). Omhoog op 5 minuten, omlaag bij de start.</p></div></div>
-    <div class="ws-vk"><span data-vlag="P"></span><div><h3>P-vlag</h3><p>Blauw met een wit vlak. Voorbereidingssein: omhoog op 4, omlaag op 1 minuut.</p></div></div>
-    <div class="ws-vk"><span data-vlag="X"></span><div><h3>X: individuele terugroep</h3><p>Eén of enkele boten waren te vroeg. Wie te vroeg was, vaart terug achter de lijn en start opnieuw.</p></div></div>
-    <div class="ws-vk"><span data-vlag="V1"></span><div><h3>Eerste vervangwimpel: algemene terugroep</h3><p>Te veel boten te vroeg: de hele start overnieuw.</p></div></div>
-    <div class="ws-vk"><span data-vlag="AP"></span><div><h3>AP: uitstel</h3><p>De start wordt uitgesteld, bijvoorbeeld door te weinig of draaiende wind.</p></div></div>
-    <div class="ws-vk"><span data-vlag="B"></span><div><h3>Protestvlag</h3><p>Een rode vlag. Een boot die vindt dat jij een regel overtrad, laat hem zien en roept "protest".</p></div></div>
+<section class="blok" id="check">
+  <h2>Zelftest</h2>
+  <p class="notitie">Vijf stellingen over de bootwedstrijd. Je eerste keuze telt. Bij vier goede antwoorden heb je de zelftest gehaald. Oefen de vlaggen <a href="#vlaggen">apart</a>.</p>
+  <div class="stelling" data-waar="nee">
+    <span>Bij een lijn haaks op de wind win je altijd hoogte door bij het startschip te starten.</span>
+    <span class="knoppen"><button type="button" data-kies="ja">Waar</button><button type="button" data-kies="nee">Niet waar</button></span>
+    <p class="uitkomst"><b></b> Beide uiteinden liggen even hoog. Let dan vooral op ruimte en vrije wind. <a href="#start">Kies een plek</a>.</p>
   </div>
-
-  <div class="drill casus" data-ws-drill style="margin-top:16px">
-    <h3>Oefening: vlaggen en aftellen</h3>
-    <p class="info">Je ligt bij de start. Lees het sein en kies wat het betekent.</p>
-    <div class="verhaal ws-kaart"></div>
-    <div class="keuzes"></div>
-    <div class="uitleg" hidden></div>
-    <div class="knoprij"><button type="button" class="knop" data-actie="volgende">Volgende kaart</button><span class="teller info" aria-live="polite" style="align-self:center"></span></div>
+  <div class="stelling" data-waar="ja">
+    <span>In ons startschema gaat de P-vlag één minuut voor het startsein omlaag.</span>
+    <span class="knoppen"><button type="button" data-kies="ja">Waar</button><button type="button" data-kies="nee">Niet waar</button></span>
+    <p class="uitkomst"><b></b> De klassevlag blijft tot het startsein staan. <a href="#procedure">Bekijk de tijdlijn</a>.</p>
+  </div>
+  <div class="stelling" data-waar="nee">
+    <span>Bij de benedenboei krijgt de achterste boot alsnog ruimte als hij pas binnen de zone aan de binnenkant overlap krijgt.</span>
+    <span class="knoppen"><button type="button" data-kies="ja">Waar</button><button type="button" data-kies="nee">Niet waar</button></span>
+    <p class="uitkomst"><b></b> In de getekende situatie telt de overlap als de eerste romp de zone bereikt. Later inhalen verandert de verdeling hier niet. <a href="#boei">Vergelijk de twee situaties</a>.</p>
+  </div>
+  <div class="stelling" data-waar="ja">
+    <span>Moet de boei aan bakboord blijven, dan houd je haar tijdens de ronding links van je.</span>
+    <span class="knoppen"><button type="button" data-kies="ja">Waar</button><button type="button" data-kies="nee">Niet waar</button></span>
+    <p class="uitkomst"><b></b> Kijk in je vaarrichting en controleer de voorgeschreven kant in de wedstrijdbepalingen. <a href="#rondingskant">Controleer de baan</a>.</p>
+  </div>
+  <div class="stelling" data-waar="nee">
+    <span>De boot met de hoogste snelheid wint per minuut altijd de meeste hoogte.</span>
+    <span class="knoppen"><button type="button" data-kies="ja">Waar</button><button type="button" data-kies="nee">Niet waar</button></span>
+    <p class="uitkomst"><b></b> Ook je hoek met de wind telt mee. Met een ruimere koers gaat meer van je vaart opzij. <a href="#v11-1">Vergelijk de VMG</a>.</p>
   </div>
 </section>
 
-<section class="blok" id="regels">
-  <h2>De belangrijkste regels</h2>
-  <p>De wedstrijdregels zijn de regels van <b>World Sailing</b>. Deze vier ontmoetingsregels moet je kennen. In de tekeningen moet de <b style="color:#e07a12">oranje boot A</b> vrij blijven en mag de <b style="color:#2e9e4f">groene boot B</b> koers houden.</p>
-  <div class="ws-regels">
-    <figure><svg data-ws="regel10" role="img" aria-label="Regel 10: boot A over bakboord en boot B over stuurboord naderen elkaar. A blijft vrij."></svg><figcaption><b>Regel 10 · bakboord/stuurboord</b><br>Verschillende boeg: de <b>bakboordboot</b> blijft vrij van de stuurboordboot.</figcaption></figure>
-    <figure><svg data-ws="regel11" role="img" aria-label="Regel 11: A en B op dezelfde boeg met overlap. A ligt aan loef en blijft vrij."></svg><figcaption><b>Regel 11 · loef/lij</b><br>Dezelfde boeg, mét overlap: de <b>loefboot</b> blijft vrij.</figcaption></figure>
-    <figure><svg data-ws="regel12" role="img" aria-label="Regel 12: A vaart achter B, zonder overlap. A blijft vrij."></svg><figcaption><b>Regel 12 · vrij voor/vrij achter</b><br>Dezelfde boeg, zonder overlap: de <b>boot achter</b> blijft vrij.</figcaption></figure>
-    <figure><svg data-ws="regel13" role="img" aria-label="Regel 13: A gaat overstag naast B. A blijft vrij."></svg><figcaption><b>Regel 13 · overstag</b><br>Wie <b>overstag gaat</b>, blijft vrij tot hij weer aan de wind ligt.</figcaption></figure>
+<section class="blok" id="oefenen">
+  <h2>Acht open vragen</h2>
+  <p>Gebruik het voorbeeld van de bootwedstrijd met de P-vlag. Schrijf je antwoord op en leg het daarna zonder spiekbriefje uit.</p>
+  <div class="oefen">
+    <div class="vr"><p>De startlijn ligt schuin: het startschip ligt verder naar loef dan de startboei. Waar start je het liefst, en waarom?</p>
+      <details><summary>Toon antwoord</summary><div><p>Bij het startschip. Dat uiteinde ligt verder naar loef, dus je hebt vanaf de start al hoogte gewonnen. Let wel op de drukte daar en zorg voor vrije wind. <a href="#v10-1">Test de winddraaiing</a>.</p></div></details></div>
+    <div class="vr"><p>Je hoort een geluid en de P-vlag gaat omhoog. Wat betekent dit en hoeveel tijd heb je nog?</p>
+      <details><summary>Toon antwoord</summary><div><p>Het voorbereidingssein: nog 4 minuten tot de start. Een minuut eerder (5 minuten voor de start) ging de klassevlag omhoog, het waarschuwingssein. <a href="#procedure">Lees de seinen</a>.</p></div></details></div>
+    <div class="vr"><p>Noem de vijf eisen voor een goede start.</p>
+      <details><summary>Toon antwoord</summary><div><p>Koers, snelheid, tijd, plaats op de lijn en positie ten opzichte van je directe tegenstander. <a href="#start">Loop de vijf punten na</a>.</p></div></details></div>
+    <div class="vr"><p>Twee boten varen voor de wind naar een boei die aan bakboord gerond moet worden. Als de voorste de zone in vaart, liggen ze naast elkaar met overlap. Wie moet ruimte geven, en waarom?</p>
+      <details><summary>Toon antwoord</summary><div><p>De buitenboot geeft ruimte aan de binnenboot (regel 18). Er is overlap op het moment dat de eerste de zone van drie romplengtes in vaart, en de binnenboot zit klem tussen de boei en de buitenboot. <a href="#boei">Controleer het moment van overlap</a>.</p></div></details></div>
+    <div class="vr"><p>Twee boten naderen elkaar aan de wind: A voelt de wind van bakboord en B van stuurboord. Wie moet uitwijken?</p>
+      <details><summary>Toon antwoord</summary><div><p>A moet vrij blijven van B (regel 10). Bij A komt de wind van links en staat het grootzeil rechts. <a href="#regels">Bekijk A en B</a>.</p></div></details></div>
+    <div class="vr"><p>Een cursist zegt: "Ik stuur zo hoog mogelijk, want dan wijs ik naar de boei." Wat leg je uit over VMG?</p>
+      <details><summary>Toon antwoord</summary><div><p>VMG is de snelheid waarmee je echt dichter bij de boei komt. Te hoog varen kost vaart. Te laag varen geeft veel snelheid opzij. Zoek de koers waarop je per minuut de meeste hoogte wint. <a href="#v11-1">Vergelijk twee koersen</a>.</p></div></details></div>
+    <div class="vr"><p>Aan welke kant rond je een boei?</p>
+      <details><summary>Toon antwoord</summary><div><p>Aan de kant die in de wedstrijdbepalingen staat; meestal aan bakboord (boei links van je). <a href="#rondingskant">Lees de baan</a>.</p></div></details></div>
+    <div class="vr"><p>Na het startsein gaat de X-vlag omhoog en je twijfelt of je te vroeg was. Wat doe je?</p>
+      <details><summary>Toon antwoord</summary><div><p>X is een individuele terugroep. Was je te vroeg (of twijfel je), dan vaar je terug tot je romp helemaal aan de startzijde van de lijn ligt en start je opnieuw. Blijf tijdens het terugvaren vrij van boten die dat niet doen. <a href="#vlaggen">Oefen de vlaggen</a>.</p></div></details></div>
   </div>
-  <div class="vlak oranje" style="margin-top:12px"><h3>Algemene regels</h3>
-    <ul>
-      <li>Je mag een boei <b>niet raken</b>.</li>
-      <li>Op het startsein ben je <b>achter de startlijn</b>.</li>
-      <li>Na de start vaar je de <b>baan</b> die de wedstrijdorganisatie heeft aangegeven.</li>
-      <li>Probeer <b>altijd een aanvaring te voorkomen</b>, ook als je voorrang hebt (regel 14).</li>
-    </ul></div>
-</section>
-
-<section class="blok" id="boei">
-  <h2>Ruimte bij de boei (regel 18)</h2>
-  <div class="ak">
-    <figure><svg data-ws="regel18" role="img" aria-label="Twee boten naderen met overlap een benedenboei die aan bakboord gerond moet worden. Om de boei ligt een zone van drie bootlengtes. B ligt aan de binnenkant en krijgt ruimte, A ligt buiten en geeft ruimte."></svg><figcaption>A en B naderen met overlap een benedenboei, die aan bakboord gerond moet worden.</figcaption></figure>
-    <div><ul class="kern">
-      <li>Om elke boei ligt een denkbeeldige <b>zone van 3 bootlengtes</b>.</li>
-      <li>Hebben twee boten <b>overlap</b> op het moment dat de eerste de zone in vaart, dan moet de <b>buitenboot ruimte geven</b> aan de <b>binnenboot</b>.</li>
-      <li><b>Waarom?</b> De binnenboot kan nergens heen: hij zit tussen de boei en de buitenboot. Zonder die ruimte raakt hij de boei of de andere boot.</li>
-      <li>Ruimte betekent: genoeg plek om de boei netjes te ronden, geen vrijbrief om wijd uit te zwaaien.</li>
-      <li>Geen overlap bij het binnenvaren van de zone? Dan moet de boot erachter vrij blijven, ook als hij daarna toch overlap krijgt.</li>
-    </ul></div>
-  </div>
-</section>
-
-<section class="blok" id="vmg">
-  <h2>VMG: velocity made good</h2>
-  <div class="ak">
-    <figure><svg data-ws="vmg" role="img" aria-label="Drie koersen naar een bovenboei recht in de wind: hoog en langzaam, de beste VMG, en laag en snel. Van elke snelheid telt alleen het deel recht naar de boei."></svg><figcaption>Van je snelheid telt alleen het deel <b>recht naar de boei</b> (de stippellijn omhoog).</figcaption></figure>
-    <div><ul class="kern">
-      <li><b>VMG</b> is de snelheid waarmee je <b>echt dichter bij je doel</b> komt. Ligt de bovenboei recht in de wind, dan is het je snelheid tegen de wind in.</li>
-      <li>Je kunt <b>heel hoog</b> varen: je wijst naar de boei, maar gaat langzaam.</li>
-      <li>Je kunt <b>laag</b> varen: je gaat snel, maar ook veel opzij.</li>
-      <li>De <b>beste VMG</b> is de middenweg: daar kom je het snelst bij de boei. Voor de wind geldt hetzelfde: iets schuiner dan recht voor de wind is vaak sneller.</li>
-      <li><b>Waarom belangrijk?</b> Wie de beste VMG vaart, is als eerste bij de boei, ook al ligt hij niet het hoogst of gaat hij niet het snelst.</li>
-    </ul></div>
-  </div>
-</section>
-
-<section class="viz" id="v11-1"><h2>Probeer: hoog en langzaam of laag en snel?</h2><p>Links de snelheid van de boot op elke koers, rechts de VMG. Schuif de koers van hoog naar laag en zoek de top van de lijn: dat is de beste koers aan de wind. Kijk ook wat er voor de wind gebeurt, en wat een gennaker doet.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
-
-<section class="blok" id="tactiek">
-  <h2>Tactiek</h2>
-  <p>Tactiek is kiezen waar je vaart: ten opzichte van de wind, de baan en je tegenstanders.</p>
-  <div class="tegels">
-    <div class="tegel"><h3>Aanvallen of verdedigen</h3><p>Lig je voor, dan blijf je tussen je tegenstanders en de volgende boei. Lig je achter, dan zoek je een eigen kans.</p></div>
-    <div class="tegel"><h3>Vlagen en winddraaiingen</h3><p>Waar in het veld staat meer wind? Een draai van de wind maakt de ene boeg gunstiger dan de andere.</p></div>
-    <div class="tegel"><h3>Vuile wind</h3><p>Achter en aan lij van een andere boot is de wind verstoord. Zoek vrije wind, ook als dat een paar meter omweg kost.</p></div>
-    <div class="tegel"><h3>Laylijn</h3><p>De lijn vanaf waar je de boei in één slag haalt. Ga je te vroeg overstag, dan haal je hem niet; te laat, dan vaar je te ver.</p></div>
-  </div>
-  <p style="margin-top:10px">Wil je hiermee oefenen? Kijk bij <a href="#verder">Verder oefenen</a>.</p>
 </section>
 
 <section class="blok" id="verder">
   <h2>Verder oefenen</h2>
-  <p>Deze vier modellen gaan verder dan wat je voor de opleiding moet kennen. Handig als je zelf wedstrijden vaart of er een voor je groep uitzet.</p>
+  <p>Kies een situatie voor verdieping. <a href="#v10-2">Start met vaart</a>, <a href="#v11-2">zoek de laylijn</a>, <a href="#v11-3">reageer op een winddraaiing</a> of <a href="#v11-4">vind vrije wind</a>.</p>
 </section>
+
 <section class="viz" id="v10-2"><h2>Startsimulator</h2><p>Probeer op het startsein mét vaart net achter de lijn te liggen. Kies je aanloop, kijk waar je uitkomt en bepaal wanneer je de schoten aantrekt. Het model laat je alleen starten; in een vloot heb je ook vrije wind en ruimte nodig.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
+
 <section class="viz" id="v11-2"><h2>De laylijn herkennen</h2><p>Ga vóór de laylijn overstag en kijk waar je uitkomt. Doe het daarna voorbij de lijn. De eerste keuze kost een extra slag, de tweede extra afstand.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
+
 <section class="viz" id="v11-3"><h2>Wat doet een winddraaiing met je slag?</h2><p>Ruimen is een draai met de klok mee, krimpen tegen de klok in. Eén draai helpt de ene boeg en dwingt de andere af te vallen. Kijk eerst of je koers naar de boei beter wordt, en beslis dan of je overstag gaat.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
+
 <section class="viz" id="v11-4"><h2>Vrije wind vinden</h2><p>Vaar met de ene boot in de verstoorde wind van de andere. Kijk waar de hinder zit en hoe je eruit komt. De getekende verstoring is een model; in het echt verschilt de grootte.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
 
 <section class="blok" id="weten">
   <h2>Goed om te weten</h2>
   <details class="weten"><summary>Een regel overtreden: strafrondjes</summary>
-    <p>Heb je een regel uit regels 10 tot en met 13 of 18 overtreden, dan kun je het meteen goedmaken met een strafrondje: meestal <b>twee keer rond</b> (twee keer overstag en twee keer gijpen). Een boei geraakt? Meestal <b>één keer rond</b>. Doe je dat niet en protesteert de ander, dan beslist het protestcomité na afloop. Wat precies geldt, staat in de wedstrijdbepalingen.</p></details>
-  <details class="weten"><summary>Regel 18 geldt niet altijd</summary>
-    <p>Bij de startboeien, als je de lijn nadert om te starten, en tussen twee boten over verschillende boeg op een kruisrak, krijgt de binnenboot geen ruimte. Dan gelden gewoon regels 10 tot en met 13.</p></details>
+    <p>Bij een overtreding van deel 2 tijdens de wedstrijd kan een boot doorgaans twee ronden draaien, elk met één overstagmanoeuvre en één gijp. Alleen het merkteken geraakt volgens regel 31? Dan volstaat doorgaans één ronde. Vaar zo snel mogelijk vrij van anderen en draai meteen. Voor een board geldt bij een overtreding van deel 2 volgens Appendix B doorgaans één draai van 360°. Bij letsel, ernstige schade of een aanzienlijk voordeel dat ondanks de straf blijft bestaan, moet je opgeven. Controleer altijd de wedstrijdbepalingen.</p></details>
+  <details class="weten"><summary>Wanneer geldt regel 18 niet?</summary>
+    <p>Bijvoorbeeld tussen boten op verschillende boegen op een kruisrak. Ook bij een startmerkteken met rondom bevaarbaar water geldt de regel niet vanaf het naderen om te starten totdat de boten het merkteken achter zich hebben. Dring dus geen gat af naast het startschip.</p></details>
   <details class="weten"><summary>Zelf een wedstrijdje uitzetten met je groep</summary>
     <p>Twee boeien op en neer is genoeg, met de startlijn tussen de rib en een boei. Leg vooraf de baan, de rondingskant en de voorrangsregels uit, en tel af met duidelijke signalen. Houd het veilig: niet te veel boten tegelijk, ruim water, en spreek af dat niemand een aanvaring riskeert.</p></details>
   <details class="weten"><summary>De wedstrijdregels en de wereldtop</summary>
-    <p>Alle regels staan in de <a href="https://www.sailing.org/inside-world-sailing/rules-regulations/racingrules/" target="_blank" rel="noopener">Racing Rules of Sailing</a> van World Sailing; het Watersportverbond geeft een Nederlandse vertaling uit. Kijk ook eens naar <a href="https://sailgp.com" target="_blank" rel="noopener">SailGP</a>, de America's Cup, de Ocean Race, de Vendée Globe en zeilen op de Olympische Spelen.</p></details>
-</section>
-
-<section class="blok" id="oefenen">
-  <h2>Oefenen</h2>
-  <p>Vragen in de stijl van het examen. Schrijf eerst je eigen antwoord op en kijk dan pas.</p>
-  <div class="oefen">
-    <div class="vr"><p>De startlijn ligt schuin: het startschip ligt verder naar loef dan de startboei. Waar start je het liefst, en waarom? <span class="pt">(3 punten)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>Bij het startschip. Dat uiteinde ligt verder naar loef, dus dichter bij de bovenboei: je hebt vanaf de start al hoogte gewonnen. Let wel op de drukte daar en zorg voor vrije wind.</p></div></details></div>
-    <div class="vr"><p>Je hoort een geluid en de P-vlag gaat omhoog. Wat betekent dit en hoeveel tijd heb je nog? <span class="pt">(2 punten)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>Het voorbereidingssein: nog 4 minuten tot de start. Een minuut eerder (5 minuten voor de start) ging de klassevlag omhoog, het waarschuwingssein.</p></div></details></div>
-    <div class="vr"><p>Noem de vijf eisen voor een goede start. <span class="pt">(2 punten)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>Koers, snelheid, tijd, plaats op de lijn en positie ten opzichte van je directe tegenstander.</p></div></details></div>
-    <div class="vr"><p>Twee boten varen voor de wind naar een boei die aan bakboord gerond moet worden. Als de voorste de zone in vaart, liggen ze naast elkaar met overlap. Wie moet ruimte geven, en waarom? <span class="pt">(2 punten)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>De buitenboot geeft ruimte aan de binnenboot (regel 18). Er is overlap op het moment dat de eerste de zone van 3 bootlengtes in vaart, en de binnenboot zit klem tussen de boei en de buitenboot.</p></div></details></div>
-    <div class="vr"><p>Twee boten naderen elkaar aan de wind: A over bakboord, B over stuurboord. Wie moet uitwijken? <span class="pt">(1 punt)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>A, de bakboordboot (regel 10).</p></div></details></div>
-    <div class="vr"><p>Een cursist zegt: "Ik stuur zo hoog mogelijk, want dan wijs ik naar de boei." Wat leg je uit over VMG? <span class="pt">(2 punten)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>VMG is de snelheid waarmee je echt dichter bij de boei komt. Heel hoog varen kost veel vaart; heel laag gaat snel maar vooral opzij. De beste VMG ligt ertussen, en daarmee ben je het eerst bij de boei.</p></div></details></div>
-    <div class="vr"><p>Aan welke kant rond je een boei? <span class="pt">(1 punt)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>Aan de kant die in de wedstrijdbepalingen staat; meestal aan bakboord (boei links van je).</p></div></details></div>
-    <div class="vr"><p>Na het startsein gaat de X-vlag omhoog en je twijfelt of je te vroeg was. Wat doe je? <span class="pt">(1 punt)</span></p>
-      <details><summary>Toon antwoord</summary><div><p>X is een individuele terugroep. Was je te vroeg (of twijfel je), dan vaar je terug tot je helemaal achter de lijn bent en start je opnieuw.</p></div></details></div>
-  </div>
+    <p>Bekijk regels 10–18, 26, 31, 44 en 60 en voor windsurf-vlootwedstrijden Appendix B in de <a href="https://www.sailing.org/inside-world-sailing/rules-regulations/racingrules/" target="_blank" rel="noopener">Racing Rules of Sailing 2025–2028</a> van World Sailing. Het Watersportverbond geeft een Nederlandse vertaling uit. Kijk ook eens naar <a href="https://sailgp.com" target="_blank" rel="noopener">SailGP</a>, de America's Cup, de Ocean Race, de Vendée Globe en zeilen op de Olympische Spelen.</p></details>
 </section>
 
 </main>

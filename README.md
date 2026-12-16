@@ -239,16 +239,17 @@ Tekenen: elke lijn is een rij punten `[x, y, z]` met een vloeiende kromme erdoor
 hoogste z boven. Voorwerpen (blok, ring, reling, kikker) hebben ook een z. Zo pas je een knoop aan zonder over/onder
 met de hand te tekenen. Opmaak `.knoopkaart`, `.knoop-lbl`, `.knoopdrill` in `css/algemeen.css`.
 
-Klaar: **Wedstrijdzeilen** (`wedstrijdzeilen.html`, 11-12-2026), zelfde vorm, indeling volgens de presentatie en
-examenstof voorop: wedstrijdvormen (tegels) · banen (up-down met gate, oud olympisch, inner/outer) en rondingskant ·
-vijf eisen goede start · schuine startlijn (eigen tekening + Zeilnerd `v10-1`) · startprocedure als tijdlijn + tabel
-(klassevlag 5, P 4, P omlaag 1, klassevlag omlaag = start) · vlaggen (klasse, P, X, eerste vervangwimpel, AP,
-protest) met drill *Vlaggen en aftellen* (10 kaarten) · regels 10–13 met tekeningen + algemene regels (14) · ruimte
-bij de boei (regel 18, zone 3 bootlengtes) · VMG (eigen tekening + `v11-1`) · tactiek (tegels). Onder *Verder
-oefenen*: `v10-2`, `v11-2`, `v11-3`, `v11-4`. Goed om te weten: strafrondjes, uitzonderingen regel 18, zelf een
-wedstrijdje uitzetten, RRS en wereldtop. 8 oefenvragen. Tekeningen en drill in `js/wedstrijdzeilen.js` (`TEKEN`,
-`VLAG`, `KAARTEN`); opmaak `.ws-*` in `css/algemeen.css`. De Zeilnerd-modellen laden met `engine: ja`, `zeilvorm.js`,
-`wedstrijd.js` en `css/h10.css`.
+**Wedstrijdzeilen** (`wedstrijdzeilen.html`, 15-12-2026). Drie keuzes in `js/wedstrijdzeilen.js`
+leiden naar starten, ontmoeten en ronden, en tactiek. De VMG-opgave gebruikt dezelfde polar als
+`v11-1` bij matige wind. Behoud de tien vlaggenkaarten, vijf stellingen met eigen score via
+`js/basis.js`, acht open vragen en zes modellen. De tekenopdracht verwijst naar `v10-1`.
+De opmaak van de keuzes staat in `css/wedstrijdzeilen.css`.
+
+Gecontroleerd op 15-12-2026 tegen [World Sailing RRS 2025–2028](https://www.sailing.org/wp-content/uploads/2026/04/2025-2028-RRS-with-Changes-and-Corrections.pdf),
+regels 10–14, 18, 26, 31 en 44 en Appendix B. Benoem bij kruisende boten de windzijde en zeilzijde.
+In de gewone bootcasus bereikt A de zone als eerste. Varieer bij de test alleen de positie van B.
+Bij windsurf-vlootwedstrijden geldt het begin van het ronden of passeren. Controleer voor een
+lokaal evenement altijd de aankondiging en wedstrijdbepalingen.
 
 Klaar: **Grote schepen** (`grote-schepen.html`): beladen of onbeladen, en de zes gevaren uit het examen (zuiging, dode
 hoek, luwte, diepgang, manoeuvreerbaarheid, remweg), elk met een label "groter bij beladen/onbeladen".
