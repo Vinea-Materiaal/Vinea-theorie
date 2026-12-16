@@ -233,11 +233,11 @@ Alle tekeningen eigen SVG in de pagina; CSS in `css/algemeen.css`.
 Klaar: **Schiemannen** (`schiemannen.html`, 11-12-2026), zelfde vorm, indeling volgens de presentatie: de 8 knopen en
 steken (achtknoop, twee halve steken de eerste slippend, platte knoop, mastworp, slipsteek, paalsteek, enkele en dubbele
 schootsteek) + kikker beleggen (helemaal rond → schuin → slippende lus → aantrekken) + opschieten (rondjes, geen
-achtjes), elk met eigen tekening en functie / waarvoor / waarom / let op, plus een link "stap voor stap" (Animated Knots,
+achtjes), elk met foto, tekening en functie / waarvoor / waarom / let op, plus een link "stap voor stap" (Animated Knots,
 Knopen 3D). Bovenaan het **overzicht situatie → knoop → waarom**. Lijnen: termen (tamp, end, staand/lopend **want**,
 lijn of touw) en onderhoud uit de les; opbouw en eigenschappen → `voorbereiding/materiaal/3-lijnen.html`. Goed om te
 weten: knoop of steek, platte knoop of oud-wijfsknoop. Drill *Welke knoop?* (situatie → knoop + reden, 12 kaarten;
-plaatje → naam) en 8 oefenvragen. Alles in `js/knopen.js`: `KNOPEN` (tekeningen), `KAARTEN`, `NAAM`.
+tekening → naam, foto → naam) en 8 oefenvragen. Foto’s in `img/knopen/` met bron en licentie in de les. De twee foto’s zonder slip zijn alleen vergelijkingsmateriaal. Oefeningen in `js/knopen.js`: `KNOPEN` (tekeningen), `KAARTEN`, `NAAM`.
 Tekenen: elke lijn is een rij punten `[x, y, z]` met een vloeiende kromme erdoor; waar twee stukken kruisen ligt de
 hoogste z boven. Voorwerpen (blok, ring, reling, kikker) hebben ook een z. Zo pas je een knoop aan zonder over/onder
 met de hand te tekenen. Opmaak `.knoopkaart`, `.knoop-lbl`, `.knoopdrill` in `css/algemeen.css`.

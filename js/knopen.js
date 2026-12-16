@@ -302,6 +302,11 @@
   function drill(box) {
     const verhaal = box.querySelector('.verhaal');
     const beeld = box.querySelector('.beeld');
+    // Alleen foto's van de lesvariant komen in de quiz.
+    const fotos = new Map(Array.from(document.querySelectorAll('img[data-foto]'), img => [img.dataset.foto, img]));
+    const foto = document.createElement('img');
+    foto.alt = 'Welke knoop of handeling herken je?';
+    beeld.append(foto);
     const v1 = box.querySelector('.vraag1');
     const v2 = box.querySelector('.vraag2');
     const uitleg = box.querySelector('.uitleg');
@@ -357,20 +362,28 @@
     }
 
     function plaatje() {
-      if (!stapel.length) stapel = hussel(Object.keys(NAAM));
+      const metFoto = modus === 'foto';
+      if (!stapel.length) stapel = hussel(metFoto ? [...fotos.keys()] : Object.keys(NAAM));
       const k = stapel.pop();
       verhaal.hidden = true; beeld.hidden = false;
       const svg = beeld.querySelector('svg');
-      const spec = Object.assign({}, KNOPEN[k], { lijnen: KNOPEN[k].lijnen.map((l) => Object.assign({}, l, { label: null })) });
-      svg.removeAttribute('aria-label');
-      teken(svg, Object.assign(spec, { alt: 'Welke knoop is dit?' }));
-      v1.querySelector('.stap').textContent = 'Welke knoop of steek is dit?';
+      svg.toggleAttribute('hidden', metFoto);
+      foto.hidden = !metFoto;
+      if (metFoto) {
+        foto.src = fotos.get(k).src;
+      } else {
+        const spec = Object.assign({}, KNOPEN[k], { lijnen: KNOPEN[k].lijnen.map((l) => Object.assign({}, l, { label: null })) });
+        svg.removeAttribute('aria-label');
+        teken(svg, Object.assign(spec, { alt: 'Welke knoop is dit?' }));
+      }
+      v1.querySelector('.stap').textContent = 'Welke knoop of handeling herken je?';
       v2.hidden = true; uitleg.hidden = true; nieuw.hidden = true;
       knoppen(v1, opties(k, 4), (b) => {
         const ok = b.dataset.id === k;
         b.classList.add(ok ? 'goed' : 'fout');
         if (!ok) v1.querySelector(`button[data-id="${k}"]`).classList.add('goed');
-        klaar(ok, `<b>${ok ? 'Goed.' : `Het is: ${NAAM[k].toLowerCase()}.`}</b> <a href="#${k}">Bekijk de uitleg</a>`);
+        const tip = metFoto ? fotos.get(k).closest('figure').querySelector('figcaption').textContent + ' ' : '';
+        klaar(ok, `<b>${ok ? 'Goed.' : `Het is: ${NAAM[k].toLowerCase()}.`}</b> ${tip}<a href="#${k}">Bekijk de uitleg</a>`);
       });
     }
 
@@ -379,7 +392,8 @@
     modusKnoppen.forEach((m) => m.addEventListener('click', () => {
       modus = m.dataset.modus; stapel = []; gehad = 0; score = 0;
       modusKnoppen.forEach((x) => x.setAttribute('aria-pressed', String(x === m)));
-      info.textContent = modus === 'situatie' ? 'Lees de situatie. Kies eerst de knoop, daarna waarom.' : 'Bekijk het plaatje en kies de naam.';
+      info.textContent = modus === 'situatie' ? 'Lees de situatie. Kies eerst de knoop, daarna waarom.' :
+        (modus === 'foto' ? 'Herken de acht foto’s. Let op de kruisingen en volg de tamp.' : 'Bekijk de tekening en kies de naam.');
       volgende();
     }));
     nieuw.addEventListener('click', volgende);
