@@ -1,8 +1,8 @@
 pad: voorbereiding/materiaal/2-tuigage.html
 titel: Tuigage · Materiaal
 laag: voorbereiding
-css: basis.css, materiaal.css
-js: basis.js, materiaal.js
+css: basis.css, materiaal.css, mat-boot.css
+js: basis.js, materiaal.js, mat-boot.js
 ---
 <header class="page-head">
   <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
@@ -17,6 +17,7 @@ js: basis.js, materiaal.js
     <a href="#hoeken">Hoeken en randen</a>
     <a href="#zeilen">Soorten zeilen</a>
     <a href="#reven">Reven</a>
+    <a href="#reefproef">Probeer het reven</a>
     <a href="#tuigvormen">Tuigvormen</a>
     <a href="#tekenen">Teken het zelf</a>
     <a href="#check">Zelftest</a>
@@ -53,8 +54,8 @@ js: basis.js, materiaal.js
         <thead><tr><th>Materiaal</th><th>Voordeel</th><th>Nadeel</th></tr></thead>
         <tbody>
           <tr><td>Hout</td><td class="plus">Makkelijk te bewerken en te repareren.</td><td class="min">Zwaar en onderhoudsgevoelig: lak bijhouden.</td></tr>
-          <tr><td>Aluminium</td><td class="plus">Licht, sterk en weinig onderhoud. Buigt eerst voordat hij breekt.</td><td class="min">Minder stijf dan carbon. Kan corroderen waar het tegen RVS zit.</td></tr>
-          <tr><td>Carbon (koolstofvezel)</td><td class="plus">Heel licht en heel stijf.</td><td class="min">Duur. Gevoelig voor klappen: een beschadiging zie je niet altijd, en hij breekt zonder eerst te buigen.</td></tr>
+          <tr><td>Aluminium</td><td class="plus">Licht, sterk en weinig onderhoud. Kan bij overbelasting blijvend verbuigen.</td><td class="min">Minder stijf dan carbon. Kan corroderen waar het tegen RVS zit.</td></tr>
+          <tr><td>Carbon (koolstofvezel)</td><td class="plus">Heel licht en heel stijf.</td><td class="min">Duur. Gevoelig voor klappen: een beschadiging zie je niet altijd, en een beschadigde buis kan plotseling bezwijken.</td></tr>
         </tbody>
       </table>
     </div>
@@ -66,9 +67,9 @@ js: basis.js, materiaal.js
       <div>
         <p>Bij Vinea onderscheiden we drie soorten masten. Het zijn geen officiële namen, maar ze maken het verschil goed duidelijk.</p>
         <ul>
-          <li><b>Insteekmast</b>: steekt door het dek in een koker in de romp en staat zonder want. Een beugel of een elastiekje voorkomt dat hij eruit valt (Optimist, RS Feva, Laser Pico).</li>
+          <li><b>Insteekmast</b>: steekt door een opening en steunt onderin. Bij de Optimist staat hij zonder verstaging. Controleer de borging die bij de boot hoort.</li>
           <li><b>Opzetmast</b>: staat op het dek en kan alleen blijven staan dankzij het want. Bij de Vago staat hij vast in een beugel; bij de Topaz 16 staat hij op een bolletje en draait hij mee met het zeil.</li>
-          <li><b>Valkmast</b>: staat in een mastkoker op het dek en scharniert om de mastbout. Hij kan alleen naar achteren gestreken worden. Handig: je kunt hem varend strijken voor een lage brug.</li>
+          <li><b>Valkmast</b>: staat in een mastkoker op het dek en scharniert om de mastbout. Hij kan alleen naar achteren gestreken worden. Bij een lage brug tellen ook de gaffel en het vaantje mee. Oefen het strijken met je opleider op een geschikte plek.</li>
         </ul>
       </div>
       <figure class="figuur"><div class="tk" data-mat="masten"></div></figure>
@@ -91,7 +92,7 @@ js: basis.js, materiaal.js
           <li><b>schoten</b>: om zeilen aan te trekken en te vieren (grootschoot, fokkeschoot, gennakerschoot);</li>
           <li><b>trimlijnen</b> zoals de neerhouder, de cunningham en het onderlijk.</li>
         </ul>
-        <p class="notitie">Staand want is meestal van roestvrij staaldraad (RVS): sterk en het rekt bijna niet. Soms van dyneema: lichter, maar minder bestand tegen zonlicht. Lopend want is van touwwerk; daarover gaat <a href="3-lijnen.html">hoofdstuk 3</a>.</p>
+        <p class="notitie">Staand want is meestal van roestvrij staaldraad (RVS): sterk en het rekt bijna niet. Ook vezelverstaging, bijvoorbeeld van Dyneema, komt voor. Controleer bij staaldraad vooral de overgangen naar de eindstukken. Lopend want is van touwwerk; daarover gaat <a href="3-lijnen.html#opbouw">hoofdstuk 3</a>.</p>
       </div>
       <figure class="figuur"><div class="tk" data-mat="want"></div></figure>
     </div>
@@ -132,12 +133,32 @@ js: basis.js, materiaal.js
     <div class="twee">
       <div>
         <p>Bij veel wind maak je het grootzeil kleiner: je <b>reeft</b>. Minder zeil betekent minder zeilkracht en dus minder helling.</p>
-        <p><b>Slab reefing</b> (Valk, Topaz 16): je laat het zeil een stuk zakken en zet het nieuwe onderste stuk vast met de reefogen. Het oog in het voorlijk komt bij de halshoek, het oog in het achterlijk trek je met een lijn naar de giek. Het losse doek rol je op en bind je vast met reefknuttels.</p>
-        <p><b>Eenlijnsreef</b> (Laser Vago): één lijn trekt de reefogen in het voorlijk en het achterlijk tegelijk naar beneden. Sneller, maar je moet goed opletten dat de lijn goed is ingeschoren.</p>
-        <p class="notitie">Reven doe je voordat je het water op gaat. Twijfel je? Reef dan: uitreven is makkelijker dan op het water reven.</p>
+        <p><b>Slab reefing</b> (Valk, Topaz 16): je laat het zeil een stuk zakken en zet het nieuwe onderste stuk vast met de reefogen. Het oog in het voorlijk komt bij de halshoek, het oog in het achterlijk trek je met een lijn naar de giek. Met reefknuttels houd je het losse doek bij elkaar. De twee verstevigde reefogen moeten de belasting dragen.</p>
+        <p><b>Eenlijnsreef</b> (standaardzeil van de Laser Vago). Met één lijn breng je beide reefogen naar de giek. Controleer of de lijn vrij loopt en of beide hoeken spanning krijgen.</p>
+        <p class="notitie">Kies voor vertrek met je opleider een zeilvoering die bij de groep en de verwachte wind past. Bekijk de uitvoering van de boot en de voorgeschreven reefpunten.</p>
       </div>
-      <figure class="figuur"><div class="tk" data-mat="reef"></div></figure>
+      <div class="vlak paars"><h3>Bekijk je eigen tuig</h3>
+        <details class="uitleg" data-sectie="zwaardboot">
+          <summary>Je ziet een zakje voor de reeflijn op de Vago. Weet je nu zeker dat je kunt reven?</summary>
+          <p>Nee. Zowel het standaardzeil als het XD-zeil heeft zo’n zakje. De eenlijnsreef uit de <a href="https://swordssailing.ie/wp-content/uploads/2017/12/Laser-Vago-Rigging-Instructions.pdf#page=20" target="_blank" rel="noopener">handleiding</a> is alleen bedoeld voor het standaardzeil. Controleer eerst welk zeil je voor je hebt.</p>
+        </details>
+    <p data-sectie="kielboot">Op de Polyvalk hijst de klauwval het uiteinde van de gaffel bij de mast. Met de piekeval verstel je het buitenste uiteinde. Na het reven controleer je ook hoe de gaffel erbij staat.</p>
+    <p data-sectie="catamaran">Bij de Topaz 16 van de opleiding zet je de twee reefhoeken apart vast. Laat je cursist aanwijzen waar de spanning op het onderlijk vandaan komt.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="blok" id="reefproef">
+    <h2>Waar komt de nieuwe schoothoek?</h2>
+    <p>Wijs vóór het reven de twee verstevigde ogen aan. Voorspel waar die na het reven zitten. Wat gebeurt er met het stuk doek onder de ogen?</p>
+    <div class="bootproef" data-proef="reef">
+      <figure><div class="beeld"></div><figcaption>Zijaanzicht van het grootzeil. De tekening toont welke ogen de kracht opnemen. De precieze lijnvoering verschilt per boot.</figcaption></figure>
+      <div class="bediening"></div>
+    </div>
+    <details class="uitleg"><summary>Een cursist trekt alleen de middelste bandjes strak. Wat doe je?</summary>
+      <p>Stop en kijk naar beide uiteinden van de reefband. Het voorste oog wordt de nieuwe halshoek, het achterste de nieuwe schoothoek. Als die los blijven, komt de kracht op het dunne doek bij de bandjes. Ontlast het zeil en controleer met je opleider de bevestigingen voordat je verdergaat.</p>
+      <p>Wijs de <a href="#hoeken">zeilhoeken</a> opnieuw aan. Bekijk bij twijfel de <a href="https://swordssailing.ie/wp-content/uploads/2017/12/Laser-Vago-Rigging-Instructions.pdf#page=20" target="_blank" rel="noopener">Laser Vago-handleiding, p. 20–21</a> en het <a href="https://www.doylesails.com/sustainability/education/sail-care/" target="_blank" rel="noopener">zeiladvies van Doyle</a>.</p>
+    </details>
   </section>
 
   <section class="blok" id="tuigvormen">
@@ -149,7 +170,7 @@ js: basis.js, materiaal.js
         <ul>
           <li><b>Gaffeltuig</b>: vierhoekig zeil, bovenaan aan een gaffel (Valk).</li>
           <li><b>Spriettuig</b>: vierhoekig zeil, de nokhoek wordt omhoog gehouden door een schuine spriet (Optimist).</li>
-          <li><b>Toptuig</b>: driehoekig zeil dat tot de top van de mast komt (bijna alle andere boten).</li>
+          <li><b>Torentuig</b> (ook wel toptuig in de les). Het grootzeil loopt zonder gaffel langs de mast omhoog. Bij de Vago zie je een driehoekig zeil.</li>
         </ul>
       </div>
       <div>
@@ -176,7 +197,7 @@ js: basis.js, materiaal.js
           <li>Teken met de tweede kleur alle lijnen waarmee je een zeil hijst, aantrekt of viert.</li>
           <li>Tel: hoeveel vallen en hoeveel schoten heeft jouw boot?</li>
         </ol>
-        <p class="check-met">Controleer met de tekening bij <i>Staand en lopend want</i> en met <a href="6-jouw-boot.html">hoofdstuk 6</a>.</p>
+        <p class="check-met">Controleer met de tekening bij <a href="#want">Staand en lopend want</a> en met <a href="6-jouw-boot.html#onderdelen">jouw boot</a>.</p>
       </details>
     </div>
   </section>
@@ -187,32 +208,32 @@ js: basis.js, materiaal.js
     <div class="stelling" data-waar="nee">
       <span>Lopend want zijn alleen de vallen: de lijnen waarmee je de zeilen hijst.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Ook de schoten en trimlijnen zoals de neerhouder en de cunningham horen bij het lopend want.</p>
+      <p class="uitkomst"><b></b> Ook de schoten en trimlijnen zoals de neerhouder en de cunningham horen bij het lopend want. <a href="#want">Volg de lijnen</a>.</p>
     </div>
     <div class="stelling" data-waar="ja">
       <span>Een opzetmast blijft alleen staan dankzij het staand want.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Hij staat op het dek, niet in een koker. Zonder voorstag en want valt hij om.</p>
+      <p class="uitkomst"><b></b> Hij staat op het dek, niet in een koker. Zonder voorstag en want valt hij om. <a href="#masttypen">Vergelijk de masten</a>.</p>
     </div>
     <div class="stelling" data-waar="nee">
-      <span>Het achterlijk van een fok reikt tot achter de mast.</span>
+      <span>De fok in de tekening overlapt het grootzeil voorbij de mast.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Dat is een genua. Een fok blijft helemaal voor de mast.</p>
+      <p class="uitkomst"><b></b> In het voorbeeld overlapt de genua de mast. De getekende fok blijft ervoor. <a href="#zeilen">Vergelijk fok en genua</a>.</p>
     </div>
     <div class="stelling" data-waar="ja">
       <span>Een gennaker is een asymmetrische spinnaker en werkt op scherpere koersen dan een spinnaker.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Van halve wind tot ruime wind. Recht voor de wind werkt een spinnaker beter.</p>
+      <p class="uitkomst"><b></b> Van halve wind tot ruime wind. Recht voor de wind werkt een spinnaker beter. <a href="#zeilen">Bekijk de voorzeilen</a>.</p>
     </div>
     <div class="stelling" data-waar="nee">
       <span>Nylon rekt alleen als het nat is.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Nylon rekt ook droog veel. Daarom is het geschikt voor spinnakers en voor een ankerlijn.</p>
+      <p class="uitkomst"><b></b> Nylon rekt ook droog veel. Daarom is het geschikt voor spinnakers en voor een ankerlijn. <a href="#zeilen">Vergelijk zeildoek</a>.</p>
     </div>
   </section>
 </main>
 
 <nav class="pager">
   <a href="1-rompen.html">← 1. Rompen</a>
-  <a href="3-lijnen.html">3. Lijnen →</a>
+  <a href="3-lijnen.html#opbouw">3. Lijnen →</a>
 </nav>

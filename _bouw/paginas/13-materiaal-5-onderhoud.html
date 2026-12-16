@@ -1,8 +1,8 @@
 pad: voorbereiding/materiaal/5-onderhoud.html
 titel: Onderhoud · Materiaal
 laag: voorbereiding
-css: basis.css, materiaal.css
-js: basis.js, materiaal.js
+css: basis.css, materiaal.css, mat-boot.css
+js: basis.js, materiaal.js, mat-boot.js
 ---
 <header class="page-head">
   <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
@@ -16,7 +16,9 @@ js: basis.js, materiaal.js
     <a href="#lijnen">Schoten en lijnen</a>
     <a href="#romp">De romp</a>
     <a href="#beslag">Beslag</a>
+    <a href="#inspectie">Slijtage herkennen</a>
     <a href="#schade">Schade melden</a>
+    <a href="#oefenen">Op de kant</a>
     <a href="#tekenen">Schrijf het zelf</a>
     <a href="#check">Zelftest</a>
   </nav>
@@ -27,7 +29,7 @@ js: basis.js, materiaal.js
     <h2>Waarom?</h2>
     <div class="twee">
       <div>
-        <p>De boten van Vinea varen elke zomerweek met andere cursisten en andere instructeurs. Ze gaan alleen jaren mee als iedereen er elke dag een beetje voor zorgt. De meeste schade ontstaat niet door één grote klap, maar door kleine dingen die elke dag terugkomen: zand in een blok, een zeil dat nat wordt opgeborgen, een rafelend eindje dat niemand afbrandt.</p>
+        <p>Bij het aftuigen zie je een harde, glanzende plek op de grootschoot. De lijn is nergens doorgesneden. Zou jij de volgende groep ermee laten vertrekken? Leer kijken naar de plek waar het materiaal belast wordt.</p>
         <p>Als instructeur geef je daarin het voorbeeld. Wat jij na het varen doet, doen je cursisten ook. Behandel het materiaal alsof het van jou is.</p>
       </div>
       <div class="vlak">
@@ -52,7 +54,7 @@ js: basis.js, materiaal.js
         <ul>
           <li><b>Zout kristalliseert</b> als het opdroogt. Die korreltjes komen in blokken, klemmen, sluitingen en lagers. Die gaan stroef lopen, slijten en kunnen vastlopen.</li>
           <li><b>Zout tast metaal aan</b>: beslag, schakels en het want gaan sneller roesten of corroderen, ook roestvrij staal en aluminium.</li>
-          <li><b>Zout trekt vocht aan</b>. Zeilen en lijnen met zout erin drogen nooit helemaal: ze blijven klam, worden stijf en gaan schimmelen.</li>
+          <li><b>Zout trekt vocht aan</b>. Zoutresten houden vocht vast. Berg je het doek klam op, dan kan het gaan schimmelen.</li>
           <li><b>Zand en vuil schuren</b>. Korrels in een lijn of in zeildoek schuren de vezels bij elke beweging een beetje kapot.</li>
         </ul>
       </div>
@@ -74,7 +76,7 @@ js: basis.js, materiaal.js
           <li><b>Niet onnodig laten klapperen.</b> Klapperen is slijtage: het doek en de naden in het achterlijk gaan kapot. Laat het zeil niet minutenlang in de wind staan klapperen.</li>
           <li><b>Niet over scherpe randen of over de grond slepen.</b> Een zeil scheurt makkelijk aan een scherp randje, en zand schuurt het doek.</li>
           <li><b>Zeillatten.</b> Zet ze goed vast, zodat ze niet uit de zak schieten. Haal de spanning eraf of haal ze eruit als dat bij jouw boot zo hoort; een lat onder spanning vervormt het zeil.</li>
-          <li><b>Klein scheurtje?</b> Meld het meteen. Een scheurtje van een centimeter wordt na een dag klapperen een scheur van een halve meter.</li>
+          <li><b>Klein scheurtje?</b> Meld het meteen. Een klein scheurtje kan onder spanning snel groter worden.</li>
         </ul>
       </div>
       <figure class="figuur"><div class="tk" data-mat="zeilrol"></div></figure>
@@ -88,10 +90,10 @@ js: basis.js, materiaal.js
         <ul>
           <li><b>Afspoelen.</b> Zand en zout tussen de vezels schuren de lijn van binnenuit kapot.</li>
           <li><b>Drogen voor je ze opbergt.</b> Anders worden ze stijf en gaan ze schimmelen.</li>
-          <li><b>Opschieten zonder kinken</b>, in ronde slagen. Een lijn met kinken slijt sneller en zit de volgende keer in de knoop.</li>
+          <li><b>Opschieten zonder kinken</b>, zonder er draai in te brengen. Maak bij een gevlochten lijn zo nodig achten. Een lijn met kinken slijt sneller en zit de volgende keer in de knoop.</li>
           <li><b>Knopen eruit halen</b> voor je een lijn opbergt, zeker uit een ankerlijn. Een knoop maakt een lijn zwakker en zet er een knik in.</li>
-          <li><b>Eindjes heel houden.</b> Een gerafeld eindje gaat steeds verder uit elkaar en past niet meer door een blok. Brand een synthetische lijn af of takel het eind (omwoelen met garen).</li>
-          <li><b>Slijtage controleren.</b> Kijk vooral waar een lijn door een blok, klem of leioog loopt. Zie je de kern door de mantel, meld het dan: dan is hij aan vervanging toe.</li>
+          <li><b>Eindjes heel houden.</b> Een gerafeld eindje gaat steeds verder uit elkaar en past niet meer door een blok. Laat het eind passend bij het materiaal afwerken, bijvoorbeeld met een takeling van garen. Een takeling herstelt geen doorgesleten lijn.</li>
+          <li><b>Slijtage controleren.</b> Controleer de hele onbelaste lijn. Kijk vooral waar hij door een blok, klem of leioog loopt. Zie je de kern door de mantel, meld het dan: dan is hij aan vervanging toe.</li>
           <li><b>Niet onnodig in het water laten hangen</b>: dan raakt hij vuil, en een lijn in het water kan in de schroef van de rescueboot komen.</li>
         </ul>
       </div>
@@ -116,7 +118,7 @@ js: basis.js, materiaal.js
       </div>
     </div>
     <h3>Water eruit</h3>
-    <p>Haal na het varen de <b>lensdop</b> eruit, zodat het water uit de romp kan lopen, en spons de <b>luchtkasten</b> leeg als die water hebben gemaakt. Water in de romp maakt de boot zwaar en traag, en een volgelopen luchtkast drijft niet meer als je omslaat. Vergeet niet: <b>lensdop dicht voordat je weer gaat varen</b>. Haal ook zand, afval en losse spullen uit de boot.</p>
+    <p>Controleer de drijflichamen en luchtkasten. Loopt er water uit een afgesloten ruimte, meld dan welke ruimte en hoeveel. Laat een boot met een vermoedelijke lekkage nakijken. Open een lensdop pas op de kant volgens de instructies voor die boot. Controleer vóór het te water laten alle doppen en luiken.</p>
   </section>
 
   <section class="blok" id="beslag">
@@ -137,16 +139,31 @@ js: basis.js, materiaal.js
     </div>
   </section>
 
+  <section class="blok" id="inspectie">
+    <h2>Wat zie je bij de klem?</h2>
+    <p>Vergelijk twee stukken van dezelfde onbelaste lijn. Wat is er veranderd aan het vlechtwerk? Waar zou je daarna op de boot kijken?</p>
+    <div class="bootproef" data-proef="slijtage">
+      <figure><div class="beeld"></div><figcaption>Uitvergroot detail van een lijn met kern en mantel. Controleer de hele lengte, ook de stukken die gewoonlijk in een blok zitten.</figcaption></figure>
+      <div class="bediening"></div>
+    </div>
+    <p>Bekijk het blok of de klem op dezelfde plek. Een vastlopende schijf of scherpe rand kan ook een nieuwe lijn beschadigen. Zie je bij de verstaging een gebroken staaldraadje, laat het want dan beoordelen vóór gebruik. Voel nooit met blote handen langs staaldraad.</p>
+    <h3>Voor vertrek op jouw boot</h3>
+    <p data-sectie="zwaardboot">Bij de Vago uit de handleiding controleer je drie luiken. Eén zit onder de gennakerslurf aan bakboord, één op het voordek aan stuurboord en één op het achterdek. Controleer ook de lensdop in de spiegel. Een scheef ingedraaid deksel kan vast aanvoelen en toch lekken.</p>
+    <p data-sectie="kielboot">Kijk op de Polyvalk langs mastkoker, mastbout en borging. Kijk daarna langs beide wanten tot aan hun bevestiging op de boot. Zie je een losse pen of een ontbrekende borging, laat de boot dan liggen en meld de exacte plek.</p>
+    <p data-sectie="catamaran">Begin bij de twee boegen van de Topaz 16. Volg beide draden van de bridle naar het voorstag. Controleer daarna de trampoline, beide roerbladen en de verbinding tussen de helmstokken. Laat bij twijfel over een bevestiging de boot op de kant.</p>
+    <p class="notitie">Bekijk de inspectievoorbeelden van <a href="https://www.samsonrope.com/resources/rope-care" target="_blank" rel="noopener">Samson Rope</a>, <a href="https://support.seldenmast.com/files/595-540-E.pdf#page=68" target="_blank" rel="noopener">Seldén over gebroken draadjes</a> en <a href="https://swordssailing.ie/wp-content/uploads/2017/12/Laser-Vago-Rigging-Instructions.pdf#page=3" target="_blank" rel="noopener">Laser over de Vago-luiken</a>.</p>
+  </section>
+
   <section class="blok" id="schade">
     <h2>Schade melden</h2>
     <div class="twee">
       <div>
         <p><b>Meld alles wat kapot is, loszit of niet goed werkt, meteen en ook als het klein is.</b> Een kleine schade die vandaag gemeld wordt, is vaak in tien minuten opgelost. Een schade die niemand meldt, wordt groter, en de volgende instructeur gaat ermee het water op.</p>
         <ul>
-          <li>Meld het bij je HI. Op locaties waar de boten een QR-code hebben, meld je het ook via <a href="https://vinea-materiaal.nl" target="_blank" rel="noopener">vinea-materiaal.nl</a>, met een foto.</li>
+          <li>Meld het bij je hoofdinstructeur (HI). Op locaties waar de boten een QR-code hebben, meld je het ook via <a href="https://vinea-materiaal.nl" target="_blank" rel="noopener">vinea-materiaal.nl</a>, met een foto.</li>
           <li>Zeg wat er kapot is, aan welke boot, en of hij nog veilig kan varen.</li>
           <li>Twijfel je of een boot veilig is? Dan vaart hij niet tot iemand ernaar gekeken heeft.</li>
-          <li>Repareer niets wat je niet goed kunt. Een tijdelijke noodreparatie is prima, maar meld hem wel.</li>
+          <li>Laat de verantwoordelijke bepalen welke reparatie nodig is en wanneer de boot weer gebruikt kan worden.</li>
         </ul>
       </div>
       <div class="vlak groen">
@@ -155,12 +172,21 @@ js: basis.js, materiaal.js
           <li>Boot en beslag afspoelen.</li>
           <li>Zeilen droog en los opgerold opbergen.</li>
           <li>Schoten en lijnen spoelen, drogen en zonder kinken opschieten.</li>
-          <li>Lensdop eruit, luchtkasten leeg, zand en afval eruit.</li>
+          <li>Water in de romp controleren. Op de kant zo nodig aftappen. Zand en afval eruit.</li>
           <li>Rondje langs de boot: is alles heel?</li>
           <li>Schade melden.</li>
         </ol>
       </div>
     </div>
+  </section>
+
+  <section class="blok" id="oefenen">
+    <h2>Laat je de groep vertrekken?</h2>
+    <p>Wat laat je een cursist doen? Geef één opdracht en leg uit welke schade je voorkomt.</p>
+    <div data-keus="onderhoud"></div>
+    <details class="uitleg"><summary>Oefen een schademelding</summary>
+      <p>Noem de boot en het nummer, het onderdeel, de precieze plek, wat je hebt gezien en wat je al hebt gedaan. Bijvoorbeeld “Boot 4 blijft aan de kant. De mantel van de grootschoot is bij de klem open en de witte kern is zichtbaar. Kun je de lijn en de klem controleren?”</p>
+    </details>
   </section>
 
   <section class="blok" id="tekenen">
@@ -176,6 +202,7 @@ js: basis.js, materiaal.js
           <li>Kies drie handelingen. Schrijf bij elke handeling: wat doe je, en wat voorkom je ermee?</li>
           <li>Een goed antwoord noemt steeds de oorzaak: niet alleen "drogen", maar "drogen, want anders gaat het schimmelen".</li>
         </ol>
+        <p class="check-met">Vergelijk met <a href="#zeilen">zeildoek</a>, <a href="#lijnen">lijnen</a> en <a href="#inspectie">de inspectie</a>.</p>
       </details>
     </div>
   </section>
@@ -186,27 +213,27 @@ js: basis.js, materiaal.js
     <div class="stelling" data-waar="ja">
       <span>Zout dat opdroogt in een blok, maakt het blok stroef en laat het slijten.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Daarom spoel je na het varen af met zoet water.</p>
+      <p class="uitkomst"><b></b> Daarom spoel je na het varen af met zoet water. <a href="#afspoelen">Bekijk het effect van zout</a>.</p>
     </div>
     <div class="stelling" data-waar="nee">
       <span>Een zeil kun je het best netjes opvouwen, steeds op dezelfde plek.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Op dezelfde plek vouwen maakt breuklijnen in het doek. Rol het zeil los op.</p>
+      <p class="uitkomst"><b></b> Op dezelfde plek vouwen maakt breuklijnen in het doek. Rol het zeil los op. <a href="#zeilen">Bekijk de zeilrol</a>.</p>
     </div>
     <div class="stelling" data-waar="ja">
       <span>Een zeil laten klapperen is slechter voor het zeil dan het lijkt.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Klapperen laat het doek en de naden slijten, vooral in het achterlijk.</p>
+      <p class="uitkomst"><b></b> Klapperen laat het doek en de naden slijten, vooral in het achterlijk. <a href="#zeilen">Controleer het achterlijk</a>.</p>
     </div>
     <div class="stelling" data-waar="nee">
       <span>Een romp van polyethyleen kan zo hard tegen een stootje dat je hem gerust over het strand kunt slepen.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Slepen slijt het materiaal dun en maakt de romp ruw. Til hem of gebruik de kar.</p>
+      <p class="uitkomst"><b></b> Slepen slijt het materiaal dun en maakt de romp ruw. Til hem of gebruik de kar. <a href="#romp">Vergelijk de rompen</a>.</p>
     </div>
     <div class="stelling" data-waar="nee">
       <span>Een klein scheurtje in het zeil hoef je niet te melden, dat is nog niet erg.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Een klein scheurtje wordt snel groter. Meld het meteen, dan is het nog makkelijk te maken.</p>
+      <p class="uitkomst"><b></b> Een klein scheurtje wordt snel groter. Meld het meteen, dan is het nog makkelijk te maken. <a href="#schade">Meld de schade</a>.</p>
     </div>
   </section>
 </main>

@@ -1,8 +1,8 @@
 pad: voorbereiding/materiaal/6-jouw-boot.html
 titel: Onderdelen van jouw boot · Materiaal
 laag: voorbereiding
-css: basis.css, materiaal.css
-js: basis.js, materiaal.js
+css: basis.css, materiaal.css, mat-boot.css
+js: basis.js, materiaal.js, mat-boot.js
 ---
 <header class="page-head">
   <p class="kruimel"><a data-uitgang="kruimel" href="{p}voorbereiding/index.html#materiaal">Voorbereiding</a> › <a href="index.html">Materiaal</a></p>
@@ -12,6 +12,7 @@ js: basis.js, materiaal.js
   <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
     <a href="#waarom">Waarom?</a>
     <a href="#onderdelen">De boot van opzij</a>
+    <a href="#uitleggen">Geef instructie</a>
     <a href="#tekenen">Teken het zelf</a>
     <a href="#check">Zelftest</a>
   </nav>
@@ -49,9 +50,23 @@ js: basis.js, materiaal.js
       <ul>
         <li><b>Verkennen</b>: klik op een nummer. Het onderdeel licht op en je leest waar het voor dient.</li>
         <li><b>Welk onderdeel?</b>: een onderdeel licht op, jij kiest de naam. Tien vragen per ronde.</li>
+        <li><b>Wat heb je nodig?</b> Lees de opdracht van een cursist, kies een onderdeel en wijs het daarna aan. Vijf vragen per ronde.</li>
         <li><b>Waar zit het?</b>: je krijgt een naam, jij klikt op de goede plek. Tien vragen per ronde.</li>
       </ul>
       <p class="notitie">De tekening is vereenvoudigd en niet op schaal. <span data-sectie="zwaardboot">De gennaker staat er doorzichtig in, zodat je de fok erachter nog ziet.</span><span data-sectie="catamaran">Je ziet één drijver; de tweede ligt erachter.</span> Op de opleiding oefen je de onderdelen aan de echte boot.</p>
+    </details>
+  </section>
+
+  <section class="blok" id="uitleggen">
+    <h2>Geef één opdracht aan je cursist</h2>
+    <p data-sectie="zwaardboot">De gennaker moet naar binnen. Je cursist pakt de gennakerschoot en vraagt of dit de goede lijn is. Wat laat je eerst aanwijzen?</p>
+    <p data-sectie="kielboot">“Trek de val aan” is bij een gaffelzeil onduidelijk. Je wilt het buitenste uiteinde van de gaffel omhoog. Welke twee onderdelen wijs je aan?</p>
+    <p data-sectie="catamaran">Je cursist wijst de dwarsbalk aan als je om de traveller vraagt. Hoe laat je zien welk onderdeel beweegt?</p>
+    <details class="uitleg"><summary>Vergelijk je instructie</summary>
+    <p data-sectie="zwaardboot">“Wijs de retriever aan en volg hem naar het doek.” De schoot regelt de stand van het zeil. Met de retriever haal je het doek naar de slurf. Oefen de volledige strijkmanoeuvre met je opleider.</p>
+    <p data-sectie="kielboot">“Wijs de nok van de gaffel aan en volg de piekeval.” De klauwval bedient de kant bij de mast. Laat je cursist het verschil hardop uitleggen.</p>
+    <p data-sectie="catamaran">“Wijs op de achterste crossbar de rail en het wagentje aan.” De balk verbindt de drijvers. De traveller laat het aangrijpingspunt van de grootschoot over de rail verplaatsen.</p>
+      <p class="check-met">Zoek het onderdeel in <a href="#onderdelen">Verkennen</a> en vertel wat het doet. Vergelijk met <a href="2-tuigage.html#want">staand en lopend want</a>.</p>
     </details>
   </section>
 
@@ -70,7 +85,7 @@ js: basis.js, materiaal.js
           <li>Teken het roer en alles waarmee je stuurt.</li>
           <li>Loop je lijst langs: heb je ook de kleine dingen, zoals zeillatten, blokken en het beslag?</li>
         </ol>
-        <p class="check-met">Controleer met <i>Verkennen</i> hierboven en oefen daarna met <i>Waar zit het?</i>.</p>
+        <p class="check-met">Controleer je schets met <a href="#onderdelen">Verkennen</a> en oefen daarna met <i>Waar zit het?</i>.</p>
       </details>
     </div>
   </section>
@@ -81,57 +96,57 @@ js: basis.js, materiaal.js
     <div class="stelling" data-waar="nee">
       <span>Het voorstag hoort bij het lopend want.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Het voorstag houdt de mast op zijn plek: staand want.</p>
+      <p class="uitkomst"><b></b> Het voorstag houdt de mast op zijn plek: staand want. <a href="#onderdelen">Volg het voorstag</a>.</p>
     </div>
     <div class="stelling" data-waar="ja">
       <span>Met de fokkeschoot trek je de fok aan en vier je hem.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> De fokkeschoot is lopend want.</p>
+      <p class="uitkomst"><b></b> De fokkeschoot is lopend want. <a href="#onderdelen">Zoek de fokkeschoot</a>.</p>
     </div>
     <div class="stelling" data-waar="ja" data-sectie="zwaardboot">
       <span>De zaling duwt het want naar buiten, zodat de mast recht en stijf blijft.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Zonder zaling buigt de mast in het midden opzij.</p>
+      <p class="uitkomst"><b></b> De zaling verandert de hoek waarmee het want de mast ondersteunt. <a href="#onderdelen">Bekijk de zaling</a>.</p>
     </div>
     <div class="stelling" data-waar="nee" data-sectie="zwaardboot">
       <span>De neerhouder trekt de giek omhoog.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> De neerhouder trekt de giek omlaag, zodat het achterlijk strak blijft.</p>
+      <p class="uitkomst"><b></b> De neerhouder trekt de giek omlaag, zodat het achterlijk strak blijft. <a href="#onderdelen">Zoek de neerhouder</a>.</p>
     </div>
     <div class="stelling" data-waar="nee" data-sectie="zwaardboot">
       <span>Met de retriever hijs je de gennaker.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Met de retriever haal je de gennaker juist binnen. Hijsen doe je met de gennakerval.</p>
+      <p class="uitkomst"><b></b> Met de retriever haal je de gennaker juist binnen. Hijsen doe je met de gennakerval. <a href="#uitleggen">Leg het verschil uit</a>.</p>
     </div>
     <div class="stelling" data-waar="ja" data-sectie="kielboot">
       <span>De nokhoek zit aan het eind van de gaffel.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> De hoek bij de mast, aan het andere eind van de gaffel, is de klauwhoek.</p>
+      <p class="uitkomst"><b></b> De hoek bij de mast, aan het andere eind van de gaffel, is de klauwhoek. <a href="#onderdelen">Wijs de nokhoek aan</a>.</p>
     </div>
     <div class="stelling" data-waar="nee" data-sectie="kielboot">
       <span>De spruitloper is de lijn waarmee je de fok hijst.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> De spruitloper is een draad langs de gaffel waarover het blok van de piekeval loopt.</p>
+      <p class="uitkomst"><b></b> De spruitloper is een draad langs de gaffel waarover het blok van de piekeval loopt. <a href="#uitleggen">Volg de piekeval</a>.</p>
     </div>
     <div class="stelling" data-waar="ja" data-sectie="kielboot">
       <span>Met de halstalie trek je het voorlijk van het grootzeil strak.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Hij zit bij de halshoek, onderaan de mast.</p>
+      <p class="uitkomst"><b></b> Hij zit bij de halshoek, onderaan de mast. <a href="#onderdelen">Wijs de halshoek aan</a>.</p>
     </div>
     <div class="stelling" data-waar="ja" data-sectie="catamaran">
       <span>De bridle verbindt de boegen van de twee drijvers met het voorstag.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Zo staat het voorstag midden tussen de drijvers.</p>
+      <p class="uitkomst"><b></b> Zo staat het voorstag midden tussen de drijvers. <a href="#onderdelen">Volg het voorstag</a>.</p>
     </div>
     <div class="stelling" data-waar="nee" data-sectie="catamaran">
       <span>De traveller is de dwarsbalk tussen de twee drijvers.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Dat is de crossbar. De traveller is de rail op de achterste crossbar waarover het blok van de grootschoot schuift.</p>
+      <p class="uitkomst"><b></b> Dat is de crossbar. De traveller is de rail op de achterste crossbar waarover het blok van de grootschoot schuift. <a href="#uitleggen">Vergelijk balk en rail</a>.</p>
     </div>
     <div class="stelling" data-waar="ja" data-sectie="catamaran">
       <span>Tell-tales laten zien hoe de wind langs het zeil stroomt.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
-      <p class="uitkomst"><b></b> Hoe je ze leest, leer je op de opleiding bij zeiltrim.</p>
+      <p class="uitkomst"><b></b> Hoe je ze leest, leer je op de opleiding bij zeiltrim. <a href="#onderdelen">Zoek de draadjes</a>.</p>
     </div>
   </section>
 </main>

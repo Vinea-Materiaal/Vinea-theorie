@@ -43,11 +43,14 @@ Bron: theorie-handout instructeursopleiding (deel 2) en de werkwijze in het Clau
 ## Materiaal
 `voorbereiding/materiaal/`: overzicht + 6 hoofdstukken (rompen · tuigage · lijnen · ankers · onderhoud · onderdelen van
 jouw boot), ± 1,5 uur. Materiaal hoort bij de voorbereiding en is ook te vinden via Algemene kennis.
-Voor zwaardboot, kielboot en catamaran. Tekst in eigen woorden, inhoudelijk getoetst tegen *CWO IV Bootkennis* (met
-verbeteringen). Eigen SVG-tekeningen en twee interactieve onderdelen in `js/materiaal.js` (`data-mat="naam"`):
-`#ankerlab` (waterdiepte en lengte ankerlijn → hoek met de bodem → grijpt of krabt; Danforth/klapdreg, wind) en
-`#onderdelen` (Vago, Polyvalk of Topaz 16 met genummerde onderdelen: verkennen, "welk onderdeel?", "waar zit het?").
-Opmaak in `css/materiaal.css`; de zelftest komt uit `js/basis.js` (laad die ook).
+Voor zwaardboot, kielboot en catamaran is *CWO IV Bootkennis* de basis. De lessen verwijzen bij de voorbeelden
+naar onder meer de Laser Vago-handleiding, Ottenhome, Hobie, Samson Rope en Seldén. Controleer vlootdetails met de
+opleider. De diepgang van de voorbeeld-Polyvalk en de rekpercentages zijn oefenwaarden.
+
+- Bewerk de zes lessen in `_bouw/paginas/13-materiaal-*` en de gedeelde ankerles in `_bouw/ankerles.html`.
+- `js/mat-boot.js` en `css/mat-boot.css` verzorgen de modellen voor waterverplaatsing, reven, lijnrek en slijtage, de praktijkvragen en de vergrootknoppen.
+- `js/materiaal.js` en `css/materiaal.css` verzorgen de tekeningen, het ankermodel en de onderdelenoefening. Surf gebruikt deze bestanden ook. De zelftest komt uit `js/basis.js`.
+- Controleer na de bouw bij `4-ankers.html#ankerlab` met 2 m waterdiepte en een boeghoogte van 0,5 m of de vuistregel wisselt van 12,5 m naar 17,5 m bij harde wind. Controleer in `6-jouw-boot.html#onderdelen` voor elke boot of ‘Wat heb je nodig?’ vijf vragen geeft en de feedback het juiste nummer aanwijst.
 
 ### Materiaal surf
 

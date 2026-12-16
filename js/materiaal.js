@@ -319,7 +319,7 @@
     lijn(s, cx - 14, 204, cx - 14, 40, K.alu, 4);
     pad(s, `M${cx - 14},44 Q${cx + 24},110 ${cx + 46},188 L${cx - 14},190 Z`, zeil);
     lijn(s, cx - 14, 192, cx + 50, 192, K.alu, 3);
-    titel(s, cx, 254, 'Toptuig');
+    titel(s, cx, 254, 'Torentuig');
     // 4 cat
     cx = 504; romp(cx);
     lijn(s, cx + 28, 204, cx + 28, 46, K.alu, 4);
@@ -338,34 +338,6 @@
     lijn(s, 432, 16, 432, 240, K.border || '#d5e3ea', 2, '4 4');
     tekst(s, 216, 22, 'vorm van het grootzeil', { s: 13, k: K.teal, w: 700 });
     tekst(s, 576, 22, 'aantal zeilen', { s: 13, k: K.teal, w: 700 });
-  };
-
-  T.reef = (host) => {
-    const s = svg(host, 600, 290, 'Slab reefing: het zeil vóór het reven en gereefd, met de reefogen');
-    // vol zeil
-    const Tp = [80, 40], C = [176, 120], S = [250, 238];
-    lijn(s, 80, 250, 80, 30, K.alu, 6);
-    pad(s, `M${Tp} Q${C} ${S} L80,238 Z`, { fill: K.zeil, 'stroke-width': 2.5 });
-    lijn(s, 74, 240, 262, 240, K.alu, 5);
-    // reefband op ± 1/5 van de hoogte
-    let lo = qb(Tp, C, S, 0.78);
-    lijn(s, 80, lo[1], lo[0], lo[1], K.oranje, 1.5, '4 4');
-    [0.25, 0.5, 0.75].forEach((f) => el('circle', { cx: 80 + (lo[0] - 80) * f, cy: lo[1], r: 2.6, fill: K.oranje }, s));
-    el('circle', { cx: 84, cy: lo[1], r: 5, fill: '#fff', stroke: K.oranje, 'stroke-width': 2.5 }, s);
-    el('circle', { cx: lo[0] - 4, cy: lo[1], r: 5, fill: '#fff', stroke: K.oranje, 'stroke-width': 2.5 }, s);
-    wijs(s, 84, lo[1], 30, lo[1] - 40, 'reefoog', { a: 'start', s: 13, k: K.oranje });
-    wijs(s, lo[0] - 4, lo[1], lo[0] + 28, lo[1] - 40, 'reefoog', { s: 13, k: K.oranje });
-    titel(s, 160, 278, 'Vol zeil');
-    // gereefd
-    const d = lo[1] - 238; // zo ver zakt het zeil
-    const ox = 300;
-    lijn(s, ox + 80, 250, ox + 80, 30, K.alu, 6);
-    pad(s, `M${ox + 80},${40 - d} Q${ox + 176},${120 - d} ${ox + lo[0]},238 L${ox + 80},238 Z`, { fill: K.zeil, 'stroke-width': 2.5 });
-    el('rect', { x: ox + 80, y: 238, width: lo[0] - 80, height: 12, rx: 6, fill: '#e6eaf2', stroke: K.fg, 'stroke-width': 1.5 }, s);
-    lijn(s, ox + 74, 252, ox + 262, 252, K.alu, 5);
-    [0.25, 0.5, 0.75].forEach((f) => lijn(s, ox + 80 + (lo[0] - 80) * f, 236, ox + 80 + (lo[0] - 80) * f, 252, K.oranje, 2.5));
-    wijs(s, ox + 80 + (lo[0] - 80) * 0.5, 244, ox + 210, 200, 'reefknuttels', { s: 13, k: K.oranje });
-    titel(s, ox + 160, 278, 'Gereefd: kleiner zeil');
   };
 
   /* =========================================================
@@ -665,7 +637,7 @@
         ['roerblad', 102, 474, 'Het blad onder water waarmee je stuurt.'],
         ['helmstok', 150, 389, 'De stok aan het roer. Duw je hem opzij, dan draait het roerblad.'],
         ['helmstokverlenger', 222, 352, 'Verlengstuk van de helmstok, zodat je kunt sturen terwijl je uithangt.'],
-        ['mast', 356, 272, 'De staande rondhout waar het grootzeil aan vastzit.'],
+        ['mast', 356, 272, 'Het staande rondhout waar het grootzeil aan vastzit.'],
         ['zaling', 330, 196, 'Kort spijltje opzij van de mast. Duwt het want naar buiten zodat de mast recht en stijf blijft.'],
         ['want', 337, 372, 'Staand want opzij van de mast: houdt de mast van opzij op zijn plek.'],
         ['voorstag', 470, 316, 'Staand want van de mast naar de boeg: houdt de mast van voren.'],
@@ -856,11 +828,11 @@
     };
     const m = (v) => v.toLocaleString('nl-NL', { maximumFractionDigits: 1 }) + ' m';
     mkSlider('Waterdiepte', 1, 6, 0.5, 'diepte', m);
-    mkSlider('Lengte ankerlijn', 1, 30, 1, 'lengte', m);
+    mkSlider('Lengte ankerlijn', 1, 46, 0.5, 'lengte', m);
     mkSeg('Anker', 'anker', [['danforth', 'Danforth'], ['klapdreg', 'Klapdreg']]);
     mkSeg('Wind', 'wind', [['rustig', 'Rustig'], ['hard', 'Hard']]);
     const ro = document.createElement('div'); ro.className = 'readouts'; ctr.appendChild(ro);
-    const oordeel = document.createElement('p'); oordeel.className = 'anker-oordeel'; ctr.appendChild(oordeel);
+    const oordeel = document.createElement('p'); oordeel.setAttribute('aria-live', 'polite'); oordeel.className = 'anker-oordeel'; ctr.appendChild(oordeel);
 
     const s = svg(stage, W, H, 'Boot voor anker: de ankerlijn loopt van de boeg naar het anker op de bodem');
     const g = el('g', {}, s);
@@ -888,7 +860,7 @@
       lijn(g, BX + 30, by - 1, BX + 30, by - 50, K.alu, 3);
 
       let hoek = null, staat, ax, ay;
-      if (st.lengte <= h) {
+      if (st.lengte < h) {
         // te kort: het anker hangt los
         ax = BX; ay = by + st.lengte * PX;
         lijn(g, BX, by, ax, ay, K.fg, 2);
@@ -898,7 +870,7 @@
         const hor = Math.sqrt(st.lengte * st.lengte - h * h);
         hoek = Math.asin(h / st.lengte) / RAD;
         ax = BX - hor * PX; ay = bodemY;
-        staat = oordeelVan(hoek);
+        staat = oordeelVan(st.lengte / h);
         const sleept = staat === 'krabt';
         if (ax < 6) {
           // past niet in beeld: teken tot de rand
@@ -909,11 +881,11 @@
           lijn(g, BX, by, ax, ay - 2, K.fg, 2);
           tekenAnker(ax, ay, -hoek, staat === 'grijpt' || staat === 'matig', sleept);
           // hoek met de bodem
-          const r = 72;
+          const r = Math.min(72, Math.max(12, (BX - ax) * .55));
           let d = `M${ax + r},${ay}`;
           for (let i = 1; i <= 16; i++) { const a = -hoek * i / 16 * RAD; d += ` L${ax + r * Math.cos(a)},${ay + r * Math.sin(a)}`; }
           pad(g, d, { stroke: K.moment, 'stroke-width': 2.5 });
-          tekst(g, ax + r + 8, ay - 8, Math.round(hoek) + '°', { a: 'start', s: 15, k: K.moment, w: 700 });
+          if (BX - ax > 150) tekst(g, ax + r + 8, ay + 19, Math.round(hoek) + '°', { a: 'start', s: 15, k: K.moment, w: 700 });
         }
         if (sleept) {
           const x0 = Math.max(ax - 30, 10);
@@ -923,31 +895,30 @@
       }
       // meetwaarden
       const ratio = st.lengte / h;
+      const nodig = (st.wind === 'hard' ? 7 : 5) * h;
       ro.innerHTML = `<div class="readout"><span>Hoek met de bodem</span><b>${hoek == null ? '–' : Math.round(hoek) + '°'}</b></div>` +
         `<div class="readout"><span>Boeg tot bodem</span><b>${m(h)}</b></div>` +
-        `<div class="readout"><span>Lijn / hoogte</span><b>${ratio.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} : 1</b></div>`;
+        `<div class="readout"><span>Lijn / hoogte</span><b>${ratio.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} : 1</b></div>` +
+        `<div class="readout"><span>Vuistregel</span><b>${m(nodig)}</b></div>`;
       const tk = {
-        grijpt: ['goed', 'Het anker grijpt. De lijn trekt bijna vlak over de bodem, zodat de vloeien zich ingraven.'],
+        grijpt: ['goed', 'De lijn ligt in het model vlak genoeg voor de Danforth. Controleer of het anker echt houdt en of je rondom vrij kunt zwaaien.'],
         matig: ['matig', st.anker === 'klapdreg'
-          ? 'De klapdreg houdt een beetje, zolang het rustig is. In zand en modder graven zijn kleine armen zich nauwelijks in.'
-          : 'Het anker houdt, maar net. Gaat het harder waaien of komen er golven, dan breekt hij uit. Geef meer lijn.'],
+          ? 'De trekrichting is vlak, maar een klapdreg heeft weinig grip op zand. Kijk ook naar de bodem.'
+          : 'De lijn loopt nog te steil voor de gekozen vuistregel.'],
         krabt: ['fout', st.anker === 'klapdreg'
-          ? 'Het anker krabt. Een klapdreg heeft kleine vloeien en houdt in zand of modder nauwelijks, zeker bij harde wind.'
-          : 'Het anker krabt. De lijn trekt te steil omhoog: de vloeien komen los uit de bodem en het anker sleept mee.'],
-        los: ['fout', 'De lijn is te kort om het anker op de bodem te laten liggen.'],
+          ? 'Een klapdreg heeft op zand weinig grip. Meer lijn alleen lost dat niet op.'
+          : 'De lijn trekt steil omhoog. Het anker kan loskomen en over de bodem slepen.'],
+        los: ['fout', 'De lijn is te kort om de bodem te bereiken.'],
       }[staat];
       oordeel.className = 'anker-oordeel ' + tk[0];
-      oordeel.textContent = tk[1];
+      oordeel.textContent = tk[1] + (st.lengte < nodig ? ' Volgens de vuistregel kom je ' + m(nodig - st.lengte) + ' tekort.' : '');
     }
 
-    function oordeelVan(hoek) {
+    function oordeelVan(ratio) {
       const hard = st.wind === 'hard';
-      // Richtwaarden: rustig grijpt hij tot ± 12° (5 × de diepte), bij harde wind tot ± 8,5° (7 ×).
-      if (st.anker === 'klapdreg') return (!hard && hoek <= 12.5) ? 'matig' : 'krabt';
-      const [goed, net] = hard ? [Math.asin(1 / 7) / RAD, 12.5] : [Math.asin(1 / 5) / RAD, 20];
-      if (hoek <= goed) return 'grijpt';
-      if (hoek <= net) return 'matig';
-      return 'krabt';
+      if (st.anker === 'klapdreg') return (!hard && ratio >= 5) ? 'matig' : 'krabt';
+      if (ratio >= (hard ? 7 : 5)) return 'grijpt';
+      return ratio >= (hard ? 5 : 3) ? 'matig' : 'krabt';
     }
 
     // Anker van opzij; hoek in graden (0 = schacht plat naar rechts, richting de boot).
@@ -1001,9 +972,39 @@
       marker[d.id] = m;
     });
 
+    const taken = {
+      zwaardboot: {
+        retriever: 'Met welke lijn haal je het doek van de gennaker naar de slurf?',
+        zwaard: 'Welk blad kun je in het midden van de boot laten zakken om minder te verlijeren?',
+        cunningham: 'Welke trimlijn gebruik je voor extra spanning op het voorlijk van het grootzeil?',
+        helmstokverlenger: 'Je hangt ver buitenboord. Waarmee houd je dan de helmstok binnen bereik?',
+        zaling: 'Welk kort onderdeel duwt het want halverwege de mast naar buiten?',
+      },
+      kielboot: {
+        piekeval: 'Met welke val hijs je het buitenste uiteinde van de gaffel?',
+        klauwhoek: 'Welke hoek van het grootzeil zit bovenaan bij de mast?',
+        kiel: 'Welk vast onderdeel onder de romp beperkt drift en draagt ballast?',
+        halstalie: 'Welke talie bij de mastvoet zet het voorlijk van het grootzeil op spanning?',
+        spruitloper: 'Over welke draad langs de gaffel loopt het blok van de piekeval?',
+      },
+      catamaran: {
+        bridle: 'Hoe heet het stel draden dat de twee boegen met het voorstag verbindt?',
+        trampoline: 'Welk gespannen doek draagt je tussen de drijvers?',
+        traveller: 'Waarmee verplaats je het aangrijpingspunt van de grootschoot op de achterste balk?',
+        crossbar: 'Welke vaste dwarsbalk verbindt de drijvers?',
+        trapeze: 'Waar haak je je harnas aan om buiten de drijver te staan?',
+      },
+    }[key];
+
     // knoppen
     const modus = document.createElement('div'); modus.className = 'ctl';
     modus.innerHTML = '<span class="top"><span>Wat wil je doen?</span></span><div class="seg"><button type="button" data-m="leer" aria-pressed="true">Verkennen</button><button type="button" data-m="naam" aria-pressed="false">Welk onderdeel?</button><button type="button" data-m="waar" aria-pressed="false">Waar zit het?</button></div>';
+    if (taken) {
+      const taak = document.createElement('button');
+      taak.type = 'button'; taak.dataset.m = 'taak'; taak.textContent = 'Wat heb je nodig?';
+      taak.setAttribute('aria-pressed', 'false');
+      modus.querySelector('[data-m="waar"]').before(taak);
+    }
     ctr.appendChild(modus);
     const vraag = document.createElement('div'); vraag.className = 'od-vraag'; vraag.setAttribute('aria-live', 'polite'); ctr.appendChild(vraag);
     const keuzes = document.createElement('div'); keuzes.className = 'od-keuzes'; ctr.appendChild(keuzes);
@@ -1012,7 +1013,7 @@
     const verder = document.createElement('button'); verder.type = 'button'; verder.className = 'btn'; verder.textContent = 'Volgende'; verder.hidden = true; ctr.appendChild(verder);
 
     let mode = 'leer', rij = [], i = 0, goed = 0, beurt = null, klaar = false;
-    const RONDE = 10;
+    let aantal = 10;
     const schud = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
     const licht = (id, cls) => {
       s.querySelectorAll('[data-deel]').forEach((e) => e.classList.toggle('aan', e.dataset.deel === id && !!cls));
@@ -1021,24 +1022,30 @@
     const zet = (m) => {
       mode = m; klaar = false;
       modus.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
-      Object.values(marker).forEach((el) => { el.setAttribute('tabindex', m === 'naam' ? -1 : 0); });
+      const aanklikbaar = m === 'leer' || m === 'waar';
+      Object.values(marker).forEach((el) => {
+        el.setAttribute('tabindex', aanklikbaar ? 0 : -1);
+        el.setAttribute('role', aanklikbaar ? 'button' : 'img');
+        el.style.pointerEvents = aanklikbaar ? '' : 'none';
+      });
       s.classList.toggle('blind', m === 'waar');
-      s.classList.toggle('vraagmodus', m !== 'leer');
+      s.classList.toggle('vraagmodus', m !== 'leer' && m !== 'taak');
       licht(null); keuzes.replaceChildren(); terug.textContent = ''; terug.className = 'od-terug'; verder.hidden = true;
       if (m === 'leer') {
         vraag.innerHTML = '<p>Klik op een nummer. Je ziet de naam en waar het onderdeel voor dient.</p>';
         stand.innerHTML = `<div class="readout"><span>Onderdelen in deze tekening</span><b>${delen.length}</b></div>`;
         return;
       }
-      rij = schud(delen).slice(0, RONDE); i = 0; goed = 0;
+      rij = m === 'taak' ? schud(delen.filter(d => Object.hasOwn(taken, d.id))) : schud(delen).slice(0, 10);
+      aantal = rij.length; i = 0; goed = 0;
       volgende();
     };
-    const toonStand = () => { stand.innerHTML = `<div class="readout"><span>Vraag</span><b>${Math.min(i + 1, RONDE)} van ${RONDE}</b></div><div class="readout"><span>Goed</span><b>${goed}</b></div>`; };
+    const toonStand = () => { stand.innerHTML = `<div class="readout"><span>Vraag</span><b>${Math.min(i + 1, aantal)} van ${aantal}</b></div><div class="readout"><span>Goed</span><b>${goed}</b></div>`; };
     function volgende() {
       licht(null); keuzes.replaceChildren(); terug.textContent = ''; terug.className = 'od-terug'; verder.hidden = true;
-      if (i >= RONDE) {
+      if (i >= aantal) {
         klaar = true;
-        vraag.innerHTML = `<p><b>${goed} van ${RONDE} goed.</b> ${goed >= 9 ? 'Sterk, je kent de onderdelen.' : 'Kijk bij Verkennen nog eens naar de onderdelen die je miste en probeer het opnieuw.'}</p>`;
+        vraag.innerHTML = `<p><b>${goed} van ${aantal} goed.</b> ${goed >= aantal - 1 ? 'Sterk, je kent de onderdelen.' : 'Kijk bij Verkennen nog eens naar de onderdelen die je miste en probeer het opnieuw.'}</p>`;
         verder.textContent = 'Nieuwe ronde'; verder.hidden = false;
         stand.innerHTML = '';
         return;
@@ -1046,9 +1053,12 @@
       verder.textContent = 'Volgende';
       beurt = rij[i];
       toonStand();
-      if (mode === 'naam') {
-        vraag.innerHTML = '<p>Welk onderdeel licht op?</p>';
-        licht(beurt.id, 'aan');
+      if (mode === 'naam' || mode === 'taak') {
+        if (mode === 'taak') vraag.textContent = taken[beurt.id];
+        else {
+          vraag.innerHTML = '<p>Welk onderdeel licht op?</p>';
+          licht(beurt.id, 'aan');
+        }
         const opties = schud([beurt, ...schud(delen.filter((d) => d.id !== beurt.id)).slice(0, 3)]);
         opties.forEach((d) => {
           const b = document.createElement('button'); b.type = 'button'; b.textContent = d.id;
@@ -1062,15 +1072,15 @@
     function antwoord(ok, knop) {
       if (!verder.hidden) return;
       if (ok) goed++;
-      if (mode === 'naam') {
+      if (mode === 'naam' || mode === 'taak') {
         keuzes.querySelectorAll('button').forEach((b) => { b.disabled = true; if (b.textContent === beurt.id) b.classList.add('goed'); });
         if (!ok && knop) knop.classList.add('fout');
       }
       licht(beurt.id, ok ? 'goed' : 'fout');
       terug.className = 'od-terug ' + (ok ? 'goed' : 'fout');
-      terug.innerHTML = `<b>${ok ? 'Goed.' : 'Niet goed.'}</b> ${mode === 'waar' && !ok ? 'Kijk naar het oplichtende onderdeel. ' : ''}${beurt.uitleg}`;
+      terug.innerHTML = `<b>${ok ? 'Goed.' : 'Niet goed.'}</b> ${mode === 'waar' && !ok ? 'Kijk naar het oplichtende onderdeel. ' : ''}${mode === 'taak' ? 'Zoek op de tekening nummer ' + beurt.nr + ' (' + beurt.id + '). ' : ''}${beurt.uitleg}`;
       i++;
-      stand.innerHTML = `<div class="readout"><span>Vraag</span><b>${i} van ${RONDE}</b></div><div class="readout"><span>Goed</span><b>${goed}</b></div>`;
+      stand.innerHTML = `<div class="readout"><span>Vraag</span><b>${i} van ${aantal}</b></div><div class="readout"><span>Goed</span><b>${goed}</b></div>`;
       verder.hidden = false;
     }
     Object.entries(marker).forEach(([id, m]) => {
