@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../../css/ah.css?v=a453bdf4">
 <link rel="stylesheet" href="../../css/h10.css?v=8c3785d2">
 <link rel="stylesheet" href="../../css/algemeen.css?v=7d6e1f1e">
-<link rel="stylesheet" href="../../css/wedstrijdzeilen.css?v=a352040f">
+<link rel="stylesheet" href="../../css/wedstrijdzeilen.css?v=36b7500a">
 <script src="../../js/sectie.js?v=df9a5d62"></script>
 </head>
 <body>
@@ -54,10 +54,10 @@
   <a href="#vmg"><span class="nr">3</span>Tactiek en VMG</a>
   <a href="#vormen">Wedstrijdvormen</a>
   <a href="#banen">Banen</a>
+  <a href="#verder">Verder oefenen</a>
   <a href="#tekenen">Teken het zelf</a>
   <a href="#check">Zelftest</a>
   <a href="#oefenen">Open vragen</a>
-  <a href="#verder">Verder oefenen</a>
   <a href="#weten">Goed om te weten</a>
 </nav>
   </details></header>
@@ -269,15 +269,51 @@
 
 <section class="blok" id="banen">
   <h2>Wedstrijdbanen</h2>
-  <p>De baan staat in de wedstrijdbepalingen. Lees vóór de start welke boeien je in welke volgorde rondt, en aan welke kant.</p>
+  <p>Wijs vanaf de start de eerste boei aan. Welke kant ga je daarna op? Volg eerst de paarse pijlen en daarna de blauwgroene. Of bekijk de baan <b>rak voor rak</b>. Een rak is het stuk tussen twee merktekens of lijnen. Tegen de wind in moet je in werkelijkheid opkruisen.</p>
+  <p>Bij een <b>gate</b> (poort) vaar je vanuit het vorige rak tussen de twee boeien door. Rond dan één van de twee naar buiten. De tekeningen laten steeds één mogelijke keuze zien.</p>
   <div class="ws-banen">
-    <figure><svg data-ws="updown" role="img" aria-label="Op-en-neerbaan: start beneden, kruisen naar boei 1 bovenaan, met de wind mee terug door de gate van twee boeien."></svg><figcaption><b>Up-down (op en neer)</b> · kruisen naar de bovenboei, voor de wind terug. Beneden ligt vaak een <b>gate</b>: twee boeien, je kiest er zelf één.</figcaption></figure>
-    <figure><svg data-ws="olympisch" role="img" aria-label="Oude olympische baan: een driehoek met drie boeien, daarna op en neer."></svg><figcaption><b>Oud olympisch</b> · eerst een driehoek (de "appelflap"), daarna op en neer (de "worst"). Zo vaar je ook halve wind.</figcaption></figure>
-    <figure><svg data-ws="innerouter" role="img" aria-label="Inner-outerbaan: vier boeien in een trapezium, met een binnenlus en een buitenlus."></svg><figcaption><b>Inner/outer</b> · een trapezium met een binnen- en een buitenlus. Zo varen twee wedstrijden (vaak twee klassen) tegelijk.</figcaption></figure>
+    <figure>
+      <h3>Op en neer · L2</h3>
+      <svg data-baan="updown" role="img" aria-label="Op-en-neerbaan met één lijn onderaan. Je rondt bovenboei 1 twee keer. Tussendoor vaar je door de gate en rond je 2p."></svg>
+      <figcaption><b>Start → 1 → 2s/2p → 1 → finish</b>Bij deze up-downbaan kies je bij de gate tussen 2s (aan stuurboord houden) en 2p (aan bakboord houden). Je finisht over de startlijn in omgekeerde richting.</figcaption>
+    </figure>
+    <figure>
+      <h3>Oud olympisch · TW3</h3>
+      <svg data-baan="olympisch" role="img" aria-label="Je start onderaan en vaart de driehoek via 1, 2 en 3. Dan vaar je terug naar 1, naar 3 en omhoog naar de finish boven 1."></svg>
+      <figcaption><b>Start → 1 → 2 → 3 → 1 → 3 → finish</b>Eerst de driehoek (de ‘appelflap’), dan op en neer (de ‘worst’). In deze variant ligt de finish boven de bovenboei.</figcaption>
+    </figure>
   </div>
+  <h3>Trapeziumbaan · binnenlus of buitenlus?</h3>
+  <p>Bij de Dutch Youth Regatta van 2019 in Workum deelden de Cadet en de RS Feva een baan. Vergelijk hun tweede rak. Welke klasse komt twee keer bij boei 1 en welke twee keer bij boei 2?</p>
+  <div class="ws-banen">
+    <figure>
+      <h3>Binnenlus · Cadet</h3>
+      <svg data-baan="binnen" role="img" aria-label="Binnenlus rechts via 1, 4 en 1. Dan naar links via 2 en gate 3 naar de finish."></svg>
+      <figcaption><b>Start → 1 → 4 → 1 → 2 → 3 → finish</b>Je blijft eerst aan de startkant van de baan. Pas na de tweede ronding van 1 steek je over naar 2.</figcaption>
+    </figure>
+    <figure>
+      <h3>Buitenlus · RS Feva</h3>
+      <svg data-baan="buiten" role="img" aria-label="Na 1 meteen naar 2. Buitenlus links via gate 3 terug naar 2 en via gate 3 naar de finish."></svg>
+      <figcaption><b>Start → 1 → 2 → 3 → 2 → 3 → finish</b>Je steekt meteen over naar 2. De eerste keer bij gate 3 ga je terug naar 2, de tweede keer naar de finish.</figcaption>
+    </figure>
+  </div>
+  <p class="notitie">Controleer altijd de baan en de rondingskant in je eigen wedstrijdbepalingen. Deze voorbeelden volgen <a href="https://www.sailing.org/wp-content/uploads/2026/04/2025-2028-RRS-with-Changes-and-Corrections.pdf#page=155" target="_blank" rel="noopener">World Sailing, Appendix S (p. 150 en 152)</a> en <a href="https://dutchyouthregatta.org/wp-content/uploads/2019/05/SI-DYR-2019-def.pdf#page=14" target="_blank" rel="noopener">Dutch Youth Regatta, baan B (p. 14)</a>.</p>
   <div class="vlak" id="rondingskant" style="margin-top:12px"><h3>Aan welke kant rond je een boei?</h3>
     <p>Aan de kant die in de wedstrijdbepalingen staat. Meestal is dat <b>bakboord</b>: je houdt de boei links van je en vaart er tegen de klok in omheen. Bij de gewone bootwedstrijd mag je dit merkteken niet raken. Voor <a href="#surfregels">Surf</a> geldt een uitzondering.</p></div>
 </section>
+
+<section class="blok" id="verder">
+  <h2>Verder oefenen</h2>
+  <p>Kies een situatie voor verdieping. <a href="#v10-2">Start met vaart</a>, <a href="#v11-2">zoek de laylijn</a>, <a href="#v11-3">reageer op een winddraaiing</a> of <a href="#v11-4">vind vrije wind</a>.</p>
+</section>
+
+<section class="viz" id="v10-2"><h2>Startsimulator</h2><p>Probeer op het startsein mét vaart net achter de lijn te liggen. Kies je aanloop, kijk waar je uitkomt en bepaal wanneer je de schoten aantrekt. Het model laat je alleen starten; in een vloot heb je ook vrije wind en ruimte nodig.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
+
+<section class="viz" id="v11-2"><h2>De laylijn herkennen</h2><p>Ga vóór de laylijn overstag en kijk waar je uitkomt. Doe het daarna voorbij de lijn. De eerste keuze kost een extra slag, de tweede extra afstand.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
+
+<section class="viz" id="v11-3"><h2>Wat doet een winddraaiing met je slag?</h2><p>Ruimen is een draai met de klok mee, krimpen tegen de klok in. Eén draai helpt de ene boeg en dwingt de andere af te vallen. Kijk eerst of je koers naar de boei beter wordt, en beslis dan of je overstag gaat.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
+
+<section class="viz" id="v11-4"><h2>Vrije wind vinden</h2><p>Vaar met de ene boot in de verstoorde wind van de andere. Kijk waar de hinder zit en hoe je eruit komt. De getekende verstoring is een model; in het echt verschilt de grootte.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
 
 <section class="blok" id="tekenen">
   <h2>Teken het zelf</h2>
@@ -349,19 +385,6 @@
   </div>
 </section>
 
-<section class="blok" id="verder">
-  <h2>Verder oefenen</h2>
-  <p>Kies een situatie voor verdieping. <a href="#v10-2">Start met vaart</a>, <a href="#v11-2">zoek de laylijn</a>, <a href="#v11-3">reageer op een winddraaiing</a> of <a href="#v11-4">vind vrije wind</a>.</p>
-</section>
-
-<section class="viz" id="v10-2"><h2>Startsimulator</h2><p>Probeer op het startsein mét vaart net achter de lijn te liggen. Kies je aanloop, kijk waar je uitkomt en bepaal wanneer je de schoten aantrekt. Het model laat je alleen starten; in een vloot heb je ook vrije wind en ruimte nodig.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
-
-<section class="viz" id="v11-2"><h2>De laylijn herkennen</h2><p>Ga vóór de laylijn overstag en kijk waar je uitkomt. Doe het daarna voorbij de lijn. De eerste keuze kost een extra slag, de tweede extra afstand.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
-
-<section class="viz" id="v11-3"><h2>Wat doet een winddraaiing met je slag?</h2><p>Ruimen is een draai met de klok mee, krimpen tegen de klok in. Eén draai helpt de ene boeg en dwingt de andere af te vallen. Kijk eerst of je koers naar de boei beter wordt, en beslis dan of je overstag gaat.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
-
-<section class="viz" id="v11-4"><h2>Vrije wind vinden</h2><p>Vaar met de ene boot in de verstoorde wind van de andere. Kijk waar de hinder zit en hoe je eruit komt. De getekende verstoring is een model; in het echt verschilt de grootte.</p><div class="viz-body"><div class="stage"></div><div class="controls"></div></div></section>
-
 <section class="blok" id="weten">
   <h2>Goed om te weten</h2>
   <details class="weten"><summary>Een regel overtreden: strafrondjes</summary>
@@ -383,7 +406,7 @@
 <script src="../../js/basis.js?v=ef24a74a"></script>
 <script src="../../js/zeilvorm.js?v=b13817f7"></script>
 <script src="../../js/wedstrijd.js?v=f1d426e0"></script>
-<script src="../../js/wedstrijdzeilen.js?v=dbfe5352"></script>
+<script src="../../js/wedstrijdzeilen.js?v=419acb2c"></script>
 <script src="../../js/v10-1.js?v=0368b388"></script>
 <script src="../../js/v11-1.js?v=f9ccadd3"></script>
 <script src="../../js/v10-2.js?v=6649ae38"></script>

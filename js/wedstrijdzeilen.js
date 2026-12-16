@@ -1,6 +1,7 @@
 /*
  * Wedstrijdzeilen (algemene kennis): eigen tekeningen en de oefening "Vlaggen en aftellen".
- *   <svg data-ws="naam">  → tekening (banen, startlijn, tijdlijn, regels 10–13 en VMG)
+ *   <svg data-baan="naam"> → baan met stapsgewijze uitleg per rak
+ *   <svg data-ws="naam">  → tekening (startlijn, tijdlijn, regels 10–13 en VMG)
  *   <span data-vlag="P">   → kleine seinvlag (P, X, V1 = eerste vervangwimpel, AP, B = protest, K = klassevlag)
  *   <div data-ws-drill>    → oefening met kaarten (vraag, keuzes, uitleg)
  * Wind komt in alle tekeningen van boven. Koersen in graden, met de klok mee vanaf boven.
@@ -63,45 +64,117 @@
   const water = (s, w, h) => el('rect', { x: 0, y: 0, width: w, height: h, fill: KL.water, rx: 10 }, s);
   const bijschrift = (s, x, y, regels, kleur, anchor = 'start') => regels.forEach((r, i) => txt(s, x, y + i * 16, r, { fill: kleur, 'text-anchor': anchor, 'font-size': 13 }));
 
+  /* De lijnen tonen de volgorde, niet de slagen van het kruisrak.
+     Een rak loopt vanaf de vorige ronding tot en met de volgende ronding.
+     Per rak: pad, positie van de pijl op het pad, uitleg. */
+  const startRak = 'Kruis vanaf de startlijn op naar 1. Houd de boei bij het ronden aan bakboord.';
+  const oversteek = 'Vaar van 1 naar 2. Houd ook boei 2 aan bakboord en val af naar de gate.';
+  const trapezium = {
+    merken: [[242, 70, '1'], [80, 104, '2'], [49, 300, '3'], [106, 300, '3'], [242, 270, '4']],
+    lijnen: [[190, 310, 338, 'Start', 250, 361], [134, 200, 171, 'Finish', 167, 130]],
+  };
+  const banen = {
+    // World Sailing, Appendix S, L2 en TW3.
+    updown: {
+      merken: [[171, 83, '1'], [84, 260, '2s'], [164, 260, '2p']],
+      lijnen: [[78, 258, 334, 'Start / finish', 168, 371]],
+      rakken: [
+        ['M222 348 V83 A51 51 0 0 0 120 83', .37, startRak],
+        ['M120 83 V260 C120 313 196 313 196 260', .38, 'Vaar voor de wind tussen 2s en 2p door. Hier kies je 2p. Houd die boei links en draai terug naar de wind.'],
+        ['M196 260 V83 A25 25 0 0 0 146 83', .34, 'Kruis opnieuw op naar 1. Rond de bovenboei weer aan bakboord.'],
+        ['M146 83 L130 348', .46, 'Vaar voor de wind door naar de finish. Je hoeft nu geen gateboei te ronden.'],
+      ],
+    },
+    olympisch: {
+      merken: [[190, 108, '1'], [105, 192, '2'], [190, 276, '3']],
+      lijnen: [[159, 293, 345, 'Start', 226, 368], [142, 288, 44, 'Finish', 182, 32]],
+      rakken: [
+        ['M257 362 V108 C257 41 185 60 147 98', .39, startRak],
+        ['M147 98 L79 166 A37 37 0 0 0 79 218', .43, 'Vaar met ruime wind naar de zijboei 2. Gijp bij de boei om koers te zetten naar 3.'],
+        ['M79 218 L172 294 A25 25 0 0 0 215 276', .29, 'Vaar het tweede ruime rak naar 3 en loef op. De driehoek is nu klaar.'],
+        ['M215 276 V108 A25 25 0 0 0 165 108', .38, 'Kruis weer op naar 1. Rond de boei verder door dan de eerste keer.'],
+        ['M165 108 C165 186 145 222 145 276 A45 45 0 0 0 235 276', .26, 'Vaar nu rechtstreeks naar 3. Je slaat de zijboei over. Rond 3 aan bakboord.'],
+        ['M235 276 V22', .49, 'Kruis door tot je de finishlijn boven 1 passeert. Je hoeft 1 niet opnieuw te ronden.'],
+      ],
+    },
+    // Dutch Youth Regatta 2019, baan B. Beide klassen gebruiken dezelfde kaart.
+    binnen: {
+      ...trapezium,
+      rakken: [
+        ['M290 360 V70 C290 18 218 18 218 70', .43, startRak],
+        ['M218 70 V270 A24 24 0 0 0 266 270', .29, 'Val af en vaar naar 4. Rond 4 aan bakboord. Je blijft aan de startkant van de baan.'],
+        ['M266 270 V70 Q266 40 236 46', .4, 'Kruis terug naar 1. Dit keer ga je na de ronding naar de andere kant van de baan.'],
+        ['M236 46 L75 80 Q50 85 55 112', .42, oversteek],
+        ['M55 112 L80 300 A26 26 0 0 0 132 300', .38, 'Vaar voor de wind naar gate 3 en tussen de twee boeien door. Rond hier de rechterboei op de kaart.'],
+        ['M132 300 L178 146', .48, 'Kruis op naar de finish, rechts van 2 op de kaart.'],
+      ],
+    },
+    buiten: {
+      ...trapezium,
+      rakken: [
+        ['M290 360 V70 C290 37 268 27 236 34', .36, startRak],
+        ['M236 34 L73 68 Q35 76 43 112', .4, oversteek],
+        ['M43 112 L68 300 C68 356 139 356 139 300', .38, 'Vaar tussen de boeien van gate 3 en rond hier de rechterboei op de kaart. Je gaat terug naar 2.'],
+        ['M139 300 L106 104 C101 70 52 75 58 112', .36, 'Kruis op naar 2. Blijf op deze helft van de baan en rond 2 weer aan bakboord.'],
+        ['M58 112 L84 300 A22 22 0 0 0 128 300', .39, 'Vaar nogmaals tussen de boeien van gate 3. Rond hier weer de rechterboei op de kaart.'],
+        ['M128 300 L178 146', .48, 'Kruis op naar de finish. Je hoeft niet meer terug naar 2.'],
+      ],
+    },
+  };
+
+  function tekenBaan(s) {
+    const { merken, lijnen, rakken } = banen[s.dataset.baan];
+    s.setAttribute('viewBox', '0 0 332 380');
+    water(s, 332, 380);
+    windPijl(s, 34, 33);
+    for (const [links, rechts, y, naam, tx, ty] of lijnen) {
+      el('path', { d: 'M' + links + ' ' + y + ' H' + rechts, stroke: KL.fg, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
+      boei(s, links, y, 5);
+      el('use', { href: '#ws-rib', transform: 'translate(' + rechts + ' ' + y + ') scale(.59)' }, s);
+      txt(s, tx, ty, naam, { 'font-size': 16 });
+    }
+    for (const [x, y, nummer] of merken) {
+      boei(s, x, y, 13);
+      txt(s, x, y + 5.5, nummer, { 'font-size': 16 });
+    }
+    const lagen = rakken.map(([d, fractie], i) => {
+      const kleur = i < rakken.length / 2 ? KL.paars : '#006e78';
+      const g = el('g', { fill: kleur, 'stroke-linecap': 'round' }, s);
+      el('path', { d, stroke: KL.water, fill: 'none', 'stroke-width': 8, 'stroke-linecap': 'butt' }, g);
+      const lijn = el('path', { d, stroke: kleur, fill: 'none', 'stroke-width': 3.5 }, g);
+      // Plaats de pijl op het rechte deel van het rak, in de lokale vaarrichting.
+      const lengte = lijn.getTotalLength() * fractie;
+      const a = lijn.getPointAtLength(lengte), b = lijn.getPointAtLength(lengte + 1);
+      const hoek = Math.atan2(b.y - a.y, b.x - a.x) / RAD;
+      el('path', { d: 'M10 0 L-8 -7 L-8 7 Z', transform: 'translate(' + a.x + ' ' + a.y + ') rotate(' + hoek + ')' }, g);
+      return g;
+    });
+
+    const figuur = s.closest('figure');
+    const balk = document.createElement('div');
+    balk.className = 'ws-rakken';
+    const volg = document.createElement('button'), alles = document.createElement('button');
+    volg.type = alles.type = 'button';
+    alles.textContent = 'Hele baan';
+    balk.append(volg, alles);
+    const melding = document.createElement('p');
+    melding.setAttribute('aria-live', 'polite');
+    figuur.querySelector('figcaption').append(balk, melding);
+    let actief;
+    function toon(n) {
+      actief = n;
+      lagen.forEach((g, i) => g.setAttribute('opacity', n === -1 || n === i ? 1 : .15));
+      volg.textContent = n === -1 ? 'Volg de baan' : n === rakken.length - 1 ? 'Opnieuw' : 'Volgend rak';
+      alles.hidden = n === -1;
+      melding.textContent = n === -1 ? '' : 'Rak ' + (n + 1) + ' van ' + rakken.length + '. ' + rakken[n][2];
+    }
+    volg.addEventListener('click', () => toon((actief + 1) % rakken.length));
+    alles.addEventListener('click', () => { toon(-1); volg.focus({ preventScroll: true }); });
+    toon(-1);
+  }
+
   /* ---------- Tekeningen ---------- */
   const TEKEN = {
-    // Op-en-neer met gate beneden
-    updown(s) {
-      s.setAttribute('viewBox', '0 0 260 300'); water(s, 260, 300); windPijl(s, 230, 22);
-      boei(s, 130, 46); txt(s, 160, 50, '1', { 'text-anchor': 'start' });
-      boei(s, 108, 236); boei(s, 152, 236); txt(s, 130, 262, 'gate', {});
-      el('path', { d: 'M60 280 H200', stroke: KL.fg, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
-      txt(s, 130, 296, 'start en finish', { 'font-size': 11 });
-      pijl(s, 112, 272, 124, 66, KL.paars, 2.5);
-      pijl(s, 138, 66, 151, 218, KL.teal, 2.5);
-      txt(s, 82, 170, 'kruisen', { fill: KL.paars, 'font-size': 12 });
-      txt(s, 188, 160, 'voor de', { fill: KL.teal, 'font-size': 12 }); txt(s, 188, 175, 'wind', { fill: KL.teal, 'font-size': 12 });
-    },
-    // Oud olympisch: driehoek, dan op en neer ("appelflap, worst")
-    olympisch(s) {
-      s.setAttribute('viewBox', '0 0 260 300'); water(s, 260, 300); windPijl(s, 230, 22);
-      boei(s, 130, 46); boei(s, 46, 150); boei(s, 130, 250);
-      txt(s, 152, 50, '1'); txt(s, 30, 154, '2'); txt(s, 152, 260, '3');
-      el('path', { d: 'M70 285 H190', stroke: KL.fg, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
-      txt(s, 130, 298, 'start', { 'font-size': 11 });
-      pijl(s, 124, 238, 128, 66, KL.paars, 2.5);
-      pijl(s, 120, 56, 58, 138, KL.teal, 2.5);
-      pijl(s, 58, 164, 118, 240, KL.teal, 2.5);
-      txt(s, 210, 150, 'appelflap', { fill: KL.teal, 'font-size': 12 });
-      txt(s, 210, 166, '+ worst', { fill: KL.teal, 'font-size': 12 });
-    },
-    // Inner/outer: trapezium met binnen- en buitenlus
-    innerouter(s) {
-      s.setAttribute('viewBox', '0 0 260 300'); water(s, 260, 300); windPijl(s, 230, 22);
-      boei(s, 80, 50); boei(s, 190, 80); boei(s, 80, 240); boei(s, 190, 220);
-      txt(s, 62, 54, '1'); txt(s, 210, 84, '2'); txt(s, 62, 252, '3'); txt(s, 210, 232, '4');
-      pijl(s, 96, 54, 176, 76, KL.fg, 2);
-      el('path', { d: 'M80 66 V224', stroke: KL.paars, 'stroke-width': 2.5, 'stroke-dasharray': '6 5', fill: 'none' }, s);
-      el('path', { d: 'M190 96 V204', stroke: KL.teal, 'stroke-width': 2.5, 'stroke-dasharray': '6 5', fill: 'none' }, s);
-      txt(s, 120, 150, 'binnen', { fill: KL.paars, 'font-size': 12 });
-      txt(s, 230, 150, 'buiten', { fill: KL.teal, 'font-size': 12 });
-      txt(s, 130, 290, 'twee klassen tegelijk', { 'font-size': 11 });
-    },
     // Schuine startlijn: het startschip ligt verder naar loef
     startlijn(s) {
       s.setAttribute('viewBox', '0 0 480 300'); water(s, 480, 300); windPijl(s, 440, 22);
@@ -417,6 +490,7 @@
   }
 
   function init() {
+    document.querySelectorAll('svg[data-baan]').forEach(tekenBaan);
     document.querySelectorAll('svg[data-ws]').forEach((s) => { const f = TEKEN[s.dataset.ws]; if (f) f(s); });
     document.querySelectorAll('[data-vlag]').forEach((e) => { e.innerHTML = vlagSvg(e.dataset.vlag, +(e.dataset.w || 48)); });
     document.querySelectorAll('svg[data-icoon]').forEach((s) => { s.setAttribute('viewBox', '0 0 80 80'); s.innerHTML = ICOON[s.dataset.icoon]; });
