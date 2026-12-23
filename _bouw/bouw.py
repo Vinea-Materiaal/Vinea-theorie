@@ -8,16 +8,19 @@ inhoud (alles tussen <body> en de scripts). Sleutels:
   css      extra css-bestanden, komma-gescheiden (optioneel)
   js       extra js-bestanden na core/model, komma-gescheiden (optioneel)
   engine   ja  → laad core.js en model.js (Zeilnerd)
+  omschrijving  één of twee zinnen voor zoekmachines en gedeelde links (optioneel; anders de vraag bovenaan)
 
 Gebruik:  python3 _bouw/bouw.py   (vanuit de map van de site)
 """
 import hashlib
 import json
 import re
+from html import escape as html_escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_bouw" / "paginas"
+SITE = "https://vinea-materiaal.github.io/Vinea-theorie/"
 
 LAGEN = [
     ("voorbereiding", "Voorbereiding", "voorbereiding/index.html"),
@@ -31,7 +34,14 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titel} · Vinea theorie</title>
-<meta name="claude:search" content="Theoriesite voor de instructeursopleiding van een zeilschool: voorbereiding en theorieprogramma (aero hydro basis, toepassing in vier thema’s, algemene kennis). Bevat interactieve zeiltheorie met schuifjes, tekenopdrachten en een snelle check. Lichte stijl met teal en paars.">
+<meta name="description" content="{omschrijving}">
+<meta property="og:title" content="{titel} · Vinea theorie">
+<meta property="og:description" content="{omschrijving}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="{site}{pad}">
+<meta property="og:image" content="{site}img/deel.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{p}img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,11 +420,18 @@ def bouw(bron: Path) -> Path:
         scripts.append("zelftest.js")   # uitslag, wisselende volgorde en voortgang op dit apparaat
     if "data-vraag=" in inhoud:
         scripts.append("vraag.js")      # voorspelvragen en casussen
+    if 'class="onderdelen"' in inhoud:
+        scripts.append("leesbalk.js")   # knop met de onderdelen, zodra de kop uit beeld is
     if pad.endswith("index.html"):
         scripts.append("voortgang.js")  # vinkjes achter gehaalde hoofdstukken en "Ga verder"
     js += "".join(f'<script src="{p}js/{j}"></script>\n' for j in scripts)
 
-    html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p))
+    # Omschrijving voor zoekmachines en gedeelde links: uit de kop, anders de vraag bovenaan de pagina.
+    vraag = re.search(r'<p class="vraag">(.*?)</p>', inhoud, re.S)
+    tekst = meta.get("omschrijving") or (re.sub(r"<[^>]+>", "", vraag.group(1)) if vraag else meta["titel"])
+    omschrijving = html_escape(re.sub(r"\s+", " ", unescape(tekst)).strip()[:300], quote=True)
+    html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p),
+                       omschrijving=omschrijving, site=SITE, pad=pad)
     inhoud = surfmateriaal(inhoud, pad)
     inhoud = surf(algemeen(inhoud.replace("{p}", p)), pad)
     html += lesnavigatie(inhoud, pad)

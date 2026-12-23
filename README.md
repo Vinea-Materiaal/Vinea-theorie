@@ -280,6 +280,9 @@ Vanuit Algemene kennis krijgen links naar Materiaal `?via=algemeen`. Binnen de l
 `js/sectie.js` de terugweg via de URL en de links met `data-uitgang`. Zonder deze ingang leidt de
 terugweg naar `voorbereiding/index.html#materiaal`. Test ook het wisselen tussen de twee ankerlessen.
 
+In een les met `<nav class="onderdelen">` verschijnt rechtsonder een knop met dezelfde onderdelen zodra de kop
+uit beeld is (`js/leesbalk.js`). De startpagina tekent de vier vaartuigen met `js/start.js`.
+
 Op `programma/index.html#rooster` staan de voorbereiding, een voorbeeld van een vaardag en de examens.
 Het BPR-examen duurt 60 minuten en het theorie-examen CWO B voor alle secties 90 minuten.
 De aanklikbare avondvakken staan bij `#avonden` (`js/rooster.js` en `css/vinea.css`).
@@ -287,7 +290,8 @@ De aanklikbare avondvakken staan bij `#avonden` (`js/rooster.js` en `css/vinea.c
 ## Sectie
 `js/sectie.js` (laden vóór `core.js`) kiest de sectie via `?sectie=` of de vorige keuze en zet de
 Zeilnerd-boot: zwaardboot → Laser Vago, kielboot → Polyvalk, catamaran → Topaz 16. Surf heeft eigen lessen over materiaal en aero hydro.
-Een directe link naar een surfles kiest Surf. Bij wisselen tussen de boot- en surflessen bepaalt
+Wie nog niets heeft gekozen, ziet de zwaardboot en krijgt boven een les over aero hydro, basis of Materiaal één keer de vraag
+*Waar vaar jij op?* (`.kies-sectie`). Een directe link naar een surfles kiest Surf. Bij wisselen tussen de boot- en surflessen bepaalt
 `wisselpad` in `_bouw/bouw.py` de bijbehorende les of het overzicht. Gedeelde voorbeelden buiten
 aero hydro gebruiken voor surf de Vago. Als de browser geen opslag toestaat, gebruikt `core.js` de sectiekeuze op de pagina.
 `data-sectie="kielboot catamaran"` toont een element alleen voor die secties; de Zeilnerd-teksten
@@ -295,7 +299,8 @@ gebruiken nog `data-voor="vago polyvalk topaz"`.
 
 ## Pagina's bouwen
 De bron staat in `_bouw/paginas/*.html` (kop met `pad`, `titel`, `laag`, `css`, `js`, `engine`).
-Kopbalk en voettekst komen uit `_bouw/bouw.py`. Na een wijziging:
+Kopbalk en voettekst komen uit `_bouw/bouw.py`. De omschrijving voor zoekmachines en gedeelde links is de vraag bovenaan
+de pagina, of de regel `omschrijving:` in de kop. Het beeld daarbij is `img/deel.png` (1200 × 630). Na een wijziging:
 
     python3 _bouw/bouw.py
 

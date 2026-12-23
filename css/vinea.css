@@ -420,3 +420,50 @@ footer a { color: var(--muted); }
 /* Uitklapblok "Wat moet je kennen?", ook op pagina's zonder algemeen.css. */
 details.weten { border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin-top: 10px; background: #fbfdfe; }
 details.weten summary { cursor: pointer; font-weight: 700; color: var(--teal-donker); min-height: 28px; }
+
+/* Startpagina: kiezen met de tekening van je eigen boot of plank (js/start.js). */
+.vaartuigen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.vaartuigen button { font: inherit; padding: 0; border: 2px solid var(--border); border-radius: 14px; background: #fff; color: var(--fg); overflow: hidden; cursor: pointer; display: grid; }
+.vaartuigen svg { display: block; width: 100%; height: auto; }
+.vaartuigen b { padding: 9px 6px 10px; }
+.vaartuigen button:hover { border-color: var(--teal); }
+.vaartuigen button[aria-pressed="true"] { border-color: var(--teal-donker); background: var(--teal-donker); color: #fff; }
+.vaartuigen button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.opzoeken { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.opzoeken a { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 10px; background: var(--vlak-blauw); color: var(--teal-donker); font-weight: 600; text-decoration: none; }
+.opzoeken a:hover { text-decoration: underline; }
+@media (max-width: 680px) { .vaartuigen { grid-template-columns: 1fr 1fr; } }
+
+/* Eerste bezoek via een link of QR-code (js/sectie.js). */
+.kies-sectie { max-width: 1180px; margin: 0 auto; padding: 12px 16px 14px; background: var(--vlak-paars); }
+.kies-sectie p { margin: 0 0 8px; }
+.kies-sectie .seg button { min-height: 44px; }
+@media (max-width: 420px) { .kies-sectie .seg { flex-wrap: nowrap; gap: 5px; } .kies-sectie .seg button { padding: 8px 9px; font-size: .84rem; } }
+
+/* Snel naar een onderdeel in een lange les (js/leesbalk.js). */
+.leesbalk { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: min(330px, calc(100vw - 24px)); }
+.leesbalk > button { display: flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--fg); color: #fff; font: inherit; font-size: .9rem; font-weight: 600; box-shadow: 0 3px 12px rgba(29, 39, 71, .3); cursor: pointer; }
+.leesbalk .waar { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leesbalk .streepjes { flex: none; width: 15px; height: 2px; background: currentColor; box-shadow: 0 -5px, 0 5px; }
+.leesbalk nav { width: 100%; max-height: min(62vh, 460px); overflow-y: auto; padding: 6px; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 6px 24px rgba(29, 39, 71, .25); }
+.leesbalk nav a { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 9px; color: var(--fg); font-size: .92rem; font-weight: 600; text-decoration: none; }
+.leesbalk nav a .nr { color: var(--teal-donker); font-weight: 700; }
+.leesbalk nav a.boven { color: var(--muted); }
+.leesbalk nav a[aria-current] { background: var(--vlak-blauw); }
+.leesbalk nav a:hover { background: var(--bg); }
+.leesbalk :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media print { .leesbalk, .kies-sectie { display: none; } }
+
+/* Leesbaarheid: regels van hoogstens ± 75 tekens, en overal dezelfde kopgrootte. */
+.viz h2 { font-size: 1.3rem; }
+@media (max-width: 680px) { .viz h2 { font-size: 1.18rem; line-height: 1.35; } }
+:is(.blok, .viz, .uitleg, .vlak, .teken, .stelling, details, .twee > div) > :is(p, ul:not([class]), ol:not([class])), .notitie, .kern, .page-head > .vraag, .hero > p { max-width: 68ch; }
+
+/* Stof voor een andere boot, ingeklapt (js/sectie.js, data-kern). */
+.andere-boot > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.andere-boot > summary::before { content: "+"; font-size: 1.3rem; line-height: 1; }
+.andere-boot[open] > summary::before { content: "−"; }
+.andere-boot > summary::-webkit-details-marker { display: none; }
+
+/* Uitklapregels: groot genoeg om op een telefoon te raken. */
+:is(.teken details, details.uitleg, details.weten, details.vr, .vr details, .vlak details) > summary { padding-block: 9px; }

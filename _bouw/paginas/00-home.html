@@ -1,52 +1,63 @@
 pad: index.html
 titel: Start
 laag:
+engine: ja
+js: surf.js, start.js
+omschrijving: Theorie voor zeil- en surfinstructeurs van Vinea. Je leert tekenen en uitleggen wat je boot of plank doet, met modellen, tekenopdrachten en zelftests.
 ---
 <header class="hero">
   <h1>Theorie instructeursopleiding</h1>
-  <p>Alles wat je over theorie moet weten, vóór en tijdens de opleiding, en als naslag daarna.</p>
+  <p>Op het water zie je wat je boot doet. Hier leer je waarom, zodat je het kunt tekenen en uitleggen.</p>
 </header>
 
 <main>
   <div data-voortgang></div>
   <section class="blok">
-    <h2>Kies je sectie</h2>
-    <p>Zwaardboot, kielboot en catamaran delen de <b>aero hydro basis</b>. Bij de <b>toepassing</b> zie je de kernpunten voor jouw boot. Kies <b>Surf</b> voor de basis en de toepassing op de surfplank. Je kunt altijd bovenaan wisselen.</p>
-    <div class="seg">
-      <button type="button" data-kies-sectie="zwaardboot">Zwaardboot</button>
-      <button type="button" data-kies-sectie="kielboot">Kielboot</button>
-      <button type="button" data-kies-sectie="catamaran">Catamaran</button>
-      <button type="button" data-kies-sectie="surf">Surf</button>
+    <h2>Waar vaar jij op?</h2>
+    <p>De uitleg, de modellen en de opdrachten passen zich aan. Wisselen kan altijd, rechts bovenaan.</p>
+    <div class="vaartuigen">
+      <button type="button" data-kies-sectie="zwaardboot"><span data-vaartuig="vago"></span><b>Zwaardboot</b></button>
+      <button type="button" data-kies-sectie="kielboot"><span data-vaartuig="polyvalk"></span><b>Kielboot</b></button>
+      <button type="button" data-kies-sectie="catamaran"><span data-vaartuig="topaz"></span><b>Catamaran</b></button>
+      <button type="button" data-kies-sectie="surf"><span data-vaartuig="surf"></span><b>Surf</b></button>
     </div>
   </section>
 
   <section class="twee">
     <a class="kaart" href="voorbereiding/index.html">
-      <span class="wanneer">Vóór de opleiding</span>
+      <span class="wanneer">Thuis, vóór de opleiding</span>
       <b>Voorbereiding</b>
-      <span>Vaarregels (BPR), de natuurkundige basis en materiaal. Zo begint iedereen de opleiding met dezelfde voorkennis.</span>
+      <span>Vaarregels (BPR), de natuurkundige basis en materiaal. Begin 3 tot 4 weken van tevoren.</span>
     </a>
     <a class="kaart paars" href="programma/index.html">
-      <span class="wanneer">Tijdens de opleiding en daarna</span>
+      <span class="wanneer">Op de opleiding</span>
       <b>Theorieprogramma</b>
-      <span>Bekijk de dagindeling en de theorieavonden. Oefen met aero hydro basis, de vier toepassingen en algemene kennis.</span>
+      <span>Aero hydro basis, de toepassing op jouw boot of plank, en algemene kennis. Met de planning.</span>
     </a>
   </section>
 
   <section class="blok">
-    <h2>Hoe het in elkaar zit</h2>
-    <div class="twee">
-      <div>
-        <p>Het theorie-examen bestaat uit drie delen. Je begint met de <b>aero hydro basis</b>, past die toe op je eigen boot of surfplank en sluit af met <b>algemene kennis</b>.</p>
-        <p><a href="programma/index.html#rooster">Van het selectieweekend tot de tweede vrijdag</a></p>
-      </div>
-      <div class="vlak">
-        <h3>Twee examenmomenten</h3>
-        <ul>
-          <li>Op de <b>eerste vrijdagavond</b> doe je het BPR-examen (60 minuten).</li>
-          <li>Op de <b>tweede vrijdagavond</b> doe je het theorie-examen CWO B (90 minuten) en eventueel de BPR-herkansing.</li>
-        </ul>
-      </div>
-    </div>
+    <h2>Even opzoeken</h2>
+    <ul class="opzoeken">
+      <li><a href="voorbereiding/bpr/3-vaarregels.html">Wie heeft voorrang?</a></li>
+      <li><a href="voorbereiding/bpr/4-lichten-dagtekens.html">Lichten</a></li>
+      <li><a href="voorbereiding/bpr/5-geluidsseinen.html">Geluidsseinen</a></li>
+      <li><a href="voorbereiding/bpr/6-borden-bruggen-sluizen.html">Borden en bruggen</a></li>
+      <li><a href="voorbereiding/bpr/7-betonning.html">Betonning</a></li>
+      <li><a href="programma/algemeen/schiemannen.html">Knopen</a></li>
+      <li><a href="programma/algemeen/meteorologie.html">Weer</a></li>
+      <li><a href="programma/algemeen/ehbo.html">EHBO</a></li>
+      <li><a href="programma/algemeen/buitenboordmotor.html">Motor start niet</a></li>
+      <li><a href="programma/algemeen/grote-schepen.html">Grote schepen</a></li>
+    </ul>
+  </section>
+
+  <section class="blok">
+    <h2>De twee examens</h2>
+    <ul>
+      <li><b>Eerste vrijdagavond:</b> BPR, 60 minuten.</li>
+      <li><b>Tweede vrijdagavond:</b> theorie CWO B, 90 minuten. Je begint met aero hydro basis, past die toe op je eigen boot of plank en sluit af met algemene kennis. Een BPR-herkansing is die avond ook.</li>
+    </ul>
+    <p><a href="programma/index.html#rooster">Bekijk de planning</a></p>
   </section>
 </main>

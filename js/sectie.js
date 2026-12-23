@@ -22,10 +22,11 @@
   if (naarBoot) sectie = 'surf';   // Ook bij een gedeelde link naar een surfles.
   else if (Object.hasOwn(BOOT, q)) sectie = q;
   if (!sectie) { try { sectie = localStorage.getItem('vinea-sectie'); } catch (e) { /* geen opslag */ } }
-  if (!Object.hasOwn(BOOT, sectie)) sectie = 'zwaardboot';
+  const gekozen = Object.hasOwn(BOOT, sectie);   // nog niets gekozen: zwaardboot tonen en ernaar vragen
+  if (!gekozen) sectie = 'zwaardboot';
   let opslag = false;
   try {
-    localStorage.setItem('vinea-sectie', sectie);
+    if (gekozen) localStorage.setItem('vinea-sectie', sectie);
     localStorage.setItem('ah-boot', BOOT[sectie]);
     opslag = true;
   } catch (e) { /* geen opslag: de links krijgen de sectie mee */ }
@@ -87,8 +88,29 @@
     });
   }
 
+  // Eerste bezoek via een link of QR-code: vraag één keer waar je op vaart.
+  function vraagSectie() {
+    const les = document.querySelector('.page-head');
+    if (gekozen || !opslag || !les || !/\/(programma\/(?!algemeen\/)|voorbereiding\/(basis|materiaal)\/)/.test(location.pathname)) return;
+    const vak = document.createElement('div');
+    vak.className = 'kies-sectie';
+    vak.setAttribute('role', 'region'); vak.setAttribute('aria-label', 'Kies je sectie');
+    vak.innerHTML = '<p><b>Waar vaar jij op?</b> Je ziet nu de zwaardboot.</p><div class="seg"></div>';
+    for (const k of Object.keys(BOOT)) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = NAAM[k];
+      b.addEventListener('click', () => {
+        if (k !== sectie) { kies(k); return; }
+        localStorage.setItem('vinea-sectie', k); vak.remove();
+      });
+      vak.lastChild.append(b);
+    }
+    les.before(vak);
+  }
+
   const init = () => {
     document.body.classList.add('sectie-' + sectie);
+    vraagSectie();
     materiaalroute();
     // Sluit de inhoudsopgave vóór de browser naar het anker springt.
     document.querySelectorAll('.inhoudsopgave').forEach((menu) => {
@@ -107,6 +129,22 @@
     document.querySelectorAll('[data-sectie]').forEach((el) => {
       if (!el.dataset.sectie.split(' ').includes(sectie)) el.hidden = true;
     });
+    // Stof die vooral bij een andere boot hoort, staat ingeklapt: <section data-kern="catamaran">.
+    document.querySelectorAll('section[data-kern]').forEach((deel) => {
+      const voor = deel.dataset.kern.split(' ');
+      if (voor.includes(sectie)) return;
+      const kop = deel.querySelector('h2, h3'), d = document.createElement('details');
+      d.className = 'andere-boot';
+      d.innerHTML = '<summary></summary>';
+      d.firstChild.textContent = `Vooral voor de ${voor.map((k) => NAAM[k].toLowerCase()).join(' en ')}. Lees je mee?`;
+      d.append(...[...deel.childNodes].filter((n) => n !== kop));
+      deel.append(d);
+      // Een model dat dicht begon, moet zijn maat opnieuw bepalen.
+      d.addEventListener('toggle', () => window.dispatchEvent(new Event('resize')));
+      // Een link of QR-code naar dit onderdeel klapt het open.
+      const doel = () => { const h = location.hash.slice(1), e = h && document.getElementById(h); if (e && deel.contains(e)) { d.open = true; e.scrollIntoView(); } };
+      doel(); window.addEventListener('hashchange', doel);
+    });
     if (!opslag) window.addEventListener('load', () => {
       // Ook links die de wegwijzer aanmaakt krijgen de keuze mee bij geblokkeerde opslag.
       document.querySelectorAll('a[href]').forEach((a) => {
@@ -122,7 +160,7 @@
       s.addEventListener('change', () => kies(s.value));
     });
     document.querySelectorAll('[data-kies-sectie]').forEach((a) => {
-      if (a.dataset.kiesSectie === sectie) a.setAttribute('aria-pressed', 'true');
+      a.setAttribute('aria-pressed', String(gekozen && a.dataset.kiesSectie === sectie));
       a.addEventListener('click', () => kies(a.dataset.kiesSectie));
     });
     // Waar of niet waar: <div class="stelling" data-waar="ja|nee"> with two buttons.
