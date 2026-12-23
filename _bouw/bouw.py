@@ -406,6 +406,12 @@ def bouw(bron: Path) -> Path:
         scripts.append("panelen.js")   # op een telefoon de panelen van een tekening onder elkaar
     if re.search(r'<table class="[^"]*\bkaarten\b', inhoud):
         scripts.append("tabellen.js")   # op een telefoon elke rij een kaart
+    if 'class="stelling"' in inhoud:
+        scripts.append("zelftest.js")   # uitslag, wisselende volgorde en voortgang op dit apparaat
+    if "data-vraag=" in inhoud:
+        scripts.append("vraag.js")      # voorspelvragen en casussen
+    if pad.endswith("index.html"):
+        scripts.append("voortgang.js")  # vinkjes achter gehaalde hoofdstukken en "Ga verder"
     js += "".join(f'<script src="{p}js/{j}"></script>\n' for j in scripts)
 
     html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p))

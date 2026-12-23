@@ -384,3 +384,39 @@ footer a { color: var(--muted); }
 /* Films met stappen (AH.stappen in core.js). */
 .staprow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
 .staprow .btn { flex: 1 1 150px; min-height: 44px; }
+
+/* Zelftest (js/zelftest.js) en voortgang (js/voortgang.js). */
+.zelftest { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #f3f7f9; border-left: 5px solid #9aa6bb; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.zelftest p { margin: 0; font-weight: 600; }
+.zelftest.klaar { background: var(--vlak-groen); border-color: #2e9e4f; }
+.zelftest.nog { background: var(--vlak-oranje); border-color: #f08a24; }
+.gehaald { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1f7a3d; color: #fff; font-size: .78rem; font-weight: 700; vertical-align: middle; }
+.verder { margin: 14px 0; }
+.verder .btn { display: inline-block; text-decoration: none; }
+.verder p { margin: 0 0 6px; }
+
+/* "Herken je dit?": drie zinnen die je op het water hoort of ziet, bovenaan een les. */
+.herkenbaar { list-style: none; margin: 6px 0 14px; padding: 0; max-width: 65ch; }
+.herkenbaar li { padding: 9px 0; border-top: 1px solid var(--border); font-weight: 600; }
+.herkenbaar li:last-child { border-bottom: 1px solid var(--border); }
+
+/* Voorspelvraag en casus (js/vraag.js) en de opdracht boven een model. */
+.vraagje { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--vlak-paars); }
+.vraagje p { margin: 0 0 8px; max-width: 65ch; }
+.vraagje .label { font-size: .8rem; font-weight: 700; color: var(--accent); }
+.vraagje .keuzes { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.vraagje .keuzes button { font: inherit; font-weight: 600; text-align: left; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--fg); cursor: pointer; }
+.vraagje .keuzes button[aria-pressed="true"] { border-color: var(--accent); }
+.vraagje .keuzes button.goed { border-color: #1f7a3d; background: var(--vlak-groen); }
+.vraagje .keuzes button.fout { border-color: var(--kracht, #d62828); }
+.vraagje .uitslag { font-weight: 600; }
+.vraagje .uitslag:empty { display: none; }
+.vraagje .open { font: inherit; font-weight: 700; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.vraagje .antwoord { margin-bottom: 0; }
+.probeer { margin: 12px 0; }
+.probeer > b { color: var(--teal-donker); }
+.probeer ol { margin: 4px 0 0; padding-left: 22px; }
+.probeer li { margin: 4px 0; max-width: 65ch; }
+/* Uitklapblok "Wat moet je kennen?", ook op pagina's zonder algemeen.css. */
+details.weten { border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin-top: 10px; background: #fbfdfe; }
+details.weten summary { cursor: pointer; font-weight: 700; color: var(--teal-donker); min-height: 28px; }

@@ -1,7 +1,6 @@
 /*
  * Natuurkundige basis (voorbereiding): eigen tekeningen en de zelftest.
  *  - <div class="tk" data-basis="naam"></div> krijgt de tekening `naam` (SVG, zelf getekend).
- *  - <section id="check"> met .stelling-elementen telt de antwoorden en geeft een uitslag.
  * Kleuren zoals in Zeilnerd: kracht rood, resulterende kracht donkerrood, drijfkracht blauw,
  * moment paars, werkelijke wind oranje, vaartwind groen, schijnbare wind blauw.
  */
@@ -353,45 +352,7 @@
     });
   };
 
-  /* ---------- Zelftest: tel de eerste antwoorden in de snelle check ---------- */
-  function zelftest() {
-    const check = document.getElementById('check');
-    if (!check) return;
-    const st = [...check.querySelectorAll('.stelling')].filter((x) => !x.hidden);
-    if (!st.length) return;
-    const box = document.createElement('div');
-    box.className = 'zelftest';
-    box.innerHTML = '<p class="stand"></p><button type="button" class="btn secondary" hidden>Opnieuw</button>';
-    check.appendChild(box);
-    const stand = box.querySelector('.stand'), opnieuw = box.querySelector('button');
-    const antw = new Map();
-    const toon = () => {
-      const n = st.length, gedaan = antw.size, goed = [...antw.values()].filter(Boolean).length;
-      box.classList.remove('klaar', 'nog');
-      if (gedaan < n) { stand.textContent = `${gedaan} van ${n} beantwoord.`; opnieuw.hidden = gedaan === 0; return; }
-      opnieuw.hidden = false;
-      if (goed >= n - 1) {
-        box.classList.add('klaar');
-        stand.textContent = `${goed} van ${n} goed. Je bent klaar met dit hoofdstuk.`;
-      } else {
-        box.classList.add('nog');
-        stand.textContent = `${goed} van ${n} goed. Lees de uitleg bij de fout beantwoorde stellingen, speel nog even met het interactieve deel en probeer het daarna opnieuw.`;
-      }
-    };
-    st.forEach((x) => x.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-      if (antw.has(x)) return;
-      antw.set(x, b.dataset.kies === x.dataset.waar);
-      toon();
-    })));
-    opnieuw.addEventListener('click', () => {
-      antw.clear();
-      st.forEach((x) => x.classList.remove('af', 'goed', 'fout'));
-      toon();
-    });
-    toon();
-  }
-
-  const init = () => { tekenAlles(); zelftest(); };
+  const init = () => { tekenAlles(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

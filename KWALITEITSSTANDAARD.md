@@ -23,6 +23,19 @@ Klik op de les om te zien wat de cursist doet. De bron ernaast laat zien hoe het
 | [Onderhoud](https://vinea-materiaal.github.io/Vinea-theorie/voorbereiding/materiaal/surf/6-onderhoud.html?sectie=surf#oefenen) | De cursist advies geven over een concrete situatie en uitleggen welke schade dat voorkomt. | [14-surf-6.html](_bouw/paginas/14-surf-6.html) |
 | [Onderdelen van jouw surfset](https://vinea-materiaal.github.io/Vinea-theorie/voorbereiding/materiaal/surf/7-onderdelen.html?sectie=surf#onderdelen) | Een onderdeel verkennen, herkennen en zelf aanwijzen. Vraag ook waarvoor het dient. | [14-surf-7.html](_bouw/paginas/14-surf-7.html) |
 
+## Voorbeeldles voor de boten: Wind
+
+Voor aero hydro van zwaardboot, kielboot en catamaran is [Wind](_bouw/paginas/22-ah-2-wind.html) de voorbeeldles. De volgorde is die van de presentatie *CWO B - Aero Hydro 2027*, zodat site en presentatie bij elkaar horen.
+
+1. **Kopvraag**: één situatie op het water, in `<p class="vraag">`.
+2. **Op het water** (`#kennen`): drie zinnen die je op het water hoort of ziet (`<ul class="herkenbaar">`), en in een paar zinnen wat je na dit hoofdstuk kunt. *Wat moet je kennen?* staat dichtgeklapt in `<details class="weten">`.
+3. **Per model**: eerst een voorspelvraag (`data-vraag="voorspel"`), dan `<div class="probeer">` met hoogstens drie genummerde stappen **boven** het model, dan het model, dan `<details class="uitleg">` zonder `open`.
+4. **Bij je cursist** (`#cursist`): *Wat zie je?*, *Wat zeg je?* en *Zo oefen je het*. Daarna *Leg het uit*: een vraag van een cursist, met *Zat dit erin?* dichtgeklapt.
+5. **Teken het zelf** (`#tekenen`): opdracht met een dichtgeklapt stappenplan. Geen antwoord en geen voorbeeldtekening.
+6. **Snelle check** (`#check`): vijf tot zeven stellingen en twee casussen (`data-vraag="casus"`).
+
+Verander nooit het pad van een pagina of een bestaand `id`: de QR-codes in de presentatie wijzen ernaar. Nieuwe `id`'s toevoegen mag.
+
 ## Wat maakt een les goed?
 
 - **Schrijf voor een beginnend instructeur.** Spreek de cursist aan met ‘je’. Begin met een herkenbare vraag. Gebruik korte zinnen en verklaar een vakterm waar de cursist hem nodig heeft. Markeer herhaling uit de voorbereiding met ‘Even opfrissen’ en verwijs naar de precieze uitleg.
