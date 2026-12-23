@@ -159,8 +159,8 @@
       } else {
         pad(s, `M${cx - 100},80 L${cx + 90},76 Q${cx + 104},82 ${cx + 98},90 Q${cx + 40},118 ${cx - 90},112 Q${cx - 102},106 ${cx - 100},80 Z`, romp);
         veel(s, [[cx - 108, 86], [cx - 96, 86], [cx - 94, 146], [cx - 106, 142]], { fill: K.tealL, stroke: K.teal });
-        tekst(s, cx - 10, 140, 'diepe, smalle romp', { s: 13 });
-        tekst(s, cx - 90, 162, 'roerblad', { a: 'start', s: 13 });
+        tekst(s, cx - 86, 140, 'roerblad', { a: 'start', s: 13 });
+        tekst(s, cx + 12, 170, 'diepe, smalle romp', { s: 13 });
         titel(s, cx, 26, 'Catamaran (Topaz 16)');
       }
     });
@@ -294,50 +294,48 @@
   };
 
   T.tuigen = (host) => {
-    const s = svg(host, 720, 270, 'Tuigvormen: gaffel-, spriet- en toptuig voor het grootzeil, en cat- en sloeptuig voor de boot');
+    const s = svg(host, 720, 270, 'Vijf tuigvormen, boeg rechts: gaffeltuig, spriettuig en torentuig verschillen in de vorm van het grootzeil; cattuig heeft één zeil, sloeptuig een grootzeil en een fok');
+    // Zijaanzicht, boeg rechts: het grootzeil zit altijd achter (links van) de mast.
     const romp = (cx) => {
-      water(s, cx - 66, 214, 132, 22);
-      pad(s, `M${cx - 58},206 L${cx + 56},202 Q${cx + 54},212 ${cx + 46},216 L${cx - 56},218 Z`, { fill: '#fff', stroke: K.fg, 'stroke-width': 2 });
+      water(s, cx - 66, 204, 132, 22);
+      pad(s, `M${cx - 58},196 L${cx + 56},192 Q${cx + 54},202 ${cx + 46},206 L${cx - 56},208 Z`, { fill: '#fff', stroke: K.fg, 'stroke-width': 2 });
     };
     const zeil = { fill: K.zeil, stroke: K.fg, 'stroke-width': 2 };
-    // 1 gaffel
-    let cx = 72; romp(cx);
-    lijn(s, cx - 10, 204, cx - 10, 60, K.alu, 4);
-    veel(s, [[cx - 10, 112], [cx + 40, 56], [cx + 48, 190], [cx - 10, 190]], zeil);
-    lijn(s, cx - 12, 114, cx + 44, 52, K.hout, 4);
-    lijn(s, cx - 10, 192, cx + 52, 192, K.hout, 3);
-    titel(s, cx, 254, 'Gaffeltuig');
-    // 2 spriet
-    cx = 216; romp(cx);
-    lijn(s, cx - 24, 204, cx - 24, 62, K.hout, 4);
-    veel(s, [[cx - 24, 72], [cx + 40, 56], [cx + 44, 186], [cx - 24, 186]], zeil);
-    lijn(s, cx - 24, 150, cx + 42, 54, K.hout, 3);
-    lijn(s, cx - 24, 188, cx + 46, 188, K.hout, 3);
-    titel(s, cx, 254, 'Spriettuig');
-    // 3 top
-    cx = 360; romp(cx);
-    lijn(s, cx - 14, 204, cx - 14, 40, K.alu, 4);
-    pad(s, `M${cx - 14},44 Q${cx + 24},110 ${cx + 46},188 L${cx - 14},190 Z`, zeil);
-    lijn(s, cx - 14, 192, cx + 50, 192, K.alu, 3);
-    titel(s, cx, 254, 'Torentuig');
-    // 4 cat
-    cx = 504; romp(cx);
-    lijn(s, cx + 28, 204, cx + 28, 46, K.alu, 4);
-    pad(s, `M${cx + 28},50 Q${cx - 6},120 ${cx - 46},188 L${cx + 28},190 Z`, zeil);
-    lijn(s, cx + 28, 192, cx - 50, 192, K.alu, 3);
-    titel(s, cx, 254, 'Cattuig');
-    // 5 sloep
-    cx = 648; romp(cx);
-    lijn(s, cx, 204, cx, 44, K.alu, 4);
-    pad(s, `M${cx},48 Q${cx - 26},120 ${cx - 52},188 L${cx},190 Z`, zeil);
-    lijn(s, cx, 192, cx - 56, 192, K.alu, 3);
-    lijn(s, cx, 64, cx + 52, 202, K.staand, 1.5);
-    veel(s, [[cx + 4, 74], [cx + 48, 194], [cx + 12, 192]], { fill: K.tealL, stroke: K.teal, 'stroke-width': 2 });
-    titel(s, cx, 254, 'Sloeptuig');
-    // koppen
-    lijn(s, 432, 16, 432, 240, K.border || '#d5e3ea', 2, '4 4');
-    tekst(s, 216, 22, 'vorm van het grootzeil', { s: 13, k: K.teal, w: 700 });
-    tekst(s, 576, 22, 'aantal zeilen', { s: 13, k: K.teal, w: 700 });
+    const kop = (cx, naam, sub) => { titel(s, cx, 246, naam); tekst(s, cx, 264, sub, { s: 12, k: K.muted }); };
+    // 1 gaffel: het bovenlijk hangt aan een schuine gaffel
+    let cx = 72, m = cx + 12; romp(cx);
+    lijn(s, m, 194, m, 50, K.alu, 4);
+    veel(s, [[m, 102], [cx - 34, 44], [cx - 46, 178], [m, 180]], zeil);
+    lijn(s, m + 2, 104, cx - 38, 40, K.hout, 4);
+    lijn(s, m, 182, cx - 50, 180, K.hout, 3);
+    kop(cx, 'Gaffeltuig', 'schuine gaffel');
+    // 2 spriet: een stok van de mast naar de bovenhoek
+    cx = 216; m = cx + 22; romp(cx);
+    lijn(s, m, 194, m, 52, K.hout, 4);
+    veel(s, [[m, 62], [cx - 36, 44], [cx - 42, 176], [m, 176]], zeil);
+    lijn(s, m, 146, cx - 38, 42, K.hout, 3);
+    lijn(s, m, 178, cx - 46, 178, K.hout, 3);
+    kop(cx, 'Spriettuig', 'spriet door het zeil');
+    // 3 toren: hoog driehoekig zeil
+    cx = 360; m = cx + 12; romp(cx);
+    lijn(s, m, 194, m, 28, K.alu, 4);
+    pad(s, `M${m},32 Q${cx - 34},100 ${cx - 48},178 L${m},180 Z`, zeil);
+    lijn(s, m, 182, cx - 52, 180, K.alu, 3);
+    kop(cx, 'Torentuig', 'driehoekig');
+    // 4 cat: één zeil, mast ver naar voren
+    cx = 504; m = cx + 34; romp(cx);
+    lijn(s, m, 194, m, 34, K.alu, 4);
+    pad(s, `M${m},38 Q${cx - 10},104 ${cx - 40},178 L${m},180 Z`, zeil);
+    lijn(s, m, 182, cx - 44, 180, K.alu, 3);
+    kop(cx, 'Cattuig', 'één zeil');
+    // 5 sloep: grootzeil en fok
+    cx = 648; m = cx; romp(cx);
+    lijn(s, m, 194, m, 34, K.alu, 4);
+    pad(s, `M${m},38 Q${cx - 30},104 ${cx - 52},178 L${m},180 Z`, zeil);
+    lijn(s, m, 182, cx - 56, 180, K.alu, 3);
+    lijn(s, m, 54, cx + 52, 192, K.staand, 1.5);
+    veel(s, [[cx + 5, 66], [cx + 48, 184], [cx + 12, 182]], { fill: K.tealL, stroke: K.teal, 'stroke-width': 2 });
+    kop(cx, 'Sloeptuig', 'grootzeil en fok');
   };
 
   /* =========================================================
@@ -361,7 +359,7 @@
     pad(s, 'M268,102 Q290,116 306,132', { stroke: kl[2], 'stroke-width': 12 });
     titel(s, 150, 34, 'Geslagen');
     tekst(s, 150, 150, 'drie strengen om elkaar gedraaid', { s: 13, k: K.muted });
-    tekst(s, 320, 52, 'streng', { a: 'start', s: 13 });
+    tekst(s, 296, 40, 'streng', { a: 'end', s: 13 });
     // gevlochten
     const cp2 = el('clipPath', { id: id + 'b' }, defs);
     el('rect', { x: 370, y: 70, width: 170, height: 44, rx: 6 }, cp2);

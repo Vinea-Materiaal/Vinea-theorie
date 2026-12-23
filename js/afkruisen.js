@@ -281,6 +281,9 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
 
   /* ---------- Controls ---------- */
 
+  // Eerst zelf stap voor stap; de hele film afspelen kan ook.
+  const stapRow = AH.htmlEl('div', { class: 'staprow' }, controls);
+  const st = AH.stappen(stapRow, { fasen: () => sim.phases, T, tijd: () => t, seek: (v) => seek(v), speel: () => setPlaying(true) });
   const playRow = AH.htmlEl('div', { class: 'playrow' }, controls);
   const playBtn = AH.button(playRow, { label: '▶ Speel af', onClick: () => toggle() });
   const time = AH.slider(playRow, { label: 'Tijd', min: 0, max: T, step: 0.05, value: 0, fmt: (v) => `${AH.fmt(v, 1)} s` });
@@ -399,8 +402,12 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     for (const { d, e } of gustEls) AH.attr(e, { cx: gc[0], cy: gc[1], rx: (sim.g.rx - d) * SC, ry: (sim.g.ry - d) * SC });
     for (const e of [clipE, maskE]) AH.attr(e, { cx: gc[0], cy: gc[1], rx: sim.g.rx * SC, ry: sim.g.ry * SC });
     const front = gc[1] + sim.g.ry * SC, back = gc[1] - sim.g.ry * SC;
-    const ly = front - 26 > 110 && front < H - 20 ? front - 26 : back + 30 > 110 && back + 30 < H - 20 ? back + 30 : -1;
-    AH.attr(gustLbl, { x: anchor[0] + 150, y: ly });
+    let ly = front - 26 > 110 && front < H - 20 ? front - 26 : back + 30 > 110 && back + 30 < H - 20 ? back + 30 : -1;
+    // Smal scherm: tussen de windpijl en het rondje, waar geen andere tekst staat.
+    if (narrow && ly > 0 && ly < anchor[1]) ly = Math.min(ly, 196);
+    // Niet over de boot of de winddriehoek heen (die wijst bij opkruisen omhoog, bij afkruisen omlaag).
+    if (narrow && ly > anchor[1] - (UP ? 110 : 60) && ly < anchor[1] + (UP ? 60 : 100)) ly = -1;
+    AH.attr(gustLbl, { x: narrow ? W * 0.5 : anchor[0] + 150, y: ly });
     gustLbl.style.display = ly > 0 ? '' : 'none';
 
     // Moving marks, in the frame of the boat: water streams back, air moves with the schijnbare wind.
@@ -467,7 +474,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     // Dieptewinst: hoeveel verder benedenwinds (lager op het scherm) je bent dan de spookboot.
     // Hoogtewinst (aan de wind): hoeveel verder bovenwinds (hoger op het scherm).
     const gain = UP ? g.p[1] - m.p[1] : m.p[1] - g.p[1];
-    const showGain = Math.abs(gain) > 0.3;
+    const showGain = Math.abs(gain) > (narrow && !UP ? 1.5 : 0.3);
     hoogG.style.display = showGain ? '' : 'none';
     if (showGain) {
       const lw = narrow ? 125 : 150;
@@ -475,7 +482,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
       AH.attr(hl1, { x1: mp[0] + 8, x2: bx + 8, y1: mp[1], y2: mp[1] });
       AH.attr(hl2, { x1: gp[0] + 8, x2: bx + 8, y1: gp[1], y2: gp[1] });
       AH.attr(hBar, { d: `M${bx - 6} ${mp[1]}H${bx + 6}M${bx} ${mp[1]}V${gp[1]}M${bx - 6} ${gp[1]}H${bx + 6}` });
-      AH.attr(hTxt, { x: bx + 12, y: (mp[1] + gp[1]) / 2 });
+      AH.attr(hTxt, { x: bx + 12, y: narrow ? Math.max(205, (mp[1] + gp[1]) / 2) : (mp[1] + gp[1]) / 2 });
       const wd = UP ? 'hoogte' : 'diepte';
       hTxt.textContent = narrow ? `${wd} ${gain > 0 ? '+' : '−'}${AH.fmt(Math.abs(gain), 1)} m` : `${wd}${gain > 0 ? 'winst' : 'verlies'} ${AH.fmt(Math.abs(gain), 1)} m`;
     }
@@ -555,6 +562,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   /* ---------- Time ---------- */
 
   function seek(tt) {
+    st.los();
     t = tt;
     if (playing) setPlaying(false);
     draw();
@@ -565,6 +573,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     if (on) anim.start();
   }
   function toggle() {
+    st.los();
     if (!playing && t >= T - 0.01) t = 0;
     setPlaying(!playing);
   }
@@ -577,6 +586,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
     const ph = sim.phases;
     const slow = (t > ph[1][0] - 0.6 && t < ph[2][0] + 3) || (t > ph[3][0] - 0.6 && t < ph[4][0] + 3);
     t = Math.min(T, t + dt * (slow ? 0.9 : SPEED));
+    if (st.klaar(t)) { t = st.eind; st.los(); setPlaying(false); }
     if (t >= T) setPlaying(false);
     draw();
   });
@@ -617,14 +627,5 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   let io = null;
   root._afkStop = () => { ro.disconnect(); if (io) io.disconnect(); playing = false; anim.stop(); };
 
-  // Start the film the first time it comes into view (not with reduced motion: then the timeline is the way).
-  if (!AH.reduceMotion) {
-    io = new IntersectionObserver((e) => {
-      if (e[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (t === 0) setPlaying(true); }, 600); }
-    }, { threshold: 0.4 });
-    io.observe(root);
-  } else {
-    t = T;
-    draw();
-  }
+  // De film start niet vanzelf: de cursist zet zelf de stappen.
 });

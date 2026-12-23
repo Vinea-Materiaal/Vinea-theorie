@@ -78,10 +78,15 @@
   }
   // Boot van bovenaf, boeg in richting `hoek` (0 = omhoog, 90 = naar rechts).
   function rompBoven(p, cx, cy, L, B, hoek = 0) {
-    const h = L / 2, b = B / 2;
-    const d = `M0 ${-h} C ${b * 1.05} ${-h * 0.45} ${b} ${h * 0.35} ${b * 0.72} ${h} L ${-b * 0.72} ${h} C ${-b} ${h * 0.35} ${-b * 1.05} ${-h * 0.45} 0 ${-h} Z`;
+    const rechts = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24;
+      const w = t < 0.62 ? (1 - (1 - t / 0.62) ** 2) ** 0.85 : 1 - 0.2 * ((t - 0.62) / 0.38) ** 1.5;
+      rechts.push([w * B / 2, (t - 0.5) * L]);
+    }
+    const rond = rechts.concat(rechts.slice().reverse().map(([x, y]) => [-x, y]));
     const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${hoek})` }, p);
-    el('path', { d, fill: '#ffffff', 'fill-opacity': 0.85, stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
+    el('path', { d: 'M' + rond.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') + 'Z', fill: '#ffffff', 'fill-opacity': 0.9, stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
     return g;
   }
   // Punt in de boot (achteraanzicht, lokaal: x naar stuurboord, y omlaag, oorsprong midden waterlijn) naar de tekening.
@@ -150,18 +155,18 @@
     punt(s, O[0], O[1], K.fg, 6);
     tekst(s, 128, 100, 'vooruit', { k: K.kracht, a: 'end' });
     tekst(s, 200, 200, 'opzij', { k: K.kracht });
-    tekst(s, 246, 48, 'resulterende kracht', { k: K.res, a: 'start', s: 14 });
-    lijn(s, 330, 40, 330, 285, '#d5e3ea', 2, null);
-    titel(s, 455, 24, 'Kop aan staart');
-    const Q = [400, 245];
-    pijl(s, Q[0], Q[1], 400, 125, K.kracht);
-    pijl(s, 400, 125, 500, 125, K.kracht);
-    pijl(s, Q[0], Q[1], 500, 125, K.res, 7);
+    tekst(s, 252, 112, 'resulterende', { k: K.res, a: 'start', s: 14 }); tekst(s, 252, 130, 'kracht', { k: K.res, a: 'start', s: 14 });
+    lijn(s, 356, 40, 356, 285, '#d5e3ea', 2, null);
+    titel(s, 470, 24, 'Kop aan staart');
+    const Q = [430, 245];
+    pijl(s, Q[0], Q[1], 430, 125, K.kracht);
+    pijl(s, 430, 125, 530, 125, K.kracht);
+    pijl(s, Q[0], Q[1], 530, 125, K.res, 7);
     punt(s, Q[0], Q[1], K.fg, 6);
-    tekst(s, 390, 190, 'vooruit', { k: K.kracht, a: 'end' });
-    tekst(s, 450, 113, 'opzij', { k: K.kracht });
-    tekst(s, 470, 215, 'zelfde', { k: K.res, a: 'start', s: 14 });
-    tekst(s, 470, 233, 'antwoord', { k: K.res, a: 'start', s: 14 });
+    tekst(s, 420, 190, 'vooruit', { k: K.kracht, a: 'end' });
+    tekst(s, 480, 113, 'opzij', { k: K.kracht });
+    tekst(s, 494, 215, 'zelfde', { k: K.res, a: 'start', s: 14 });
+    tekst(s, 494, 233, 'antwoord', { k: K.res, a: 'start', s: 14 });
   };
 
   // Hoofdstuk 2: de deur.

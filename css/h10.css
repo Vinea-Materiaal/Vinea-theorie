@@ -27,4 +27,4 @@
 }
 .schoot .schaal { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: -6px; }
 .schoot .stand { font-weight: 700; color: var(--fg); }
-.schoot .stand[data-ok="true"] { color: var(--vaart); }
+.schoot .stand[data-ok="true"] { color: #1f7a3d; }

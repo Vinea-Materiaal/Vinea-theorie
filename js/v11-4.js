@@ -38,7 +38,10 @@ AH.viz('v11-4', ({ stage, controls }) => {
   const s = AH.svg(stage, { viewBox: [0, 0, W_PX, H_PX], label: 'Twee boten aan de wind van boven, met de windschaduw achter en onder de boten' });
   s.classList.add('start-map');
   AH.el('rect', { x: 0, y: 0, width: W_PX, height: H_PX, fill: C.water }, s);
-  const heat = AH.el('g', {}, s);
+  // De vervaging haalt de blokjes uit de schaduw.
+  const vaag = AH.el('filter', { id: 'v114-vaag', x: '-5%', y: '-5%', width: '110%', height: '110%' }, s);
+  AH.el('feGaussianBlur', { stdDeviation: 11 }, vaag);
+  const heat = AH.el('g', { filter: 'url(#v114-vaag)' }, s);
   const cells = [];
   for (let x = X0; x < X1; x += CELL) for (let y = Y0; y < Y1; y += CELL) {
     const q = toMap([x, y]);
@@ -46,11 +49,12 @@ AH.viz('v11-4', ({ stage, controls }) => {
   }
   AH.arrow(s, { color: C.werkelijk, width: 6, label: 'wind', side: 1 }).set([W_PX - 100, 20], [W_PX - 100, 80]);
   const A = [0, 0];
+  const BOOT = matchMedia('(max-width: 860px)').matches ? 17 : 12;   // op een telefoon de boten groter dan op schaal
   const otherG = AH.el('g', {}, s);
-  const other = AH.boatTop(otherG, { s: 12, crew: 2, type: AHW.SITE.key });
+  const other = AH.boatTop(otherG, { s: BOOT, crew: 2, type: AHW.SITE.key });
   const otherLbl = AH.text(s, 0, 0, '', { cls: 'lbl', fill: C.fg });
   const meG = AH.el('g', {}, s);
-  const me = AH.boatTop(meG, { s: 12, crew: 2, type: AHW.SITE.key });
+  const me = AH.boatTop(meG, { s: BOOT, crew: 2, type: AHW.SITE.key });
   const hit = AH.el('circle', { r: 34, fill: '#fff', opacity: 0.01 }, meG);
   const meLbl = AH.text(s, 0, 0, 'jij', { cls: 'lbl big', fill: C.title });
 
@@ -97,7 +101,7 @@ AH.viz('v11-4', ({ stage, controls }) => {
     const p = fromMap(q);
     const d = V.sub(p, A);
     // Keep the boats apart (about a boat length) and on the drawing.
-    const n = V.len(d) < 7 ? V.add(A, V.mul(V.norm(d), 7)) : p;
+    const min = 7 * BOOT / 12, n = V.len(d) < min ? V.add(A, V.mul(V.norm(d), min)) : p;
     B = [AH.clamp(n[0], X0 + 6, X1 - 6), AH.clamp(n[1], Y0 + 6, Y1 - 6)];
     placeC.value = null;
     update();

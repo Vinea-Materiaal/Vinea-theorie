@@ -44,7 +44,11 @@ AH.viz('v7-2', ({ root, stage, controls }) => {
   // The Polyvalk from behind: a little wider, with a fixed kiel instead of a zwaard.
   const VALK_REAR = { sections: [AH.hullSection().map(([x, y]) => [x * 1.11, y * 1.1])], keel: [[-0.08, 0.18], [0.08, 0.18], [0.05, 0.8], [-0.05, 0.8]], deck: -AH.BOAT.freeboard * 1.1 };
   const monoR = AH.boatRear(r, { s: SR, ...(BT.key === 'polyvalk' ? VALK_REAR : {}) });
-  const crewR = AH.el('circle', { r: 0.2 * SR, fill: '#f2c29b', stroke: C.hullLine, 'stroke-width': 1.5 }, r);
+  // De bemanning zit op de rand: been, lijf en hoofd, met de benen naar het midden van de boot.
+  const crewR = AH.el('g', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, r);
+  const been = AH.el('path', { stroke: C.hullLine, 'stroke-width': 0.17 * SR }, crewR);
+  AH.el('path', { d: `M0 0L0 ${-0.5 * SR}`, stroke: '#e8702a', 'stroke-width': 0.27 * SR }, crewR);
+  AH.el('circle', { cy: -0.83 * SR, r: 0.17 * SR, fill: '#f2c29b', stroke: C.hullLine, 'stroke-width': 1.5 }, crewR);
   const catR = catRear(r, SR);
   AH.el('line', { x1: -200, y1: 0, x2: 200, y2: 0, stroke: C.waterDeep, 'stroke-width': 2 }, r);
   const dropZp = AH.el('line', { stroke: C.zp, 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, r);
@@ -79,7 +83,7 @@ AH.viz('v7-2', ({ root, stage, controls }) => {
   const tLp = AH.point(tg, { label: 'Lp', color: C.lp, r: 7 });
 
   /* ---------- Controls ---------- */
-  const heel = AH.slider(controls, { label: 'Helling', min: -20, max: 20, step: 1, value: 0, fmt: (v) => (v === 0 ? 'rechtop' : `${Math.abs(v)}° naar ${v > 0 ? 'lij' : 'loef'}`) });
+  const heel = AH.slider(controls, { label: 'Helling', min: -20, max: 20, step: 1, value: BT.cat ? 6 : 12, fmt: (v) => (v === 0 ? 'rechtop' : `${Math.abs(v)}° naar ${v > 0 ? 'lij' : 'loef'}`) });
   const crew = AH.slider(controls, { label: 'Bemanning', min: -1, max: 1, step: 0.1, value: 0, fmt: (v) => (Math.abs(v) < 0.05 ? 'midden' : v > 0 ? 'naar voren' : 'naar achteren') });
   const cat = AH.toggle(controls, { label: 'Catamaran', value: BT.cat });   // on when the Topaz is chosen
   // Vinea thema's: with a bootknop (js/bootknop.js) the boat is chosen there, so no switch here.
@@ -134,8 +138,9 @@ AH.viz('v7-2', ({ root, stage, controls }) => {
       monoR.set({ heel: h, sailOut });
       zpR = monoR.toParent([ZP_OUT, -P.zpHeight]);
       lpR = monoR.toParent([0, P.lpDepth]);
-      const cr = monoR.toParent([0.85 * AH.clamp(h / 12, -1, 1), -0.75]);
-      AH.attr(crewR, { cx: cr[0], cy: cr[1] });
+      const kant = AH.clamp(h / 12, -1, 1), cr = monoR.toParent([0.72 * kant, -0.55]);
+      AH.attr(crewR, { transform: `translate(${cr[0].toFixed(1)} ${cr[1].toFixed(1)})` });
+      AH.attr(been, { d: `M0 0L${(-0.4 * kant * SR).toFixed(1)} ${(0.04 * SR).toFixed(1)}L${(-0.44 * kant * SR).toFixed(1)} ${(0.36 * SR).toFixed(1)}` });
     } else {
       catR.set(h);
       zpR = catR.toParent([CAT_ZP_OUT, -P.zpHeight]);
@@ -279,7 +284,9 @@ AH.viz('v7-2', ({ root, stage, controls }) => {
     AH.el('line', { x1: 0, y1: -0.45 * s, x2: 0, y2: -AH.BOAT.mastHeight * s, stroke: C.hullLine, 'stroke-width': 3 }, inner);
     const hy = -AH.BOAT.mastHeight * s, by = -0.9 * s, bx = 0.35 * s;
     AH.el('path', { d: `M0 ${hy}Q${bx * 0.9} ${(hy + by) / 2} ${bx} ${by}`, fill: 'none', stroke: C.hullLine, 'stroke-width': 2.5 }, inner);
-    const crewDot = AH.el('circle', { r: 0.2 * s, fill: '#f2c29b', stroke: C.hullLine, 'stroke-width': 1.5 }, inner);
+    const crewDot = AH.el('g', { 'stroke-linecap': 'round', fill: 'none' }, inner);
+    AH.el('path', { d: `M0 0L0 ${-0.5 * s}`, stroke: '#e8702a', 'stroke-width': 0.27 * s }, crewDot);
+    AH.el('circle', { cy: -0.83 * s, r: 0.17 * s, fill: '#f2c29b', stroke: C.hullLine, 'stroke-width': 1.5 }, crewDot);
     let heelNow = 0;
     return {
       el: g,
@@ -288,7 +295,7 @@ AH.viz('v7-2', ({ root, stage, controls }) => {
         // Weight on one hull: that hull goes deeper and the other one lifts (rotate about the loaded hull).
         AH.attr(inner, { transform: `rotate(${h})` });
         const lee = AH.clamp(0.5 + h / 10, 0, 1);
-        AH.attr(crewDot, { cx: CAT_X * 0.85 * (2 * lee - 1) * s, cy: -0.7 * s });
+        AH.attr(crewDot, { transform: `translate(${(CAT_X * 0.85 * (2 * lee - 1) * s).toFixed(1)} ${(-0.62 * s).toFixed(1)})` });
       },
       toParent(pm) { return V.rot(V.mul(pm, s), heelNow); },
     };

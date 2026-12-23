@@ -535,7 +535,7 @@
     const rows = AHZ.LEVELS.map((L) => {
       const tr = AH.htmlEl('tr', {}, body);
       const th = AH.htmlEl('th', { text: L.name }, tr);
-      th.style.color = LEVEL_COLOR[L.key];
+      th.style.color = AH.tekstkleur(LEVEL_COLOR[L.key]);
       return [AH.htmlEl('td', {}, tr), AH.htmlEl('td', {}, tr), AH.htmlEl('td', {}, tr)];
     });
     const tw = AH.htmlEl('tr', { class: 'twist' }, body);

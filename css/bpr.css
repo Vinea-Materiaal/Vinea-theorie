@@ -35,7 +35,7 @@ table.bpr { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-t
 /* De regels op volgorde */
 .regels-lijst { counter-reset: r; list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
 .regels-lijst > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 320px; gap: 12px; align-items: start; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-.regels-lijst .rn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; font-size: 1.2rem; }
+.regels-lijst .rn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--teal-donker); color: #fff; font-weight: 700; font-size: 1.2rem; }
 .regels-lijst h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .regels-lijst p { margin: 0 0 6px; }
 .regels-lijst .tk { width: 100%; }
@@ -49,7 +49,7 @@ table.bpr { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-t
 .ladder .nee { color: var(--muted); text-decoration: line-through; text-decoration-color: #b8c2d0; }
 .ladder .nee .tag { text-decoration: none; }
 .ladder .ja { background: var(--vlak-groen); color: #1f7a3d; font-weight: 700; }
-.ladder .later { color: #b8c2d0; }
+.ladder .later { color: #667089; }
 .ladder .tag { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 
 /* Interactieve onderdelen */
@@ -78,7 +78,7 @@ table.bpr { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-t
 .sein-lijst li.groot { background: #f7f8fb; }
 .sein-lijst li.groot .naam::after { content: ' · alleen groot schip'; color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 680px) { .sein-lijst li { grid-template-columns: 40px 1fr; } .sein-lijst .naam { grid-column: 1 / -1; } }
-.play { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--teal); color: #fff; font-size: 0.9rem; cursor: pointer; }
+.play { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--teal-donker); color: #fff; font-size: 0.9rem; cursor: pointer; }
 .play.speelt { background: var(--accent); }
 .blokjes { display: inline-flex; gap: 4px; align-items: center; }
 .blokjes i { display: inline-block; height: 12px; background: var(--fg); border-radius: 2px; }

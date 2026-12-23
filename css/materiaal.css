@@ -6,7 +6,7 @@
 .ankers figcaption { font-weight: 700; font-size: 0.95rem; text-align: center; }
 .ankers figcaption small { display: block; font-weight: 600; color: var(--muted); font-size: 0.8rem; }
 .ankers .opv { display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #eef1f4; color: var(--muted); }
-.ankers .opv.ja { background: var(--teal); color: #fff; }
+.ankers .opv.ja { background: var(--teal-donker); color: #fff; }
 @media (max-width: 680px) { .ankers { grid-template-columns: 1fr 1fr; } }
 
 /* Tabellen */

@@ -11,6 +11,7 @@ AH.viz('v11-3', ({ root, stage, controls }) => {
   const { C, V } = AH;
   const D = 260;                                  // start to the finish line, m
   const EDGE = 170;                               // half the width of the field, m
+  const BOOT = matchMedia('(max-width: 860px)').matches ? 14 : 11;   // op een telefoon de boten groter dan op schaal
   const TACK = AHW.SITE.tack;                     // s a tack takes (per boat, an estimate)
   const FAST = 6;                                 // seconds of race per second on screen
   const SHIFT = 10, PERIOD = 60;                  // the wind swings ±SHIFT° in PERIOD s
@@ -30,9 +31,9 @@ AH.viz('v11-3', ({ root, stage, controls }) => {
   const ghostTrail = AH.el('polyline', { fill: 'none', stroke: C.muted, 'stroke-width': 3, opacity: 0.5 }, s);
   const meTrail = AH.el('polyline', { fill: 'none', stroke: '#fff', 'stroke-width': 3 }, s);
   const ghostG = AH.el('g', { opacity: 0.5 }, s);
-  const ghost = AH.boatTop(ghostG, { s: 11, crew: 2, type: AHW.SITE.key });
+  const ghost = AH.boatTop(ghostG, { s: BOOT, crew: 2, type: AHW.SITE.key });
   const meG = AH.el('g', {}, s);
-  const me = AH.boatTop(meG, { s: 11, crew: 2, type: AHW.SITE.key });
+  const me = AH.boatTop(meG, { s: BOOT, crew: 2, type: AHW.SITE.key });
   const windC0 = [W_PX - 80, 80];
   AH.el('circle', { cx: windC0[0], cy: windC0[1], r: 52, fill: '#fff', opacity: 0.7 }, s);
   // Dashed: the mean wind. The arrow: the wind now.

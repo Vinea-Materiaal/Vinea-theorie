@@ -1,6 +1,6 @@
 /*
  * Wegwijzer aero hydro toepassing: per sectie de kernpunten in de vier thema's.
- * Komt er een nieuwe examenversie, pas dan alleen KERN hieronder aan.
+ * Veranderen de kernpunten van een sectie, pas dan alleen KERN hieronder aan.
  *
  *   <div data-wegwijzer></div>      overzicht: alle thema's (toepassing/index.html)
  *   <div data-wegwijzer="1"></div>  alleen thema 1, als korte regel bovenaan de themapagina

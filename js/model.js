@@ -45,6 +45,8 @@
    *   trapeze   the crew can stand out on a trapeze
    *   crewLp    how far the crew, all the way forward or aft, moves the lateraalpunt (m): the
    *             bow or the stern goes deeper. Little on the heavy Valk, much on the light cat.
+   *   planing   false = never planes (the heavy Valk stays near its hull speed)
+   *   slender   true = the narrow hulls of a cat make a much smaller bow wave (see hullResistance)
    *   tack      seconds lost per overstag (estimate): a cat stops in the wind, a heavy Valk
    *             carries its speed through the turn but takes longer to get going again
    */
@@ -62,6 +64,7 @@
       mainArea: 13, jibArea: 4, rmMax: 2500, speed: 0.9, zpHeight: 3.1,
       foil: { name: 'kiel', area: 0.45, ar: 1.2, movable: false }, hullLatArea: 0.45,
       ballast: { mass: 150, depth: 0.65 }, trapeze: false, cat: false, crewLp: 0.15, tack: 5,
+      planing: false,   // te zwaar om te planeren: blijft rond de rompsnelheid (± 6 kn)
     },
     topaz: {
       key: 'topaz', name: 'Topaz 16', kind: 'catamaran',
@@ -69,6 +72,7 @@
       mainArea: 11.6, jibArea: 2.7, rmMax: 3000, speed: 1.35, zpHeight: 2.9,
       foil: { name: 'scheg', area: 0.5, ar: 0.6, movable: false }, hullLatArea: 0.2,
       ballast: null, trapeze: true, cat: true, crewLp: 0.4, tack: 8,
+      slender: true,    // smalle rompen, bijna geen golf: op halve wind sneller dan de wind
     },
   };
 
@@ -288,7 +292,7 @@
       const lat = lateral(v0, Math.min(leeway, 30), zwaard);
       // Windage of hull and crew, along the apparent wind; its backward part slows the boat.
       const air = 0.5 * RHO_AIR * aw.aws * aw.aws * P.windage * Math.cos(aw.awa * RAD);
-      const res = k * (hullResistance(v0, { planing }).total + lat.drag) + air;
+      const res = k * (hullResistance(v0, { planing: planing && B.planing !== false, slender: !!B.slender }).total + lat.drag) + air;
       const net = drive - res;
       out = { bs: v, awa: aw.awa, aws: aw.aws, boom: b, drive, side, leeway, heelMoment: hm * depower, depower, state: fs.state, resistance: res };
       const dv = clamp(net / (P.mass * k * 4), -0.3, 0.3);

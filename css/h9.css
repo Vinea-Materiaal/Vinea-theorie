@@ -46,7 +46,7 @@
 .ask { margin: 4px 0 0; font-weight: 800; }
 .answers { display: grid; gap: 6px; }
 .answers .btn { text-align: left; }
-.answers .btn.right { background: var(--vaart); border-color: var(--vaart); color: #fff; opacity: 1; }
+.answers .btn.right { background: #1f7a3d; border-color: #1f7a3d; color: #fff; opacity: 1; }
 .answers .btn.wrong { background: var(--kracht); border-color: var(--kracht); color: #fff; opacity: 1; }
 .score { margin: 0; color: var(--muted); font-weight: 700; }
 

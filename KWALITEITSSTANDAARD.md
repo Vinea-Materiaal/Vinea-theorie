@@ -42,6 +42,8 @@ Tobias wil dat de tekeningen echt goed zijn, niet alleen "het principe klopt". G
 - **Alles wat de tekst noemt, staat in de tekening.** Noemt de tekst tassen, lijnen of stootwillen, dan teken je ze.
 - **Fout en goed naast elkaar** in dezelfde scène, zodat alleen het verschil opvalt.
 - **Leesbaar.** Geen tekst over lijnen of figuren, en leiderlijnen kruisen niets belangrijks. Rood alleen voor fout of gevaar, groen voor goed, oranje voor touw.
+- **Leesbaar op een telefoon.** Reken met een tekening van 328 px breed: tekstmaat × 328 ÷ breedte van de viewBox moet minstens 11 zijn. Eén paneel is dus hoogstens 400 breed met tekst van 14. Staan er twee of meer panelen naast elkaar, zet de tekening dan in de lijst bovenin [`js/panelen.js`](js/panelen.js): op een telefoon komen ze onder elkaar.
+- **Eén bootvorm.** Gebruik in `js/ah.js` en `js/basis.js` voor een boot van bovenaf `bootBoven` (romp, zeilen, mast en zwaard) of `rompBoven` (alleen de romp). Die hebben dezelfde vorm als de boot in de interactieve onderdelen. `zitter` tekent een zittend persoon.
 - **Controleer vergroot.** Maak van elke tekening een schermafbeelding op ware grootte en vergroot, en verbeter tot er niets meer overlapt, afgesneden is of de verkeerde kant op wijst. Pas dan opleveren.
 - Dit geldt ook voor tekeningen in presentaties en handouts die bij de site horen.
 
@@ -76,6 +78,10 @@ git status --short
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
+- Draai na elke wijziging `python3 _bouw/controle.py` (± 1 minuut). Rode regels moeten 0 zijn, oranje regels mogen niet hoger worden. Bekijk daarna zelf de schermfoto's van de gewijzigde pagina: `python3 _bouw/controle.py --foto programma/trim.html --sectie kielboot`, op 390 en op 1280 px breed.
+- Een examentekst hoort nooit in deze map. Vergelijken kan met een bestand erbuiten: `python3 _bouw/controle.py --examen ~/prive/examen.txt`.
+- Tabellen: past een tabel op 390 px niet, zet dan `kaarten` in de class van de `<table>`. Elke rij wordt op een telefoon een kaart ([`js/tabellen.js`](js/tabellen.js)).
+- Films met fasen krijgen de knoppen Vorige stap en Volgende stap met `AH.stappen` (zie `js/core.js`) en starten niet vanzelf.
 - Controleer gewijzigde scripts met `node --check` gevolgd door het bestandspad. Open de pagina op de lokale server. Test 320, 375 en 1280 pixels breed. Controleer toetsenbordfocus, leesbaarheid, horizontale overloop en de browserconsole.
 - Test bij gedeelde wijzigingen alle vier de secties. Open een rechtstreekse link met `?sectie=` en een anker, wissel van sectie, herlaad en volg de terugweg. Test bij wijzigingen aan navigatie ook zonder lokale opslag.
 - Probeer een goede en een foute keuze, lees de feedback en begin opnieuw. Bij de vijf stellingen met [`js/basis.js`](js/basis.js) geeft vier goed afronding en drie goed een herkansing. Gebruik de bestaande scorelogica. Controleer open vragen en praktijkopdrachten op hun eigen leerdoel.

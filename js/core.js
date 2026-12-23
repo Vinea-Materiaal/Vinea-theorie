@@ -350,6 +350,36 @@
     return b;
   }
 
+  /*
+   * Stap voor stap door een film met fasen: "Volgende stap" speelt tot het eind van de fase en staat dan stil.
+   * const st = stappen(rij, { fasen: () => sim.phases, T, tijd: () => t, seek, speel: () => setPlaying(true) });
+   * In de tijdlus na het ophogen van t: `if (st.klaar(t)) { t = st.eind; setPlaying(false); }`.
+   */
+  function stappen(parent, { fasen, T, tijd, seek, speel }) {
+    const eindVan = (k) => { const f = fasen(); return k + 1 < f.length ? f[k + 1][0] - 0.05 : T; };
+    const gedaan = () => { let n = 0; while (n < fasen().length && eindVan(n) <= tijd() + 0.02) n++; return n; };
+    const st = {
+      eind: null,
+      los() { st.eind = null; },
+      klaar(t) { return st.eind !== null && t >= st.eind; },
+      vorige() { const n = gedaan(); st.eind = null; seek(n < 2 ? 0 : eindVan(n - 2)); },
+      volgende() {
+        let n = gedaan();
+        if (n >= fasen().length) { seek(0); n = 0; }
+        const e = eindVan(n);
+        if (reduceMotion) { st.eind = null; seek(e); return; }
+        speel(); st.eind = e;
+      },
+    };
+    button(parent, { label: '‹ Vorige stap', onClick: st.vorige, secondary: true });
+    button(parent, { label: 'Volgende stap ›', onClick: st.volgende });
+    return st;
+  }
+
+  // Tekst op wit of lichtblauw heeft een donkerder tint nodig dan een pijl in een tekening (contrast 4,5 : 1).
+  const TEKSTKLEUR = { '#2e9e4f': '#1f7a3d', '#f08a24': '#a85200', '#2f80ed': '#1a5fc2', '#7f9bdc': '#4a68b8', '#d6336c': '#b3265a' };
+  const tekstkleur = (k) => TEKSTKLEUR[String(k).toLowerCase()] || k;
+
   // A box with "name: value" lines. readouts(parent).add('Snelheid') -> { set(text, color) }
   function readouts(parent) {
     const box = htmlEl('div', { class: 'readouts' }, parent);
@@ -358,7 +388,7 @@
       add(name, color = null) {
         const row = htmlEl('div', { class: 'readout' }, box);
         const n = htmlEl('span', { text: name }, row);
-        if (color) n.style.color = color;
+        if (color) n.style.color = tekstkleur(color);
         const b = htmlEl('b', {}, row);
         return { set(s) { b.textContent = s; }, row };
       },
@@ -890,7 +920,7 @@
     boatKey, BOAT_NAMES, boatFor, boatNote,
     C, V, RAD, clamp, lerp, angDiff, fmt,
     el, attr, pts, pathD, svg, text, arrow, point, arc, toSvg, drag, chart,
-    htmlEl, slider, choice, toggle, button, readouts, verdict, legend,
+    htmlEl, slider, choice, toggle, button, stappen, readouts, tekstkleur, verdict, legend,
     reduceMotion, loop, viz, stickStages, panels,
     BOAT, hullTop, hullSection, sailCurve, boatTop, boatSide, boatRear, windStreaks, waterMarks, flowKey,
   };

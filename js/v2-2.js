@@ -243,6 +243,9 @@ AH.viz('v2-2', ({ root, stage, controls, body }) => {
 
   /* ---------- Controls ---------- */
 
+  // Eerst zelf stap voor stap; de hele film afspelen kan ook.
+  const stapRow = AH.htmlEl('div', { class: 'staprow' }, controls);
+  const st = AH.stappen(stapRow, { fasen: () => sim.phases, T, tijd: () => t, seek: (v) => seek(v), speel: () => setPlaying(true) });
   const playRow = AH.htmlEl('div', { class: 'playrow' }, controls);
   const playBtn = AH.button(playRow, { label: '▶ Speel af', onClick: () => toggle() });
   const time = AH.slider(playRow, { label: 'Tijd', min: 0, max: T, step: 0.05, value: 0, fmt: (v) => `${AH.fmt(v, 1)} s` });
@@ -361,8 +364,10 @@ AH.viz('v2-2', ({ root, stage, controls, body }) => {
     for (const { d, e } of gustEls) AH.attr(e, { cx: gc[0], cy: gc[1], rx: (sim.g.rx - d) * SC, ry: (sim.g.ry - d) * SC });
     for (const e of [clipE, maskE]) AH.attr(e, { cx: gc[0], cy: gc[1], rx: sim.g.rx * SC, ry: sim.g.ry * SC });
     const front = gc[1] + sim.g.ry * SC, back = gc[1] - sim.g.ry * SC;
-    const ly = front - 26 > 110 && front < anchor[1] - 40 ? front - 26 : back + 30 > anchor[1] + 50 && back + 30 < H - 20 ? back + 30 : -1;
-    AH.attr(gustLbl, { x: anchor[0] - 110, y: ly });
+    let ly = front - 26 > 110 && front < anchor[1] - 40 ? front - 26 : back + 30 > anchor[1] + 50 && back + 30 < H - 20 ? back + 30 : -1;
+    // Smal scherm: tussen de windpijl en het rondje, waar geen andere tekst staat.
+    if (narrow && ly > 0 && ly < anchor[1]) ly = Math.min(ly, 196);
+    AH.attr(gustLbl, { x: narrow ? W * 0.5 : anchor[0] - 110, y: ly });
     gustLbl.style.display = ly > 0 ? '' : 'none';
 
     // Moving marks, in the frame of the boat: water streams back, air moves with the schijnbare wind.
@@ -504,6 +509,7 @@ AH.viz('v2-2', ({ root, stage, controls, body }) => {
   /* ---------- Time ---------- */
 
   function seek(tt) {
+    st.los();
     t = tt;
     if (playing) setPlaying(false);
     draw();
@@ -514,6 +520,7 @@ AH.viz('v2-2', ({ root, stage, controls, body }) => {
     if (on) anim.start();
   }
   function toggle() {
+    st.los();
     if (!playing && t >= T - 0.01) t = 0;
     setPlaying(!playing);
   }
@@ -526,6 +533,7 @@ AH.viz('v2-2', ({ root, stage, controls, body }) => {
     const ph = sim.phases;
     const slow = (t > ph[1][0] - 0.6 && t < ph[3][0] + 1) || (t > ph[4][0] - 0.6 && t < ph[5][0] + 1);
     t = Math.min(T, t + dt * (slow ? 0.9 : SPEED));
+    if (st.klaar(t)) { t = st.eind; st.los(); setPlaying(false); }
     if (t >= T) setPlaying(false);
     draw();
   });
@@ -563,14 +571,5 @@ AH.viz('v2-2', ({ root, stage, controls, body }) => {
   new ResizeObserver(resize).observe(stage);
   resize();
 
-  // Start the film the first time it comes into view (not with reduced motion: then the timeline is the way).
-  if (!AH.reduceMotion) {
-    const io = new IntersectionObserver((e) => {
-      if (e[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (t === 0) setPlaying(true); }, 600); }
-    }, { threshold: 0.4 });
-    io.observe(root);
-  } else {
-    t = T;
-    draw();
-  }
+  // De film start niet vanzelf: de cursist zet zelf de stappen.
 });

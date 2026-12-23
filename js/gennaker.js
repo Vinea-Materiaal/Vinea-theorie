@@ -137,6 +137,9 @@ AH.viz('hijsen', ({ root, stage, controls, body }) => {
 
   /* ---------- Controls ---------- */
 
+  // Eerst zelf stap voor stap; de hele film afspelen kan ook.
+  const stapRow = AH.htmlEl('div', { class: 'staprow' }, controls);
+  const st = AH.stappen(stapRow, { fasen: () => sim.phases, T, tijd: () => t, seek: (v) => seek(v), speel: () => setPlaying(true) });
   const playRow = AH.htmlEl('div', { class: 'playrow' }, controls);
   const playBtn = AH.button(playRow, { label: '▶ Speel af', onClick: () => toggle() });
   const time = AH.slider(playRow, { label: 'Tijd', min: 0, max: T, step: 0.05, value: 0, fmt: (v) => `${AH.fmt(v, 1)} s` });
@@ -287,19 +290,20 @@ AH.viz('hijsen', ({ root, stage, controls, body }) => {
   }
 
   function rebuild() { sim = simulate(keuze.value); draw(); }
-  function seek(tt) { t = tt; if (playing) setPlaying(false); draw(); }
+  function seek(tt) { st.los(); t = tt; if (playing) setPlaying(false); draw(); }
   function setPlaying(on) {
     playing = on;
     playBtn.textContent = on ? '❚❚ Pauze' : '▶ Speel af';
     if (on) anim.start();
   }
-  function toggle() { if (!playing && t >= T - 0.01) t = 0; setPlaying(!playing); }
+  function toggle() { st.los(); if (!playing && t >= T - 0.01) t = 0; setPlaying(!playing); }
   time.on((v) => seek(v));
   keuze.on(() => { rebuild(); });
 
   const anim = AH.loop(root, (dt) => {
     if (!playing) { anim.stop(); return; }
     t = Math.min(T, t + dt * SPEED);
+    if (st.klaar(t)) { t = st.eind; st.los(); setPlaying(false); }
     if (t >= T) setPlaying(false);
     if (water) water.update(dt, V.mul(V.dir(sample(t).twa), -sample(t).bs * SC * 0.6));
     draw();
@@ -323,11 +327,6 @@ AH.viz('hijsen', ({ root, stage, controls, body }) => {
   ro.observe(stage);
   resize();
   let io = null;
-  if (!AH.reduceMotion) {
-    io = new IntersectionObserver((e) => {
-      if (e[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (t === 0) setPlaying(true); }, 600); }
-    }, { threshold: 0.4 });
-    io.observe(root);
-  } else { t = T; draw(); }
+  // De film start niet vanzelf: de cursist zet zelf de stappen.
   root._genStop = () => { ro.disconnect(); if (io) io.disconnect(); playing = false; anim.stop(); };
 });

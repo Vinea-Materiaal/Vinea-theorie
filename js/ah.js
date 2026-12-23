@@ -74,13 +74,44 @@
     lijn(p, x2 - nx, y2 - ny, x2 + nx, y2 + ny, kleur, 2.5, null);
     if (label) tekst(p, (x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 0), label, { k: kleur, a: o.a, s: o.s || 14 });
   }
-  // Boot van bovenaf, boeg in richting `hoek` (0 = omhoog).
+  // Romp van bovenaf, boeg in richting `hoek` (0 = omhoog). Dezelfde vorm als AH.boatTop in core.js:
+  // scherpe boeg, het breedst op 62 % van de lengte, brede spiegel. Een zwaardboot is ± 0,39 × L breed.
   function rompBoven(p, cx, cy, L, B, hoek = 0) {
-    const h = L / 2, b = B / 2;
-    const d = `M0 ${-h} C ${b * 1.05} ${-h * 0.45} ${b} ${h * 0.35} ${b * 0.72} ${h} L ${-b * 0.72} ${h} C ${-b} ${h * 0.35} ${-b * 1.05} ${-h * 0.45} 0 ${-h} Z`;
+    const rechts = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24;
+      const w = t < 0.62 ? (1 - (1 - t / 0.62) ** 2) ** 0.85 : 1 - 0.2 * ((t - 0.62) / 0.38) ** 1.5;
+      rechts.push([w * B / 2, (t - 0.5) * L]);
+    }
+    const rond = rechts.concat(rechts.slice().reverse().map(([x, y]) => [-x, y]));
     const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${hoek})` }, p);
-    el('path', { d, fill: '#ffffff', 'fill-opacity': 0.9, stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
+    el('path', { d: 'M' + rond.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') + 'Z', fill: '#ffffff', 'fill-opacity': 0.9, stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
     return g;
+  }
+  // Zeil van bovenaf: vanaf punt M, `giek` graden naar lij (+ = rechts), bol naar lij.
+  function zeilBoven(p, M, giek, len, bol = 0.1, dik = 3.5) {
+    const k = Math.sign(giek) || 1, u = [Math.sin(giek * RAD), Math.cos(giek * RAD)], n = [k * u[1], -k * u[0]];
+    const E = [M[0] + len * u[0], M[1] + len * u[1]];
+    const C = [M[0] + len * (0.4 * u[0] + 2 * bol * n[0]), M[1] + len * (0.4 * u[1] + 2 * bol * n[1])];
+    el('path', { d: `M${M[0]} ${M[1]} Q${C[0]} ${C[1]} ${E[0]} ${E[1]}`, fill: 'none', stroke: K.fg, 'stroke-width': dik, 'stroke-linecap': 'round' }, p);
+    return [M[0] + len * (0.45 * u[0] + bol * n[0]), M[1] + len * (0.45 * u[1] + bol * n[1])];
+  }
+  // Hele zwaardboot van bovenaf, boeg omhoog: romp, zwaardsleuf, fok, grootzeil en mast, op de maten van AH.BOAT.
+  // Geeft terug waar de mast, het zeilpunt (op het grootzeil) en het lateraalpunt liggen.
+  function bootBoven(p, cx, cy, L, { giek = 12, fok = true, zwaard = true } = {}) {
+    rompBoven(p, cx, cy, L, L * 0.39);
+    if (zwaard) el('rect', { x: cx - 3, y: cy - L * 0.108, width: 6, height: L * 0.15, rx: 3, fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 1.2 }, p);
+    if (fok) zeilBoven(p, [cx, cy - L * 0.446], giek * 0.9, L * 0.3, 0.1, 2.5);
+    const M = [cx, cy - L * 0.196];
+    const zp = zeilBoven(p, M, giek, L * 0.52);
+    el('circle', { cx: M[0], cy: M[1], r: 5, fill: K.fg }, p);
+    return { mast: M, zp, lp: [cx, cy - L * 0.033] };
+  }
+  // Zittend persoon van opzij, kijkt naar de boeg (rechts): lijf, been en hoofd. dekY = hoogte van het dek.
+  function zitter(p, x, dekY) {
+    const l = { fill: '#d9542b', stroke: K.fg, 'stroke-width': 1.5, 'stroke-linejoin': 'round' };
+    el('path', { d: `M${x - 7} ${dekY} Q${x - 8} ${dekY - 22} ${x - 2} ${dekY - 25} Q${x + 7} ${dekY - 24} ${x + 7} ${dekY - 8} L${x + 17} ${dekY - 7} L${x + 17} ${dekY} Z`, ...l }, p);
+    el('circle', { cx: x + 1, cy: dekY - 32, r: 7.5, fill: '#f2c29b', stroke: K.fg, 'stroke-width': 1.5 }, p);
   }
   function water(p, w, y, h) { el('rect', { x: 0, y, width: w, height: h - y, fill: K.water, opacity: 0.55 }, p); }
   function rot(x, y, a) { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); return [x * c - y * s, x * s + y * c]; }
@@ -135,20 +166,17 @@
 
   /* Windendriehoek aan de wind (bovenaanzicht). */
   T.windendriehoek = (h) => {
-    const s = svg(h, 560, 300, 'Werkelijke wind plus vaartwind is schijnbare wind, aan de wind');
-    water(s, 560, 0, 300);
-    rompBoven(s, 420, 160, 200, 64, 0);
-    lijn(s, 420, 70, 420, 250, K.fg, 3, null); // middenlijn als richting
-    pijl(s, 420, 40, 420, 20, K.fg, 3); tekst(s, 436, 30, 'vaarrichting', { a: 'start', s: 13, k: K.muted });
-    const S0 = [110, 55], A = [195, 140], B = [195, 215];
+    const s = svg(h, 400, 300, 'Boot aan de wind met ernaast de windendriehoek: werkelijke wind plus vaartwind is schijnbare wind');
+    water(s, 400, 0, 300);
+    bootBoven(s, 318, 170, 190, { giek: 13 });
+    pijl(s, 318, 56, 318, 30, K.fg, 3); tekst(s, 306, 44, 'vaarrichting', { a: 'end', s: 14, k: K.muted });
+    const S0 = [56, 70], A = [146, 160], B = [146, 240];
     pijl(s, S0[0], S0[1], A[0], A[1], K.werk, 6);
     pijl(s, A[0], A[1], B[0], B[1], K.vaart, 6);
     pijl(s, S0[0], S0[1], B[0], B[1], K.schijn, 7);
-    tekst(s, 170, 82, 'werkelijke wind', { a: 'start', k: K.werk, s: 14 });
-    tekst(s, 207, 182, 'vaartwind', { a: 'start', k: K.vaart, s: 14 });
-    tekst(s, 140, 175, 'schijnbare', { a: 'end', k: K.schijn, s: 14 });
-    tekst(s, 140, 192, 'wind', { a: 'end', k: K.schijn, s: 14 });
-    tekst(s, 280, 288, 'kop aan staart: werkelijke wind + vaartwind = schijnbare wind', { s: 13, k: K.muted });
+    tekst(s, 112, 104, 'werkelijke wind', { a: 'start', k: '#a85200', s: 14 });
+    tekst(s, 160, 206, 'vaartwind', { a: 'start', k: '#1f7a3d', s: 14 });
+    tekst(s, 18, 266, 'schijnbare wind', { a: 'start', k: '#1a5fc2', s: 14 });
   };
 
   /* Liftprofiel: stroomlijnen, hoge en lage druk, zeilkracht. */
@@ -206,36 +234,31 @@
 
   /* Tegen de wind in: zeilkracht en lateraalkracht ontbonden. */
   T.tegendewind = (h) => {
-    const s = svg(h, 560, 360, 'Boot aan de wind: zeilkracht en de kracht van het water, allebei ontbonden');
-    water(s, 560, 0, 360);
-    rompBoven(s, 230, 200, 250, 84, 0);
-    tekst(s, 230, 52, 'vaarrichting ↑', { s: 13, k: K.muted });
-    pijl(s, 70, 40, 120, 90, K.schijn, 5);
-    tekst(s, 60, 30, 'schijnbare wind', { a: 'start', s: 13, k: K.schijn });
-    const Zp = [236, 176], F = [190, -60];
-    const E = [Zp[0] + F[0], Zp[1] + F[1]];
-    lijn(s, E[0], E[1], E[0], Zp[1], K.muted, 2, '6 5');
-    lijn(s, E[0], E[1], Zp[0], E[1], K.muted, 2, '6 5');
-    pijl(s, Zp[0], Zp[1], E[0], E[1], K.res, 7);
-    pijl(s, Zp[0], Zp[1], Zp[0] + F[0], Zp[1], K.kracht, 5);
-    pijl(s, Zp[0], Zp[1], Zp[0], Zp[1] + F[1], K.vaart, 6);
-    punt(s, Zp[0], Zp[1], K.res, 7);
-    tekst(s, 440, 104, 'zeilkracht', { k: K.res, s: 15, w: 700 });
-    tekst(s, 360, 196, 'dwarskracht', { k: K.kracht, s: 14 });
-    tekst(s, 222, 104, 'voortstuwing', { k: K.vaart, s: 14, a: 'end' });
-    const Lp = [226, 222], W = [-F[0], -F[1]];
-    const WE = [Lp[0] + W[0], Lp[1] + W[1]];
-    lijn(s, WE[0], WE[1], WE[0], Lp[1], K.muted, 2, '6 5');
-    lijn(s, WE[0], WE[1], Lp[0], WE[1], K.muted, 2, '6 5');
-    pijl(s, Lp[0], Lp[1], WE[0], WE[1], K.lp, 7);
-    pijl(s, Lp[0], Lp[1], Lp[0] + W[0], Lp[1], '#5fb3b3', 5);
-    pijl(s, Lp[0], Lp[1], Lp[0], Lp[1] + W[1], K.muted, 5);
-    punt(s, Lp[0], Lp[1], K.lp, 7);
-    tekst(s, 28, 302, 'kracht van het water', { k: K.lp, s: 14, a: 'start' });
-    tekst(s, 28, 320, '(zwaard, kiel, romp)', { k: K.lp, s: 12, a: 'start' });
-    tekst(s, 120, 212, 'lateraalkracht', { k: '#3b9a9a', s: 14 });
-    tekst(s, 240, 296, 'weerstand', { k: K.muted, s: 14, a: 'start' });
-    tekst(s, 280, 348, 'dwars: dwarskracht = lateraalkracht  ·  langs: voortstuwing = weerstand', { s: 13, k: K.muted });
+    const s = svg(h, 400, 350, 'Boot aan de wind van bovenaf: de zeilkracht en de kracht van het water, allebei ontbonden langs en dwars op de boot');
+    water(s, 400, 0, 350);
+    const b = bootBoven(s, 190, 205, 230, { giek: 13 });
+    pijl(s, 190, 58, 190, 30, K.fg, 3); tekst(s, 204, 40, 'vaarrichting', { a: 'start', s: 14, k: K.muted });
+    pijl(s, 52, 34, 86, 93, K.schijn, 5); tekst(s, 16, 22, 'schijnbare wind', { a: 'start', s: 14, k: K.schijn });
+    // Zeilkracht in Zp: langs de boot (voortstuwing) en dwars op de boot (dwarskracht).
+    const Z = b.zp, F = [148, -50], W = [190, 226];
+    lijn(s, Z[0] + F[0], Z[1] + F[1], Z[0] + F[0], Z[1]); lijn(s, Z[0] + F[0], Z[1] + F[1], Z[0], Z[1] + F[1]);
+    pijl(s, Z[0], Z[1], Z[0] + F[0], Z[1], K.kracht, 5);
+    pijl(s, Z[0], Z[1], Z[0], Z[1] + F[1], K.vaart, 6);
+    pijl(s, Z[0], Z[1], Z[0] + F[0], Z[1] + F[1], K.res, 7);
+    punt(s, Z[0], Z[1], K.res, 7);
+    tekst(s, 384, Z[1] + F[1] - 12, 'zeilkracht', { k: K.res, w: 700, a: 'end' });
+    tekst(s, 384, Z[1] + 22, 'dwarskracht', { k: K.kracht, s: 14, a: 'end' });
+    tekst(s, 142, 150, 'voortstuwing', { k: '#1f7a3d', s: 14, a: 'end' });
+    // Kracht van het water in Lp: even groot, de andere kant op.
+    lijn(s, W[0] - F[0], W[1] - F[1], W[0] - F[0], W[1]); lijn(s, W[0] - F[0], W[1] - F[1], W[0], W[1] - F[1]);
+    pijl(s, W[0], W[1], W[0] - F[0], W[1], '#5fb3b3', 5);
+    pijl(s, W[0], W[1], W[0], W[1] - F[1], K.muted, 5);
+    pijl(s, W[0], W[1], W[0] - F[0], W[1] - F[1], K.lp, 7);
+    punt(s, W[0], W[1], K.lp, 7);
+    tekst(s, 16, W[1] - 12, 'lateraalkracht', { k: '#2b8585', s: 14, a: 'start' });
+    tekst(s, 16, W[1] - F[1] + 26, 'kracht van', { k: K.lp, w: 700, a: 'start' }); tekst(s, 16, W[1] - F[1] + 44, 'het water', { k: K.lp, w: 700, a: 'start' });
+    tekst(s, Z[0] + 20, Z[1] + 22, 'Zp', { k: K.res, s: 14, w: 700, a: 'start' }); tekst(s, W[0] - 10, W[1] - 10, 'Lp', { k: K.lp, s: 14, w: 700, a: 'end' });
+    tekst(s, 246, W[1] - F[1] + 4, 'weerstand', { k: K.muted, s: 14, a: 'start' });
   };
 
   /* Vormstabiel en gewichtsstabiel, achteraanzicht met helling. */
@@ -295,7 +318,7 @@
     water(s, 720, 0, 470);
     const paneel = (ox, kop, giek, phi, wind, D, sub1, sub2) => {
       titel(s, ox, 26, kop);
-      rompBoven(s, ox, 160, 190, 62, 0);
+      rompBoven(s, ox, 160, 190, 74, 0);
       // Grootzeil: giek vanaf de mast naar lij (rechts), bol naar lij.
       const M = [ox, 118], u = [Math.sin(giek * RAD), Math.cos(giek * RAD)], n = [u[1], -u[0]];
       const E = [M[0] + 84 * u[0], M[1] + 84 * u[1]];
@@ -316,13 +339,13 @@
       }
       pijl(s, Zp[0], Zp[1], Zp[0] + F[0], Zp[1] + F[1], K.res, 6);
       punt(s, Zp[0], Zp[1], K.res, 5);
-      if (F[0] > 30) tekst(s, Zp[0] + F[0], Zp[1] + F[1] - 10, 'zeilkracht', { k: K.res, s: 13 });
+      if (F[0] > 30) tekst(s, ox + 112, Zp[1] + F[1] - 12, 'zeilkracht', { k: K.res, s: 13, a: 'end' });
       else tekst(s, Zp[0] + 10, Zp[1] + F[1] / 2, 'zeilkracht', { k: K.res, s: 13, a: 'start' });
       const Lp = [ox, 176];
       el('rect', { x: ox - 3, y: 166, width: 6, height: 22, rx: 2, fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 1.2 }, s);
       if (Math.abs(F[0]) > 4) {
         pijl(s, Lp[0], Lp[1], Lp[0] - F[0], Lp[1], K.lp, 5);
-        tekst(s, Lp[0] - F[0] / 2, Lp[1] + 24, 'lateraalkracht', { k: K.lp, s: 12 });
+        tekst(s, ox - 112, Lp[1] + 24, 'lateraal-', { k: K.lp, s: 12, a: 'start' }); tekst(s, ox - 112, Lp[1] + 39, 'kracht', { k: K.lp, s: 12, a: 'start' });
       }
       punt(s, Lp[0], Lp[1], K.lp, 5);
       // Zijaanzicht: hoe ver het zwaard erin staat.
@@ -350,8 +373,8 @@
       const d = 24, P0 = [ox, 254];
       const u = [Math.sin(d * RAD), Math.cos(d * RAD)];
       lijn(s, P0[0], P0[1], P0[0] - 118 * u[0], P0[1] - 118 * u[1], '#8a5a2b', 6, null);
-      tekst(s, P0[0] - 118 * u[0] - 8, P0[1] - 118 * u[1] + 4, 'helmstok', { s: 12, k: K.muted, a: 'end' });
-      tekst(s, P0[0] - 118 * u[0] - 8, P0[1] - 118 * u[1] + 19, 'naar BB', { s: 12, k: K.muted, a: 'end' });
+      tekst(s, ox - 14, 176, 'helmstok', { s: 12, k: '#6b4a1c', a: 'start' });
+      tekst(s, ox - 14, 191, 'naar BB', { s: 12, k: '#6b4a1c', a: 'start' });
       lijn(s, P0[0], P0[1], P0[0] + 64 * u[0], P0[1] + 64 * u[1], K.fg, 8, null);
       el('circle', { cx: P0[0], cy: P0[1], r: 4, fill: '#fff', stroke: K.fg, 'stroke-width': 2 }, s);
       // Water langs de boot (ten opzichte van de boot).
@@ -371,7 +394,7 @@
       pijl(s, C0[0], C0[1], C0[0] + Fv[0], C0[1] + Fv[1], K.res, 6);
       tekst(s, C0[0] + Fv[0] + (vooruit ? -6 : 6), C0[1] + Fv[1] + (vooruit ? 18 : -8), 'roerkracht', { s: 13, k: K.res, a: vooruit ? 'end' : 'start' });
       tekst(s, C0[0] + Fv[0] / 2, C0[1] + (vooruit ? -10 : 22), 'sturend', { s: 12, k: K.kracht });
-      tekst(s, C0[0] + (vooruit ? 10 : -10), C0[1] + Fv[1] + (vooruit ? 6 : 0), 'remmend', { s: 12, k: K.kracht, a: vooruit ? 'start' : 'end' });
+      tekst(s, C0[0] + (vooruit ? 10 : -10), C0[1] + Fv[1] + (vooruit ? 6 : 16), 'remmend', { s: 12, k: K.kracht, a: vooruit ? 'start' : 'end' });
       // Wat de boot doet.
       tekst(s, ox, 372, vooruit ? 'achterschip naar BB: de boeg draait naar SB' : 'achterschip naar SB: de boeg draait naar BB', { s: 13, k: K.moment, w: 700 });
       tekst(s, ox, 391, vooruit ? 'het remmende deel wijst naar achteren' : 'het remmende deel wijst naar voren', { s: 12, k: K.muted });
@@ -409,7 +432,7 @@
 
   // Achteraanzicht van een Valk: brede romp met ronde kim, smalle kiel, mast.
   function valkAchter(g, metKuip) {
-    lijn(g, 0, -22, 0, -150, K.fg, 3.5, null);
+    lijn(g, 0, -22, 0, -108, K.fg, 3.5, null);   // korter dan echt, zodat hij bij elke helling in beeld blijft
     el('path', { d: 'M-8 26 L8 26 L5 82 L-5 82 Z', fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 2 }, g);
     el('path', { d: 'M-72 -22 L72 -22 Q70 16 34 28 L-34 28 Q-70 16 -72 -22 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
     if (metKuip) el('rect', { x: -52, y: -24, width: 104, height: 6, fill: '#e3ebf3', stroke: K.muted, 'stroke-width': 1 }, g);
@@ -462,7 +485,7 @@
       punt(s, P0[0], P0[1], K.fg, 5);
       // helmstok naar de andere kant
       lijn(s, P0[0], P0[1], P0[0] - Math.sin(hoek * RAD) * 70, P0[1] - Math.cos(hoek * RAD) * 70, '#8a6a3a', 5, null);
-      tekst(s, P0[0] - Math.sin(hoek * RAD) * 70 - 8, P0[1] - Math.cos(hoek * RAD) * 70 + 4, 'helmstok', { s: 12, k: K.muted, a: 'end' });
+      tekst(s, ox - (los ? -4 : 0), 92, 'helmstok', { s: 12, k: '#6b4a1c', a: 'start' });
       if (los) {
         [[24, 30], [40, 52], [18, 66]].forEach(([dx, dy], i) => {
           let d = '';
@@ -472,7 +495,7 @@
           }
           el('path', { d, fill: 'none', stroke: K.stroom, 'stroke-width': 1.8 }, s);
         });
-        tekst(s, T2[0] + 4, P0[1] + 104, 'stroming laat los', { s: 12, k: K.muted, a: 'start' });
+        tekst(s, ox + 146, P0[1] + 108, 'stroming laat los', { s: 12, k: K.muted, a: 'end' });
       }
       // roerkracht haaks op het blad, in het midden van het blad
       const M = [(P0[0] + T2[0]) / 2, (P0[1] + T2[1]) / 2];
@@ -502,10 +525,10 @@
       rompBoven(s, ox, cy, L, 96, 0);
       const Dp = [ox, cy - 20];
       punt(s, Dp[0], Dp[1], K.moment, 7);
-      tekst(s, Dp[0] - 12, Dp[1] + 5, 'Dp', { k: K.moment, s: 14, w: 700, a: 'end' });
+      tekst(s, Dp[0] + 12, Dp[1] + 5, 'Dp', { k: K.moment, s: 14, w: 700, a: 'start' });
       el('rect', { x: ox - 5, y: roerY - 22, width: 10, height: 44, rx: 3, fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 1.5 }, s);
       pijl(s, ox, roerY, ox + 74, roerY, K.kracht, 5);
-      tekst(s, ox + 40, roerY - 12, 'sturend deel', { k: K.kracht, s: 13 });
+      tekst(s, ox + 82, roerY + 5, 'sturend', { k: K.kracht, s: 13, a: 'start' });
       lijn(s, ox - 70, roerY, ox + 74, roerY, K.kracht, 1.5, '6 6');
       maat(s, ox - 62, Dp[1], ox - 62, roerY, K.moment, 'arm', { a: 'end', dx: -10 });
       lijn(s, ox - 70, Dp[1], ox, Dp[1], K.muted, 1.5, '4 5');
@@ -601,12 +624,11 @@
       lijn(g, 30, -30, 30, -120, K.fg, 3, null);
       // bemanning
       const cx = trim < 0 ? -80 : 0;
-      el('circle', { cx, cy: -46, r: 11, fill: '#f2c29b', stroke: K.fg, 'stroke-width': 1.5 }, g);
-      el('circle', { cx: cx + 24, cy: -46, r: 11, fill: '#f2c29b', stroke: K.fg, 'stroke-width': 1.5 }, g);
+      zitter(g, cx, -28); zitter(g, cx + 26, -28);
       el('rect', { x: ox - 145, y: WL, width: 290, height: 110, fill: K.water, opacity: 0.4 }, s);
       lijn(s, ox - 145, WL, ox + 145, WL, '#5b9cc4', 2, null);
-      tekst(s, ox - 120, WL - 44, 'spiegel', { s: 12, k: K.muted, a: 'start' });
-      tekst(s, ox + 130, WL - 44, 'boeg', { s: 12, k: K.muted, a: 'end' });
+      tekst(s, ox - 140, WL + 66, 'spiegel', { s: 12, k: K.muted, a: 'start' });
+      tekst(s, ox + 140, WL + 66, 'boeg', { s: 12, k: K.muted, a: 'end' });
       tekst(s, ox, 300, r1, { s: 13, k: K.muted });
       tekst(s, ox, 318, r2, { s: 13, k: K.muted });
     };
@@ -695,26 +717,24 @@
 
   /* Pitchpolen: de boeg steekt in, de zeilkracht hoog en de weerstand laag maken een koprol. */
   T.pitchpolen = (h) => {
-    const s = svg(h, 620, 330, 'Zijaanzicht van een catamaran waarvan de boeg insteekt: zeilkracht hoog naar voren, weerstand laag bij de boeg, samen een koppel dat de boot over de kop draait');
-    const WL = 210;
-    el('rect', { x: 0, y: WL, width: 620, height: 110, fill: K.water, opacity: 0.4 }, s);
-    lijn(s, 0, WL, 620, WL, '#5b9cc4', 2, null);
-    const g = el('g', { transform: `translate(320 ${WL}) rotate(9)` }, s);
-    el('path', { d: 'M-190 -14 L150 -14 Q190 -12 210 -2 Q190 16 140 20 L-170 16 Q-190 10 -190 -14 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
-    lijn(g, 40, -14, 40, -200, K.fg, 4, null);
-    el('path', { d: 'M36 -196 L36 -24 L-110 -22 Q-60 -110 36 -196 Z', fill: K.zeil, stroke: K.fg, 'stroke-width': 2 }, g);
-    el('path', { d: 'M44 -182 L44 -26 L150 -16 Z', fill: K.zeil, stroke: K.fg, 'stroke-width': 2 }, g);
-    const zp = [320 + rot(0, -90, 9)[0], WL + rot(0, -90, 9)[1]];
-    const bw = [320 + rot(175, 10, 9)[0], WL + rot(175, 10, 9)[1]];
-    pijl(s, zp[0], zp[1], zp[0] + 120, zp[1], K.res, 7); punt(s, zp[0], zp[1], K.res, 7);
-    tekst(s, zp[0] + 60, zp[1] - 14, 'voortstuwing (hoog)', { k: K.res, s: 14 });
-    pijl(s, bw[0], bw[1], bw[0] - 120, bw[1], K.kracht, 6); punt(s, bw[0], bw[1], K.kracht, 6);
-    tekst(s, bw[0] - 60, bw[1] + 34, 'weerstand boeg (laag)', { k: K.kracht, s: 14 });
-    lijn(s, 40, zp[1], 600, zp[1], K.muted, 1.5, '4 5'); lijn(s, 40, bw[1], 600, bw[1], K.muted, 1.5, '4 5');
-    maat(s, 585, zp[1], 585, bw[1], K.moment, 'arm', { dx: -24 });
-    boog(s, 430, 150, 70, -150, -40);
-    tekst(s, 310, 296, 'Hoe dieper de boeg, hoe meer weerstand voorin', { s: 13, k: K.muted });
-    tekst(s, 310, 314, 'en hoe groter het koppel: de cat maakt een koprol.', { s: 13, k: K.muted });
+    const s = svg(h, 400, 330, 'Zijaanzicht van een catamaran waarvan de boeg insteekt: voortstuwing hoog in de zeilen, weerstand laag bij de boeg, samen een koppel dat de boot over de kop draait');
+    const WL = 226;
+    const g = el('g', { transform: `translate(176 ${WL}) rotate(12)` }, s);
+    lijn(g, 24, -12, 24, -176, K.fg, 4, null);
+    el('path', { d: 'M20 -172 L20 -24 L-92 -20 Q-54 -100 20 -172 Z', fill: K.zeil, stroke: K.fg, 'stroke-width': 2 }, g);
+    el('path', { d: 'M28 -158 L28 -26 L112 -14 Z', fill: K.zeil, stroke: K.fg, 'stroke-width': 2 }, g);
+    el('path', { d: 'M-142 -12 L112 -12 Q144 -10 156 -2 Q142 14 104 17 L-126 14 Q-142 8 -142 -12 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
+    zitter(g, -118, -12);
+    el('rect', { x: 0, y: WL, width: 400, height: 104, fill: K.water, opacity: 0.45 }, s);
+    lijn(s, 0, WL, 400, WL, '#5b9cc4', 2, null);
+    const zp = [190, 128], bw = [318, 262];
+    lijn(s, zp[0], zp[1], 372, zp[1], K.muted, 1.5, '4 5'); lijn(s, 196, bw[1], 372, bw[1], K.muted, 1.5, '4 5');
+    pijl(s, zp[0], zp[1], zp[0] + 104, zp[1], K.res, 7); punt(s, zp[0], zp[1], K.res, 7);
+    pijl(s, bw[0], bw[1], bw[0] - 104, bw[1], K.kracht, 6); punt(s, bw[0], bw[1], K.kracht, 6);
+    tekst(s, 392, zp[1] - 14, 'voortstuwing', { k: K.res, s: 14, a: 'end' });
+    tekst(s, 392, bw[1] + 28, 'weerstand bij de boeg', { k: K.kracht, s: 14, a: 'end' });
+    maat(s, 366, zp[1], 366, bw[1], K.moment); tekst(s, 356, 176, 'arm', { k: K.moment, s: 14, a: 'end' });
+    boog(s, 292, 56, 40, -150, -20); tekst(s, 292, 82, 'koppel', { k: K.moment, s: 14 });
   };
 
   /* Driftbeperking zonder zwaard: de smalle, diepe rompen met de scheg, en de roeren. */

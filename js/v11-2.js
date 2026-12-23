@@ -9,6 +9,7 @@
  */
 AH.viz('v11-2', ({ stage, controls }) => {
   const { C, V } = AH;
+  const BOOT = matchMedia('(max-width: 860px)').matches ? 16 : 10;   // op een telefoon de boten groter dan op schaal
   const TACK = AHW.SITE.tack;                     // s lost per tack (estimate, per boat)
   const S = [60, 0], M = [0, -200];               // start and bovenboei
   const X0 = -230, X1 = 130, Y0 = -235, Y1 = 30, PX = 2.4;
@@ -30,7 +31,7 @@ AH.viz('v11-2', ({ stage, controls }) => {
   AH.text(s, toMap(S)[0] + 14, toMap(S)[1] + 6, 'start', { cls: 'lbl', anchor: 'start' });
   AH.arrow(s, { color: C.werkelijk, width: 6, label: 'wind', side: 1 }).set([W_PX - 100, 24], [W_PX - 100, 84]);
   const boatG = AH.el('g', {}, s);
-  const boat = AH.boatTop(boatG, { s: 10, crew: 2, type: AHW.SITE.key });
+  const boat = AH.boatTop(boatG, { s: BOOT, crew: 2, type: AHW.SITE.key });
   const tag = AH.text(s, 0, 0, '', { cls: 'lbl big', fill: C.title });
 
   /* ---------- Controls ---------- */

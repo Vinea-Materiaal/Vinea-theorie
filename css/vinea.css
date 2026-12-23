@@ -8,7 +8,7 @@
   --muted: #5b6785;
   --title: #1d2747;      /* koppen: donkerblauw, zoals in de commissiedocumenten */
   --teal: #00b2bf;       /* Vinea-logo */
-  --teal-donker: #00848e;
+  --teal-donker: #006f78;
   --accent: #6c2888;     /* Vinea-paars */
   --vlak-blauw: #e6f6f8;
   --vlak-paars: #f3ecf6;
@@ -52,9 +52,9 @@ a { color: var(--teal-donker); }
 .viz h2 .nr, .onderdelen .nr, .chapters .nr { color: var(--teal-donker); }
 .blok h2 .nr { color: var(--teal-donker); margin-right: 8px; }
 .viz .vraag { color: var(--teal-donker); font-weight: 600; }
-.ctl input[type="range"] { accent-color: var(--teal); }
-.seg button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); }
-.check input { accent-color: var(--teal); }
+.ctl input[type="range"] { accent-color: var(--teal-donker); }
+.seg button[aria-pressed="true"] { background: var(--teal-donker); border-color: var(--teal-donker); }
+.check input { accent-color: var(--teal-donker); }
 
 /* Navigatie tussen lessen (paars) en binnen de huidige les (teal). */
 .lesmenu, .inhoudsopgave, .dagindeling {
@@ -312,7 +312,8 @@ footer a { color: var(--muted); }
 
 /* Op een smal scherm blijven bediening, lesstof en navigatie in beeld. */
 @media (max-width: 680px) {
-  .page-head, .hero, main, .pager { overflow-wrap: anywhere; hyphens: auto; }
+  .page-head, .hero, main, .pager { overflow-wrap: break-word; hyphens: auto; }
+  table.bpr td:first-child, table.bpr th { hyphens: manual; }
   .page-head { padding-top: 14px; }
   .page-head h1 { font-size: clamp(1.34rem, 6.3vw, 1.8rem); line-height: 1.2; }
   .page-head .vraag, .hero p { font-size: 1.04rem; line-height: 1.5; }
@@ -357,3 +358,29 @@ footer a { color: var(--muted); }
   .lesmenu > summary { gap: 6px; }
   .vakken { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Tekeningen met panelen (js/panelen.js): op een telefoon onder elkaar. */
+.panelen { display: none; }
+@media (max-width: 680px) {
+  .tk > svg.breed { display: none; }
+  .tk > .panelen { display: grid; gap: 14px; justify-items: center; }
+  .tk > .panelen.twee { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tk > .panelen svg { width: 100%; height: auto; }
+  .figuur:has(.panelen) .vergroot-knop { display: none; }
+}
+
+/* Brede tabellen (js/tabellen.js): op een telefoon elke rij een kaart. */
+@media (max-width: 680px) {
+  main table.kaarten, table.kaarten tbody, table.kaarten tr, table.kaarten td, table.kaarten tbody th { display: block; min-width: 0; width: auto; }
+  table.kaarten .koprij { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  table.kaarten tr { margin: 10px 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+  table.kaarten td, table.kaarten tbody th { border: 0; padding: 6px 12px; }
+  table.kaarten td:first-child, table.kaarten tbody th:first-child { background: var(--vlak-blauw); font-weight: 700; }
+  table.kaarten td:last-child { padding-bottom: 12px; }
+  table.kaarten td.leeg { display: none; }
+  table.kaarten td[data-kop]::before { content: attr(data-kop); display: block; font-size: .8rem; font-weight: 700; color: var(--muted); }
+}
+
+/* Films met stappen (AH.stappen in core.js). */
+.staprow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+.staprow .btn { flex: 1 1 150px; min-height: 44px; }

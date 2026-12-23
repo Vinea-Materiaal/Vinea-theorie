@@ -401,7 +401,12 @@ def bouw(bron: Path) -> Path:
     js = ""
     if meta.get("engine") == "ja":
         js += f'<script src="{p}js/core.js"></script>\n<script src="{p}js/model.js"></script>\n'
-    js += "".join(f'<script src="{p}js/{j.strip()}"></script>\n' for j in meta.get("js", "").split(",") if j.strip())
+    scripts = [j.strip() for j in meta.get("js", "").split(",") if j.strip()]
+    if {"ah.js", "basis.js", "materiaal.js"} & set(scripts):
+        scripts.append("panelen.js")   # op een telefoon de panelen van een tekening onder elkaar
+    if re.search(r'<table class="[^"]*\bkaarten\b', inhoud):
+        scripts.append("tabellen.js")   # op een telefoon elke rij een kaart
+    js += "".join(f'<script src="{p}js/{j}"></script>\n' for j in scripts)
 
     html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p))
     inhoud = surfmateriaal(inhoud, pad)

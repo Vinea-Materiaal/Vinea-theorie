@@ -1,5 +1,5 @@
 /*
- * Vinea-theorie: kopie van Zeilnerd 1.1, met de zes gevaren van het examen als balken
+ * Vinea-theorie: kopie van Zeilnerd 1.1, met de zes gevaren van een groot schip als balken
  * (zuiging, dode hoek, luwte, diepgang, manoeuvreren, remweg) en mooiere schepen (schip.js).
  *
  * 1.1 Beladen of leeg. The big ship from the side (AHS.side), loaded or empty, for three

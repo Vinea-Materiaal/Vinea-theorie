@@ -166,7 +166,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: grid
 .readout { display: flex; justify-content: space-between; gap: 10px; }
 .readout b { font-variant-numeric: tabular-nums; }
 .verdict { font-weight: 700; color: var(--accent); min-height: 1.5em; }
-.verdict.good { color: var(--vaart); }
+.verdict.good { color: #1f7a3d; }
 .verdict.bad { color: var(--kracht); }
 
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0; padding: 0; font-size: 0.88rem; color: var(--muted); }

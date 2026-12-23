@@ -4,7 +4,7 @@
 /* Dit moet je kunnen beantwoorden */
 .doelen { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px 16px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: doel; }
 .doelen li { counter-increment: doel; display: flex; gap: 10px; align-items: baseline; }
-.doelen li::before { content: counter(doel); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 0.8rem; display: inline-grid; place-items: center; }
+.doelen li::before { content: counter(doel); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--teal-donker); color: #fff; font-weight: 800; font-size: 0.8rem; display: inline-grid; place-items: center; }
 .doelen a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .doelen a:hover { color: var(--teal-donker); }
 
@@ -59,13 +59,13 @@ details.weten[open] summary { margin-bottom: 6px; }
 .drill button.knop, .knoprij button { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--teal); background: #fff; color: var(--teal-donker); cursor: pointer; }
 .drill button.knop:hover, .knoprij button:hover { background: var(--vlak-blauw); }
 .knoprij { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.knoprij button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.knoprij button[aria-pressed="true"] { background: var(--teal-donker); color: #fff; }
 
 /* Foto's van onze motoren met namen */
 .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .foto { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: #2b2b2b; }
 .foto img { display: block; width: 100%; height: auto; }
-.foto .lbl { position: absolute; transform: translate(-50%, -50%); font-size: 0.72rem; font-weight: 800; line-height: 1.15; background: rgba(255,255,255,0.93); color: var(--fg); border: 2px solid var(--teal); border-radius: 6px; padding: 2px 6px; max-width: 46%; text-align: center; transition: opacity .2s; }
+.foto .lbl { width: max-content; hyphens: manual; position: absolute; transform: translate(-50%, -50%); font-size: 0.72rem; font-weight: 800; line-height: 1.15; background: rgba(255,255,255,0.93); color: var(--fg); border: 2px solid var(--teal); border-radius: 6px; padding: 2px 6px; max-width: 46%; text-align: center; transition: opacity .2s; }
 .foto .lbl::before { content: ""; position: absolute; left: 50%; top: 50%; }
 .fotos.verborgen .lbl { opacity: 0; }
 .foto figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(29,39,71,0.78); color: #fff; font-size: 0.82rem; font-weight: 700; padding: 4px 8px; }
@@ -190,7 +190,7 @@ svg[data-knoop] { display: block; width: 100%; height: auto; }
 .knoop-lbl { font: 700 11.5px 'Nunito Sans', sans-serif; fill: var(--fg); paint-order: stroke; stroke: #eef6f8; stroke-width: 3px; }
 .knoopkaart { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; }
 .knoopkaart dt { font-weight: 800; color: var(--teal-donker); }
-.knoopkaart dt.let { color: #c25e00; }
+.knoopkaart dt.let { color: #a85200; }
 .knoopkaart dd { margin: 0; }
 .stapvoorstap { font-size: 0.9rem; margin: 10px 0 0; }
 .knoopdrill .beeld { margin: 8px auto; max-width: 420px; }
