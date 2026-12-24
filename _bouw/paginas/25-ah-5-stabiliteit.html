@@ -9,14 +9,15 @@ js: v6-1.js, v6-2.js, ah.js
   <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
   {lesmenu}
   <h1>Stabiliteit</h1>
-  <p class="vraag">Waarom komt de ene boot beter terug uit een helling dan de andere?</p>
+  <p class="vraag">De ene boot wiebelt al als je instapt, maar slaat bijna nooit om. De andere ligt als een plank, tot hij ineens gaat. Waar zit het verschil?</p>
   <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
-    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#kennen">Op het water</a>
     <a href="#v6-1"><span class="nr">1</span>Hellend en oprichtend koppel</a>
     <a href="#oorzaak"><span class="nr">2</span>Vorm of gewicht</a>
     <a href="#verloop"><span class="nr">3</span>Begin of eind</a>
     <a href="#v6-2"><span class="nr">4</span>Stabiliteitslab</a>
     <a href="#perboot"><span class="nr">5</span>Per boot</a>
+    <a href="#cursist">Bij je cursist</a>
     <a href="#tekenen">Teken het zelf</a>
     <a href="#check">Snelle check</a>
   </nav>
@@ -25,7 +26,16 @@ js: v6-1.js, v6-2.js, ah.js
 <main>
 
   <section class="blok" id="kennen">
-    <h2>Wat moet je kennen?</h2>
+    <h2>Op het water</h2>
+    <p>Herken je dit?</p>
+    <ul class="herkenbaar">
+      <li>De ene boot wiebelt meteen, maar slaat bijna nooit om.</li>
+      <li>Een vlaag, je hangt uit en de boot komt weer recht.</li>
+      <li>De wind valt weg terwijl je uithangt en je valt naar achteren het water in.</li>
+    </ul>
+    <p>Steeds zijn het dezelfde twee krachten: de zwaartekracht omlaag en de drijfkracht omhoog. De afstand ertussen bepaalt of de boot terugkomt. Na dit hoofdstuk kun je die arm tekenen voor elke boot, en zeggen wanneer hij op is.</p>
+    <details class="weten">
+      <summary>Wat moet je kennen?</summary>
     <div class="twee">
       <div class="vlak">
         <h3>CWO B</h3>
@@ -45,19 +55,33 @@ js: v6-1.js, v6-2.js, ah.js
       </div>
     </div>
     <p class="notitie" style="margin-top:12px">Voorkennis uit de voorbereiding: <a href="{p}voorbereiding/basis/3-omvallen.html">waarom je boot niet omvalt</a>. Daar leerde je het oprichtend koppel. Hier vergelijk je boten met elkaar.</p>
+    </details>
   </section>
 
   <section class="viz" id="v6-1">
     <h2><span class="nr">1</span>Hellend en oprichtend koppel</h2>
     <p class="vraag">Tot hoever helt de boot?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Je vaart aan de wind. De wind trekt aan en jullie doen niets. Wat doet de boot?</p>
+      <div class="keuzes"><button type="button" data-goed>Hij helt verder, tot een nieuwe stand of tot hij omgaat</button><button type="button">Hij blijft even scheef</button><button type="button">Hij komt vanzelf overeind</button></div>
+      <p class="antwoord">Het hellend koppel groeit. De boot helt tot het oprichtend koppel weer even groot is. Lukt dat niet meer, dan slaat hij om.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Schuif de wind langzaam van 10 naar 16 knopen. Kijk naar de twee balken linksboven.</li>
+        <li data-sectie="zwaardboot catamaran">Zet de bemanning verder naar buiten. Wat gebeurt er met de arm van het oprichtend koppel?</li>
+        <li data-sectie="kielboot">Zet de bemanning in het midden en daarna op de rand. Wat gebeurt er met de arm van het oprichtend koppel?</li>
+        <li data-sectie="zwaardboot catamaran">Bij hoeveel wind gaat de boot om als iedereen in het midden zit?</li>
+        <li data-sectie="kielboot">Schuif langzaam door naar 20 knopen. Hoe ver helt de Valk als iedereen in het midden zit? En op de rand?</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>De zeilkracht (in Zp) en de lateraalkracht (in Lp) vormen samen het <b>hellend koppel</b>. De zwaartekracht (in Zw) en de drijfkracht (in D) vormen het <b>oprichtend koppel</b>. De boot helt tot beide koppels even groot zijn.</p>
-      <p><b>Probeer:</b> laat het harder waaien. Wat moet de bemanning doen om de boot rechtop te houden?</p>
     </details>
   </section>
 
@@ -104,14 +128,25 @@ js: v6-1.js, v6-2.js, ah.js
   <section class="viz" id="v6-2">
     <h2><span class="nr">4</span>Stabiliteitslab</h2>
     <p class="vraag">Welke boot komt het best terug uit een helling?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Drie boten liggen 85° scheef, de mast raakt bijna het water. Welke komt het best terug?</p>
+      <div class="keuzes"><button type="button" data-goed>De kielboot met een zware kiel</button><button type="button">De catamaran</button><button type="button">De zwaardboot</button></div>
+      <p class="antwoord">Bij de kielboot steekt de kiel nu naar loef. Zw ligt ver van D, dus er is nog een arm. Bij de cat en de zwaardboot is de arm allang op.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Zet de helling op 10°. Welke boot heeft de grootste arm?</li>
+        <li>Zet hem op 60°. En nu?</li>
+        <li>Zoek bij de Vago, de Topaz en de platbodem de helling waarbij de arm nul is. Dat is het kenterpunt.</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>Het drukkingspunt D is het midden van de vorm onder water (blauw). Ligt D verder naar lij dan Zw, dan is het koppel oprichtend; ligt D aan de loefkant van Zw, dan slaat de boot om. De grafiek laat de arm zien bij elke helling.</p>
-      <p><b>Probeer:</b> vergelijk de vier rompen bij 10° en bij 60° helling. Welke is beginstabiel, welke eindstabiel? Waar ligt bij elke boot het kenterpunt?</p>
       <p class="notitie">De zwaardboot is de Laser Vago, de catamaran de Topaz 16. De rompvormen zijn vereenvoudigd.</p>
     </details>
   </section>
@@ -154,6 +189,29 @@ js: v6-1.js, v6-2.js, ah.js
     <p style="margin:0">Voorover omslaan (pitchpolen) staat in de <a href="toepassing/gewicht-en-balans.html#duiken">toepassing</a>.</p>
   </section>
 
+  <section class="blok" id="cursist">
+    <h2>Bij je cursist</h2>
+    <div class="vlak groen">
+      <h3>Wat zie je?</h3>
+      <p>In een vlaag gaat de boot scheef. Je cursist schuift naar het midden, weg van het water.</p>
+      <h3>Wat zeg je?</h3>
+      <p>Eén ding tegelijk. Eerst: “Schoot los.” Ligt de boot weer vlakker, dan pas: “Naar buiten.”</p>
+      <p style="margin:0"><b>Zo oefen je het.</b> Leg de boot stil op ondiep water. De een leunt langzaam naar buiten, de ander zegt wat de boot doet. Zo voelt hij hoe ver hij kan.</p>
+    </div>
+    <div class="vlak paars" style="margin-top:12px">
+      <h3>Leg het uit</h3>
+      <p>Je cursist vraagt: “Waarom moet ik in een vlaag uithangen? En waarom kan dat ook misgaan?” Zeg je antwoord hardop, in hoogstens drie zinnen. Kijk daarna pas verder.</p>
+      <details>
+        <summary>Zat dit erin?</summary>
+        <ul>
+          <li>De wind duwt de boot scheef. Met je gewicht trek je hem weer recht.</li>
+          <li>Hoe verder je buiten hangt, hoe langer de arm.</li>
+          <li>Valt de wind weg terwijl je nog hangt, dan trek je de boot naar loef. Kom dus op tijd binnen.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
   <section class="blok" id="tekenen">
     <h2>Teken het zelf</h2>
     <p>Op het examen teken je. Pak een vel papier en teken eerst zelf. Kom je er niet uit, open dan het stappenplan. Controleer je tekening daarna met de interactieve onderdelen hierboven.</p>
@@ -192,6 +250,14 @@ js: v6-1.js, v6-2.js, ah.js
           </ol>
           <p class="check-met">Controleer met <a href="#v6-1">1. Hellend en oprichtend koppel</a> en <a href="#v6-2">4. Stabiliteitslab</a>.</p>
         </details>
+        <details>
+          <summary>Klaar? Kijk je tekening na</summary>
+          <ul>
+            <li>Staat Fz omlaag in Zw?</li>
+            <li>Staat Fd omhoog in D?</li>
+            <li>Is de arm horizontaal getekend, tussen die twee lijnen?</li>
+          </ul>
+        </details>
       </div>
 
     </div>
@@ -224,6 +290,26 @@ js: v6-1.js, v6-2.js, ah.js
       <span>Als D aan de loefkant van Zw komt te liggen, slaat de boot om.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
       <p class="uitkomst"><b></b> Dan draait het koppel van Fz en Fd de boot verder om in plaats van terug.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus">
+      <p>De wind valt weg terwijl je ver uithangt. Wat doe je als eerste?</p>
+      <div class="keuzes"><button type="button" data-goed>Naar binnen komen</button><button type="button">Verder uithangen</button><button type="button">De schoot vieren</button></div>
+      <p class="antwoord">Er is niets meer dat de boot naar lij duwt. Jouw gewicht trekt hem naar loef.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus" data-sectie="zwaardboot">
+      <p>Een Vago ligt plat op het water en blijft liggen. Waarom komt hij niet vanzelf overeind?</p>
+      <div class="keuzes"><button type="button" data-goed>Er is geen arm meer die hem terugtrekt</button><button type="button">De drijfkracht is weg</button><button type="button">Hij is te zwaar geworden</button></div>
+      <p class="antwoord">Hij drijft nog, maar Fz en Fd trekken hem niet meer terug. Jij maakt een nieuwe arm door op het zwaard te gaan staan.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus" data-sectie="kielboot">
+      <p>Er staat een laag water in de kuip van je Valk. Wat doet dat als de boot helt?</p>
+      <div class="keuzes"><button type="button" data-goed>Het stroomt naar de lage kant en helpt hem om</button><button type="button">Het maakt hem zwaarder en dus stabieler</button><button type="button">Niets</button></div>
+      <p class="antwoord">Zw schuift mee naar lij, dus de arm wordt kleiner. Eerst hozen, dan pas weer druk in de zeilen.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus" data-sectie="catamaran">
+      <p>De loefromp komt net los. Hoeveel reserve heb je nog?</p>
+      <div class="keuzes"><button type="button" data-goed>Geen: verder hellen maakt de arm alleen kleiner</button><button type="button">Nog veel, de arm groeit door</button><button type="button">De arm is nu nul</button></div>
+      <p class="antwoord">Alle drijfkracht zit in de lijromp. Dit is het grootste oprichtend koppel dat je krijgt.</p>
     </div>
   </section>
 
