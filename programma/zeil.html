@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hoe een zeil werkt · Aero hydro basis · Vinea theorie</title>
-<meta name="description" content="Waar komt de zeilkracht vandaan?">
+<meta name="description" content="Je buurman heeft zijn zeil losser staan dan jij, en toch vaart hij je voorbij. Wat doet zijn zeil beter?">
 <meta property="og:title" content="Hoe een zeil werkt · Aero hydro basis · Vinea theorie">
-<meta property="og:description" content="Waar komt de zeilkracht vandaan?">
+<meta property="og:description" content="Je buurman heeft zijn zeil losser staan dan jij, en toch vaart hij je voorbij. Wat doet zijn zeil beter?">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://vinea-materiaal.github.io/Vinea-theorie/programma/zeil.html">
@@ -48,15 +48,16 @@
     <nav class="bpr-nav" aria-label="Alle hoofdstukken"><a href="krachten.html"><span class="nr">1</span> Krachten op je boot</a> <a href="wind.html"><span class="nr">2</span> Wind</a> <a href="zeil.html" aria-current="page"><span class="nr">3</span> Hoe een zeil werkt</a> <a href="tegen-de-wind.html"><span class="nr">4</span> Tegen de wind in</a> <a href="stabiliteit.html"><span class="nr">5</span> Stabiliteit</a> <a href="sturen.html"><span class="nr">6</span> Sturen</a> <a href="trim.html"><span class="nr">7</span> Trim</a></nav>
   </details>
   <h1>Hoe een zeil werkt</h1>
-  <p class="vraag">Waar komt de zeilkracht vandaan?</p>
+  <p class="vraag">Je buurman heeft zijn zeil losser staan dan jij, en toch vaart hij je voorbij. Wat doet zijn zeil beter?</p>
   <details class="inhoudsopgave" name="lesnavigatie"><summary>In dit hoofdstuk</summary>
   <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
-    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#kennen">Op het water</a>
     <a href="#lift"><span class="nr">1</span>Liftprofiel</a>
     <a href="#v3-2"><span class="nr">2</span>Zeil als vleugel</a>
     <a href="#weerstand"><span class="nr">3</span>Weerstandsprofiel</a>
     <a href="#v3-3"><span class="nr">4</span>Van aan de wind naar voor de wind</a>
     <a href="#telltales"><span class="nr">5</span>Tell-tales</a>
+    <a href="#cursist">Bij je cursist</a>
     <a href="#tekenen">Teken het zelf</a>
     <a href="#check">Snelle check</a>
   </nav>
@@ -66,7 +67,16 @@
 <main>
 
   <section class="blok" id="kennen">
-    <h2>Wat moet je kennen?</h2>
+    <h2>Op het water</h2>
+    <p>Herken je dit?</p>
+    <ul class="herkenbaar">
+      <li>Je zeil klappert, je trekt aan en de boot trekt op.</li>
+      <li>Je buurman heeft zijn zeil losser staan en vaart toch harder.</li>
+      <li>Voor de wind staat je zeil heel anders dan aan de wind.</li>
+    </ul>
+    <p>Een zeil vangt niet alleen wind, het buigt lucht af. Hoe je het zet, bepaalt hoeveel kracht je krijgt en welke kant die op wijst. Na dit hoofdstuk kun je dat tekenen met stroomlijnen en een kracht.</p>
+    <details class="weten">
+      <summary>Wat moet je kennen?</summary>
     <div class="twee">
       <div class="vlak">
         <h3>CWO B</h3>
@@ -85,6 +95,7 @@
         </ul>
       </div>
     </div>
+    </details>
   </section>
 
   <section class="blok" id="lift">
@@ -113,14 +124,25 @@
   <section class="viz" id="v3-2">
     <h2><span class="nr">2</span>Zeil als vleugel</h2>
     <p class="vraag">Hoe zet je het zeil zo dat het de meeste kracht geeft?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Je trekt je zeil steeds verder aan. Wat doet de zeilkracht?</p>
+      <div class="keuzes"><button type="button">Die groeit steeds verder</button><button type="button" data-goed>Die groeit tot een punt en zakt dan in</button><button type="button">Die blijft gelijk</button></div>
+      <p class="antwoord">Tot een bepaalde hoek buigt het zeil steeds meer lucht af. Daarna laat de stroming aan lij los. Je houdt minder lift over en krijgt meer weerstand: het zeil is overtrokken.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Zet de aanvalshoek op 0° en schuif langzaam omhoog. Kijk naar de stroming aan lij.</li>
+        <li>Bij welke hoek is de lift het grootst? Schuif daarna nog 10° verder.</li>
+        <li>Zet <b>Bolling</b> op 4% en daarna op 16%. Wat verandert er?</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>De kleuren laten de druk zien: aan lij laag, aan loef hoog. Met te weinig aanvalshoek klappert het zeil. Met te veel laat de stroming aan de lijkant los (<b>overtrokken</b>): minder lift, meer weerstand.</p>
-      <p><b>Probeer:</b> trek het zeil steeds verder aan. Bij welke hoek is de zeilkracht het grootst, en wat zie je daarna gebeuren met de stroming aan lij?</p>
       <p class="notitie">Het rekenmodel is een vereenvoudigde stroming rond een dunne, gebogen plaat. Echte zeilen hebben een mast, twist en wervels; de richting van de effecten klopt, de getallen zijn verhoudingen.</p>
     </details>
   </section>
@@ -151,14 +173,25 @@
   <section class="viz" id="v3-3">
     <h2><span class="nr">4</span>Van aan de wind naar voor de wind</h2>
     <p class="vraag">Wat gebeurt er met de zeilkracht als je afvalt?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Je valt af van aan de wind naar halve wind en zet je zeil steeds goed. Welke kant draait de zeilkracht op?</p>
+      <div class="keuzes"><button type="button" data-goed>Meer naar voren</button><button type="button">Meer opzij</button><button type="button">Hij blijft dezelfde kant op wijzen</button></div>
+      <p class="antwoord">Je zeil gaat verder uit, dus de kracht wijst meer vooruit. Je krijgt meer voortstuwing en minder dwarskracht.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Schuif de koers van 40° naar 180°. Kijk steeds waar de kracht heen wijst, gezien vanaf de boeg.</li>
+        <li>Waar gaat het liftprofiel over in een weerstandsprofiel?</li>
+        <li>Haal het vinkje <b>Zeil steeds goed trimmen</b> weg, zet de koers op 90° en trek de giek helemaal binnen. Wat gebeurt er?</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>Aan de wind werkt het zeil als liftprofiel. De zeilkracht wijst dan vooral opzij: veel dwarskracht, weinig voortstuwing. Val je af, dan draait de zeilkracht naar voren. Voor de wind vangt het zeil alleen nog de wind (weerstandsprofiel): de kracht wijst met de wind mee.</p>
-      <p><b>Probeer:</b> draai de boot van aan de wind naar voor de wind. Waar gaat het liftprofiel over in een weerstandsprofiel?</p>
       <p class="notitie">De bootsnelheid komt uit het bootmodel van de Laser Vago bij 12 knopen wind.</p>
     </details>
   </section>
@@ -179,6 +212,29 @@
         <h3>Achterlijk</h3>
         <p style="margin:0">Op hoge koersen wil je de tell-tale aan het achterlijk <b>strak naar achteren</b>. Draait hij naar lij weg of hangt hij, dan laat de stroming aan het achterlijk los: het zeil is daar te dicht. Geef meer twist (zie <a href="trim.html">Trim</a>).</p>
       </div>
+    </div>
+  </section>
+
+  <section class="blok" id="cursist">
+    <h2>Bij je cursist</h2>
+    <div class="vlak groen">
+      <h3>Wat zie je?</h3>
+      <p>De boot loopt niet. Je cursist heeft het grootzeil zo strak mogelijk staan en kijkt naar de boeg.</p>
+      <h3>Wat zeg je?</h3>
+      <p>“Vier tot de voorkant van je zeil net gaat klapperen. Trek dan weer een klein stukje aan.” Laat hem voelen dat de boot optrekt.</p>
+      <p style="margin:0"><b>Zo oefen je het.</b> Twee boten varen naast elkaar op halve wind. De een trekt zijn zeil te strak, de ander trimt op het voorlijk. Wissel na een minuut.</p>
+    </div>
+    <div class="vlak paars" style="margin-top:12px">
+      <h3>Leg het uit</h3>
+      <p>Je cursist vraagt: “Waarom moet ik mijn zeil niet gewoon zo strak mogelijk trekken?” Zeg je antwoord hardop, in hoogstens drie zinnen. Kijk daarna pas verder.</p>
+      <details>
+        <summary>Zat dit erin?</summary>
+        <ul>
+          <li>Een zeil werkt doordat het lucht afbuigt. De lucht moet er dus langs kunnen.</li>
+          <li>Staat het te strak, dan laat de stroming aan lij los en krijg je minder kracht.</li>
+          <li>De kracht wijst dan ook meer opzij: je gaat schever, niet harder.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -203,6 +259,14 @@
             <li>Schrijf bij “te los” en “te strak” welke tell-tale danst: die aan loef of die aan lij.</li>
           </ol>
           <p class="check-met">Controleer met <a href="#v3-2">2. Zeil als vleugel</a> en <a href="#telltales">5. Tell-tales</a>.</p>
+        </details>
+        <details>
+          <summary>Klaar? Kijk je tekening na</summary>
+          <ul>
+            <li>Buigt de lucht af achter het zeil?</li>
+            <li>Staat hoge druk aan loef en lage druk aan lij?</li>
+            <li>Wijst de kracht ongeveer haaks op het zeil, naar lij?</li>
+          </ul>
         </details>
       </div>
 
@@ -255,6 +319,16 @@
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
       <p class="uitkomst"><b></b> Dan laat de stroming aan lij los: het zeil staat te strak. Vieren (of oploeven).</p>
     </div>
+    <div class="vraagje" data-vraag="casus">
+      <p>Je vaart voor de wind. Je cursist wil zijn zeil net zo zetten als aan de wind, “want dan trekt het lekker”. Wat laat je hem doen?</p>
+      <div class="keuzes"><button type="button" data-goed>Vieren tot het zeil bijna dwars op de boot staat</button><button type="button">Nog iets strakker trekken</button><button type="button">Niets veranderen</button></div>
+      <p class="antwoord">Voor de wind stroomt er geen lucht meer netjes langs. Het zeil vangt de wind, en dat doet het best als het dwars staat.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus">
+      <p>De tell-tale aan de lijkant van je zeil begint te dwarrelen. Wat doe je?</p>
+      <div class="keuzes"><button type="button" data-goed>Iets vieren of oploeven</button><button type="button">Aantrekken</button><button type="button">Afvallen</button></div>
+      <p class="antwoord">Aan lij laat de stroming los. Het zeil staat te strak voor deze wind.</p>
+    </div>
   </section>
 
 </main>
@@ -273,6 +347,7 @@
 <script src="../js/ah.js?v=69b44baf"></script>
 <script src="../js/panelen.js?v=825a8e5d"></script>
 <script src="../js/zelftest.js?v=490b0fd5"></script>
+<script src="../js/vraag.js?v=8c51e51c"></script>
 <script src="../js/leesbalk.js?v=87cee7aa"></script>
 </body>
 </html>
