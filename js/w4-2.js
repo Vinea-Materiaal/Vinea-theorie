@@ -11,55 +11,66 @@
  */
 AH.viz('w4-2', ({ root, stage, controls }) => {
   const { C, V } = AH;
-  const W = 760, MAPH = 230, SECY = 238, SECH = 70, CHY = 324, H = 560, T1 = 30;
-  const LX = 470, LY = 150;                                   // your lake on the map
-  const PXH = 20;                                             // px per hour the fronts move (≈ 40 km/u)
-
-  const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Kaart met een lagedrukgebied en fronten die over jouw meer trekken, een doorsnede van de lucht, en daaronder de windrichting, de windkracht en de regen over 30 uur' });
-  AH.el('rect', { x: 0, y: 0, width: W, height: MAPH, fill: '#e7efd9' }, s);
-  const defs = AH.el('defs', {}, s);
-  const pat = AH.el('pattern', { id: 'w42-regen', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(18)' }, defs);
-  AH.el('rect', { width: 9, height: 9, fill: '#d3e3f1' }, pat);
-  AH.el('line', { x1: 2, y1: 0, x2: 2, y2: 6, stroke: '#4f7fb0', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, pat);
-  AH.el('path', { d: AHWE.smoothPath([[LX - 30, LY - 14], [LX + 10, LY - 22], [LX + 34, LY - 4], [LX + 12, LY + 16], [LX - 26, LY + 12]]), fill: C.water, stroke: '#7fb6d6' }, s);
-  AH.el('circle', { cx: LX, cy: LY, r: 6, fill: C.accent, stroke: '#fff', 'stroke-width': 2 }, s);
-  AH.text(s, LX + 10, LY + 30, 'jouw meer', { cls: 'lbl', fill: C.accent, anchor: 'start' });
-  const rainMap = AH.el('g', {}, s);
-  const fronts = AH.el('g', {}, s);
-  const lowG = AH.el('g', {}, s);
-  AH.el('circle', { r: 18, fill: '#fff', stroke: C.kracht, 'stroke-width': 3 }, lowG);
-  AH.text(lowG, 0, 1, 'L', { cls: 'lbl big', fill: C.kracht });
-  const clock = AH.text(s, W - 14, 22, '', { cls: 'lbl big', fill: C.fg, anchor: 'end' });
-  AH.text(s, W - 14, MAPH - 10, 'schets', { cls: 'lbl small tag', fill: C.muted, anchor: 'end' });
-
-  // Section through the air at the lake.
-  const sec = AH.el('g', {}, s);
-  AH.text(s, 14, SECY + 10, 'doorsnede van de lucht', { cls: 'lbl small', fill: C.muted, anchor: 'start' });
-
-  // The three strips.
-  const CH = { x: 64, w: W - 84 };
-  const strips = [
-    { y: CHY, h: 60, name: 'windrichting' },
-    { y: CHY + 86, h: 60, name: 'wind (kn)' },
-    { y: CHY + 172, h: 36, name: 'regen' },
-  ];
+  const T1 = 30;
+  // Breed, en smal voor een telefoon. K = schaal van de kaart (1 = 20 px per uur, ongeveer 40 km/u).
+  const LAYOUTS = {
+    breed: { W: 760, H: 578, MAPH: 230, LX: 470, LY: 150, K: 1, SECY: 256, SECH: 70, CHX: 64, rij: [[342, 60], [428, 60], [514, 36]], kn: [0, 10, 20, 30] },
+    smal: { W: 400, H: 446, MAPH: 165, LX: 250, LY: 104, K: 0.55, SECY: 188, SECH: 50, CHX: 38, rij: [[262, 56], [340, 38], [400, 24]], kn: [0, 15, 30] },
+  };
+  const s = AH.svg(stage, { viewBox: [0, 0, 760, 578], label: 'Kaart met een lagedrukgebied en fronten die over jouw meer trekken, een doorsnede van de lucht, en daaronder de windrichting, de windkracht en de regen over 30 uur' });
+  let smal, W, H, MAPH, LX, LY, K, SECY, SECH, CH, strips, PXH;
+  let rainMap, fronts, lowG, clock, sec, dirLine, knLine, gustLine, rainBars, passG, cursor;
   const tx = (t) => CH.x + t / T1 * CH.w;
-  strips.forEach((st) => {
-    AH.el('rect', { x: CH.x, y: st.y, width: CH.w, height: st.h, fill: '#fff', stroke: C.muted, 'stroke-opacity': 0.3, rx: 4 }, s);
-    AH.text(s, CH.x, st.y - 8, st.name, { cls: 'lbl small', fill: C.muted, anchor: 'start' });
-  });
-  for (let t = 0; t <= T1; t += 6) AH.text(s, tx(t), H - 8, `${t} u`, { cls: 'lbl small', fill: C.muted });
-  // Direction strip: Z (180) at the bottom to NW (315) at the top.
-  const dirY = (d) => strips[0].y + strips[0].h - (d - 150) / (315 - 150) * strips[0].h;
-  [['Z', 180], ['ZW', 225], ['W', 270], ['NW', 315]].forEach(([n, d]) => AH.text(s, CH.x - 8, dirY(d), n, { cls: 'lbl small', fill: C.muted, anchor: 'end' }));
+  const dirY = (d) => strips[0].y + strips[0].h - (d - 150) / (315 - 150) * strips[0].h;      // Z onderin, NW bovenin
   const knY = (k) => strips[1].y + strips[1].h - k / 30 * strips[1].h;
-  [0, 10, 20, 30].forEach((k) => AH.text(s, CH.x - 8, knY(k), String(k), { cls: 'lbl small', fill: C.muted, anchor: 'end' }));
-  const dirLine = AH.el('path', { fill: 'none', stroke: C.werkelijk, 'stroke-width': 2.5 }, s);
-  const knLine = AH.el('path', { fill: 'none', stroke: C.werkelijk, 'stroke-width': 2.5 }, s);
-  const gustLine = AH.el('path', { fill: 'none', stroke: C.kracht, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, s);
-  const rainBars = AH.el('g', {}, s);
-  const passG = AH.el('g', {}, s);
-  const cursor = AH.el('line', { y1: CHY - 14, y2: H - 22, stroke: C.title, 'stroke-width': 2.5 }, s);
+
+  function maak(n) {
+    smal = n;
+    const L = LAYOUTS[n ? 'smal' : 'breed'];
+    ({ W, H, MAPH, LX, LY, K, SECY, SECH } = L);
+    PXH = 20 * K;
+    CH = { x: L.CHX, w: W - L.CHX - (n ? 10 : 20) };
+    strips = ['windrichting', 'wind (kn)', 'regen'].map((name, i) => ({ y: L.rij[i][0], h: L.rij[i][1], name }));
+    s.textContent = '';
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    AH.el('rect', { x: 0, y: 0, width: W, height: MAPH, fill: '#e7efd9' }, s);
+    const defs = AH.el('defs', {}, s);
+    const pat = AH.el('pattern', { id: 'w42-regen', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(18)' }, defs);
+    AH.el('rect', { width: 9, height: 9, fill: '#d3e3f1' }, pat);
+    AH.el('line', { x1: 2, y1: 0, x2: 2, y2: 6, stroke: '#4f7fb0', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, pat);
+    AH.el('path', { d: AHWE.smoothPath([[LX - 30, LY - 14], [LX + 10, LY - 22], [LX + 34, LY - 4], [LX + 12, LY + 16], [LX - 26, LY + 12]]), fill: C.water, stroke: '#7fb6d6' }, s);
+    AH.el('circle', { cx: LX, cy: LY, r: 6, fill: C.accent, stroke: '#fff', 'stroke-width': 2 }, s);
+    rainMap = AH.el('g', {}, s);
+    const clip = AH.el('clipPath', { id: 'w42-kaart' }, defs);
+    AH.el('rect', { width: W, height: MAPH }, clip);
+    fronts = AH.el('g', { 'clip-path': 'url(#w42-kaart)' }, s);
+    AH.text(s, LX + 10, LY + 32, 'jouw meer', { cls: 'lbl', fill: C.accent, anchor: 'start' });
+    lowG = AH.el('g', {}, s);
+    AH.el('circle', { r: n ? 14 : 18, fill: '#fff', stroke: C.kracht, 'stroke-width': 3 }, lowG);
+    AH.text(lowG, 0, 1, 'L', { cls: 'lbl big', fill: C.kracht });
+    clock = AH.text(s, W - 10, n ? 18 : 22, '', { cls: n ? 'lbl' : 'lbl big', fill: C.fg, anchor: 'end' });
+    if (!n) AH.text(s, W - 14, MAPH - 10, 'schets', { cls: 'lbl small tag', fill: C.muted, anchor: 'end' });
+
+    // Section through the air at the lake.
+    AH.text(s, n ? 4 : 14, SECY - (n ? 10 : 12), 'doorsnede van de lucht', { cls: 'lbl small', fill: C.muted, anchor: 'start' });
+    sec = AH.el('g', {}, s);
+
+    // The three strips.
+    strips.forEach((st) => {
+      AH.el('rect', { x: CH.x, y: st.y, width: CH.w, height: st.h, fill: '#fff', stroke: C.muted, 'stroke-opacity': 0.3, rx: 4 }, s);
+    });
+    for (let t = 0; t <= T1; t += 6) AH.text(s, t === T1 ? W - 4 : tx(t), H - 8, `${t} u`, { cls: 'lbl small', fill: C.muted, anchor: t === T1 ? 'end' : 'middle' });
+    [['Z', 180], ['ZW', 225], ['W', 270], ['NW', 315]].forEach(([naam, d]) => AH.text(s, CH.x - 7, dirY(d), naam, { cls: 'lbl small', fill: C.muted, anchor: 'end' }));
+    L.kn.forEach((k) => AH.text(s, CH.x - 7, knY(k), String(k), { cls: 'lbl small', fill: C.muted, anchor: 'end' }));
+    rainBars = AH.el('g', {}, s);
+    dirLine = AH.el('path', { fill: 'none', stroke: C.werkelijk, 'stroke-width': 2.5 }, s);
+    knLine = AH.el('path', { fill: 'none', stroke: C.werkelijk, 'stroke-width': 2.5 }, s);
+    gustLine = AH.el('path', { fill: 'none', stroke: C.kracht, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, s);
+    passG = AH.el('g', {}, s);
+    cursor = AH.el('line', { y1: strips[0].y, y2: H - 20, stroke: C.title, 'stroke-width': 2.5 }, s);
+    // De namen van de stroken als laatste: geen lijn loopt eroverheen.
+    strips.forEach((st) => AH.text(s, CH.x, st.y - (n ? 9 : 10), st.name, { cls: 'lbl small', fill: C.muted, anchor: 'start' }));
+  }
 
   /* ---------- Controls ---------- */
   const time = AH.slider(controls, { label: 'Tijd', min: 0, max: T1, step: 0.25, value: 4, fmt: (v) => `${Math.floor(v)} uur` });
@@ -71,8 +82,8 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
   const verdict = AH.verdict(controls);
 
   /* ---------- Fronts and weather ---------- */
-  const xw = (t) => LX - 260 + PXH * t;                                   // warm front at the lake's latitude
-  const gap = (t) => (occ.value ? Math.max(0, 200 - 16 * t) : 200);      // width of the warm sector (px)
+  const xw = (t) => LX - 260 * K + PXH * t;                                   // warm front at the lake's latitude
+  const gap = (t) => (occ.value ? Math.max(0, 200 - 16 * t) : 200) * K;      // width of the warm sector (px)
   const xc = (t) => xw(t) - gap(t);
   const sm = (x) => { const c = AH.clamp(x, 0, 1); return c * c * (3 - 2 * c); };
 
@@ -80,8 +91,8 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
     const dW = LX - xw(t), dC = LX - xc(t);                                 // > 0: the front is still coming
     const occluded = gap(t) <= 0.5;
     if (dW > 0) {
-      const near = sm(1 - dW / 300);
-      return { sector: 'voor', dir: 180 - 28 * near, kn: 9 + 7 * near, gust: 0, rain: dW < 200 ? 0.25 + 0.45 * sm(1 - dW / 200) : 0, txt: dW < 200 ? 'regen, lang aanhoudend' : 'sluierbewolking' };
+      const near = sm(1 - dW / K / 300);
+      return { sector: 'voor', dir: 180 - 28 * near, kn: 9 + 7 * near, gust: 0, rain: dW < 200 * K ? 0.25 + 0.45 * sm(1 - dW / K / 200) : 0, txt: dW < 200 * K ? 'regen, lang aanhoudend' : 'sluierbewolking' };
     }
     if (dC > 0 && !occluded) return { sector: 'warm', dir: 225, kn: 15, gust: 0, rain: 0.15, txt: 'bewolkt, motregen' };
     const tau = -dC / PXH;                                                  // hours since the (cold or occluded) front passed
@@ -97,7 +108,7 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
       const y = low[1] + u * (MAPH + 30 - low[1]);
       const k = (y - low[1]) / (LY - low[1]);
       // Through the low, through (x, LY), bending east further south.
-      const xx = low[0] + (x - low[0]) * Math.min(k, 1) + (k > 1 ? (k - 1) * 40 : 0) - 30 * Math.sin(Math.PI * Math.min(k, 1));
+      const xx = low[0] + (x - low[0]) * Math.min(k, 1) + (k > 1 ? (k - 1) * 40 * K : 0) - 30 * K * Math.sin(Math.PI * Math.min(k, 1));
       pts.push([xx, y]);
     }
     return pts;
@@ -139,29 +150,29 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
     AH.attr(gustLine, { d: AH.pathD(gu) });
     // When the fronts pass the lake.
     passG.textContent = '';
-    const tW = 260 / PXH;
+    const tW = 13;
     const mark = (t, txt, color) => {
-      AH.el('line', { x1: tx(t), x2: tx(t), y1: CHY - 4, y2: H - 22, stroke: color, 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }, passG);
-      AH.text(passG, tx(t), CHY - 8, txt, { cls: 'lbl small', fill: color });
+      AH.el('line', { x1: tx(t), x2: tx(t), y1: strips[0].y, y2: H - 20, stroke: color, 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }, passG);
+      AH.text(passG, tx(t), strips[0].y - (smal ? 9 : 10), txt, { cls: 'lbl small', fill: color });
     };
     if (occ.value) mark(tW, 'occlusie', C.moment);
-    else { mark(tW, 'warmtefront', C.kracht); mark((260 + 200) / PXH, 'koufront', C.drijf); }
+    else { mark(tW, 'warmtefront', C.kracht); mark(23, 'koufront', C.drijf); }
   }
 
   function update() {
     const t = time.value;
     fronts.textContent = ''; rainMap.textContent = '';
-    const low = [xw(t) - 170, 34];
+    const low = [xw(t) - 170 * K, smal ? 26 : 34];
     AH.attr(lowG, { transform: `translate(${low[0]} ${low[1]})` });
     const occluded = gap(t) <= 0.5;
     // Rain on the map: ahead of the warm front, and a band behind the cold front.
     const band = (x0, x1, op) => {
-      AH.el('rect', { x: Math.min(x0, x1), y: 60, width: Math.abs(x1 - x0), height: MAPH - 60, rx: 40, fill: 'url(#w42-regen)', opacity: op }, rainMap);
+      AH.el('rect', { x: Math.min(x0, x1), y: 60 * (smal ? 0.7 : 1), width: Math.abs(x1 - x0), height: MAPH - 60 * (smal ? 0.7 : 1), rx: Math.min(40, Math.abs(x1 - x0) / 2), fill: 'url(#w42-regen)', opacity: op }, rainMap);
       const mid = (x0 + x1) / 2;
-      if (mid > 20 && mid < W - 20) AH.text(rainMap, mid, 80, 'regen', { cls: 'lbl small', fill: '#2f5f8f' });
+      if (Math.abs(x1 - x0) > 60 && mid > 24 && mid < W - 24) AH.text(rainMap, mid, smal ? 62 : 80, 'regen', { cls: 'lbl small', fill: '#2f5f8f' });
     };
-    band(xw(t), xw(t) + 180, 0.7);
-    if (!occluded) band(xc(t) - 40, xc(t), 0.95);
+    band(xw(t), xw(t) + 180 * K, 0.7);
+    if (!occluded) band(xc(t) - 40 * K, xc(t), 0.95);
     if (occluded) drawFront(frontPath(xw(t), low), 'occ');
     else { drawFront(frontPath(xw(t), low), 'warm'); drawFront(frontPath(xc(t), low), 'koud'); }
 
@@ -170,15 +181,19 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
     AH.el('rect', { x: 0, y: SECY, width: W, height: SECH, fill: '#ffe2c4' }, sec);
     const top = SECY + 6, bot = SECY + SECH;
     const xW = xw(t), xC = occluded ? xW : xc(t);
-    AH.el('path', { d: `M${xW} ${bot}L${xW + 240} ${top}L${W} ${top}L${W} ${bot}Z`, fill: '#c9e3f6' }, sec);
-    AH.el('path', { d: `M${xC} ${bot}L${xC - 30} ${top}L0 ${top}L0 ${bot}Z`, fill: '#b5d4f0' }, sec);
-    AH.text(sec, AH.clamp(xW + 160, 80, W - 60), bot - 14, 'koude lucht', { cls: 'lbl small', fill: C.drijf });
-    if (!occluded) AH.text(sec, AH.clamp((xW + xC) / 2, 60, W - 60), top + 14, 'warme lucht', { cls: 'lbl small', fill: '#b4521a' });
+    AH.el('path', { d: `M${xW} ${bot}L${xW + 240 * K} ${top}L${W} ${top}L${W} ${bot}Z`, fill: '#c9e3f6' }, sec);
+    AH.el('path', { d: `M${xC} ${bot}L${xC - 30 * K} ${top}L0 ${top}L0 ${bot}Z`, fill: '#b5d4f0' }, sec);
     AH.el('line', { x1: LX, x2: LX, y1: top, y2: bot, stroke: C.accent, 'stroke-width': 2, 'stroke-dasharray': '3 3' }, sec);
+    // 'koude lucht' in de wig voor het warmtefront; is die van beeld, dan in de koude lucht achter het koufront.
+    const wig = xW + 160 * K + (smal ? 20 : 0), y0 = bot - (smal ? 11 : 14);
+    if (wig < W - 30) AH.text(sec, AH.clamp(wig, 50, W - 50), y0, 'koude lucht', { cls: 'lbl small', fill: C.drijf });
+    else AH.text(sec, xC / 2 - 20, y0, 'koude lucht', { cls: 'lbl small', fill: C.drijf });
+    if (!occluded) AH.text(sec, AH.clamp((xW + xC) / 2, 50, W - 50), top + (smal ? 9 : 14), 'warme lucht', { cls: 'lbl small', fill: '#b4521a' });
 
     AH.attr(cursor, { x1: tx(t), x2: tx(t) });
     const day = Math.floor((6 + t) / 24), hr = Math.floor((6 + t) % 24);
-    AH.attr(clock, { text: `dag ${day + 1}, ${hr}:00` });
+    const links = low[0] > W * 0.6;                                      // de L staat rechts: klok naar links
+    AH.attr(clock, { text: `dag ${day + 1}, ${hr}:00`, x: links ? 10 : W - 10, 'text-anchor': links ? 'start' : 'end' });
     const w = weather(t);
     rWind.set(`${Math.round(w.kn)} kn uit ${AHWE.dirName(w.dir)}${w.gust > 3 ? `, stoten ${Math.round(w.kn + w.gust)}` : ''}`);
     rRain.set(w.txt);
@@ -200,8 +215,7 @@ AH.viz('w4-2', ({ root, stage, controls }) => {
   });
   time.on(update);
   occ.on(() => { drawCharts(); update(); });
-  drawCharts();
-  update();
+  AHWE.indeling(stage, (n) => { maak(n); drawCharts(); update(); });
   AH.loop(root, (dt) => {
     if (!playing) return;
     time.value = Math.min(T1, time.value + dt * 2);

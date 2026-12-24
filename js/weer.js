@@ -279,7 +279,25 @@
     } catch (e) { /* no sound */ }
   }
 
+  /*
+   * Twee indelingen: fn(smal) draait nu en telkens als de tekening smaller of breder wordt dan een
+   * telefoon (560 px). De class 'smal' op de stage zet de letters op maat (css/weer.css).
+   */
+  function indeling(stage, fn) {
+    let nu = null;
+    const kijk = () => {
+      const smal = !!(stage.clientWidth && stage.clientWidth < 560);
+      if (smal === nu) return;
+      nu = smal;
+      stage.classList.toggle('smal', smal);
+      fn(smal);
+    };
+    kijk();
+    new ResizeObserver(kijk).observe(stage);
+  }
+
   window.AHWE = {
+    indeling,
     KN, BFT, bftOf, ruleKn, kmh, knTxt, bftTxt, BFT_COLOR, BT,
     load, heelFor, rearBoat,
     puff, cloud, CLOUDS,
