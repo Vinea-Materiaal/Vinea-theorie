@@ -8,6 +8,7 @@ inhoud (alles tussen <body> en de scripts). Sleutels:
   css      extra css-bestanden, komma-gescheiden (optioneel)
   js       extra js-bestanden na core/model, komma-gescheiden (optioneel)
   engine   ja  → laad core.js en model.js (Zeilnerd)
+  doen     één zin voor de overzichten: wat doe je in deze les? Begint met een werkwoord
   zoek     extra zoekwoorden voor begrippen.html (optioneel)
   omschrijving  één of twee zinnen voor zoekmachines en gedeelde links (optioneel; anders de vraag bovenaan)
 
@@ -18,6 +19,8 @@ import json
 import re
 from html import escape as html_escape, unescape
 from pathlib import Path
+
+from lestijd import meet
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_bouw" / "paginas"
@@ -184,39 +187,39 @@ def algemeen(html: str) -> str:
 
 # Eén lijst voor de hoofdstukken op de programmapagina, de hoofdstukbalk en vorige/volgende.
 SURF_BASIS = [
-    ("krachten", "Krachten op je plank", "ontbinden, moment en koppel, drukpunt en draaipunt"),
-    ("wind", "Wind", "werkelijke wind, vaartwind, schijnbare wind en vlagen"),
-    ("zeil", "Hoe een zeil werkt", "stroming, hoge en lage druk, lift en weerstand"),
-    ("vin-en-zwaard", "Vin en zwaard", "drift beperken, krachten ontbinden, tegen de wind in varen"),
-    ("planeren", "Planeren", "drijfkracht, lift, nat oppervlak en mastvoetdruk"),
-    ("zeilsturing", "Zeilsturing", "oploeven en afvallen, drukpunt en arm"),
-    ("trim", "Trim", "bolling en twist, neerhaler en uithaal bij zachte en harde wind"),
+    ("krachten", "Krachten op je plank"),
+    ("wind", "Wind"),
+    ("zeil", "Hoe een zeil werkt"),
+    ("vin-en-zwaard", "Vin en zwaard"),
+    ("planeren", "Planeren"),
+    ("zeilsturing", "Zeilsturing"),
+    ("trim", "Trim"),
 ]
 SURF_THEMAS = [
-    ("boardsturing", "Boardsturing", "met zwaard, zonder zwaard bij weinig wind en in planee"),
-    ("sturen", "Sturen rond de boei", "zeil en voeten combineren, sturen voor de wind"),
-    ("in-plane", "In planee komen en blijven", "mastvoetdruk, schijnbare wind en close the gap"),
-    ("vin-en-spin-out", "Vin en spin-out", "vinvorm, lift, power railen en grip terugkrijgen"),
+    ("boardsturing", "Boardsturing"),
+    ("sturen", "Sturen rond de boei"),
+    ("in-plane", "In planee komen en blijven"),
+    ("vin-en-spin-out", "Vin en spin-out"),
 ]
 
 
 def surf(html: str, pad: str) -> str:
-    def lijst(paginas, prefix):
+    def lijst(paginas, prefix, map_):
         return "\n".join(
-            f'      <li><span><a href="{prefix}{slug}.html">{i} {naam}</a> <span class="wat">· {tekst}</span></span></li>'
-            for i, (slug, naam, tekst) in enumerate(paginas, 1)
+            f'      <li><span><a href="{prefix}{slug}.html">{i} {naam}</a> {{les:{map_}/{slug}.html}}</span></li>'
+            for i, (slug, naam) in enumerate(paginas, 1)
         )
 
     if "{surf-basis}" in html:
-        html = html.replace("{surf-basis}", lijst(SURF_BASIS, "surf/"))
+        html = html.replace("{surf-basis}", lijst(SURF_BASIS, "surf/", "programma/surf"))
     if "{surf-themas}" in html:
-        html = html.replace("{surf-themas}", lijst(SURF_THEMAS, "surf/toepassing/" if pad == "programma/index.html" else ""))
+        html = html.replace("{surf-themas}", lijst(SURF_THEMAS, "surf/toepassing/" if pad == "programma/index.html" else "", "programma/surf/toepassing"))
     if "{surf-pager}" not in html:
         return html
 
     thema = "/toepassing/" in pad
     paginas = SURF_THEMAS if thema else SURF_BASIS
-    hier = [slug for slug, _, _ in paginas].index(Path(pad).stem)
+    hier = [slug for slug, _ in paginas].index(Path(pad).stem)
 
     def link(i, terug):
         if i < 0:
@@ -224,7 +227,7 @@ def surf(html: str, pad: str) -> str:
         elif i == len(paginas):
             href, naam = ("../../index.html#algemeen", "Algemene kennis") if thema else ("toepassing/index.html", "Aero hydro toepassing")
         else:
-            slug, titel, _ = paginas[i]
+            slug, titel = paginas[i]
             href, naam = slug + ".html", ("Thema " if thema else "") + f"{i+1}. {titel}"
         tekst = "← " + naam if terug else naam + " →"
         return f'<a href="{href}">{tekst}</a>'
@@ -235,13 +238,13 @@ def surf(html: str, pad: str) -> str:
 
 # Net als bij de boten komt Materiaal terug in zowel de voorbereiding als het programma.
 SURF_MATERIAAL = [
-    ("1-boards", "Boards", "opbouw, volume, scoop en rocker, bodem, rails en tail"),
-    ("2-vinnen", "Vinnen en voetbanden", "lengte en vorm van de vin, plaats van de voetbanden"),
-    ("3-tuig", "Tuig en trapeze", "zeil, mast, mastvoet, giek en trapezekoorden"),
-    ("4-disciplines", "Disciplines", "welk board, zeil en welke vin passen bij elkaar?"),
-    ("5-ankers", "Ankers", "zes soorten ankers, de rescueboot en de lengte van de ankerlijn"),
-    ("6-onderhoud", "Onderhoud", "schade voorkomen, afspoelen en opbergen"),
-    ("7-onderdelen", "Jouw surfset", "onderdelen van board en tuig aanwijzen en benoemen · interactief"),
+    ("1-boards", "Boards"),
+    ("2-vinnen", "Vinnen en voetbanden"),
+    ("3-tuig", "Tuig en trapeze"),
+    ("4-disciplines", "Disciplines"),
+    ("5-ankers", "Ankers"),
+    ("6-onderhoud", "Onderhoud"),
+    ("7-onderdelen", "Jouw surfset"),
 ]
 
 
@@ -256,14 +259,14 @@ def surfmateriaal(html: str, pad: str) -> str:
         html = html.replace("{ankerles}", (SRC.parent / "ankerles.html").read_text(encoding="utf-8").strip("\n"))
     if "{surfmat-lijst}" in html:
         regels = [
-            f'      <li><span><a href="materiaal/surf/{slug}.html">{naam}</a> <span class="wat">· {tekst}</span></span></li>'
-            for slug, naam, tekst in SURF_MATERIAAL
+            f'      <li><span><a href="materiaal/surf/{slug}.html">{naam}</a> {{les:voorbereiding/materiaal/surf/{slug}.html}}</span></li>'
+            for slug, naam in SURF_MATERIAAL
         ]
         html = html.replace("{surfmat-lijst}", "\n".join(regels))
     if "{surfmat-pager}" not in html:
         return html
 
-    paginas = [("index", "Overzicht")] + [(s, n) for s, n, _ in SURF_MATERIAAL]
+    paginas = [("index", "Overzicht")] + SURF_MATERIAAL
     hier = [s for s, _ in paginas].index(Path(pad).stem)
 
     def link(i, terug):
@@ -297,18 +300,18 @@ LESSEN = {
         ("1-rompen.html", "Rompen"), ("2-tuigage.html", "Tuigage"), ("3-lijnen.html", "Lijnen"),
         ("4-ankers.html", "Ankers"), ("5-onderhoud.html", "Onderhoud"), ("6-jouw-boot.html", "Jouw boot"),
     ],
-    "voorbereiding/materiaal/surf": [(slug + ".html", naam) for slug, naam, _ in SURF_MATERIAAL],
+    "voorbereiding/materiaal/surf": [(slug + ".html", naam) for slug, naam in SURF_MATERIAAL],
     "programma": [
         ("krachten.html", "Krachten op je boot"), ("wind.html", "Wind"), ("zeil.html", "Hoe een zeil werkt"),
         ("tegen-de-wind.html", "Tegen de wind in"), ("stabiliteit.html", "Stabiliteit"),
         ("sturen.html", "Sturen"), ("trim.html", "Trim"),
     ],
-    "programma/surf": [(slug + ".html", naam) for slug, naam, _ in SURF_BASIS],
+    "programma/surf": [(slug + ".html", naam) for slug, naam in SURF_BASIS],
     "programma/toepassing": [
         (T1, "Gewicht en balans"), (T2, "Sturen en onderwaterschip"),
         (T3, "Schijnbare wind in de praktijk"), (T4, "Zeilvorm en twist"),
     ],
-    "programma/surf/toepassing": [(slug + ".html", naam) for slug, naam, _ in SURF_THEMAS],
+    "programma/surf/toepassing": [(slug + ".html", naam) for slug, naam in SURF_THEMAS],
     "programma/algemeen": [(href, naam) for _, naam, href in ALGEMEEN if href],
 }
 
@@ -385,6 +388,38 @@ def wisselpad(pad: str, p: str) -> str:
     return f' data-naar-surf="{p}programma/surf/{doel}"'
 
 
+# ---------- Overzichten: wat doe je, en hoe lang ----------
+def _lessen() -> dict:
+    uit = {}
+    for bron in SRC.glob("*.html"):
+        kop, inhoud = bron.read_text(encoding="utf-8").split("\n---\n", 1)
+        meta = {k.strip(): v.strip() for k, v in (regel.split(":", 1) for regel in kop.strip().splitlines())}
+        if "doen" not in meta:
+            continue
+        inhoud = surfmateriaal(inhoud, meta["pad"])   # de ankerles staat in een eigen bestand
+        les = meet(inhoud, "/surf/" in meta["pad"])
+        # Staat de tijd al op de pagina zelf, dan geldt die. Zo zeggen les en overzicht hetzelfde.
+        eigen = re.search(r'class="tijd"[^>]*>± (\d+) minuten', inhoud)
+        uit[meta["pad"]] = {**les, "doen": meta["doen"], "minuten": int(eigen.group(1)) if eigen else les["minuten"]}
+    return uit
+
+
+def overzicht(html: str) -> str:
+    """Vul {les:pad} (zin, tijd, modellen en zelftest) en {tijd:pad} in."""
+    if "{les:" not in html and "{tijd:" not in html:
+        return html
+
+    def regel(m):
+        les = LESINFO[m.group(3)]
+        n = les["modellen"]
+        delen = [f'± {les["minuten"]} min'] + ([f'{n} model{"len" if n > 1 else ""}'] if n else []) + (["zelftest"] if les["zelftest"] else [])
+        toets = "" if les["zelftest"] else ' data-toets="nee"'
+        return f'<a{toets}{m.group(1)}</a>{m.group(2)}<span class="wat">{les["doen"]}</span><span class="duur">{" · ".join(delen)}</span>'
+
+    html = re.sub(r"<a([^>]*>[^<]*)</a>(\s*)\{les:([^}]+)\}", regel, html)
+    return re.sub(r"\{tijd:([^}]+)\}", lambda m: f'± {LESINFO[m.group(1)]["minuten"]} min', html)
+
+
 # ---------- Zoeken en begrippen ----------
 BEGRIPPEN = json.loads((ROOT / "_bouw" / "begrippen.json").read_text(encoding="utf-8"))   # [naam, zoekwoorden, zin, link]
 
@@ -448,6 +483,9 @@ def zoekindex() -> Path:
     return uit
 
 
+LESINFO = _lessen()
+
+
 def versies(html: str, p: str) -> str:
     """Add ?v=<hash of the file> to every local css/js link, so browsers fetch a changed file at once."""
     def vervang(m):
@@ -501,7 +539,7 @@ def bouw(bron: Path) -> Path:
                        zoekhier=' aria-current="page"' if pad == "begrippen.html" else "")
     inhoud = surfmateriaal(inhoud, pad)
     inhoud = surf(algemeen(inhoud.replace("{p}", p)), pad)
-    html += lesnavigatie(begrippen(inhoud), pad)
+    html += lesnavigatie(overzicht(begrippen(inhoud)), pad)
     html += FOOT.format(p=p, js=js)
     html = versies(html, p)
     uit = ROOT / pad

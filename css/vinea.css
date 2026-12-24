@@ -171,7 +171,8 @@ main section[id] { scroll-margin-top: 14px; }
 .hoofdstukken { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .hoofdstukken li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 .hoofdstukken li a { font-weight: 600; }
-.hoofdstukken .wat { color: var(--muted); font-size: 0.9rem; }
+.hoofdstukken .wat { display: block; color: var(--fg); font-size: 0.93rem; }
+.hoofdstukken .duur { display: block; margin-top: 2px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
 .status { font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; background: #eef1f4; color: var(--muted); }
 .status.klaar { background: var(--vlak-groen); color: #1f7a3d; }
 .status.zeilnerd { background: var(--vlak-blauw); color: var(--teal-donker); }

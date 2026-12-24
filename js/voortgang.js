@@ -15,7 +15,7 @@
     document.querySelectorAll('main .chapters a, main .les a, main li a').forEach((a) => {
       if (!a.href.startsWith(ROOT) || a.closest('[hidden]')) return;
       const p = a.href.split(/[?#]/)[0].slice(ROOT.length);
-      if (!/\.html$/.test(p) || /index\.html$/.test(p) || gehad.has(p)) return;
+      if (!/\.html$/.test(p) || /index\.html$/.test(p) || gehad.has(p) || a.dataset.toets === 'nee') return;   // alleen lessen met een zelftest tellen mee
       gehad.add(p); totaal++;
       if (!gehaald(p)) return;
       klaar++;
