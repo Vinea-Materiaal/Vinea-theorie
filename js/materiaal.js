@@ -583,6 +583,8 @@
         ['bovenlijk', 185, 26, 'De korte bovenrand van een zeil met een brede top. Hij loopt van de masttop naar het achterlijk.', 235, 38],
         ['achterlijk', 363, 117, 'De vrije rand die van de top naar de schoothoek loopt. Bij een vlaag kan het bovenste stuk opendraaien.', 330, 147],
         ['onderlijk', 361, 326, 'De onderrand van het zeil. Die loopt van de halshoek bij de mastvoet naar de schoothoek bij het uiteinde van de giek.', 308, 318],
+        ['schoothoek', 318, 238, 'De hoek bij het uiteinde van de giek. Hier zit de uithaal.', 364, 276],
+        ['halshoek', 281, 349, 'De hoek onderaan bij de mastvoet. Hier zit de neerhaler.', 191, 362],
       ],
     },
     zwaardboot: {
@@ -603,6 +605,7 @@
           const q = qb(P0, C, P2, t);
           lijn(i === 1 ? lat : gz, q[0] + 2, q[1], q[0] + 48, q[1] + 1, K.muted, 3.5);
         });
+        pad(deel(g, 'achterlijk'), `M${P0} Q${C} ${P2}`, { 'stroke-width': 2.2 });
         const mast = deel(g, 'mast'); lijn(mast, 356, 392, 356, 62, K.alu, 6);
         const giek = deel(g, 'giek'); lijn(giek, 356, 328, 140, 326, K.alu, 5);
         const F = (t) => op([356, 112], [512, 392], t);
@@ -625,7 +628,7 @@
         const gs = deel(g, 'grootschoot'); lijn(gs, 165, 327, 176, 393, K.lopend, 2.4);
         [[166, 332], [175, 388]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 4, fill: '#fff', stroke: K.lopend, 'stroke-width': 2 }, gs));
         const fs = deel(g, 'fokkeschoot'); lijn(fs, 428, 372, 384, 392, K.lopend, 2.2);
-        deel(g, 'boeg');
+        ['boeg', 'halshoek gennaker', 'schoothoek gennaker'].forEach((n) => deel(g, n));
       },
       delen: [
         ['romp', 300, 414, 'De drijvende kuip van de boot. Bij de Vago van polyethyleen: taai en slagvast, maar zwaar.'],
@@ -652,6 +655,9 @@
         ['gennaker', 482, 236, 'Groot, asymmetrisch voorzeil voor halve tot ruime wind. Hier doorzichtig getekend.'],
         ['gennakerboom', 574, 382, 'Uitschuifbare boom aan de boeg waar de halshoek van de gennaker aan vastzit.'],
         ['retriever', 420, 330, 'Lijn aan het midden van de gennaker waarmee je hem binnenhaalt en opbergt.'],
+        ['halshoek gennaker', 603, 336, 'De hoek onderaan de voorkant. Zit vast op de gennakerboom.', 600, 378],
+        ['schoothoek gennaker', 392, 270, 'De hoek onderaan de achterkant. Hier zit de gennakerschoot.', 402, 317],
+        ['achterlijk', 221, 203, 'De achterrand van het grootzeil, van de top tot de giek. Aan dit lijk zie je de twist.'],
       ],
     },
     kielboot: {
@@ -736,6 +742,7 @@
           const q = qb(P0, C, P2, t);
           lijn(i === 3 ? lat : gz, q[0] + 2, q[1], 428, q[1] + 2, K.muted, 3);
         });
+        pad(deel(g, 'achterlijk'), `M${P0} Q${C} ${P2}`, { 'stroke-width': 2.2 });
         const tt = deel(g, 'tell-tales');
         [[412, 160], [404, 230], [398, 296]].forEach(([x, y]) => {
           lijn(tt, x, y, x + 12, y + 2, K.rood, 2.4);
@@ -761,7 +768,7 @@
         const rb = deel(g, 'roerblad'); veel(rb, [[66, 398], [82, 398], [86, 486], [70, 482]], { fill: '#e8edf5' });
         const hs = deel(g, 'helmstok'); lijn(hs, 78, 392, 150, 388, K.hout, 4.5);
         const hv = deel(g, 'helmstokverlenger'); lijn(hv, 150, 388, 168, 336, K.fg, 2.5);
-        deel(g, 'boeg');
+        ['boeg', 'halshoek fok', 'schoothoek grootzeil'].forEach((n) => deel(g, n));
       },
       delen: [
         ['drijver', 300, 414, 'Een van de twee rompen van de catamaran. Bij de Topaz 16 van polyethyleen.'],
@@ -784,6 +791,9 @@
         ['roerblad', 76, 460, 'Het blad onder water waarmee je stuurt. Een catamaran heeft er twee.'],
         ['helmstok', 116, 392, 'De stok aan het roer. De twee helmstokken zijn met een stang verbonden.'],
         ['helmstokverlenger', 164, 346, 'Verlengstuk waarmee je stuurt vanaf de rand van de trampoline.'],
+        ['halshoek fok', 532, 332, 'De voorste hoek onderaan. Zit vast bij het voorstag.', 506, 358],
+        ['schoothoek grootzeil', 176, 298, 'De achterste hoek onderaan. Hier trekt de grootschoot.', 213, 338],
+        ['achterlijk', 305, 166, 'De achterrand van het grootzeil. Hier zie je de twist.'],
       ],
     },
   };
