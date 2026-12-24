@@ -32,7 +32,7 @@ AH.viz('v11-1', ({ stage, controls }) => {
     const step = VMAX > 12 ? 4 : 2;
     for (let k = step; k < VMAX; k += step) {
       AH.el('circle', { cx: O[0], cy: O[1], r: k / VMAX * R, fill: 'none', stroke: C.muted, 'stroke-opacity': 0.25 }, grid);
-      AH.text(grid, O[0] + 4, O[1] - k / VMAX * R - 8, `${k} kn`, { cls: 'lbl small', fill: C.muted, anchor: 'start' });
+      if (k > 2) AH.text(grid, O[0] + 4, O[1] - k / VMAX * R - 8, `${k} kn`, { cls: 'lbl small', fill: C.muted, anchor: 'start' });
     }
     for (let a = 0; a <= 180; a += 30) {
       const e = pp(a, VMAX);
@@ -62,6 +62,7 @@ AH.viz('v11-1', ({ stage, controls }) => {
   }
   const BOATS = { [KEY]: makeBoat(KEY) };
   let boat = BOATS[KEY].b;
+  drawGrid();
 
   // VMG chart; rebuilt when its scale changes.
   const chG = AH.el('g', {}, s2);
@@ -145,7 +146,7 @@ AH.viz('v11-1', ({ stage, controls }) => {
     const tip = pp(t, v), foot = [O[0], O[1] - vmg / VMAX * R];
     speedA.set(O, tip);
     AH.attr(proj, { x1: tip[0], y1: tip[1], x2: foot[0], y2: foot[1] });
-    if (Math.abs(vmg) > 0.15) vmgA.show(true).set(O, foot); else vmgA.show(false);
+    if (Math.abs(vmg) > 0.15) vmgA.show(true).set(O, foot).place(0.5, vmg > 0 ? 1 : -1, 26); else vmgA.show(false);
     for (const [k, d] of Object.entries(BOATS)) d.g.style.display = k === key ? '' : 'none';
     boat = BOATS[key].b;
     boat.inner.appendChild(kiteSail);

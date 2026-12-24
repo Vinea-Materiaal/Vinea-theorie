@@ -42,6 +42,10 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
   const PX = 6;                     // pixels per metre
   const W_PX = (X1 - X0) * PX, H_PX = (Y1 - Y0) * PX;
   const toMap = (p) => [(p[0] - X0) * PX, (p[1] - Y0) * PX];
+  // Op een telefoon een uitsnede: de hele lijn en ± 45 m eronder. Hij schuift mee als de boot bij de rand komt.
+  const SMAL = matchMedia('(max-width: 860px)').matches;
+  const VIEW_W = SMAL ? 708 : W_PX, VIEW_H = SMAL ? 462 : H_PX;
+  const VIEW0 = SMAL ? toMap([-58.5, -31]) : [0, 0];
   const START = { x: -15, y: 35, h: 90, v: 1.5 };
   const AFTER = 10;                 // s after the gun at which the start is measured
   const GIVE_UP = 60;               // s after the gun: not started
@@ -84,7 +88,7 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
   const POLAR = B.polar(TWS).up;
 
   /* ---------- Map ---------- */
-  const s = AH.svg(stage, { viewBox: [0, 0, W_PX, H_PX], label: 'De startlijn van boven: links de boei, rechts het startschip, met jouw boot eronder' });
+  const s = AH.svg(stage, { viewBox: [...VIEW0, VIEW_W, VIEW_H], label: 'De startlijn van boven: links de boei, rechts het startschip, met jouw boot eronder' });
   s.classList.add('start-map');
   AH.el('rect', { x: 0, y: 0, width: W_PX, height: H_PX, fill: C.water }, s);
   const streaks = AH.windStreaks(s, { box: [0, 0, W_PX, H_PX], n: 40, color: C.werkelijk });
@@ -94,24 +98,35 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
   AH.attr(lineEl, { x1: toMap(PIN)[0], y1: toMap(PIN)[1], x2: toMap(SHIP)[0], y2: toMap(SHIP)[1] });
   // The buoy and the startschip (bow into the wind, at anchor).
   AH.el('circle', { cx: toMap(PIN)[0], cy: toMap(PIN)[1], r: 9, fill: '#ff8c1a', stroke: C.hullLine, 'stroke-width': 2 }, s);
-  AH.text(s, toMap(PIN)[0], toMap(PIN)[1] + 26, 'boei', { cls: 'lbl' });
+  AH.text(s, toMap(PIN)[0], toMap(PIN)[1] + (SMAL ? 30 : 26), 'boei', { cls: 'lbl' });
   const shipG = AH.el('g', {}, s);
   const SHIP_HULL = [[0, -8], [2.2, -4], [2.2, 6], [-2.2, 6], [-2.2, -4]];
   const shipPath = AH.el('path', { fill: '#ffffff', stroke: C.hullLine, 'stroke-width': 2 }, shipG);
   AH.el('rect', { x: -1.2 * PX, y: -1 * PX, width: 2.4 * PX, height: 3.5 * PX, fill: '#c9d3df', stroke: C.hullLine, 'stroke-width': 1.5 }, shipG);
-  const shipLbl = AH.text(s, 0, 0, 'startschip', { cls: 'lbl', anchor: 'start' });
+  const shipLbl = AH.text(s, 0, 0, 'startschip', { cls: 'lbl', anchor: SMAL ? 'end' : 'start' });
   const trail = AH.el('polyline', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.8 }, s);
   const aimLine = AH.el('line', { stroke: C.fg, 'stroke-width': 2, 'stroke-dasharray': '3 6', opacity: 0.7 }, s);
   const aimDot = AH.el('circle', { r: 7, stroke: '#fff', 'stroke-width': 2 }, s);
   const forceA = AH.arrow(s, { color: C.kracht, width: 4 });
   const boatG = AH.el('g', {}, s);
   const boat = AH.boatTop(boatG, { s: 12, crew: 2, type: B.key });     // drawn a bit larger than the map scale
-  const windA = AH.arrow(s, { color: C.werkelijk, width: 6, label: 'wind', side: 1 });
-  AH.text(s, W_PX / 2, 20, '↑ bovenboei', { cls: 'lbl', fill: C.muted });
-  const clock = AH.text(s, 22, 44, '', { cls: 'clock', anchor: 'start', fill: C.fg });
-  const banner = AH.el('g', { opacity: 0 }, s);
-  AH.el('rect', { x: W_PX / 2 - 300, y: H_PX * 0.62 - 34, width: 600, height: 68, rx: 14, fill: '#fff', stroke: C.title, 'stroke-width': 3 }, banner);
-  const bannerTxt = AH.text(banner, W_PX / 2, H_PX * 0.62, '', { cls: 'lbl banner', fill: C.title });
+  // Wat vast in beeld blijft als de uitsnede schuift.
+  const vast = AH.el('g', {}, s);
+  const windA = AH.arrow(vast, { color: C.werkelijk, width: 6, label: 'wind', side: 1 });
+  AH.text(vast, VIEW_W / 2 + (SMAL ? 30 : 0), 20, '↑ bovenboei', { cls: 'lbl', fill: C.muted });
+  const clock = AH.text(vast, 22, 44, '', { cls: 'clock', anchor: 'start', fill: C.fg });
+  const banner = AH.el('g', { opacity: 0 }, vast);
+  AH.el('rect', { x: VIEW_W / 2 - 300, y: VIEW_H * 0.62 - 34, width: 600, height: 68, rx: 14, fill: '#fff', stroke: C.title, 'stroke-width': 3 }, banner);
+  const bannerTxt = AH.text(banner, VIEW_W / 2, VIEW_H * 0.62, '', { cls: 'lbl banner', fill: C.title });
+
+  // De uitsnede: zo dicht mogelijk bij VIEW0, met de boot altijd minstens 8 m van de rand.
+  function kijk(pos) {
+    const rand = 8 * PX;
+    const [x, y] = [[VIEW_W, W_PX], [VIEW_H, H_PX]].map(([v, max], i) =>
+      AH.clamp(AH.clamp(VIEW0[i], pos[i] + rand - v, pos[i] - rand), 0, max - v));
+    AH.attr(s, { viewBox: `${x.toFixed(1)} ${y.toFixed(1)} ${VIEW_W} ${VIEW_H}` });
+    AH.attr(vast, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
+  }
 
   /* ---------- Controls ---------- */
   const btns = AH.htmlEl('div', { class: 'btns' }, AH.htmlEl('div', { class: 'ctl' }, controls));
@@ -358,14 +373,14 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
     const shipAt = toMap([SHIP[0] + 2.2, SHIP[1]]);
     AH.attr(shipPath, { d: AH.pathD(SHIP_HULL.map((p) => V.mul(p, PX)), true) });
     AH.attr(shipG, { transform: `translate(${shipAt[0]} ${shipAt[1]}) rotate(${wind})` });
-    AH.attr(shipLbl, { x: shipAt[0] + 18, y: shipAt[1] + 4 });
+    AH.attr(shipLbl, SMAL ? { x: shipAt[0] + 30, y: shipAt[1] + 60 } : { x: shipAt[0] + 18, y: shipAt[1] + 4 });
     // The course side: the half of the map above the line (and its extensions).
     const dirL = V.norm(V.sub(SHIP, PIN));
     const far = 400;
     const a = V.sub(PIN, V.mul(dirL, far)), b = V.add(SHIP, V.mul(dirL, far));
     const n = V.mul(V.perp(dirL), -far);       // perp of (1,0) is (0,1): down, so minus is up
     AH.attr(courseSide, { points: AH.pts([a, b, V.add(b, n), V.add(a, n)].map(toMap)) });
-    const c = [W_PX - 100, 70], d = V.dir(wind + 180);
+    const c = [VIEW_W - 100, 70], d = V.dir(wind + 180);
     windA.set(V.sub(c, V.mul(d, 40)), V.add(c, V.mul(d, 40)));
   }
 
@@ -397,6 +412,7 @@ AH.viz('v10-2', ({ root, stage, controls }) => {
     const twa = Math.abs(a);
     const f = sails(twa, game.v);
     const pos = toMap([game.x, game.y]);
+    if (SMAL) kijk(pos);
     boat.pose(pos, game.h).set({ sail: SB * sd * f.main.boom, jib: SB * sd * f.jib.boom * 0.9, bulge: f.main.luff ? 0.03 : 0.25, lee: LEE * sd, rudder: game.rudder });
     const cx = (B.cat ? -1.0 : -0.55) * sd;        // crew on the windward side (hull)
     boat.crew([[cx, 0.9], [cx * (B.cat ? 1 : 0.9), B.cat ? 0.2 : 0.35]]);

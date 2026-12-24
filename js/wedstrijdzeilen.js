@@ -177,19 +177,20 @@
   const TEKEN = {
     // Schuine startlijn: het startschip ligt verder naar loef
     startlijn(s) {
-      s.setAttribute('viewBox', '0 0 480 300'); water(s, 480, 300); windPijl(s, 440, 22);
-      const pin = [70, 240], schip = [320, 150];
+      s.setAttribute('viewBox', '0 0 412 280'); water(s, 412, 280);
+      pijl(s, 362, 32, 362, 72, KL.wind, 4); txt(s, 362, 24, 'wind', { fill: KL.wind, 'font-size': 16 });
+      const pin = [58, 226], schip = [258, 146];
       el('path', { d: `M${pin[0]} ${pin[1]} H${schip[0] + 50}`, stroke: KL.muted, 'stroke-width': 1.5, 'stroke-dasharray': '2 4' }, s);
-      txt(s, 210, 262, 'haaks op de wind', { fill: KL.muted, 'font-size': 12 });
+      txt(s, 210, 250, 'haaks op de wind', { fill: KL.muted, 'font-size': 16 });
       el('path', { d: `M${pin[0]} ${pin[1]} L${schip[0]} ${schip[1]}`, stroke: KL.fg, 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, s);
-      boei(s, pin[0], pin[1], 9); txt(s, pin[0], pin[1] + 28, 'startboei', { 'font-size': 12 });
-      el('use', { href: '#ws-rib', transform: 'translate(320 150) scale(1.25)' }, s);
-      txt(s, 320, 218, 'startschip', { 'font-size': 13 });
+      boei(s, pin[0], pin[1], 9); txt(s, pin[0], pin[1] + 32, 'startboei', { 'font-size': 16 });
+      el('use', { href: '#ws-rib', transform: `translate(${schip}) scale(1.25)` }, s);
+      txt(s, schip[0], 98, 'startschip', { 'font-size': 16 });
       el('path', { d: `M${schip[0] + 50} ${schip[1]} V${pin[1]}`, stroke: KL.groen, 'stroke-width': 3 }, s);
-      el('path', { d: `M${schip[0] + 30} ${schip[1]} h28`, stroke: KL.groen, 'stroke-width': 1.5, 'stroke-dasharray': '2 3' }, s);
-      bijschrift(s, schip[0] + 58, schip[1] + 40, ['al hoogte', 'gewonnen'], KL.groen);
-      boot(s, schip[0] - 40, schip[1] + 34, 315, KL.teal, '', 0.9);
-      txt(s, schip[0] - 64, schip[1] - 30, '★ gunstig', { fill: KL.groen, 'font-size': 14 });
+      el('path', { d: `M${schip[0] + 22} ${schip[1]} h28`, stroke: KL.groen, 'stroke-width': 1.5, 'stroke-dasharray': '2 3' }, s);
+      ['al hoogte', 'gewonnen'].forEach((q, i) => txt(s, schip[0] + 57, 182 + 20 * i, q, { fill: KL.groen, 'text-anchor': 'start', 'font-size': 16 }));
+      boot(s, schip[0] - 42, schip[1] + 38, 315, KL.teal, '', 0.9);
+      txt(s, schip[0] - 28, schip[1] - 8, '★ gunstig', { fill: KL.groen, 'text-anchor': 'end', 'font-size': 16 });
     },
     // Tijdlijn van de startprocedure
     tijdlijn(s) {
@@ -266,8 +267,8 @@
   const ICOON = {
     offshore: '<rect width="80" height="80" rx="10" fill="#d2ebef"/><path d="M0 56 q10 -8 20 0 t20 0 t20 0 t20 0 V80 H0 Z" fill="#7fc6cf"/><path d="M28 52 H58 L54 58 H32 Z" fill="#6c2888"/><path d="M44 50 V18 L62 48 Z" fill="#fff" stroke="#1d2747"/>',
     fleet: '<rect width="80" height="80" rx="10" fill="#d2ebef"/>' + [[16, 30], [34, 22], [52, 32], [24, 54], [44, 50], [62, 56]].map(([x, y]) => `<path d="M${x} ${y} l4 -12 l4 12 z" fill="#fff" stroke="#1d2747"/>`).join(''),
-    match: '<rect width="80" height="80" rx="10" fill="#d2ebef"/><path d="M22 54 l8 -26 l8 26 z" fill="#e07a12" stroke="#1d2747"/><path d="M44 54 l8 -26 l8 26 z" fill="#00848e" stroke="#1d2747"/><text x="40" y="72" font-size="11" text-anchor="middle" font-weight="800" fill="#1d2747">1 : 1</text>',
-    team: '<rect width="80" height="80" rx="10" fill="#d2ebef"/>' + [[12, '#e07a12'], [26, '#e07a12'], [44, '#00848e'], [58, '#00848e']].map(([x, c]) => `<path d="M${x} 52 l5 -18 l5 18 z" fill="${c}" stroke="#1d2747"/>`).join('') + '<text x="40" y="70" font-size="11" text-anchor="middle" font-weight="800" fill="#1d2747">2 : 2</text>',
+    match: '<rect width="80" height="80" rx="10" fill="#d2ebef"/><path d="M22 54 l8 -26 l8 26 z" fill="#e07a12" stroke="#1d2747"/><path d="M44 54 l8 -26 l8 26 z" fill="#00848e" stroke="#1d2747"/><text x="40" y="73" font-size="17" text-anchor="middle" font-weight="800" fill="#1d2747">1 : 1</text>',
+    team: '<rect width="80" height="80" rx="10" fill="#d2ebef"/>' + [[12, '#e07a12'], [26, '#e07a12'], [44, '#00848e'], [58, '#00848e']].map(([x, c]) => `<path d="M${x} 52 l5 -18 l5 18 z" fill="${c}" stroke="#1d2747"/>`).join('') + '<text x="40" y="72" font-size="17" text-anchor="middle" font-weight="800" fill="#1d2747">2 : 2</text>',
   };
 
   /* ---------- Oefening: vlaggen en aftellen ---------- */

@@ -85,7 +85,7 @@ AH.viz('v11-4', ({ stage, controls }) => {
     const lb = toMap(B), la = toMap(A);
     AH.attr(meLbl, { x: lb[0] + 40, y: lb[1] - 26 });
     const fMe = deficit(A, B), fOther = deficit(B, A);
-    AH.attr(otherLbl, { x: la[0] - 44, y: la[1] - 30 });
+    AH.attr(otherLbl, { x: la[0] - 40, y: la[1] - 12, 'text-anchor': 'end' });
     otherLbl.textContent = fOther > 0.02 ? `${Math.round((1 - fOther) * 100)}% wind` : '';
     rWind.set(`${Math.round((1 - fMe) * 100)}%`);
     const share = vmgShare(fMe);

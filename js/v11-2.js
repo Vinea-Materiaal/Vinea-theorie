@@ -84,11 +84,11 @@ AH.viz('v11-2', ({ stage, controls }) => {
       AH.attr(layEls[i], { x1: toMap(M)[0], y1: toMap(M)[1], x2: e[0], y2: e[1] });
     });
     const lp = toMap(V.add(M, V.mul(V.dir(180 + th), 120)));
-    AH.attr(layLbl, { x: lp[0] - 36, y: lp[1] });
+    AH.attr(layLbl, { x: lp[0] - 16, y: lp[1], 'text-anchor': 'end' });
     // The boat on its tack point, on its new course.
     const tp = toMap(c.T);
     AHW.poseBoat(boat, tp, c.late ? V.bearing(V.sub(M, c.T)) : th, 0, { w: P.w });
-    AH.attr(tag, { x: tp[0] - 20, y: tp[1] + 34 });
+    AH.attr(tag, BOOT > 10 ? { x: tp[0] - 34, y: tp[1] + 46 } : { x: tp[0] - 22, y: tp[1] + 36 });
     tag.textContent = c.late ? 'overzeild' : c.early ? 'te vroeg' : 'op de laylijn';
     AH.attr(tag, { 'text-anchor': 'end' });
     const loss = c.time - ideal1.time;

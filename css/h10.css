@@ -6,6 +6,10 @@
   .stage .start-map .lbl { font-size: 26px; }
   .stage .start-map .clock { font-size: 64px; }
   .stage .start-map .banner { font-size: 30px; }
+  #v11-2 .stage .start-map .lbl, #v11-4 .stage .start-map .lbl { font-size: 30px; }
+}
+@media (max-width: 520px) {
+  #v11-1 .stage .lbl, #v11-1 .stage .lbl.small { font-size: 17.5px; }
 }
 
 /* Rudder: a wide slider, easy to grab on a phone. */
