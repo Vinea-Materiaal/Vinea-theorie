@@ -16,15 +16,15 @@
   <path d="M0 300 H700" stroke="#7fc6cf" stroke-width="2"/>
   <path d="M432 168 H700 V310 H432 Z" fill="#efeaf3" stroke="#8a748f" stroke-width="2"/>
   <rect x="420" y="160" width="14" height="150" rx="3" fill="#8a748f"/>
-  <text x="690" y="186" text-anchor="end" font-size="12" fill="#8a748f" font-weight="700">boot</text>
-  <text x="404" y="326" font-size="11" fill="#8a748f" text-anchor="middle">spiegel</text>
+  <text class="vast boot" x="690" y="186" text-anchor="end" fill="#6f5a75" font-weight="700">boot</text>
+  <text class="vast spiegel" x="412" y="326" fill="#6f5a75">spiegel</text>
   <!-- tank, slang en pompbal -->
   <path d="M352 188 C 356 222, 412 226, 446 196 S 500 254, 530 262 S 570 280, 590 280" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
   <ellipse cx="530" cy="262" rx="13" ry="8" fill="#222" transform="rotate(25 530 262)"/>
   <rect x="590" y="250" width="100" height="48" rx="8" fill="#c8202f"/>
   <rect x="602" y="238" width="22" height="12" rx="3" fill="#333"/>
   <circle cx="613" cy="235" r="5" fill="#666"/>
-  <text x="640" y="280" font-size="12" fill="#fff" font-weight="800" text-anchor="middle">TANK</text>
+  <text class="vast" x="640" y="280" fill="#fff" font-weight="800" text-anchor="middle">TANK</text>
   <!-- motorsteun over de spiegel -->
   <path d="M392 150 H446 V230 H436 V164 H404 V272 H392 Z" fill="#3d4a5e"/>
   <rect x="440" y="206" width="20" height="8" rx="3" fill="#3d4a5e"/><rect x="456" y="198" width="6" height="24" rx="2" fill="#3d4a5e"/>
@@ -64,36 +64,61 @@
     ['startkoord', 'Startkoord', 'Rustig trekken tot je weerstand voelt, dan stevig door.', '<rect x="396" y="82" width="26" height="34" rx="6"/>', [430, 70, 'start'], [412, 90]],
     ['helmstok', 'Helmstok met gasgreep', 'Sturen en gas geven. Draaien aan de greep regelt het toerental.', '<path d="M384 150 L 566 126 L 568 158 L 388 178 Z"/>', [572, 104, 'start'], [548, 132], 'Helmstok met|gasgreep'],
     ['stop', 'Stopknop met dodemansclip', 'Clip eraf = motor uit. Het koord zit vast aan de bestuurder.', '<rect x="398" y="148" width="24" height="26" rx="5"/><path d="M402 174 H434 V250 H402 Z"/>', [472, 190, 'start'], [420, 206]],
-    ['schakel', 'Schakelhendel', 'Vooruit, neutraal, achteruit. Alleen schakelen bij stationair toerental.', '<rect x="290" y="152" width="36" height="44" rx="6"/>', [150, 128, 'end'], [314, 164]],
-    ['choke', 'Choke', 'Uittrekken = rijker mengsel. Voor een koude start. Zit op onze Honda\'s en Tohatsu\'s vlak bij de stopknop.', '<rect x="364" y="170" width="32" height="24" rx="5"/>', [380, 254, 'middle'], [377, 189]],
-    ['koppeling', 'Brandstofkoppeling', 'Hier klikt de benzineslang vast op de motor.', '<circle cx="352" cy="186" r="13"/>', [318, 254, 'middle'], [350, 194], 'Brandstof-|koppeling'],
+    ['schakel', 'Schakelhendel', 'Vooruit, neutraal, achteruit. Alleen schakelen bij stationair toerental.', '<rect x="290" y="152" width="36" height="44" rx="6"/>', [150, 160, 'end'], [300, 188]],
+    ['choke', 'Choke', 'Uittrekken = rijker mengsel. Voor een koude start. Zit op onze Honda\'s en Tohatsu\'s vlak bij de stopknop.', '<rect x="364" y="170" width="32" height="24" rx="5"/>', [400, 348, 'start'], [377, 187]],
+    ['koppeling', 'Brandstofkoppeling', 'Hier klikt de benzineslang vast op de motor.', '<circle cx="352" cy="186" r="13"/>', [400, 374, 'start'], [352, 194]],
     ['controlegat', 'Controlegat koelwater', 'Hier spuit koelwater uit zolang de waterpomp werkt.', '<path d="M228 184 H248 V204 H228 Z M190 200 H222 V244 H190 Z"/>', [150, 226, 'end'], [200, 230]],
     ['staart', 'Staart', 'Brengt de aandrijving naar de schroef. Kort of lang: past bij de spiegel.', '<path d="M280 206 H326 L322 326 H286 Z"/>', [150, 262, 'end'], [284, 262]],
     ['plaat', 'Anti-ventilatieplaat', 'Voorkomt dat de schroef lucht van boven aanzuigt.', '<rect x="244" y="322" width="120" height="14" rx="3"/>', [150, 296, 'end'], [252, 328]],
     ['inlaat', 'Koelwaterinlaat', 'Hier zuigt de motor koelwater aan. Moet onder water en vrij van wier zijn.', '<rect x="312" y="338" width="30" height="24" rx="4"/>', [420, 410, 'start'], [334, 356]],
     ['schroef', 'Schroef', 'Duwt water naar achteren. Motor uit voordat iemand in de buurt komt.', '<path d="M218 302 H246 V402 H218 Z"/>', [150, 370, 'end'], [222, 370]],
-    ['tankdop', 'Ontluchting op de tankdop', 'Open bij het varen, anders ontstaat onderdruk en slaat de motor af.', '<rect x="598" y="224" width="32" height="28" rx="5"/>', [690, 212, 'end'], [622, 236]],
+    ['tankdop', 'Ontluchting op de tankdop', 'Open bij het varen, anders ontstaat onderdruk en slaat de motor af.', '<rect x="598" y="224" width="32" height="28" rx="5"/>', [605, 212, 'middle'], [613, 230]],
     ['pompbal', 'Pompbal', 'Knijpen tot hij hard is: dan staat er benzine tot aan de motor.', '<ellipse cx="530" cy="262" rx="18" ry="13"/>', [560, 334, 'start'], [532, 270]],
-    ['slang', 'Benzineslang', 'Van tank naar motor. Niet knikken, niet op staan.', '<path d="M438 170 H492 V232 H438 Z"/>', [446, 296, 'start'], [472, 214]],
+    ['slang', 'Benzineslang', 'Van tank naar motor. Niet knikken, niet op staan.', '<path d="M438 170 H492 V232 H438 Z"/>', [446, 296, 'start'], [494, 222]],
   ];
 
+  // Op een telefoon: nummers in de tekening en de namen in een lijst eronder.
+  // id: [x, y] van het nummer. Zonder lijn als het nummer op het onderdeel zelf staat (kap, staart).
+  const NUMMERS = {
+    kap: [290, 92], startkoord: [446, 66], helmstok: [600, 104, 556, 134], stop: [496, 100, 414, 155], schakel: [160, 146, 296, 186],
+    choke: [368, 292, 378, 188], koppeling: [350, 246], controlegat: [160, 208, 202, 218], staart: [304, 262], plaat: [394, 356, 360, 332],
+    inlaat: [394, 406, 334, 354], schroef: [166, 372], tankdop: [664, 194], pompbal: [540, 350], slang: [470, 268],
+  };
+  const OP_DEEL = ['kap', 'staart'];
+  const smal = matchMedia('(max-width: 700px)');
+
+  function nummer(id, k, doel) {
+    const [x, y, dx = doel[0], dy = doel[1]] = NUMMERS[id];
+    return `<g class="nr">${OP_DEEL.includes(id) ? '' : `<path d="M${x} ${y} L${dx} ${dy}"/><circle class="punt" cx="${dx}" cy="${dy}" r="4"/>`}` +
+      `<circle class="rond" cx="${x}" cy="${y}" r="19"/><text x="${x}" y="${y + 8}" text-anchor="middle">${k + 1}</text></g>`;
+  }
+
   function maakTekening(svg) {
-    svg.setAttribute('viewBox', '0 30 700 400');
+    const maat = () => {
+      svg.setAttribute('viewBox', smal.matches ? '136 30 564 400' : '0 30 700 400');
+      svg.classList.toggle('smal', smal.matches);
+    };
+    smal.addEventListener('change', maat);
+    maat();
     svg.classList.add('motor-svg');
-    svg.innerHTML = BASIS + DELEN.map(([id, naam, , hit, lab, doel, tekst]) => {
+    svg.innerHTML = BASIS + DELEN.map(([id, naam, , hit, lab, doel, tekst], k) => {
       const [lx, ly, anker] = lab;
       const regels = (tekst || naam).split('|');
       const tx = anker === 'end' ? lx + 4 : anker === 'start' ? lx - 4 : lx;
-      const ty = anker === 'middle' ? ly - 14 : ly - 4;
-      const tsp = regels.map((r, k) => `<tspan x="${lx}" dy="${k ? 14 : 0}">${r}</tspan>`).join('');
+      const ty = anker === 'middle' ? ly + 5 : ly - 4;
+      const tsp = regels.map((r, k) => `<tspan x="${lx}" dy="${k ? 14 : 0}">${r}</tspan>`).join(' ');
       return `<g class="deel" data-deel="${id}" tabindex="-1" role="button" aria-label="${naam}">` +
         `<g class="hit">${hit}</g>` +
         `<path class="lijn" d="M${tx} ${ty} L${doel[0]} ${doel[1]}"/>` +
         `<circle cx="${doel[0]}" cy="${doel[1]}" r="2.5" fill="#5b6785" class="lijn"/>` +
-        `<text class="naam" x="${lx}" y="${ly}" text-anchor="${anker}">${tsp}</text></g>`;
+        `<text class="naam" x="${lx}" y="${ly}" text-anchor="${anker}">${tsp}</text>${nummer(id, k, doel)}</g>`;
     }).join('');
     // klikvlakken zijn transparant: kleuren via de .hit-groep
     svg.querySelectorAll('.hit > *').forEach((el) => el.setAttribute('fill', 'inherit'));
+    const lijst = document.createElement('ol');
+    lijst.className = 'motor-namen';
+    lijst.innerHTML = DELEN.map((d) => `<li>${d[1]}</li>`).join('');
+    svg.after(lijst);
   }
 
   function aanwijzen(box) {
@@ -116,7 +141,7 @@
         svg.classList.remove('raden');
         bezig = false;
         opdr.textContent = 'Klik op "Wijs aan" om te oefenen.';
-        status.textContent = 'Alle namen staan in de tekening. Op onze Honda\'s en Tohatsu\'s zit de choke vlak bij de stopknop. De plek van schakelhendel en controlegat verschilt per motor: zoek ze op jouw motor op.';
+        status.textContent = 'Op onze Honda\'s en Tohatsu\'s zit de choke vlak bij de stopknop. De plek van schakelhendel en controlegat verschilt per motor: zoek ze op jouw motor op.';
       }
     }
     function naamVan(id) { return DELEN.find((d) => d[0] === id)[1]; }

@@ -81,6 +81,27 @@ details.weten[open] summary { margin-bottom: 6px; }
 .motor-svg .deel.goed .hit { fill: rgba(46,158,79,0.35); }
 .motor-svg .deel.fout .hit { fill: rgba(224,122,18,0.4); }
 .motor-svg .deel:focus { outline: none; }
+.motor-svg .vast { font-size: 13px; }
+/* Telefoon: nummers in de tekening, namen in een lijst eronder */
+.motor-svg .nr, .motor-namen { display: none; }
+.motor-svg.smal .naam, .motor-svg.smal .deel > .lijn { display: none; }
+.motor-svg.smal .nr { display: inline; }
+.motor-svg.smal .vast { font-size: 23px; }
+.motor-svg.smal .boot { transform: translate(-94px, 20px); }
+.motor-svg.smal .spiegel { transform: translate(10px, 10px); }
+.motor-svg .nr path { stroke: var(--fg); stroke-width: 2; }
+.motor-svg .nr .punt { fill: var(--fg); }
+.motor-svg .nr .rond { fill: #fff; stroke: var(--fg); stroke-width: 2.5; }
+.motor-svg .nr text { font: 800 23px 'Nunito Sans', sans-serif; fill: var(--fg); }
+.motor-svg.raden .deel:focus .rond { stroke: var(--teal); stroke-width: 5; }
+.motor-svg .deel.goed .rond { fill: #bfe6c9; stroke: #2e9e4f; }
+.motor-svg .deel.fout .rond { fill: #fbd9b5; stroke: #e07a12; }
+@media (max-width: 700px) {
+  .motor-namen { display: block; columns: 2; column-gap: 34px; margin: 10px 0; padding-left: 26px; font-size: 0.92rem; line-height: 1.3; }
+  .motor-namen li { break-inside: avoid; margin-bottom: 4px; }
+  .motor-namen li::marker { font-weight: 800; }
+  .motor-svg.raden ~ .motor-namen { display: none; }
+}
 
 /* Storingszoeker */
 .zoeker .verhaal { background: var(--vlak-oranje); border-left: 5px solid #f08a24; border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
