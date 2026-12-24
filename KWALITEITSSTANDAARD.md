@@ -99,7 +99,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - Films met fasen krijgen de knoppen Vorige stap en Volgende stap met `AH.stappen` (zie `js/core.js`) en starten niet vanzelf.
 - Controleer gewijzigde scripts met `node --check` gevolgd door het bestandspad. Open de pagina op de lokale server. Test 320, 375 en 1280 pixels breed. Controleer toetsenbordfocus, leesbaarheid, horizontale overloop en de browserconsole.
 - Test bij gedeelde wijzigingen alle vier de secties. Open een rechtstreekse link met `?sectie=` en een anker, wissel van sectie, herlaad en volg de terugweg. Test bij wijzigingen aan navigatie ook zonder lokale opslag.
-- Probeer een goede en een foute keuze, lees de feedback en begin opnieuw. Bij de vijf stellingen met [`js/basis.js`](js/basis.js) geeft vier goed afronding en drie goed een herkansing. Gebruik de bestaande scorelogica. Controleer open vragen en praktijkopdrachten op hun eigen leerdoel.
+- Probeer een goede en een foute keuze, lees de feedback en begin opnieuw. Bij de vijf stellingen met [`js/zelftest.js`](js/zelftest.js) geeft vier goed afronding en drie goed een herkansing. Gebruik de bestaande scorelogica. Controleer open vragen en praktijkopdrachten op hun eigen leerdoel.
 - Controleer de uiteindelijke verschillen. Lever de aangepaste bronnen en bijbehorende gebouwde pagina’s samen op. Vermeld concreet welke controles je hebt uitgevoerd en welke nog ontbreken.
 
 ## Overdracht tussen Claude en Codex

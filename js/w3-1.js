@@ -6,6 +6,7 @@ AH.viz('w3-1', ({ stage, controls }) => {
   const { C } = AH;
   let W = 760, H = 380, WY = 322;
   const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Vier wolken boven een meer: cumulus, cumulonimbus, shelfcloud en nimbostratus. Tik op een wolk.' });
+  s.removeAttribute('role');   // de wolken zijn knoppen: het geheel is dus geen plaatje
   const defs = AH.el('defs', {}, s);
   const grad = AH.el('linearGradient', { id: 'w31-sky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
   AH.el('stop', { offset: 0, 'stop-color': '#a9cfe8' }, grad);

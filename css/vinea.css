@@ -153,7 +153,7 @@ main section[id] { scroll-margin-top: 14px; }
 .vlak.paars { border-color: var(--accent); background: var(--vlak-paars); }
 .vlak.oranje { border-color: #f08a24; background: var(--vlak-oranje); }
 .vlak.groen { border-color: #2e9e4f; background: var(--vlak-groen); }
-.vlak h3 { margin: 0 0 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.02em; }
+.vlak > :is(h2, h3), .vlak h3 { margin: 0 0 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.02em; }
 .vlak ul { margin: 0; padding-left: 20px; }
 .vlak li + li { margin-top: 4px; }
 .vlak p { margin: 0 0 6px; }
@@ -307,13 +307,13 @@ footer a { color: var(--muted); }
 /* Wegwijzer (js/wegwijzer.js). */
 .wegwijzer { border-radius: 10px; padding: 12px 16px; border-left: 5px solid var(--accent); background: var(--vlak-paars); margin: 0 0 14px; }
 .wegwijzer p { margin: 0; }
-.wegwijzer h3 { margin: 0 0 6px; font-size: 1rem; }
+.wegwijzer h2 { margin: 0 0 6px; font-size: 1rem; }
 .wegwijzer ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
 .thema-situatie > h3 { margin: 18px 0 6px; }
 
 /* Op een smal scherm blijven bediening, lesstof en navigatie in beeld. */
 @media (max-width: 680px) {
-  .page-head, .hero, main, .pager { overflow-wrap: break-word; hyphens: auto; }
+  main, .pager { overflow-wrap: break-word; hyphens: auto; }
   table.bpr td:first-child, table.bpr th { hyphens: manual; }
   .page-head { padding-top: 14px; }
   .page-head h1 { font-size: clamp(1.34rem, 6.3vw, 1.8rem); line-height: 1.2; }
@@ -324,7 +324,7 @@ footer a { color: var(--muted); }
   .inhoudsopgave { margin-top: 6px; }
   .snel-naar { column-gap: 16px; }
   .snel-naar a { font-size: .84rem; gap: 5px; }
-  main { gap: 18px; padding-top: 12px; }
+  .lesinhoud { gap: 18px; padding-top: 12px; }
   .blok { padding: 16px 14px; }
   .blok h2 { font-size: 1.18rem; line-height: 1.35; }
   .vlak { padding: 12px; }

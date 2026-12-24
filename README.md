@@ -1,4 +1,4 @@
-# Vinea theorie instructeursopleiding — v0.2 (in opbouw)
+# Vinea theorie instructeursopleiding
 
 Live: https://vinea-materiaal.github.io/Vinea-theorie/
 
@@ -13,6 +13,7 @@ Statische site voor GitHub Pages. Interactieve onderdelen komen uit de Zeilnerd-
 |---|---|---|
 | Voorbereiding | `voorbereiding/` | pi's, vóór de opleiding: BPR, natuurkundige basis, materiaal |
 | Theorieprogramma | `programma/` | aero hydro basis, aero hydro toepassing (vier thema's), algemene kennis (`programma/algemeen/`, volgt de CWO B-eisen) |
+| Zoeken en begrippen | `begrippen.html` | één zoekveld voor alle pagina's, en de begrippen van A tot Z |
 
 Uitgewerkt: **Aero hydro basis** (`programma/`, 7 hoofdstukken: krachten, wind, zeil, tegen-de-wind, stabiliteit,
 sturen, trim; zie hieronder), en
@@ -34,8 +35,8 @@ Draaiboek voor trainers komt als losse PDF, niet op de site.
 `voorbereiding/basis/`: overzicht + 4 hoofdstukken (kracht als pijl · draaien: moment en koppel · waarom je boot
 niet omvalt · schijnbare wind), bewust licht gehouden voor pi's zonder natuurkunde (± 2 uur). Ontbinden,
 vorm-/gewichtsstabiliteit, begin-/eindstabiliteit, lift/weerstand en lateraalpunt horen bij aero hydro basis in het
-programma. Eigen SVG-tekeningen en de zelftest (4 van 5 goed = klaar) in `js/basis.js` (`data-basis="naam"`),
-opmaak in `css/basis.css`. Interactief uit Zeilnerd, ongewijzigd: `v1-1.js` (vectorspeeltuin), `v1-2.js`
+programma. Eigen SVG-tekeningen in `js/basis.js` (`data-basis="naam"`), zelftest (4 van 5 goed = klaar) in `js/zelftest.js`,
+opmaak in `css/basis.css`. Interactief uit Zeilnerd: `v1-1.js` (vectorspeeltuin), `v1-2.js`
 (momentenbank), `v6-1.js` (hellend en oprichtend koppel, met `css/h6.css`), `v2-1.js` (schijnbare wind).
 Video's (eigen animaties) als YouTube-embed (youtube-nocookie).
 Bron: theorie-handout instructeursopleiding (deel 2) en de werkwijze in het Claude-project.
@@ -49,7 +50,7 @@ opleider. De diepgang van de voorbeeld-Polyvalk en de rekpercentages zijn oefenw
 
 - Bewerk de zes lessen in `_bouw/paginas/13-materiaal-*` en de gedeelde ankerles in `_bouw/ankerles.html`.
 - `js/mat-boot.js` en `css/mat-boot.css` verzorgen de modellen voor waterverplaatsing, reven, lijnrek en slijtage, de praktijkvragen en de vergrootknoppen.
-- `js/materiaal.js` en `css/materiaal.css` verzorgen de tekeningen, het ankermodel en de onderdelenoefening. Surf gebruikt deze bestanden ook. De zelftest komt uit `js/basis.js`.
+- `js/materiaal.js` en `css/materiaal.css` verzorgen de tekeningen, het ankermodel en de onderdelenoefening. Surf gebruikt deze bestanden ook. De zelftest komt uit `js/zelftest.js`.
 - Controleer na de bouw bij `4-ankers.html#ankerlab` met 2 m waterdiepte en een boeghoogte van 0,5 m of de vuistregel wisselt van 12,5 m naar 17,5 m bij harde wind. Controleer in `6-jouw-boot.html#onderdelen` voor elke boot of ‘Wat heb je nodig?’ vijf vragen geeft en de feedback het juiste nummer aanwijst.
 
 ### Materiaal surf
@@ -99,10 +100,11 @@ Klaar: **1 Gewicht en balans** (`gewicht-en-balans.html`), **2 Sturen en onderwa
 twist** (`zeilvorm-en-twist.html`).
 Twist is geen los deel: het hoort bij zeilvorm (elke trimlijn verandert twist én bolling) en staat in thema 4.
 
-Themasjabloon (kopieer een bestaande themapagina): wegwijzer (`<div data-wegwijzer="nr">`) · Wat moet je kennen? ·
+Themasjabloon (kopieer een bestaande themapagina): wegwijzer (`<div data-wegwijzer="nr">`) · Op het water ·
 Het principe kort (links naar de basis) · situaties met bootknop · onderdelen die bij één boot horen met
-`<span class="typisch">Typisch kielboot</span>` · Teken het zelf met **transfer** ("doe nu hetzelfde voor ...") ·
-Snelle check over alle boten door elkaar.
+`<span class="typisch">Typisch kielboot</span>` en `data-kern="kielboot"` op de `<section>` (voor de andere boten dicht) ·
+Bij je cursist · Teken het zelf met **transfer** ("doe nu hetzelfde voor ...") · Snelle check over alle boten door elkaar.
+In thema 3 staan de tekenopdrachten elk in een `<details class="teken">`, omdat de pagina anders te lang wordt.
 
 - **Bootknop** `js/bootknop.js` (na `core.js`, vóór de `v*.js`): elk element met `data-boten` krijgt de knoppen
   Zwaardboot · Kielboot · Catamaran (start op de boot van de sectie). `[data-boot="vago|polyvalk|topaz"]` daarbinnen
@@ -148,18 +150,16 @@ Niet meer op de site, wel in de repo: `js/v8-2.js` (Zeilnerd 8.2, gewicht voor o
 `programma/algemeen/`: per onderwerp één pagina, gelijk voor alle secties. Geen eigen overzichtspagina: je komt er vanaf
 de programmapagina (`programma/index.html#algemeen`); het oude `algemeen/index.html` stuurt daarheen door (`VERHUISD` in
 `_bouw/bouw.py`). Gebruik `{lesmenu}` en `{algemeen-pager:slug}` in de bronpagina. Volgorde en links staan
-in de lijst `ALGEMEEN`. Voeg een nieuw onderwerp daar toe en zet in `15-programma.html` een link met steekwoorden.
+in de lijst `ALGEMEEN`. Voeg een nieuw onderwerp daar toe en zet in `15-programma.html` een link met `{les:pad}` erachter.
 
-Opbouw (plan 11-12-2026, wordt per onderwerp doorgevoerd): algemene kennis is kennisstof en naslag, dus geen "Teken het
-zelf". Per pagina: Dit moet je kunnen beantwoorden · kaarten per onderdeel met een beeld en korte kern · Goed om te weten
-(uitklap) · Oefenen (oefenvragen in examenstijl met "toon antwoord", plus een drill waar die echt oefent). EHBO volgt de
+Opbouw: algemene kennis is kennisstof en naslag. Per pagina: Waarom? · Na dit onderwerp kun je · per onderdeel een beeld en
+een korte kern · Goed om te weten (uitklap) · Oefenen (oefenvragen met "toon antwoord", plus een drill waar die echt oefent).
+Een misverstand is oranje en begint dicht: `<details class="vlak oranje misverstand">` met de vraag als titel. EHBO volgt de
 Rode Kruis-site.
 
-Jachtetiquette en milieu (`programma/algemeen/jachtetiquette-en-milieu.html`, `js/etiquette.js`): indeling volgens de
-presentatie (wat is jachtetiquette, algemene etiquette in tegels, golfslag met link naar het filmpje uit de les,
-instructeursetiquette met VOEL en waarom, haven "zo doen wij het bij Vinea", vlaggen met plaat, milieu, materiaal).
-Drill: vlaggen op de juiste plek (boot van achteren, 6 situaties). KNRM, zij aan zij en nautisch alfabet onder Goed om
-te weten. Extra klassen in `css/algemeen.css`: `.duo`, `.tegels`, `.voel`, `.vlag-veld`.
+Jachtetiquette en milieu (`programma/algemeen/jachtetiquette-en-milieu.html`, `js/etiquette.js`). Drill: vlaggen op de
+juiste plek (boot van achteren, 6 situaties). KNRM, zij aan zij en nautisch alfabet staan onder Goed om te weten. Extra
+klassen in `css/algemeen.css`: `.duo`, `.tegels`, `.vlag-veld`.
 **Herzien 15-12-2026 (feedback Tobias):** opent met *Waarom?* (dagtocht een jachthaven in, definitie: traditie en
 overlast voorkomen) en *Na dit onderwerp kun je*; het losse blok *Wat is jachtetiquette?* met de groettekening is weg.
 De vijf punten staan achter *Toon de vijf punten* (`details.onthul`), zodat pi's eerst zelf nadenken. Nieuw blok
@@ -214,8 +214,8 @@ pi's in het praktijkblok van de opleiding.
 Klaar: **EHBO** (`ehbo.html`, herzien 15-12-2026 naar de didactiek van de surflessen Materiaal). Rode Kruis-site is
 leidend (gecontroleerd 15-12-2026). Opbouw: *Waarom?* met een herkenbare situatie en *Na dit onderwerp kun je* (links,
 anker `#kennen` blijft) · *Eerst: wat doe je altijd?* (kernpunten + tekening taakverdeling met drie ribs) · *112 of de
-zeilcoach?* (beslisschema) · vijf letsels in vaste vorm: links tekening + paars vlak met een misverstand
-(`.misverstand`), rechts bovenaan een rode regel *Bel 112 als…* (`.bel112`, op elke plek dezelfde vorm), daarna
+zeilcoach?* (beslisschema) · vijf letsels in vaste vorm: links tekening + oranje vlak met een misverstand
+(`.misverstand`, dichtgeklapt; bij hoofdletsel en allergie open, want daar staat wat je doet), rechts bovenaan een rode regel *Bel 112 als…* (`.bel112`, op elke plek dezelfde vorm), daarna
 herkennen en stappen. **Correctie 15-12:** zonnesteek is niet hetzelfde als hitteberoerte. Zonnesteek = hitte-uitputting
 (38–40 °C, zweet, nog helder); suf, verward of wankel = hitteberoerte (> 40 °C, 112). Temperatuurbalk 32–42 °C en een
 tweeluik *Is hij nog helder?*. Onderkoeling: tekening van het verloop (rilt hevig → minder → niet meer en suf).
@@ -244,8 +244,10 @@ met de hand te tekenen. Opmaak `.knoopkaart`, `.knoop-lbl`, `.knoopdrill` in `cs
 
 **Wedstrijdzeilen** (`wedstrijdzeilen.html`, 15-12-2026). Drie keuzes in `js/wedstrijdzeilen.js`
 leiden naar starten, ontmoeten en ronden, en tactiek. De VMG-opgave gebruikt dezelfde polar als
-`v11-1` bij matige wind. Behoud de tien vlaggenkaarten, vijf stellingen met eigen score via
-`js/basis.js`, acht open vragen en zes modellen. De tekenopdracht verwijst naar `v10-1`.
+`v11-1` bij matige wind. Sinds 24-12-2026 staat tactiek op een eigen pagina, `wedstrijdtactiek.html` (VMG, `v11-1` tot en
+met `v11-4`). Op de oude plek staan links met de oude `id`'s, zodat QR-codes blijven werken. Beide pagina's laden
+`js/wedstrijdzeilen.js`. Behoud de tien vlaggenkaarten, vijf stellingen met eigen score via
+`js/zelftest.js`, acht open vragen en zes modellen. De tekenopdracht verwijst naar `v10-1`.
 De opmaak van de keuzes staat in `css/wedstrijdzeilen.css`.
 
 Gecontroleerd op 15-12-2026 tegen [World Sailing RRS 2025–2028](https://www.sailing.org/wp-content/uploads/2026/04/2025-2028-RRS-with-Changes-and-Corrections.pdf),
@@ -266,7 +268,6 @@ Interactief uit Zeilnerd *Grote schepen*, als aangepaste kopie (Zeilnerd zelf bl
 - Niet overgenomen: Zeilnerd 4.1 (oversteken).
 
 ## Geparkeerd
-- (VMG staat nu op `programma/algemeen/wedstrijdzeilen.html#vmg`.)
 - **Zeilbalans** staat niet meer op de site (train je in de praktijk). `js/zeilbalans.js` wordt nergens geladen en blijft
   alleen staan om delen te hergebruiken bij de thema's.
 
@@ -281,7 +282,7 @@ Vanuit Algemene kennis krijgen links naar Materiaal `?via=algemeen`. Binnen de l
 terugweg naar `voorbereiding/index.html#materiaal`. Test ook het wisselen tussen de twee ankerlessen.
 
 In een les met `<nav class="onderdelen">` verschijnt rechtsonder een knop met dezelfde onderdelen zodra de kop
-uit beeld is (`js/leesbalk.js`). De startpagina tekent de vier vaartuigen met `js/start.js`.
+uit beeld is (`js/leesbalk.js`). Rechts in de bovenbalk staat *Zoeken*. De startpagina tekent de vier vaartuigen met `js/start.js`.
 
 Op `programma/index.html#rooster` staan de voorbereiding, een voorbeeld van een vaardag en de examens.
 Het BPR-examen duurt 60 minuten en het theorie-examen CWO B voor alle secties 90 minuten.
@@ -298,11 +299,21 @@ aero hydro gebruiken voor surf de Vago. Als de browser geen opslag toestaat, geb
 gebruiken nog `data-voor="vago polyvalk topaz"`.
 
 ## Pagina's bouwen
-De bron staat in `_bouw/paginas/*.html` (kop met `pad`, `titel`, `laag`, `css`, `js`, `engine`).
+De bron staat in `_bouw/paginas/*.html` (kop met `pad`, `titel`, `laag`, `css`, `js`, `engine`, `doen`, `zoek`).
 Kopbalk en voettekst komen uit `_bouw/bouw.py`. De omschrijving voor zoekmachines en gedeelde links is de vraag bovenaan
 de pagina, of de regel `omschrijving:` in de kop. Het beeld daarbij is `img/deel.png` (1200 × 630). Na een wijziging:
 
     python3 _bouw/bouw.py
+
+**Overzichten.** Zet `{les:pad/van/de/les.html}` achter een link. De bouwer vult de zin uit `doen:` in (begint met een
+werkwoord), de tijd, het aantal modellen en *zelftest*. De tijd komt uit `_bouw/lestijd.py`: woorden ÷ 150 + 3 minuten per
+model + 6 per tekenopdracht, afgerond op 5. Staat er op de pagina zelf al `class="tijd"` met een tijd, dan geldt die.
+Alleen de tijd nodig? Gebruik `{tijd:pad}`.
+
+**Zoeken en begrippen.** `begrippen.html` zoekt met `js/zoeken.js` in `js/zoekindex.js`. Dat laatste bestand maakt de bouwer:
+per pagina de titel, de woorden uit `zoek:` in de kop, en per onderdeel de kop en de eerste 120 tekens. Met
+`data-zoek="…"` geef je een onderdeel een eigen naam in de resultaten. De begrippen staan in `_bouw/begrippen.json`:
+naam, extra zoekwoorden, één zin en een link.
 
 ## Publiceren
 Repository met deze map als root, Pages aan op de main-branch. `.nojekyll` staat erin.

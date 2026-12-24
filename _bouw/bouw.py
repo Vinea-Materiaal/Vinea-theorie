@@ -539,6 +539,11 @@ def bouw(bron: Path) -> Path:
                        zoekhier=' aria-current="page"' if pad == "begrippen.html" else "")
     inhoud = surfmateriaal(inhoud, pad)
     inhoud = surf(algemeen(inhoud.replace("{p}", p)), pad)
+    # Alleen de bovenbalk is een <header>; de kop van de pagina is een gewone <div>.
+    inhoud = re.sub(r'<header class="(page-head|hero)">(.*?)</header>', r'<div class="\1">\2</div>', inhoud, flags=re.S)
+    # Kop en lesstof samen in <main>, zodat een schermlezer alles in de hoofdinhoud vindt.
+    inhoud = inhoud.replace("<main>", '<div class="lesinhoud">', 1).replace("</main>", "</div>\n</main>", 1)
+    inhoud = re.sub(r'<div class="(page-head|hero)">', r'<main>\n<div class="\1">', inhoud, count=1)
     html += lesnavigatie(overzicht(begrippen(inhoud)), pad)
     html += FOOT.format(p=p, js=js)
     html = versies(html, p)

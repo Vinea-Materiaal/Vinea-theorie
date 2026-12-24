@@ -79,7 +79,7 @@
       const punten = kern[n].length ? kern[n].map(([tk, a]) => link(n, a, tk)).join(' · ') : '<span class="notitie">geen kernpunt; lezen om je begrip te toetsen</span>';
       return `<li><b>${kop}</b><br>${punten}</li>`;
     }).join('');
-    el.innerHTML = `<h3>${naam}? Dit zijn jouw kernthema's</h3><ul>${rijen}</ul>`;
+    el.innerHTML = `<h2>${naam}? Dit zijn jouw kernthema's</h2><ul>${rijen}</ul>`;
   }
 
   const init = () => document.querySelectorAll('[data-wegwijzer]').forEach(vul);

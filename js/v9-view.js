@@ -534,7 +534,7 @@
     const t = AH.htmlEl('table', { class: 'zv-table' }, parent);
     const cap = AH.htmlEl('caption', {}, t);
     const head = AH.htmlEl('tr', {}, AH.htmlEl('thead', {}, t));
-    ['', 'hoek', 'diepte', 'diepste punt'].forEach((h) => AH.htmlEl('th', { text: h }, head));
+    ['plek', 'hoek', 'diepte', 'diepste punt'].forEach((h) => AH.htmlEl('th', { text: h }, head));
     const body = AH.htmlEl('tbody', {}, t);
     const rows = AHZ.LEVELS.map((L) => {
       const tr = AH.htmlEl('tr', {}, body);

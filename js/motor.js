@@ -107,7 +107,7 @@
       const tx = anker === 'end' ? lx + 4 : anker === 'start' ? lx - 4 : lx;
       const ty = anker === 'middle' ? ly + 5 : ly - 4;
       const tsp = regels.map((r, k) => `<tspan x="${lx}" dy="${k ? 14 : 0}">${r}</tspan>`).join(' ');
-      return `<g class="deel" data-deel="${id}" tabindex="-1" role="button" aria-label="${naam}">` +
+      return `<g class="deel" data-deel="${id}" tabindex="-1" role="button" aria-label="${k + 1} ${naam}">` +
         `<g class="hit">${hit}</g>` +
         `<path class="lijn" d="M${tx} ${ty} L${doel[0]} ${doel[1]}"/>` +
         `<circle cx="${doel[0]}" cy="${doel[1]}" r="2.5" fill="#5b6785" class="lijn"/>` +
