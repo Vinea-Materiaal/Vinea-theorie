@@ -1,0 +1,27 @@
+pad: begrippen.html
+titel: Zoeken en begrippen
+laag:
+js: zoekindex.js, zoeken.js
+omschrijving: Zoek een begrip of een onderwerp op de theoriesite, of blader door de begrippen van A tot Z.
+---
+<header class="page-head">
+  <h1>Zoeken en begrippen</h1>
+  <p class="vraag">Wat zoek je?</p>
+</header>
+
+<main>
+  <section class="blok" id="zoeken">
+    <form class="zoek" role="search">
+      <label for="zoekveld">Zoek een begrip of een onderwerp</label>
+      <input id="zoekveld" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Bijvoorbeeld: twist, voorrang, blauw bord">
+    </form>
+    <p class="notitie" id="zoekmelding" role="status"></p>
+    <ol class="zoekresultaten" id="zoekresultaten" aria-label="Resultaten"></ol>
+  </section>
+
+  <section class="blok" id="begrippen">
+    <h2>Begrippen van A tot Z</h2>
+    {letterbalk}
+    {begrippen}
+  </section>
+</main>

@@ -8,6 +8,7 @@ inhoud (alles tussen <body> en de scripts). Sleutels:
   css      extra css-bestanden, komma-gescheiden (optioneel)
   js       extra js-bestanden na core/model, komma-gescheiden (optioneel)
   engine   ja  → laad core.js en model.js (Zeilnerd)
+  zoek     extra zoekwoorden voor begrippen.html (optioneel)
   omschrijving  één of twee zinnen voor zoekmachines en gedeelde links (optioneel; anders de vraag bovenaan)
 
 Gebruik:  python3 _bouw/bouw.py   (vanuit de map van de site)
@@ -58,6 +59,7 @@ HEAD = """<!doctype html>
 {opties}
     </select>
   </label>
+  <a class="zoeklink" href="{p}begrippen.html#zoeken"{zoekhier}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.8 12.8L18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Zoeken</span></a>
   <nav class="chapters-nav" aria-label="Onderdelen van de site">
     <ul class="lagen">
 {lagen}
@@ -383,6 +385,69 @@ def wisselpad(pad: str, p: str) -> str:
     return f' data-naar-surf="{p}programma/surf/{doel}"'
 
 
+# ---------- Zoeken en begrippen ----------
+BEGRIPPEN = json.loads((ROOT / "_bouw" / "begrippen.json").read_text(encoding="utf-8"))   # [naam, zoekwoorden, zin, link]
+
+
+def slug(naam: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"\(.*?\)", "", naam).strip().lower())
+
+
+def begrippen(html: str) -> str:
+    """Vul {letterbalk} en {begrippen} op begrippen.html."""
+    if "{begrippen}" not in html:
+        return html
+    groepen = {}
+    for naam, _, zin, link in sorted(BEGRIPPEN, key=lambda b: b[0].lower()):
+        groepen.setdefault(naam[0].upper(), []).append(
+            f'<div class="begrip" id="{slug(naam)}"><dt>{naam}</dt><dd>{html_escape(zin)} <a href="{link}">Lees meer<span class="voorlees"> over {naam.lower()}</span></a></dd></div>')
+    balk = " ".join(f'<a href="#letter-{k.lower()}">{k}</a>' for k in groepen)
+    lijst = "\n".join(f'    <h3 id="letter-{k.lower()}">{k}</h3>\n    <dl class="begrippen">\n      ' + "\n      ".join(v) + "\n    </dl>" for k, v in groepen.items())
+    return html.replace("{letterbalk}", f'<nav class="letterbalk" aria-label="Begrippen per letter">{balk}</nav>').replace("{begrippen}", lijst)
+
+
+def zonder_opmaak(html: str) -> str:
+    html = re.sub(r"<(svg|script|style)\b.*?</\1>|<!--.*?-->", " ", html, flags=re.S)
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", html))).replace(" .", ".").replace(" ,", ",").replace(" :", ":").strip()
+
+
+def zoekindex() -> Path:
+    """Maak js/zoekindex.js: van elke pagina de titel, het pad en per onderdeel de kop en de eerste 120 tekens."""
+    paginas = []
+    for bron in sorted(SRC.glob("*.html")):
+        kop, inhoud = bron.read_text(encoding="utf-8").split("\n---\n", 1)
+        meta = {k.strip(): v.strip() for k, v in (regel.split(":", 1) for regel in kop.strip().splitlines())}
+        if meta["pad"] in ("index.html", "begrippen.html", "voorbereiding/index.html", "programma/index.html"):
+            continue
+        titel = zonder_opmaak(re.search(r"<h1>(.*?)</h1>", inhoud, re.S).group(1))
+        delen, plekken = [], list(re.finditer(r'<(?:section|div data-boten|div class="viz")[ >][^>]*>?', inhoud))
+        for i, m in enumerate(plekken):
+            anker = re.search(r'\bid="([^"]+)"', m.group(0))
+            if not anker or anker.group(1) in ("tekenen", "check"):
+                continue
+            # Een <div data-boten> heeft zijn kop in de eerste <section> erin.
+            tot = i + (2 if m.group(0).startswith("<div data-boten") else 1)
+            stuk = inhoud[m.end():plekken[tot].start() if tot < len(plekken) else len(inhoud)]
+            h = re.search(r"<h[23][^>]*>(.*?)</h[23]>", stuk, re.S)
+            if not h:
+                continue
+            naam = re.sub(r"^(Probeer het zelf\s*|★\s*|\d\s+(·\s*)?)", "", zonder_opmaak(re.sub(r'<span class="(?:typisch|lading)">.*?</span>', "", h.group(1))))
+            eigen = re.search(r'\bdata-zoek="([^"]+)"', m.group(0))   # eigen naam in de zoekresultaten
+            naam = eigen.group(1) if eigen else naam
+            rest = stuk[h.end():]
+            tekst = zonder_opmaak(" ".join(re.findall(r"<p\b[^>]*>(.*?)</p>", rest, re.S)))
+            if len(tekst) > 120:
+                tekst = tekst[:120].rsplit(" ", 1)[0] + "…"
+            meer = " ".join(dict.fromkeys(zonder_opmaak(" ".join(re.findall(r"<(?:h3|b|summary)>(.*?)</", rest, re.S))).lower().split()))[:400]
+            delen.append([anker.group(1), naam, tekst, meer])
+        paginas.append([titel, meta["pad"], meta.get("zoek", ""), delen])
+    lijst = [[naam, extra, zin, slug(naam)] for naam, extra, zin, _ in BEGRIPPEN]
+    uit = ROOT / "js" / "zoekindex.js"
+    uit.write_text("/* Gemaakt door _bouw/bouw.py, niet zelf wijzigen. */\nwindow.ZOEKINDEX = "
+                   + json.dumps({"begrippen": lijst, "paginas": paginas}, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    return uit
+
+
 def versies(html: str, p: str) -> str:
     """Add ?v=<hash of the file> to every local css/js link, so browsers fetch a changed file at once."""
     def vervang(m):
@@ -432,10 +497,11 @@ def bouw(bron: Path) -> Path:
     tekst = meta.get("omschrijving") or (re.sub(r"<[^>]+>", "", vraag.group(1)) if vraag else meta["titel"])
     omschrijving = html_escape(re.sub(r"\s+", " ", unescape(tekst)).strip()[:300], quote=True)
     html = HEAD.format(titel=meta["titel"], p=p, css=css, opties=opties, lagen=lagen, wissel=wisselpad(pad, p),
-                       omschrijving=omschrijving, site=SITE, pad=pad)
+                       omschrijving=omschrijving, site=SITE, pad=pad,
+                       zoekhier=' aria-current="page"' if pad == "begrippen.html" else "")
     inhoud = surfmateriaal(inhoud, pad)
     inhoud = surf(algemeen(inhoud.replace("{p}", p)), pad)
-    html += lesnavigatie(inhoud, pad)
+    html += lesnavigatie(begrippen(inhoud), pad)
     html += FOOT.format(p=p, js=js)
     html = versies(html, p)
     uit = ROOT / pad
@@ -445,6 +511,7 @@ def bouw(bron: Path) -> Path:
 
 
 if __name__ == "__main__":
+    print("zoekindex:", zoekindex().relative_to(ROOT))
     for bron in sorted(SRC.glob("*.html")):
         print("gebouwd:", bouw(bron).relative_to(ROOT))
     for oud in DOORVERWIJZINGEN:
