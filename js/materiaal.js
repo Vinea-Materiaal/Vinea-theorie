@@ -55,7 +55,7 @@
     lijn(p, x, y, tx, ty, o.lk || '#9aa6bb', 1.3);
     el('circle', { cx: x, cy: y, r: 2.6, fill: o.lk || '#9aa6bb' }, p);
     const dy = ty > y + 2 ? 12 : (ty < y - 2 ? -4 : 5);
-    return tekst(p, tx + (o.a === 'end' ? -4 : o.a === 'middle' ? 0 : 4), ty + (o.dy != null ? o.dy : dy), str, { a: o.a || 'start', s: o.s || 14, k: o.k || K.fg });
+    return tekst(p, tx + (o.dx || 0) + (o.a === 'end' ? -4 : o.a === 'middle' ? 0 : 4), ty + (o.dy != null ? o.dy : dy), str, { a: o.a || 'start', s: o.s || 14, k: o.k || K.fg });
   }
   function maat(p, x1, y1, x2, y2, kleur = K.moment, label, o = {}) {
     const L = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / L * 7, ny = (x2 - x1) / L * 7;
@@ -223,21 +223,23 @@
     lijn(s, 352, 300, 332, 323, K.lopend, 2.5);
     lijn(s, 262, 289, 298, 320, K.lopend, 2.5);
     // labels
-    wijs(s, 420, 262, 470, 240, 'voorstag', { k: K.staand });
-    wijs(s, 289, 200, 236, 196, 'want', { a: 'end', k: K.staand });
-    wijs(s, 306, 150, 352, 128, 'val (grootval)', { k: K.lopend });
-    wijs(s, 145, 310, 64, 392, 'grootschoot', { k: K.lopend });
-    wijs(s, 342, 312, 386, 342, 'fokkeschoot', { k: K.lopend });
-    wijs(s, 280, 304, 236, 262, 'neerhouder', { a: 'end', k: K.lopend });
+    const n = 17;
+    wijs(s, 400, 234, 420, 214, 'voorstag', { k: K.staand, s: n });
+    wijs(s, 290, 190, 256, 206, 'want', { a: 'end', k: K.staand, s: n, dy: 6 });
+    wijs(s, 306, 138, 352, 128, 'val (grootval)', { k: K.lopend, s: n, dy: 6 });
+    wijs(s, 146, 311, 134, 311, 'grootschoot', { a: 'end', k: K.lopend, s: n, dy: 6 });
+    wijs(s, 342, 312, 352, 382, 'fokkeschoot', { a: 'middle', k: K.lopend, s: n, dy: 18, dx: 38 });
+    wijs(s, 271, 297, 254, 262, 'neerhouder', { a: 'end', k: K.lopend, s: n, dy: 0, dx: 8 });
     // legenda
-    lijn(s, 352, 34, 382, 34, K.staand, 4);
-    tekst(s, 390, 39, 'staand want', { a: 'start', s: 14 });
-    lijn(s, 352, 58, 382, 58, K.lopend, 4);
-    tekst(s, 390, 63, 'lopend want', { a: 'start', s: 14 });
+    lijn(s, 352, 42, 378, 42, K.staand, 4);
+    tekst(s, 386, 48, 'staand want', { a: 'start', s: n });
+    lijn(s, 352, 68, 378, 68, K.lopend, 4);
+    tekst(s, 386, 74, 'lopend want', { a: 'start', s: n });
+    s.setAttribute('viewBox', '13 24 500 400');
   };
 
   T.zeil = (host) => {
-    const s = svg(host, 640, 350, 'De hoeken en lijken van een driehoekig grootzeil en van een gaffelzeil');
+    const s = svg(host, 710, 350, 'De hoeken en lijken van een driehoekig grootzeil en van een gaffelzeil');
     // Driehoekig grootzeil
     const Tp = [110, 30], H = [110, 290], S = [280, 290], C = [230, 130];
     lijn(s, 110, 300, 110, 20, K.alu, 6);
@@ -245,7 +247,7 @@
     lijn(s, 104, 292, 290, 292, K.alu, 5);
     [0.25, 0.5, 0.75].forEach((t) => { const q = qb(Tp, C, S, t); lijn(s, q[0], q[1], q[0] - 46, q[1] + 4, K.muted, 3); });
     const q2 = qb(Tp, C, S, 0.5);
-    wijs(s, q2[0] - 24, q2[1] + 2, 196, 196, 'zeillat', { a: 'end', s: 13 });
+    wijs(s, q2[0] - 24, q2[1] + 2, 196, 196, 'zeillat', { a: 'end', s: 14 });
     tekst(s, 100, 36, 'tophoek', { a: 'end', s: 14 });
     tekst(s, 100, 300, 'halshoek', { a: 'end', s: 14 });
     tekst(s, 286, 312, 'schoothoek', { a: 'middle', s: 14 });
@@ -253,18 +255,19 @@
     tekst(s, 236, 150, 'achterlijk', { a: 'start', s: 14, k: K.teal });
     tekst(s, 190, 280, 'onderlijk', { s: 14, k: K.teal });
     titel(s, 170, 340, 'Driehoekig grootzeil (toptuig)');
-    // Gaffelzeil
-    lijn(s, 380, 300, 380, 40, K.alu, 6);
-    pad(s, 'M380,120 L560,40 Q588,170 600,290 L380,290 Z', { fill: K.zeil, 'stroke-width': 2.5 });
-    lijn(s, 374, 124, 566, 36, K.hout, 5);
-    lijn(s, 374, 292, 610, 292, K.hout, 5);
-    tekst(s, 372, 118, 'klauwhoek', { a: 'end', s: 14 });
-    tekst(s, 560, 26, 'nokhoek', { a: 'middle', s: 14 });
-    tekst(s, 384, 314, 'halshoek', { a: 'start', s: 14 });
-    tekst(s, 596, 312, 'schoothoek', { a: 'middle', s: 14 });
-    tekst(s, 462, 68, 'gaffel', { a: 'end', s: 14, k: K.hout });
-    tekst(s, 490, 280, 'giek', { s: 14, k: K.hout });
-    titel(s, 490, 340, 'Gaffelzeil (Valk)');
+    // Gaffelzeil (64 naar rechts, zodat er een lege strook tussen de zeilen zit)
+    const gz = el('g', { transform: 'translate(64 0)' }, s);
+    lijn(gz, 380, 300, 380, 40, K.alu, 6);
+    pad(gz, 'M380,120 L560,40 Q588,170 600,290 L380,290 Z', { fill: K.zeil, 'stroke-width': 2.5 });
+    lijn(gz, 374, 124, 566, 36, K.hout, 5);
+    lijn(gz, 374, 292, 610, 292, K.hout, 5);
+    tekst(gz, 372, 118, 'klauwhoek', { a: 'end', s: 14 });
+    tekst(gz, 560, 26, 'nokhoek', { a: 'middle', s: 14 });
+    tekst(gz, 384, 314, 'halshoek', { a: 'start', s: 14 });
+    tekst(gz, 596, 312, 'schoothoek', { a: 'middle', s: 14 });
+    tekst(gz, 462, 68, 'gaffel', { a: 'end', s: 14, k: K.hout });
+    tekst(gz, 490, 280, 'giek', { s: 14, k: K.hout });
+    titel(gz, 490, 340, 'Gaffelzeil (Valk)');
   };
 
   T.voorzeilen = (host) => {
@@ -280,9 +283,9 @@
       if (i === 0) veel(s, [[cx - 1, 70], [cx + 47, 178], [cx + 14, 176]], { fill: kl.fok, stroke: K.teal });
       if (i === 1) veel(s, [[cx - 1, 64], [cx + 47, 178], [cx - 36, 178]], { fill: kl.fok, stroke: K.teal, 'fill-opacity': 0.85 });
       if (i === 2) {
-        lijn(s, cx - 5, 140, cx + 60, 140, K.alu, 3);
         pad(s, `M${cx},50 Q${cx + 98},72 ${cx + 62},142 Q${cx + 42},176 ${cx + 10},168 Q${cx + 30},110 ${cx},50 Z`, { fill: kl.spi, stroke: K.oranje });
-        tekst(s, cx + 56, 128, 'boom', { a: 'end', s: 11, k: K.muted });
+        lijn(s, cx - 5, 140, cx + 62, 140, K.alu, 3.5);
+        tekst(s, cx + 40, 130, 'boom', { s: 13, k: K.muted });
       }
       if (i === 3) {
         lijn(s, cx + 50, 186, cx + 82, 183, K.alu, 3);
@@ -630,6 +633,19 @@
         const fs = deel(g, 'fokkeschoot'); lijn(fs, 428, 372, 384, 392, K.lopend, 2.2);
         ['boeg', 'halshoek gennaker', 'schoothoek gennaker'].forEach((n) => deel(g, n));
       },
+      // Op een telefoon: grotere nummers die ruimer staan. id: [x, y] op het onderdeel, of [x, y, eindpunt van de lijn].
+      smal: {
+        vb: '70 45 550 484',
+        nr: {
+          'romp': [230, 414], 'boeg': [545, 442, 513, 403], 'spiegel': [160, 462, 113, 420], 'zwaard': [338, 490, 378, 480],
+          'roerblad': [148, 505, 106, 488], 'helmstok': [92, 352, 125, 390], 'helmstokverlenger': [205, 290, 230, 342], 'mast': [304, 66, 354, 76],
+          'zaling': [302, 206, 342, 211], 'want': [300, 246, 338, 255], 'voorstag': [500, 262, 441, 265], 'trapeze': [275, 286, 305, 298],
+          'giek': [250, 327], 'grootzeil': [222, 238], 'zeillat': [185, 165, 252, 177], 'cunningham': [388, 348, 363, 350],
+          'neerhouder': [300, 470, 325, 357], 'grootschoot': [92, 310, 168, 362], 'fok': [440, 332], 'wartel': [430, 104, 376, 138],
+          'fokkeschoot': [458, 462, 413, 379], 'gennaker': [505, 205], 'gennakerboom': [594, 428, 560, 385], 'retriever': [412, 472, 390, 371],
+          'halshoek gennaker': [598, 328, 600, 375], 'schoothoek gennaker': [396, 262, 402, 314], 'achterlijk': [215, 120, 263, 152],
+        },
+      },
       delen: [
         ['romp', 300, 414, 'De drijvende kuip van de boot. Bij de Vago van polyethyleen: taai en slagvast, maar zwaar.'],
         ['boeg', 510, 404, 'De voorkant van de romp.'],
@@ -701,6 +717,19 @@
         const fs = deel(g, 'fokkeschoot'); lijn(fs, 470, 358, 446, 386, K.lopend, 2.2);
         ['boeg', 'nokhoek', 'klauwhoek', 'halshoek', 'schoothoek'].forEach((n) => deel(g, n));
       },
+      // Op een telefoon: grotere nummers die ruimer staan. id: [x, y] op het onderdeel, of [x, y, eindpunt van de lijn].
+      smal: {
+        vb: '62 38 500 474',
+        nr: {
+          'romp': [240, 410], 'boeg': [530, 446, 538, 396], 'spiegel': [165, 455, 110, 415], 'kiel': [346, 460],
+          'roerblad': [150, 493, 103, 480], 'helmstok': [222, 360, 190, 375], 'mast': [472, 104, 422, 86], 'mastkoker': [350, 366, 412, 369],
+          'vaantje': [470, 62, 438, 72], 'want': [368, 246, 412, 246], 'voorstag': [525, 250, 490, 262], 'gaffel': [318, 64, 290, 93],
+          'spruitloper': [352, 92, 340, 121], 'piekeval': [394, 60, 398, 105], 'giek': [270, 332], 'grootzeil': [300, 260],
+          'nokhoek': [195, 66, 250, 65], 'klauwhoek': [368, 202, 417, 200], 'halshoek': [368, 300, 416, 329], 'schoothoek': [95, 308, 135, 325],
+          'bovenste zeillat': [168, 112, 226, 129], 'halstalie': [452, 340, 424, 350], 'grootschoot': [100, 352, 154, 352], 'fok': [480, 298],
+          'fokkeschoot': [450, 458, 458, 372],
+        },
+      },
       delen: [
         ['romp', 300, 412, 'De drijvende kuip. Bij de Polyvalk van polyester, met een knikspant.'],
         ['boeg', 524, 392, 'De voorkant van de romp.'],
@@ -770,6 +799,18 @@
         const hv = deel(g, 'helmstokverlenger'); lijn(hv, 150, 388, 168, 336, K.fg, 2.5);
         ['boeg', 'halshoek fok', 'schoothoek grootzeil'].forEach((n) => deel(g, n));
       },
+      // Op een telefoon: grotere nummers die ruimer staan. id: [x, y] op het onderdeel, of [x, y, eindpunt van de lijn].
+      smal: {
+        vb: '48 36 534 464',
+        nr: {
+          'drijver': [300, 410], 'boeg': [554, 442, 558, 400], 'crossbar': [240, 462, 197, 388], 'trampoline': [370, 462, 360, 380],
+          'traveller': [188, 466, 185, 379], 'mast': [475, 74, 432, 66], 'want': [365, 226, 420, 235], 'trapeze': [335, 304, 384, 311],
+          'voorstag': [530, 230, 471, 238], 'bridle': [562, 338, 540, 386], 'fok': [473, 300], 'fokkeschoot': [455, 462, 449, 364],
+          'giek': [310, 344], 'grootzeil': [290, 262], 'zeillat': [215, 175, 298, 191], 'tell-tales': [350, 164, 410, 161],
+          'grootschoot': [250, 364, 212, 354], 'roerblad': [130, 470, 80, 455], 'helmstok': [70, 346, 100, 390], 'helmstokverlenger': [118, 318, 165, 345],
+          'halshoek fok': [540, 296, 507, 355], 'schoothoek grootzeil': [158, 284, 210, 336], 'achterlijk': [275, 95, 334, 127],
+        },
+      },
       delen: [
         ['drijver', 300, 414, 'Een van de twee rompen van de catamaran. Bij de Topaz 16 van polyethyleen.'],
         ['boeg', 552, 404, 'De voorkant van een drijver.'],
@@ -805,13 +846,26 @@
     });
   };
 
+  // Twee indelingen: fn(smal) draait nu en telkens als de tekening smaller of breder wordt dan een telefoon.
+  function indeling(stage, fn) {
+    let nu = null;
+    const kijk = () => {
+      const smal = !!(stage.clientWidth && stage.clientWidth < 560);
+      if (smal === nu) return;
+      nu = smal; stage.classList.toggle('smal', smal); fn(smal);
+    };
+    kijk();
+    new ResizeObserver(kijk).observe(stage);
+  }
+
   /* =========================================================
    * Interactief: ankerlijn
    * ========================================================= */
   function ankerlab(sec) {
     const stage = sec.querySelector('.stage'), ctr = sec.querySelector('.controls');
     const st = { diepte: 2, lengte: 6, anker: 'danforth', wind: 'rustig' };
-    const W = 640, H = 240, WL = 70, BX = 560;
+    const WL = 70;
+    let W, H, BX, klein;   // breed of smal (telefoon), zie indeling()
     let PX = 19;
 
     const mkSlider = (label, min, max, step, key, fmt) => {
@@ -842,7 +896,7 @@
     const ro = document.createElement('div'); ro.className = 'readouts'; ctr.appendChild(ro);
     const oordeel = document.createElement('p'); oordeel.setAttribute('aria-live', 'polite'); oordeel.className = 'anker-oordeel'; ctr.appendChild(oordeel);
 
-    const s = svg(stage, W, H, 'Boot voor anker: de ankerlijn loopt van de boeg naar het anker op de bodem');
+    const s = svg(stage, 640, 240, 'Boot voor anker: de ankerlijn loopt van de boeg naar het anker op de bodem');
     const g = el('g', {}, s);
 
     function teken() {
@@ -862,7 +916,7 @@
       // wind
       const wk = st.wind === 'hard' ? 4.5 : 3;
       [24, 46].forEach((y) => { lijn(g, 20, y, 80, y, '#f08a24', wk); el('polygon', { points: `90,${y} 78,${y - 6} 78,${y + 6}`, fill: '#f08a24' }, g); });
-      tekst(g, 20, 64, st.wind === 'hard' ? 'harde wind' : 'weinig wind', { a: 'start', s: 12, k: '#b86100' });
+      tekst(g, 100, 40, st.wind === 'hard' ? 'harde wind' : 'weinig wind', { a: 'start', s: 14, k: '#b86100' });
       // boot (boeg links, naar de wind)
       pad(g, `M${BX},${by} L${BX + 64},${by - 2} Q${BX + 64},${WL + 8} ${BX + 54},${WL + 10} L${BX + 10},${WL + 10} Q${BX},${WL + 4} ${BX},${by} Z`, { fill: '#fff', stroke: K.fg, 'stroke-width': 2.2 });
       lijn(g, BX + 30, by - 1, BX + 30, by - 50, K.alu, 3);
@@ -884,7 +938,7 @@
           // past niet in beeld: teken tot de rand
           const t = (BX - 6) / (BX - ax);
           lijn(g, BX, by, BX - (BX - ax) * t, by + (ay - by) * t, K.fg, 2);
-          tekst(g, 14, bodemY - 10, '← anker verder weg', { a: 'start', s: 12, k: K.muted });
+          tekst(g, 14, bodemY - 10, '← anker verder weg', { a: 'start', s: 14, k: K.muted });
         } else {
           lijn(g, BX, by, ax, ay - 2, K.fg, 2);
           tekenAnker(ax, ay, -hoek, staat === 'grijpt' || staat === 'matig', sleept);
@@ -893,7 +947,7 @@
           let d = `M${ax + r},${ay}`;
           for (let i = 1; i <= 16; i++) { const a = -hoek * i / 16 * RAD; d += ` L${ax + r * Math.cos(a)},${ay + r * Math.sin(a)}`; }
           pad(g, d, { stroke: K.moment, 'stroke-width': 2.5 });
-          if (BX - ax > 150) tekst(g, ax + r + 8, ay + 19, Math.round(hoek) + '°', { a: 'start', s: 15, k: K.moment, w: 700 });
+          if (BX - ax > (klein ? 90 : 150)) tekst(g, ax + r + 8, ay + 19, Math.round(hoek) + '°', { a: 'start', s: 15, k: K.moment, w: 700 });
         }
         if (sleept) {
           const x0 = Math.max(ax - 30, 10);
@@ -931,7 +985,7 @@
 
     // Anker van opzij; hoek in graden (0 = schacht plat naar rechts, richting de boot).
     function tekenAnker(x, y, hoek, grijpt, sleept) {
-      const a = el('g', { transform: `translate(${x},${y}) rotate(${hoek}) scale(1.5)` }, g);
+      const a = el('g', { transform: `translate(${x},${y}) rotate(${hoek}) scale(${klein ? 1.25 : 1.5})` }, g);
       lijn(a, 0, 0, 34, 0, K.fg, 4);
       el('circle', { cx: 36, cy: 0, r: 3.5, fill: 'none', stroke: K.fg, 'stroke-width': 2 }, a);
       if (st.anker === 'danforth') {
@@ -948,7 +1002,12 @@
       if (sleept) for (let i = 1; i <= 4; i++) lijn(g, x - 14 * i, y + 3, x - 14 * i + 8, y + 3, K.bodemd, 2);
     }
 
-    teken();
+    indeling(stage, (smal) => {
+      klein = smal;
+      [W, H, BX] = smal ? [400, 230, 326] : [640, 240, 560];
+      s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      teken();
+    });
   }
 
   /* =========================================================
@@ -961,23 +1020,29 @@
     sec.querySelectorAll('.boot-naam-mat').forEach((e) => { e.textContent = boot.naam; });
     const s = svg(stage, boot.w, boot.h, `${boot.naam} van opzij met genummerde onderdelen`);
     s.setAttribute('role', 'group');
-    if (boot.vb) s.setAttribute('viewBox', boot.vb);
     const tg = el('g', {}, s);
     boot.teken(tg);
     const mg = el('g', {}, s);
     const delen = boot.delen.map(([id, x, y, uitleg, tx, ty], i) => ({ id, x, y, uitleg, tx, ty, nr: i + 1 }));
     const marker = {};
-    delen.forEach((d) => {
-      const m = el('g', { class: 'mk', tabindex: 0, role: 'button', 'aria-label': 'Onderdeel ' + d.nr, 'data-id': d.id }, mg);
-      if (d.tx != null) {
-        lijn(m, d.x, d.y, d.tx, d.ty, K.muted, 1.5);
-        // Groter aanraakvlak voor de kleine rondjes op een telefoon.
-        el('rect', { x: d.x - 22, y: d.y - 22, width: 44, height: 44, fill: 'transparent' }, m);
-      }
-      el('circle', { cx: d.x, cy: d.y, r: 11 }, m);
-      const t = el('text', { x: d.x, y: d.y + 4.5, 'text-anchor': 'middle' }, m);
-      t.textContent = d.nr;
-      marker[d.id] = m;
+    delen.forEach((d) => { marker[d.id] = el('g', { class: 'mk', tabindex: 0, role: 'button', 'aria-label': 'Onderdeel ' + d.nr, 'data-id': d.id }, mg); });
+    indeling(stage, (smal) => {
+      const sm = smal && boot.smal;
+      s.setAttribute('viewBox', sm ? sm.vb : boot.vb || `0 0 ${boot.w} ${boot.h}`);
+      s.classList.toggle('ruim', !!sm);
+      delen.forEach((d) => {
+        const m = marker[d.id], [x, y, tx, ty] = sm ? sm.nr[d.id] : [d.x, d.y, d.tx, d.ty];
+        m.replaceChildren();
+        if (tx != null) {
+          lijn(m, x, y, tx, ty, K.muted, 1.5);
+          if (sm) el('circle', { class: 'eind', cx: tx, cy: ty, r: 3.5 }, m);
+          // Groter aanraakvlak voor de kleine rondjes op een telefoon.
+          else el('rect', { x: x - 22, y: y - 22, width: 44, height: 44, fill: 'transparent' }, m);
+        }
+        el('circle', { class: 'rond', cx: x, cy: y, r: 11 }, m);
+        const t = el('text', { x, y: y + (sm ? 7 : 4.5), 'text-anchor': 'middle' }, m);
+        t.textContent = d.nr;
+      });
     });
 
     const taken = {

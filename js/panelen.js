@@ -16,7 +16,7 @@
     'ah:stabiliteit': [300], 'ah:weerstand': [275], 'ah:zwaardkoersen': [238, 484],
     'basis:boot': [200, 400], 'basis:fiets': [276], 'basis:lijn': [290], 'basis:parallellogram': [348],
     'mat:drift': [240, 480], 'mat:lijnbouw': [330], 'mat:masten': [200, 392], 'mat:opschieten': [253],
-    'mat:roer': [360], 'mat:spanten': [180, 360, 540], 'mat:tuigen': [144, 288, 432, 576], 'mat:voorzeilen': [180, 360, 540], 'mat:zeilrol': [310],
+    'mat:roer': [360], 'mat:spanten': [180, 360, 540], 'mat:tuigen': [144, 288, 432, 576], 'mat:voorzeilen': [180, 360, 540], 'mat:zeil': [337], 'mat:zeilrol': [310],
   };
   const naamVan = (h) => (h.dataset.ah ? 'ah:' + h.dataset.ah : h.dataset.basis ? 'basis:' + h.dataset.basis : 'mat:' + h.dataset.mat);
 
