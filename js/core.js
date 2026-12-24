@@ -842,6 +842,52 @@
     return g;
   }
 
+  /*
+   * Twee indelingen voor een tekening: fn(smal) draait nu en telkens als de tekening smaller of breder
+   * wordt dan 560 px (een telefoon). De class 'smal' op de stage kun je in de css gebruiken.
+   */
+  function indeling(stage, fn) {
+    let nu = null;
+    const kijk = () => {
+      const smal = !!(stage.clientWidth && stage.clientWidth < 560);
+      if (smal === nu) return;
+      nu = smal;
+      stage.classList.toggle('smal', smal);
+      fn(smal);
+    };
+    kijk();
+    new ResizeObserver(kijk).observe(stage);
+  }
+
+  /*
+   * Zet teksten uit elkaar: elke tekst schuift zo weinig mogelijk op tot hij binnen de tekening staat en
+   * niet over een eerdere tekst of een vast vlak valt. teksten = <text>-elementen, belangrijkste eerst;
+   * box = [x, y, breedte, hoogte]; vast = vlakken [x, y, breedte, hoogte] die vrij moeten blijven.
+   */
+  function uiteen(teksten, box, vast = []) {
+    const bezet = vast.slice(), M = 5;
+    const raakt = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+    for (const t of teksten) {
+      if (!t || !t.textContent || t.style.display === 'none' || t.parentNode.style.display === 'none') continue;
+      const b = t.getBBox();
+      if (!b.width) continue;
+      const vak = [b.x, b.y + b.height * 0.16, b.width, b.height * 0.68];
+      const op = b.height * 0.8;
+      let beste = null, afstand = Infinity;
+      for (let i = -4; i <= 4; i++) {
+        for (let j = -4; j <= 4; j++) {
+          const x = clamp(vak[0] + j * b.width * 0.3, box[0] + M, box[0] + box[2] - M - vak[2]);
+          const y = clamp(vak[1] + i * op, box[1] + M, box[1] + box[3] - M - vak[3]);
+          const d = Math.hypot(x - vak[0], y - vak[1]);
+          if (d < afstand && !bezet.some((q) => raakt([x, y, vak[2], vak[3]], q))) { beste = [x, y]; afstand = d; }
+        }
+      }
+      if (!beste) continue;
+      attr(t, { x: +t.getAttribute('x') + beste[0] - vak[0], y: +t.getAttribute('y') + beste[1] - vak[1] });
+      bezet.push([beste[0], beste[1], vak[2], vak[3]]);
+    }
+  }
+
   /* ---------- The boat of the site ---------- */
 
   /*
@@ -922,6 +968,6 @@
     el, attr, pts, pathD, svg, text, arrow, point, arc, toSvg, drag, chart,
     htmlEl, slider, choice, toggle, button, stappen, readouts, tekstkleur, verdict, legend,
     reduceMotion, loop, viz, stickStages, panels,
-    BOAT, hullTop, hullSection, sailCurve, boatTop, boatSide, boatRear, windStreaks, waterMarks, flowKey,
+    BOAT, hullTop, hullSection, sailCurve, boatTop, boatSide, boatRear, windStreaks, waterMarks, flowKey, indeling, uiteen,
   };
 })();

@@ -61,20 +61,20 @@ AH.viz('trimbord', ({ stage, controls }) => {
 
   function doorsnede(y, hoek, diepte, kleur, naam) {
     const x = 299, lengte = 211;
-    text(tekening, x, y-61, naam, { size: 18, fill: kleur, anchor: 'start' });
+    text(tekening, x, y-61, naam, { size: 19, fill: kleur, anchor: 'start' });
     const g = el('g', { transform: `translate(${x} ${y})` }, tekening);
     if (hoek) {
       pad(g, `M0 0 H${lengte}`, C.muted, 1.8, 'none', { 'stroke-dasharray': '6 5' });
       const r = 104;
       pad(g, `M0 0 H${r} A${r} ${r} 0 0 1 ${r*Math.cos(hoek*RAD)} ${r*Math.sin(hoek*RAD)}Z`, C.moment, 1, '#e8dafa');
-      text(g, 66, 66, 'twist', { fill: C.moment, size: 16 });
+      text(g, 66, 66, 'twist', { fill: C.moment, size: 19 });
     }
     const koorde = el('g', { transform: `rotate(${hoek})` }, g);
     pad(koorde, `M0 0 H${lengte}`, kleur, 1.7);
     pad(koorde, `M0 0 Q87 ${2*diepte} ${lengte} 0`, kleur, 4.5);
     if (!hoek) {
       pad(koorde, `M96 0 V${diepte}`, C.moment, 3);
-      text(koorde, 96, 56, 'bolling', { fill: C.moment, size: 16 });
+      text(koorde, 96, 56, 'bolling', { fill: C.moment, size: 19 });
     }
     el('circle', { cx: 0, cy: 0, r: 5, fill: C.fg }, g);
   }

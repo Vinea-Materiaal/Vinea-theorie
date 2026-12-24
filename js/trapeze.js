@@ -56,8 +56,13 @@ AH.viz('trapezelab', ({ stage, controls }) => {
   const fzeil = AH.arrow(s, { color: C.kracht, width: 5, label: 'zeilkracht', side: -1 });
   const flat = AH.arrow(s, { color: '#0f7d7d', width: 5, label: 'lateraalkracht', side: 1 });
   AH.point(s, { label: 'Zp', color: C.zp || C.kracht, r: 6 }).labelPos(-10, -8, 'end').set(P(ZP));
-  AH.point(s, { label: 'Lp', color: C.lp || '#0f7d7d', r: 6 }).labelPos(10, 16, 'start').set(P(LP));
-  AH.text(s, 40, 30, 'wind →', { fill: C.werkelijk, anchor: 'start' });
+  AH.point(s, { label: 'Lp', color: C.lp || '#0f7d7d', r: 6 }).labelPos(12, 20, 'start').set(P(LP));
+  const windT = AH.text(s, 40, 30, 'wind →', { fill: C.werkelijk, anchor: 'start' });
+  // Telefoon: het lege stuk links eraf, dan is alles anderhalf keer zo groot.
+  AH.indeling(stage, (smal) => {
+    s.setAttribute('viewBox', smal ? '186 0 374 400' : '0 0 560 400');
+    AH.attr(windT, { x: smal ? 198 : 40 });
+  });
 
   const wind = AH.slider(controls, { label: 'Wind', min: 4, max: 22, step: 1, value: 12, fmt: (v) => v + ' kn' });
   const lengte = AH.slider(controls, { label: 'Trapeze', min: 0, max: 100, step: 1, value: 60, fmt: (v) => (v < 35 ? 'strak (kort)' : v > 65 ? 'los (lang)' : 'midden') });
@@ -106,6 +111,9 @@ AH.viz('trapezelab', ({ stage, controls }) => {
     const kz = Math.min(150, F * 0.25);
     fzeil.set(P(ZP), [OX + kz, OY - ZP[1] * S]);
     flat.set(P(LP), [OX - kz, OY - LP[1] * S]);
+    // Bij weinig wind zijn de pijlen kort: de namen blijven dan naast Zp en Lp staan.
+    AH.attr(fzeil.el.querySelector('text'), { x: OX + Math.max(kz / 2, 54) });
+    AH.attr(flat.el.querySelector('text'), { x: OX - Math.max(kz / 2, 72) });
 
     rHoek.set(Math.round(t / AH.RAD) + '°');
     rArm.set(armB.toFixed(2).replace('.', ',') + ' m');

@@ -42,9 +42,13 @@
 
     /* ---------- Left: from behind and above (same projection as 3.4) ---------- */
     // Scaled so the highest point of the rig fits.
-    const tallest = Math.max(rig.main.mast, rig.main.head, rig.jib.head[2]);
-    const W = 540, H = 585, MX = 225, BASE = 455, KF = 0.8, PHI = 22 * RAD;
-    const SX = Math.min(64, 410 / tallest), SZ = SX;
+    const tallest = Math.max(rig.main.mast, rig.main.head, rig.jib.head[2]) + (rig.main.gaff ? 1.1 : 0);   // a hoisted gaffel points higher
+    const W = 540, H = 585, MX = 225, KF = 0.8, PHI = 22 * RAD;
+    // De laagste hoek van de romp, in meters onder de mastvoet: zo past de hele boot in beeld, van masttop tot spiegel.
+    const { length: LEN, beam: BM, mastFromBow: MFB, freeboard: FB } = boat.hull;
+    const low = Math.max(...hullTop(LEN, BM).map(([xs, yf]) => -((MFB - (yf + LEN / 2)) * Math.cos(PHI) + xs * Math.sin(PHI)) * KF)) - FB;
+    const SX = Math.min(64, (H - 45 - 16) / (tallest + low)), SZ = SX;
+    const BASE = H - 16 - low * SX;
     const hS = (x, y) => [(y * Math.cos(PHI) - x * Math.sin(PHI)) * SX, -(x * Math.cos(PHI) + y * Math.sin(PHI)) * SX * KF];
     const pr3 = (p) => { const o = hS(p[0], p[1]); return [MX + o[0], BASE - p[2] * SZ + o[1]]; };
 

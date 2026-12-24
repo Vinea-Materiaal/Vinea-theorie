@@ -17,15 +17,16 @@
     text(beeld, 67, 33, 'wind', { fill: C.werkelijk, size: 18 });
     const dp = planee ? 219 : 169, zp = planee ? 181 : 109;
     AH.arc(beeld, { width: 5 }).set([211, 141], 119, -9, 47);
-    AH.point(beeld, { color: C.moment, label: 'Dp', dx: -37, dy: 3 }).set([211, dp]);
+    AH.point(beeld, { color: C.moment, label: 'Dp', dx: -40, dy: 3 }).set([211, dp]);
     arrow(beeld, { width: 5 }).set([211, zp], [413, zp]);
-    AH.point(beeld, { color: C.kracht, label: 'Zp', dx: -36, dy: 0 }).set([211, zp]);
+    AH.point(beeld, { color: C.kracht, label: 'Zp', dx: -40, dy: 0 }).set([211, zp]);
+    beeld.querySelectorAll('.pt-label').forEach((t) => { t.style.fontSize = '17px'; });
     text(beeld, 343, zp - 18, 'dwarskracht', { fill: C.kracht, size: 17 });
     if (zwaard) {
       arrow(beeld, { color: C.lp, width: 5 }).set([251, dp], [251, 279]);
-      text(beeld, 264, 242, 'weerstand zwaard', { fill: C.lp, size: 16, anchor: 'start' });
+      text(beeld, 264, 242, 'weerstand zwaard', { fill: C.lp, size: 17, anchor: 'start' });
       el('path', { d: 'M211 169H251', stroke: C.moment, 'stroke-width': 3 }, beeld);
-      text(beeld, 232, 153, 'arm', { fill: C.moment, size: 15 });
+      text(beeld, 232, 153, 'arm', { fill: C.moment, size: 17 });
     } else if (planee) {
       arrow(beeld, { color: C.lp, width: 5 }).set([240, 114], [399, 114]);
       text(beeld, 336, 96, 'waterkracht', { fill: C.lp, size: 17 });

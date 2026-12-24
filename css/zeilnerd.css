@@ -223,6 +223,16 @@ footer a { color: var(--muted); font-weight: 700; }
   .stage .lbl.big { font-size: 20px; }
 }
 
+/* Modellen van 520 breed (schijnbare wind, voortstuwing) en 440 breed (vin): zonder deze maten zakt de
+   tekst op een telefoon onder de 11 px. De legenda in de hoek schaalt mee in het script zelf. */
+@media (max-width: 600px) {
+  #v2-1 .stage .lbl, #v3-3 .stage .lbl { font-size: 19px; }
+  #v2-1 .stage .lbl.small, #v3-3 .stage .lbl.small { font-size: 14px; }
+  #v2-1 .stage .lbl.big, #v3-3 .stage .lbl.big { font-size: 24px; }
+  #v3-3 .stage .pt-label { font-size: 19px; }
+  #lift .stage .lbl.small, #grip .stage .lbl.small { font-size: 15.5px; }
+}
+
 .panel-switch { display: none; }
 @media (max-width: 860px) {
   .viz-body { grid-template-columns: minmax(0, 1fr); }

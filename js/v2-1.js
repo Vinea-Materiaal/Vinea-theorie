@@ -50,7 +50,7 @@ AH.viz('v2-1', ({ root, stage, controls }) => {
     return 'Voor de wind.';
   }
 
-  let wind = [0, 0], flow = [0, 0];
+  let wind = [0, 0], flow = [0, 0], smal = false;
 
   function update() {
     const h = heading.value;                    // bearing of the bow; the wind comes from 0°
@@ -86,6 +86,7 @@ AH.viz('v2-1', ({ root, stage, controls }) => {
     aTrue.place(0.45, k);
     aBoat.place(0.5, k);
     aApp.place(0.3, -k);
+    if (smal) AH.uiteen([aApp, aTrue, aBoat].map((a) => a.el.querySelector('text')), [-260, -260, 520, 520], [[-30, -256, 60, 30], [-248, 186, 132, 60]]);
 
     rApp.set(V.len(app) < 0.05 ? 'windstil' : `${AH.fmt(V.len(app), 1)} kn`);
     rAngle.set(V.len(app) < 0.05 ? '–' : `${Math.round(a)}°`);
@@ -98,7 +99,8 @@ AH.viz('v2-1', ({ root, stage, controls }) => {
   autoSpeed();
   update();
 
-  AH.flowKey(s, -244, 214, { air: C.schijn, airLabel: 'lucht' });
+  const key = AH.flowKey(s, -244, 214, { air: C.schijn, airLabel: 'lucht' });
+  AH.indeling(stage, (n) => { smal = n; AH.attr(key, { transform: n ? 'translate(-240 206) scale(1.3)' : 'translate(-244 214)' }); update(); });
   const tick = (dt) => { streaks.update(dt, wind); water.update(dt, flow); };
   if (!AH.reduceMotion) AH.loop(root, tick);
   else tick(0);

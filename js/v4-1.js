@@ -8,15 +8,15 @@ AH.viz('v4-1', ({ root, stage, controls }) => {
   AH.boatNote(root, BT.key, 'de Topaz heeft geen zwaard. Zijn rompen werken net zo, maar een zwaard laat het beter zien.');
   const FOIL = BT.foil.name;                          // zwaard, kiel or scheg
   const LP_Y = { vago: BOAT.zwaardY, polyvalk: -0.1 }[BT.key];
-  const S = 44;                      // pixels per metre (boat)
+  let S = 44;                        // pixels per metre (boat); the longer Polyvalk is drawn smaller, so its labels fit
   const FLOW = 0.75;                 // drawing speed of the water: pixels per (m/s · px/m), a bit slowed down
-  const PXN = 0.24;                  // pixels per newton
+  // PXN = pixels per newton, IK = schaal van het ingezoomde zwaard, LIJN en WIND = lengte van de lijnen en de windpijl.
   // Two layouts: wide (zwaard inset beside the boat) and narrow for phones (inset below the boat).
   const LAYOUTS = {
-    wide: { box: [-340, -270, 680, 540], O: [-120, 30], IC: [195, -95] },
-    narrow: { box: [-220, -300, 440, 700], O: [-50, -10], IC: [88, 262] },
+    wide: { box: [-340, -270, 680, 540], O: [-120, 30], IC: [195, -95], IK: 1, PXN: 0.24, LIJN: [150, 170], WIND: [150, 40] },
+    narrow: { box: [-208, -262, 414, 470], O: [-76, -10], IC: [92, 86], IK: 0.86, PXN: 0.14, LIJN: [112, 128], WIND: [128, 34] },
   };
-  let O, box, IC, mast, zp, lp, stern, mode = '';
+  let O, box, IC, IK, PXN, LIJN, WIND, mast, zp, lp, stern, mode = '';
   const s = AH.svg(stage, { viewBox: LAYOUTS.wide.box, label: 'Bovenaanzicht: de boot drijft af onder een driftwinkel, met ingezoomd het zwaard in de stroming' });
   const bg = AH.el('rect', { fill: C.water }, s);
   let key;
@@ -43,10 +43,14 @@ AH.viz('v4-1', ({ root, stage, controls }) => {
 
   // The boat, close-hauled on bakboord: wind from the front-left, boom to starboard.
   const boatG = AH.el('g', {}, s);
-  const boat = AH.boatTop(boatG, { s: S, type: BT.key });
+  let boat;
   // Boom to starboard (leeward). Read the sign convention of AH.sailCurve instead of assuming it.
   const STB = AH.sailCurve([0, 0], 10, 1, 0)[12][0] > 0 ? 1 : -1;
-  boat.set({ sail: STB * 14, jib: STB * 10, bulge: 0.25, lee: 1 });
+  const tekenBoot = () => {
+    boatG.textContent = '';
+    boat = AH.boatTop(boatG, { s: S, type: BT.key });
+    boat.set({ sail: STB * 14, jib: STB * 10, bulge: 0.25, lee: 1 });
+  };
 
   const windDir = V.dir(135);         // air moves down-right: wind from bearing -45 (front-left)
   const aWind = AH.arrow(s, { color: C.werkelijk, width: 6, label: 'wind', side: 1 });
@@ -188,10 +192,10 @@ AH.viz('v4-1', ({ root, stage, controls }) => {
 
     // Heading and course lines from the bow area.
     const c0 = V.add(O, [0, boat.bow * S]);
-    const hEnd = V.add(c0, [0, -150]);
+    const hEnd = V.add(c0, [0, -LIJN[0]]);
     AH.attr(headLine, { x1: c0[0], y1: c0[1], x2: hEnd[0], y2: hEnd[1] });
     AH.attr(headLbl, { x: hEnd[0] - 8, y: hEnd[1] + 10 });
-    const cEnd = V.add(c0, V.mul(V.dir(lee), 170));
+    const cEnd = V.add(c0, V.mul(V.dir(lee), LIJN[1]));
     AH.attr(courseLine, { x1: c0[0], y1: c0[1], x2: cEnd[0], y2: cEnd[1] });
     courseLbl.textContent = mode === 'narrow' ? 'koers' : 'koers door het water';
     if (lee < 40) AH.attr(courseLbl, { x: cEnd[0] + 8, y: cEnd[1] - 4, 'text-anchor': 'start', transform: null });
@@ -235,9 +239,13 @@ AH.viz('v4-1', ({ root, stage, controls }) => {
     eddyG.style.display = stalled && z ? '' : 'none';
 
     // Wake label sits along the trail behind the stern.
-    const wl = V.add(stern, V.mul(V.dir(180 + lee), 120));
+    const wl = V.add(stern, V.mul(V.dir(180 + lee), mode === 'narrow' ? 74 : 120));
     if (mode === 'narrow') AH.attr(wakeLbl, { x: wl[0] - (lee > 45 ? 0 : 45), y: wl[1] + (lee > 45 ? 26 : 0) });
     else AH.attr(wakeLbl, { x: wl[0] + (lee > 45 ? 0 : 50), y: wl[1] + (lee > 45 ? 26 : 0) });
+
+    if (mode === 'narrow') aWind.place(0.35, -1);
+    AH.uiteen([driftLbl, lee < 40 ? courseLbl : null, headLbl, aSide.el.querySelector('text'), latLbl, wakeLbl], box,
+      [[box[0], box[1] + box[3] - 40, 118, 40], [latAt[0] + 6, latAt[1] + 2, 28, 22]]);
 
     // Readouts and verdict.
     rDrift.set(`${Math.round(lee)}°`);
@@ -307,9 +315,11 @@ AH.viz('v4-1', ({ root, stage, controls }) => {
     const m = stage.clientWidth && stage.clientWidth < 560 ? 'narrow' : 'wide';
     if (m === mode) return;
     mode = m;
-    ({ box, O, IC } = LAYOUTS[m]);
+    ({ box, O, IC, IK, PXN, LIJN, WIND } = LAYOUTS[m]);
     // A longer boat (Polyvalk) sits a little higher, so its wake stays in the picture.
-    O = V.add(O, [0, -Math.max(0, boat.stern - BOAT.length / 2) * S * 0.7]);
+    S = BT.key !== 'polyvalk' ? 44 : m === 'narrow' ? 32 : 35;
+    tekenBoot();
+    if (m === 'wide') O = V.add(O, [0, -Math.max(0, boat.stern - BOAT.length / 2) * S * 0.7]);
     s.setAttribute('viewBox', box.join(' '));
     AH.attr(key, { transform: `translate(${box[0] + 18} ${box[1] + box[3] - 22})` });
     AH.attr(bg, { x: box[0], y: box[1], width: box[2], height: box[3] });
@@ -319,9 +329,9 @@ AH.viz('v4-1', ({ root, stage, controls }) => {
     zp = V.add(O, [0, -0.75 * S]);
     lp = V.add(O, [0, LP_Y * S]);
     stern = V.add(O, [0, boat.stern * S - 4]);
-    aWind.set(V.sub(mast, V.mul(windDir, 150)), V.sub(mast, V.mul(windDir, 40)));
-    inset.setAttribute('transform', `translate(${IC[0]} ${IC[1]})`);
-    const gEnd = V.add(IC, V.mul(V.norm(V.sub(lp, IC)), IR));
+    aWind.set(V.sub(mast, V.mul(windDir, WIND[0])), V.sub(mast, V.mul(windDir, WIND[1])));
+    inset.setAttribute('transform', `translate(${IC[0]} ${IC[1]}) scale(${IK})`);
+    const gEnd = V.add(IC, V.mul(V.norm(V.sub(lp, IC)), IR * IK));
     AH.attr(guide, { x1: lp[0] + 6, y1: lp[1] + 4, x2: gEnd[0], y2: gEnd[1] });
     wake = [];
     update();

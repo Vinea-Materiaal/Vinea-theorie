@@ -126,6 +126,9 @@ AH.viz('v3-3', ({ root, stage, controls }) => {
     aSide.place(0.75, kf).label(V.len(Sd) > 45 ? 'dwarskracht' : '');
     aTot.place(0.8, kf);
 
+    // Bij korte pijlen liggen de namen op elkaar: dan schuiven ze uit elkaar.
+    AH.uiteen([aTot, aApp, aDrive, aSide, aTrue, aBoat, aLift, aDrag].map((a) => a.el.querySelector('text')), box, [[-30, -256, 90, 40], [-250, -248, 200, 30], [-248, 186, 132, 60], [z[0] - 8, z[1] - 22, 44, 30]]);
+
     // Lift or drag profile: which part of the force is bigger.
     const L = V.len(f.lift), Dr = V.len(f.drag);
     const prof = luff ? 'klappert' : L >= Dr ? 'liftprofiel' : 'weerstandsprofiel';
@@ -154,7 +157,8 @@ AH.viz('v3-3', ({ root, stage, controls }) => {
   showLD.on(update);
   update();
 
-  AH.flowKey(s, -244, 200, { air: C.schijn, airLabel: 'lucht' });
+  const key = AH.flowKey(s, -244, 200, { air: C.schijn, airLabel: 'lucht' });
+  AH.indeling(stage, (n) => { AH.attr(key, { transform: n ? 'translate(-240 206) scale(1.3)' : 'translate(-244 200)' }); update(); });
   const tick = (dt) => { streaks.update(dt, wind); water.update(dt, flow); };
   if (!AH.reduceMotion) AH.loop(root, tick);
   else tick(0);

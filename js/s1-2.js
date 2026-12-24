@@ -92,7 +92,7 @@ AH.viz('s1-2', ({ stage, controls }) => {
     const end = Math.min(far, W - 10);
     let lx, ly;
     if (end - px >= 100) {
-      lx = AH.clamp((px + 34 + end) / 2, px + 70, W - 50);
+      lx = AH.clamp((px + 34 + end) / 2, px + (smal ? 82 : 70), W - (smal ? 44 : 50));
       ly = WL - yAt(lx) > 22 ? WL - 6 : yAt(lx) - 8;
     } else {
       lx = smal ? Math.min((bx + end) / 2, W - 50) : AH.clamp((bx + px) / 2, bx + 40, px - 70);

@@ -14,8 +14,11 @@
 /* Phones: the drawings shrink a lot, so the labels inside them grow. */
 @media (max-width: 600px) {
   #v6-2 .lbl { font-size: 19px; }
-  #v6-1 .lbl { font-size: 17px; }
-  #v6-1 .lbl.small, #v6-2 .lbl.small { font-size: 16px; }
-  #v6-1 .lbl.big, #v6-2 .lbl.big { font-size: 22px; }
-  #v6-1 .pt-label, #v6-2 .pt-label { font-size: 18px; }
+  #v6-2 .lbl.small { font-size: 16px; }
+  #v6-2 .lbl.big { font-size: 22px; }
+  #v6-2 .pt-label { font-size: 18px; }
 }
+/* Het koppelmodel heeft op een telefoon een eigen indeling van 400 breed. */
+#v6-1 .stage.smal .lbl, #v6-1 .stage.smal .pt-label { font-size: 16px; }
+#v6-1 .stage.smal .lbl.small { font-size: 14px; }
+#v6-1 .stage.smal .lbl.big { font-size: 20px; }

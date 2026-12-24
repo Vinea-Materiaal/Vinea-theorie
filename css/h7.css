@@ -1,6 +1,7 @@
 /* Chapter 7: bigger labels in the wide drawings on small screens (those SVGs scale down a lot). */
 @media (max-width: 600px) {
-  #v7-1 .lbl, #v7-3 .lbl { font-size: 20px; }
+  #v7-1 .lbl { font-size: 20px; }
+  #v7-3 .lbl { font-size: 22px; }
   #v7-1 .lbl.big, #v7-3 .lbl.big { font-size: 22px; }
   #v7-1 .pt-label, #v7-3 .pt-label { font-size: 20px; }
   #v7-3 .lbl.big { font-size: 30px; }

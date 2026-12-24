@@ -2,8 +2,13 @@
 AH.viz('v6-1', ({ root, stage, controls }) => {
   const { C, V, BOAT } = AH;
   const RAD = Math.PI / 180;
-  const S = 64;                       // pixels per metre
-  const VB = [-320, -330, 640, 470];
+  // Twee indelingen. S = pixels per meter. Op een telefoon: minder rand, de meters over de hele breedte,
+  // het hellend koppel rechts onder de zeilkracht, en kortere pijlen zodat ook de punten in beeld blijven.
+  const LAYOUTS = {
+    breed: { VB: [-320, -330, 640, 470], S: 64 },
+    smal: { VB: [-205, -286, 400, 398], S: 50 },
+  };
+  let { VB, S } = LAYOUTS.breed, smal = false;
   const s = AH.svg(stage, { viewBox: VB, label: 'Achteraanzicht van de zwaardboot met bemanning, zeilkracht, lateraalkracht, zwaartekracht en drijfkracht' });
 
   /* ---------- The boat and its masses (boat frame, metres, y down) ---------- */
@@ -113,95 +118,105 @@ AH.viz('v6-1', ({ root, stage, controls }) => {
 
   /* ---------- Drawing ---------- */
 
-  AH.el('rect', { x: VB[0], y: VB[1], width: VB[2], height: -VB[1], fill: C.sky }, s);
-  AH.el('rect', { x: VB[0], y: 0, width: VB[2], height: VB[3] + VB[1], fill: C.water }, s);
+  let D = null;
+  function teken() {
+    s.textContent = '';
+    s.setAttribute('viewBox', VB.join(' '));
+    AH.el('rect', { x: VB[0], y: VB[1], width: VB[2], height: -VB[1], fill: C.sky }, s);
+    AH.el('rect', { x: VB[0], y: 0, width: VB[2], height: VB[3] + VB[1], fill: C.water }, s);
 
-  // Wind from the left.
-  const windG = AH.el('g', {}, s);
-  const windArrows = [0, 1, 2].map(() => AH.arrow(windG, { color: C.werkelijk, width: 4 }));
-  const windLbl = AH.text(windG, -306, -200, 'wind', { fill: C.werkelijk, anchor: 'start' });
+    // Wind from the left.
+    const windG = AH.el('g', {}, s);
+    const windArrows = (smal ? [0] : [0, 1, 2]).map(() => AH.arrow(windG, { color: C.werkelijk, width: 4 }));
+    const windLbl = AH.text(windG, smal ? VB[0] + 8 : -306, smal ? -182 : -200, 'wind', { fill: C.werkelijk, anchor: 'start' });
 
-  // Werklijnen (dashed) under the boat.
-  const lines = AH.el('g', {}, s);
-  const dash = (color) => AH.el('line', { stroke: color, 'stroke-width': 1.6, 'stroke-dasharray': '7 6', opacity: 0.85 }, lines);
-  const wlZp = dash(C.kracht), wlLp = dash(C.kracht), wlZw = dash(C.kracht), wlD = dash(C.drijf);
+    // Werklijnen (dashed) under the boat.
+    const lines = AH.el('g', {}, s);
+    const dash = (color) => AH.el('line', { stroke: color, 'stroke-width': 1.6, 'stroke-dasharray': '7 6', opacity: 0.85 }, lines);
+    const wlZp = dash(C.kracht), wlLp = dash(C.kracht), wlZw = dash(C.kracht), wlD = dash(C.drijf);
 
-  const boatG = AH.el('g', {}, s);
-  const boat = AH.boatRear(boatG, { s: S, sections: HULLS, keel: SH.keel, deck: SH.deck });
-  const subG = AH.el('path', { fill: C.drijf, opacity: 0.22 }, boatG);
-  // Crew figures, inside the rotating group of the boat.
-  const crewG = AH.el('g', {}, boat.inner);
-  const SKIN = '#f2c29b', VEST = C.title;
-  function drawCrew(mode) {
-    crewG.textContent = '';
-    POSES[mode].slice().reverse().forEach((p, i) => {
-      const g = AH.el('g', { opacity: i === 0 && mode !== 'midden' ? 0.75 : 1 }, crewG);
-      const P = (q) => V.mul(q, S);
-      const seg = (a, b, w, c) => AH.el('path', { d: AH.pathD([P(a), P(b)]), stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', fill: 'none' }, g);
-      AH.el('path', { d: AH.pathD([P(p.hip), P(p.knee), P(p.foot)]), stroke: C.hullLine, 'stroke-width': 0.13 * S, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, g);
-      seg(p.hip, p.sh, 0.26 * S, C.hullLine);
-      seg(p.hip, p.sh, 0.26 * S - 3, VEST);
-      seg(p.sh, p.hand, 0.08 * S, C.hullLine);
-      const h = P(p.head);
-      AH.el('circle', { cx: h[0], cy: h[1], r: 0.12 * S, fill: SKIN, stroke: C.hullLine, 'stroke-width': 1.5 }, g);
+    const boatG = AH.el('g', {}, s);
+    const boat = AH.boatRear(boatG, { s: S, sections: HULLS, keel: SH.keel, deck: SH.deck });
+    const subG = AH.el('path', { fill: C.drijf, opacity: 0.22 }, boatG);
+    // Crew figures, inside the rotating group of the boat.
+    const crewG = AH.el('g', {}, boat.inner);
+    const SKIN = '#f2c29b', VEST = C.title;
+    function drawCrew(mode) {
+      crewG.textContent = '';
+      POSES[mode].slice().reverse().forEach((p, i) => {
+        const g = AH.el('g', { opacity: i === 0 && mode !== 'midden' ? 0.75 : 1 }, crewG);
+        const P = (q) => V.mul(q, S);
+        const seg = (a, b, w, c) => AH.el('path', { d: AH.pathD([P(a), P(b)]), stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', fill: 'none' }, g);
+        AH.el('path', { d: AH.pathD([P(p.hip), P(p.knee), P(p.foot)]), stroke: C.hullLine, 'stroke-width': 0.13 * S, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, g);
+        seg(p.hip, p.sh, 0.26 * S, C.hullLine);
+        seg(p.hip, p.sh, 0.26 * S - 3, VEST);
+        seg(p.sh, p.hand, 0.08 * S, C.hullLine);
+        const h = P(p.head);
+        AH.el('circle', { cx: h[0], cy: h[1], r: 0.12 * S, fill: SKIN, stroke: C.hullLine, 'stroke-width': 1.5 }, g);
+      });
+    }
+
+    // After a capsize the crew swims next to the boat.
+    const swimG = AH.el('g', {}, s);
+    [[-150, 4], [-108, 8]].forEach(([x, y]) => {
+      AH.el('circle', { cx: x, cy: y - 6, r: 0.12 * S, fill: SKIN, stroke: C.hullLine, 'stroke-width': 1.5 }, swimG);
+      AH.el('path', { d: `M${x - 9} ${y + 6}h18`, stroke: VEST, 'stroke-width': 7, 'stroke-linecap': 'round' }, swimG);
     });
+
+    // The water surface in front: what is under water looks under water.
+    AH.el('rect', { x: VB[0], y: 0, width: VB[2], height: VB[3] + VB[1], fill: C.water, opacity: 0.45 }, s);
+    AH.el('line', { x1: VB[0], x2: VB[0] + VB[2], y1: 0, y2: 0, stroke: C.waterDeep, 'stroke-width': 2 }, s);
+
+    // Heel angle: vertical reference and arc at the mast.
+    const heelG = AH.el('g', {}, s);
+    const vertical = AH.el('line', { stroke: C.muted, 'stroke-width': 1.5, 'stroke-dasharray': '4 5' }, heelG);
+    const heelArc = AH.el('path', { fill: 'none', stroke: C.fg, 'stroke-width': 2 }, heelG);
+    const heelTxt = AH.text(heelG, 0, 0, '', { cls: 'lbl big' });
+
+    // Arms (purple) and couples.
+    const armG = AH.el('g', {}, s);
+    const armLine = (lbl) => {
+      const g = AH.el('g', {}, armG);
+      const l = AH.el('path', { fill: 'none', stroke: C.moment, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+      const t = AH.text(g, 0, 0, lbl, { fill: C.moment });
+      return { g, l, t };
+    };
+    const armH = armLine(''), armO = armLine('');
+    const arcH = AH.arc(armG, { color: C.moment, width: 3.5 });
+    const arcO = AH.arc(armG, { color: C.moment, width: 3.5 });
+    const arcHTxt = AH.text(armG, 0, 0, smal ? 'hellend' : 'hellend koppel', { fill: C.moment });
+    const arcOTxt = AH.text(armG, 0, 0, smal ? 'oprichtend' : 'oprichtend koppel', { fill: C.moment });
+
+    // Forces and points.
+    const forces = AH.el('g', {}, s);
+    const aSail = AH.arrow(forces, { color: C.kracht, width: 5, label: 'zeilkracht', labelAt: 1, labelGap: 0 });
+    const aLat = AH.arrow(forces, { color: C.kracht, width: 5, label: 'lateraalkracht', labelAt: 1, labelGap: 0 });
+    const aG = AH.arrow(forces, { color: C.kracht, width: 5, label: 'zwaartekracht', labelAt: 0.75 });
+    const aB = AH.arrow(forces, { color: C.drijf, width: 5, label: 'drijfkracht', labelAt: 0.75 });
+    const pZp = AH.point(forces, { label: 'Zp', color: C.zp, dx: -12, dy: -12 }).labelPos(-10, -12, 'end');
+    const pLp = AH.point(forces, { label: 'Lp', color: C.lp }).labelPos(10, 14, 'start');
+    const pZw = AH.point(forces, { label: 'Zw', kind: 'zw', color: C.zw });
+    const pD = AH.point(forces, { label: 'D', color: C.d });
+
+    // Couple meters, top left.
+    const meterG = AH.el('g', { transform: smal ? `translate(${VB[0] + 6} ${VB[1] + 6})` : 'translate(-306 -316)' }, s);
+    const MW = smal ? VB[2] - 12 : 290;
+    AH.el('rect', { x: 0, y: 0, width: MW, height: smal ? 80 : 92, rx: 10, fill: '#fff', opacity: smal ? 1 : 0.9, stroke: C.muted, 'stroke-opacity': 0.25 }, meterG);
+    const BAR = MW - 24, MAXNM = BT.key === 'vago' ? 3000 : 6000;
+    const meter = (y, lbl, solid) => {
+      AH.text(meterG, 12, y, lbl, { anchor: 'start', fill: C.moment, cls: 'lbl small' });
+      const v = AH.text(meterG, MW - 12, y, '', { anchor: 'end', fill: C.moment, cls: 'lbl small' });
+      AH.el('rect', { x: 12, y: y + (smal ? 10 : 9), width: BAR, height: smal ? 11 : 14, rx: 4, fill: '#f1ecf8' }, meterG);
+      const b = AH.el('rect', { x: 12, y: y + (smal ? 10 : 9), height: smal ? 11 : 14, rx: 4, fill: C.moment, 'fill-opacity': solid ? 1 : 0.45, stroke: C.moment, 'stroke-width': solid ? 0 : 1.5 }, meterG);
+      return (nm) => { AH.attr(b, { width: AH.clamp(Math.max(0, nm) / MAXNM, 0, 1) * BAR }); v.textContent = `${Math.round(Math.max(0, nm) / 10) * 10} Nm`; };
+    };
+    const mH = meter(14, 'hellend koppel', false);
+    const mO = meter(smal ? 50 : 54, 'oprichtend koppel', true);
+    return {
+      windArrows, windLbl, wlZp, wlLp, wlZw, wlD, boat, subG, drawCrew, crewG, swimG, heelG, vertical, heelArc, heelTxt, lines,
+      armG, armH, armO, arcH, arcO, arcHTxt, arcOTxt, forces, aSail, aLat, aG, aB, pZp, pLp, pZw, pD, mH, mO,
+    };
   }
-
-  // After a capsize the crew swims next to the boat.
-  const swimG = AH.el('g', {}, s);
-  [[-150, 4], [-108, 8]].forEach(([x, y]) => {
-    AH.el('circle', { cx: x, cy: y - 6, r: 0.12 * S, fill: SKIN, stroke: C.hullLine, 'stroke-width': 1.5 }, swimG);
-    AH.el('path', { d: `M${x - 9} ${y + 6}h18`, stroke: VEST, 'stroke-width': 7, 'stroke-linecap': 'round' }, swimG);
-  });
-
-  // The water surface in front: what is under water looks under water.
-  AH.el('rect', { x: VB[0], y: 0, width: VB[2], height: VB[3] + VB[1], fill: C.water, opacity: 0.45 }, s);
-  AH.el('line', { x1: VB[0], x2: VB[0] + VB[2], y1: 0, y2: 0, stroke: C.waterDeep, 'stroke-width': 2 }, s);
-
-  // Heel angle: vertical reference and arc at the mast.
-  const heelG = AH.el('g', {}, s);
-  const vertical = AH.el('line', { stroke: C.muted, 'stroke-width': 1.5, 'stroke-dasharray': '4 5' }, heelG);
-  const heelArc = AH.el('path', { fill: 'none', stroke: C.fg, 'stroke-width': 2 }, heelG);
-  const heelTxt = AH.text(heelG, 0, 0, '', { cls: 'lbl big' });
-
-  // Arms (purple) and couples.
-  const armG = AH.el('g', {}, s);
-  const armLine = (lbl) => {
-    const g = AH.el('g', {}, armG);
-    const l = AH.el('path', { fill: 'none', stroke: C.moment, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
-    const t = AH.text(g, 0, 0, lbl, { fill: C.moment });
-    return { g, l, t };
-  };
-  const armH = armLine(''), armO = armLine('');
-  const arcH = AH.arc(armG, { color: C.moment, width: 3.5 });
-  const arcO = AH.arc(armG, { color: C.moment, width: 3.5 });
-  const arcHTxt = AH.text(armG, 0, 0, 'hellend koppel', { fill: C.moment });
-  const arcOTxt = AH.text(armG, 0, 0, 'oprichtend koppel', { fill: C.moment });
-
-  // Forces and points.
-  const forces = AH.el('g', {}, s);
-  const aSail = AH.arrow(forces, { color: C.kracht, width: 5, label: 'zeilkracht', labelAt: 1, labelGap: 0 });
-  const aLat = AH.arrow(forces, { color: C.kracht, width: 5, label: 'lateraalkracht', labelAt: 1, labelGap: 0 });
-  const aG = AH.arrow(forces, { color: C.kracht, width: 5, label: 'zwaartekracht', labelAt: 0.75 });
-  const aB = AH.arrow(forces, { color: C.drijf, width: 5, label: 'drijfkracht', labelAt: 0.75 });
-  const pZp = AH.point(forces, { label: 'Zp', color: C.zp, dx: -12, dy: -12 }).labelPos(-10, -12, 'end');
-  const pLp = AH.point(forces, { label: 'Lp', color: C.lp }).labelPos(10, 14, 'start');
-  const pZw = AH.point(forces, { label: 'Zw', kind: 'zw', color: C.zw });
-  const pD = AH.point(forces, { label: 'D', color: C.d });
-
-  // Couple meters, top left.
-  const meterG = AH.el('g', { transform: 'translate(-306 -316)' }, s);
-  AH.el('rect', { x: 0, y: 0, width: 290, height: 92, rx: 10, fill: '#fff', opacity: 0.9, stroke: C.muted, 'stroke-opacity': 0.25 }, meterG);
-  const BAR = 150, MAXNM = BT.key === 'vago' ? 3000 : 6000;
-  const meter = (y, lbl, solid) => {
-    AH.text(meterG, 12, y, lbl, { anchor: 'start', fill: C.moment, cls: 'lbl small' });
-    const v = AH.text(meterG, 278, y, '', { anchor: 'end', fill: C.moment, cls: 'lbl small' });
-    AH.el('rect', { x: 12, y: y + 9, width: BAR + 116, height: 14, rx: 4, fill: '#f1ecf8' }, meterG);
-    const b = AH.el('rect', { x: 12, y: y + 9, height: 14, rx: 4, fill: C.moment, 'fill-opacity': solid ? 1 : 0.45, stroke: C.moment, 'stroke-width': solid ? 0 : 1.5 }, meterG);
-    return (nm) => { AH.attr(b, { width: AH.clamp(Math.max(0, nm) / MAXNM, 0, 1) * (BAR + 116) }); v.textContent = `${Math.round(Math.max(0, nm) / 10) * 10} Nm`; };
-  };
-  const mH = meter(14, 'hellend koppel', false);
-  const mO = meter(54, 'oprichtend koppel', true);
 
   /* ---------- Controls ---------- */
 
@@ -235,6 +250,10 @@ AH.viz('v6-1', ({ root, stage, controls }) => {
   function settle() { for (let i = 0; i < 1500 && !capsized; i++) step(0.02); if (capsized) heel = 90 * capsized; }
 
   function draw() {
+    const {
+      windArrows, windLbl, wlZp, wlLp, wlZw, wlD, boat, subG, crewG, swimG, heelG, vertical, heelArc, heelTxt, lines,
+      armG, armH, armO, arcH, arcO, arcHTxt, arcOTxt, forces, aSail, aLat, aG, aB, pZp, pLp, pZw, pD, mH, mO,
+    } = D;
     const kn = wind.value, mode = crew.value;
     const st = state(heel, kn, mode);
     const { f } = st;
@@ -249,19 +268,22 @@ AH.viz('v6-1', ({ root, stage, controls }) => {
 
     // Wind arrows grow with the wind.
     const wl = 18 + kn * 4.5;
-    windArrows.forEach((a, i) => { a.set([-312 + (i % 2) * 10, -176 + i * 40], [-312 + (i % 2) * 10 + wl, -176 + i * 40]); a.show(kn > 0); });
+    if (smal) windArrows[0].set([VB[0] + 52, -182], [VB[0] + 52 + 14 + kn * 3.6, -182]).show(kn > 0);
+    else windArrows.forEach((a, i) => { a.set([-312 + (i % 2) * 10, -176 + i * 40], [-312 + (i % 2) * 10 + wl, -176 + i * 40]); a.show(kn > 0); });
     windLbl.style.display = kn > 0 ? '' : 'none';
 
     // Heel angle at the mast foot.
     const foot = E(V.sub(AHM.rotPt([0, SH.deck], heel), [0, f.waterline]));
-    const R = 150;
+    const R = smal ? 88 : 150;
     AH.attr(vertical, { x1: foot[0], y1: foot[1], x2: foot[0], y2: foot[1] - R - 30 });
     const a1 = heel;
     const P = (a) => V.add(foot, V.mul(V.dir(a), R));
     const p0 = P(0), p1 = P(a1);
     AH.attr(heelArc, { d: Math.abs(a1) < 0.5 ? '' : `M${p0[0]} ${p0[1]}A${R} ${R} 0 0 ${a1 > 0 ? 1 : 0} ${p1[0]} ${p1[1]}` });
     const tp = V.add(foot, V.mul(V.dir(a1 / 2), R + 22));
-    AH.attr(heelTxt, { x: tp[0], y: tp[1] });
+    // Smal: aan de kant waar de mast niet naartoe helt, zodat het getal nooit op Zp staat.
+    if (smal) AH.attr(heelTxt, { x: foot[0] - (a1 < 0 ? -8 : 8), y: foot[1] - R - 12, 'text-anchor': a1 < 0 ? 'start' : 'end' });
+    else AH.attr(heelTxt, { x: tp[0], y: tp[1] });
     heelTxt.textContent = `${Math.round(Math.abs(heel))}°`;
     heelG.style.display = capsized ? 'none' : '';
 
@@ -277,29 +299,32 @@ AH.viz('v6-1', ({ root, stage, controls }) => {
     }
 
     const zp = E(st.zp), lp = E(st.lp), zw = E(f.Zw), d = E(f.D);
+    // Helt de boot ver, dan schuift 'zeilkracht' naar links en gaat 'Zp' onder de lijn.
+    if (smal) pZp.labelPos(-10, zp[0] + 12 > VB[0] + VB[2] - 84 ? 16 : -12, 'end');
     pZp.set(zp); pLp.set(lp); pZw.set(zw); pD.set(d);
     // Zw and D labels on opposite sides so they never collide.
     const right = d[0] >= zw[0];
     pZw.labelPos(right ? -12 : 12, -12, right ? 'end' : 'start');
-    pD.labelPos(right ? 12 : -12, 14, right ? 'start' : 'end');
+    pD.labelPos(right ? 12 : -12, smal ? -6 : 14, right ? 'start' : 'end');
 
     // Horizontal forces: zeilkracht at Zp, lateraalkracht at Lp (same size, opposite).
-    const kH = 0.16;   // px per N
+    const kH = smal ? Math.min(0.16, 130 / SIDE[20]) : 0.16;   // px per N
     const L = st.F * kH;
     aSail.set(zp, [zp[0] + L, zp[1]]).place(1, 1, 0);
     aLat.set(lp, [lp[0] - L, lp[1]]).place(1, 1, 0);
     // Put the labels just past the arrow heads.
     // Labels above the middle of the arrows, so they never run off the drawing.
-    AH.attr(aSail.el.querySelector('text'), { x: zp[0] + L / 2 + 8, y: zp[1] - 16, 'text-anchor': 'middle' });
+    if (smal) AH.attr(aSail.el.querySelector('text'), { x: Math.min(zp[0] + 12, VB[0] + VB[2] - 84), y: zp[1] - 16, 'text-anchor': 'start' });
+    else AH.attr(aSail.el.querySelector('text'), { x: zp[0] + L / 2 + 8, y: zp[1] - 16, 'text-anchor': 'middle' });
     AH.attr(aLat.el.querySelector('text'), { x: Math.min(lp[0], zw[0]) - 12, y: lp[1] - 16, 'text-anchor': 'end' });
     aSail.show(L > 2); aLat.show(L > 2);
 
     // Vertical forces: zwaartekracht at Zw, drijfkracht at D.
-    const kV = 0.03 * Math.min(1, 300 / M);     // a heavy boat gets shorter arrows, so they fit
+    const kV = (smal ? 0.02 : 0.03) * Math.min(1, 300 / M);     // a heavy boat gets shorter arrows, so they fit
     aG.set(zw, [zw[0], zw[1] + W * kV]);
     aB.set(d, [d[0], d[1] - W * kV]);
     // Labels just past the tips: below the zwaartekracht, above the drijfkracht.
-    AH.attr(aG.el.querySelector('text'), { x: aG.to[0], y: aG.to[1] + 14, 'text-anchor': right ? 'end' : 'start' });
+    AH.attr(aG.el.querySelector('text'), { x: aG.to[0], y: aG.to[1] + 14, 'text-anchor': (smal ? zw[0] > -75 : right) ? 'end' : 'start' });
     AH.attr(aB.el.querySelector('text'), { x: aB.to[0], y: aB.to[1] - 14, 'text-anchor': right ? 'start' : 'end' });
 
     // Werklijnen.
@@ -310,26 +335,26 @@ AH.viz('v6-1', ({ root, stage, controls }) => {
     [wlZp, wlLp].forEach((l) => { l.style.display = L > 2 ? '' : 'none'; });
 
     // Arm of the hellend koppel: vertical bracket on the left.
-    const bx = -284;
+    const bx = smal ? VB[0] + 10 : -284;
     AH.attr(armH.l, { d: `M${bx - 6} ${zp[1]}H${bx + 6}M${bx} ${zp[1]}V${lp[1]}M${bx - 6} ${lp[1]}H${bx + 6}` });
-    AH.attr(armH.t, { x: bx + 10, y: (zp[1] + lp[1]) / 2, 'text-anchor': 'start' });
+    AH.attr(armH.t, { x: bx + 10, y: smal ? zp[1] + 18 : (zp[1] + lp[1]) / 2, 'text-anchor': 'start' });
     armH.t.textContent = `arm ${AH.fmt(st.armH, 1)} m`;
     armH.g.style.display = L > 2 ? '' : 'none';
 
     // Arm of the oprichtend koppel: horizontal bracket below the boat.
-    const by = 96;
+    const by = smal ? 80 : 96;
     AH.attr(armO.l, { d: `M${zw[0]} ${by - 6}V${by + 6}M${zw[0]} ${by}H${d[0]}M${d[0]} ${by - 6}V${by + 6}` });
     AH.attr(armO.t, { x: (zw[0] + d[0]) / 2, y: by + 17 });
     armO.t.textContent = `arm ${AH.fmt(Math.abs(st.armO), 2)} m`;
     armO.g.style.display = Math.abs(st.armO) * S > 1.5 ? '' : 'none';
 
     // Couples as curved arrows: hellend turns clockwise, oprichtend counter-clockwise (when it rights).
-    const cH = [-135, (zp[1] + lp[1]) / 2];
-    arcH.set(cH, 34, 300, 420).show(L > 2);
-    AH.attr(arcHTxt, { x: cH[0], y: cH[1] + 12 }); arcHTxt.style.display = L > 2 ? '' : 'none';
-    const cO = [(zw[0] + d[0]) / 2 + 150, 52];
+    const cH = smal ? [146, zp[1] + 50] : [-135, (zp[1] + lp[1]) / 2];
+    arcH.set(cH, smal ? 26 : 34, 300, 420).show(L > 2);
+    AH.attr(arcHTxt, { x: cH[0], y: cH[1] + (smal ? 6 : 12) }); arcHTxt.style.display = L > 2 ? '' : 'none';
+    const cO = smal ? [146, 52] : [(zw[0] + d[0]) / 2 + 150, 52];
     const sgn = Math.sign(st.opr) || 1;
-    arcO.set(cO, 30, sgn > 0 ? 60 : -60, sgn > 0 ? -60 : 60).show(Math.abs(st.opr) > 20);
+    arcO.set(cO, smal ? 24 : 30, sgn > 0 ? 60 : -60, sgn > 0 ? -60 : 60).show(Math.abs(st.opr) > 20);
     AH.attr(arcOTxt, { x: cO[0], y: cO[1] + 12 }); arcOTxt.style.display = Math.abs(st.opr) > 20 ? '' : 'none';
 
     // Verdict.
@@ -343,15 +368,20 @@ AH.viz('v6-1', ({ root, stage, controls }) => {
 
   const restart = () => {
     if (capsized) { capsized = 0; heel = 0; omega = 0; }
-    drawCrew(crew.value);
+    D.drawCrew(crew.value);
     if (AH.reduceMotion) settle();
     draw();
   };
   wind.on(restart);
   crew.on(restart);
 
-  drawCrew(crew.value);
   settle();     // start in equilibrium, so the first picture is meaningful
-  draw();
+  AH.indeling(stage, (n) => {
+    smal = n;
+    ({ VB, S } = LAYOUTS[n ? 'smal' : 'breed']);
+    D = teken();
+    D.drawCrew(crew.value);
+    draw();
+  });
   if (!AH.reduceMotion) AH.loop(root, (dt) => { step(dt); draw(); });
 });
