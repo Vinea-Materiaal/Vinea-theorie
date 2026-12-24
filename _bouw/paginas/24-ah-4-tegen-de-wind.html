@@ -9,13 +9,14 @@ js: v4-1.js, v5-1.js, ah.js
   <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
   {lesmenu}
   <h1>Tegen de wind in</h1>
-  <p class="vraag">Hoe kan een boot schuin tegen de wind in varen?</p>
+  <p class="vraag">De bovenboei ligt recht in de wind. Rechtstreeks kom je er niet, en toch ben je er zo. Hoe vaart een boot schuin tegen de wind in?</p>
   <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
-    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#kennen">Op het water</a>
     <a href="#middelen"><span class="nr">1</span>Driftbeperkende middelen</a>
     <a href="#krachten"><span class="nr">2</span>Alle krachten ontbonden</a>
     <a href="#v4-1"><span class="nr">3</span>Zwaard als vleugel</a>
     <a href="#v5-1"><span class="nr">4</span>Boot in balans</a>
+    <a href="#cursist">Bij je cursist</a>
     <a href="#tekenen">Teken het zelf</a>
     <a href="#check">Snelle check</a>
   </nav>
@@ -24,7 +25,16 @@ js: v4-1.js, v5-1.js, ah.js
 <main>
 
   <section class="blok" id="kennen">
-    <h2>Wat moet je kennen?</h2>
+    <h2>Op het water</h2>
+    <p>Herken je dit?</p>
+    <ul class="herkenbaar">
+      <li>Recht tegen de wind in klapperen je zeilen en lig je stil.</li>
+      <li>Je knijpt te hoog en de boot glijdt opzij weg.</li>
+      <li>Na een mislukte overstag lig je ineens een stuk lager.</li>
+    </ul>
+    <p>Aan de wind trekt je zeil vooral opzij. Dat je toch vooruit gaat, komt door wat er onder water gebeurt. Na dit hoofdstuk kun je dat samenspel tekenen, en uitleggen waarom vaart hoogte geeft.</p>
+    <details class="weten">
+      <summary>Wat moet je kennen?</summary>
     <div class="twee">
       <div class="vlak">
         <h3>CWO B</h3>
@@ -43,6 +53,7 @@ js: v4-1.js, v5-1.js, ah.js
       </div>
     </div>
     <p class="notitie" style="margin-top:12px">Je gebruikt hier <a href="krachten.html#ontbinden">ontbinden</a> uit hoofdstuk 1 en de <a href="zeil.html">zeilkracht</a> uit hoofdstuk 3.</p>
+    </details>
   </section>
 
   <section class="blok" id="middelen">
@@ -101,30 +112,76 @@ js: v4-1.js, v5-1.js, ah.js
   <section class="viz" id="v4-1">
     <h2><span class="nr">3</span>Zwaard als vleugel</h2>
     <p class="vraag">Waarom drift je weg als je langzaam vaart?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Je vaart aan de wind en gaat steeds langzamer, met dezelfde druk in je zeil. Wat doet je drift?</p>
+      <div class="keuzes"><button type="button" data-goed>Die wordt steeds groter</button><button type="button">Die wordt kleiner</button><button type="button">Die blijft gelijk</button></div>
+      <p class="antwoord">Het zwaard of de kiel werkt als een vleugel. Stroomt het water er langzamer langs, dan moet hij schuiner door het water om even hard terug te duwen. Dat schuin gaan is drift.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Schuif de bootsnelheid van 6 naar 1 knoop. Kijk naar de driftwinkel.</li>
+        <li data-sectie="zwaardboot catamaran surf">Zet de snelheid op 4 knopen en doe het zwaard op. Hoeveel verlijer je nu per 100 meter?</li>
+        <li data-sectie="kielboot">Zet de dwarskracht op 700 N en verlaag de snelheid. Vanaf waar glijdt de boot weg?</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>De driftwinkel is de aanvalshoek van het zwaard of de kiel. Hoe langzamer je vaart, hoe groter die hoek moet zijn om genoeg lateraalkracht te maken. Te langzaam, of zonder zwaard, en het zwaard overtrekt: de boot glijdt weg.</p>
-      <p><b>Probeer:</b> laat de boot langzamer varen en kijk wat de driftwinkel doet.<span data-sectie="zwaardboot surf"> Haal daarna het zwaard half op.</span></p>
+      <p data-sectie="catamaran">Getekend is een zwaardboot. Een Topaz heeft geen zwaard, daar doen de rompen dit werk.</p>
     </details>
   </section>
 
   <section class="viz" id="v5-1">
     <h2><span class="nr">4</span>Boot in balans</h2>
     <p class="vraag">Hoe hard vaart de boot op elke koers?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Je stuurt steeds hoger aan de wind en trimt goed mee. Wat gebeurt er met je snelheid?</p>
+      <div class="keuzes"><button type="button" data-goed>Die zakt, en op een gegeven moment lig je stil</button><button type="button">Die blijft gelijk</button><button type="button">Die wordt hoger, want je voelt meer wind</button></div>
+      <p class="antwoord">Hoe hoger je stuurt, hoe meer de zeilkracht opzij wijst. Wordt de voortstuwing kleiner dan de weerstand, dan stopt de boot.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Zet de koers op 75°. De schoot staat dan vanzelf goed. Wacht tot de snelheid gelijk blijft.</li>
+        <li>Doe hetzelfde op 45° en op 30°. Wat wint: voortstuwing of weerstand?</li>
+        <li>Klik op <b>maak de hele grafiek</b>. Op welke koers vaar je het hardst?</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>De zeilkracht valt uiteen in voortstuwing en dwarskracht. De dwarskracht wordt opgeheven door de lateraalkracht. Zolang de voortstuwing groter is dan de weerstand, versnelt de boot, tot beide even groot zijn.</p>
-      <p><b>Probeer:</b> stuur steeds hoger aan de wind. Waar wordt de voortstuwing te klein, en wat gebeurt er recht tegen de wind in?</p>
       <p class="notitie">Het bootmodel is dat van de Laser Vago, op alle secties.</p>
     </details>
+  </section>
+
+  <section class="blok" id="cursist">
+    <h2>Bij je cursist</h2>
+    <div class="vlak groen">
+      <h3>Wat zie je?</h3>
+      <p>Je cursist wil hoog varen en knijpt. De boot valt stil en drijft opzij.</p>
+      <h3>Wat zeg je?</h3>
+      <p>“Eerst vaart, dan hoogte.” Laat hem afvallen tot de boot loopt en dan langzaam oploeven.</p>
+      <p style="margin:0"><b>Zo oefen je het.</b> Kies een punt op de kant. Vaar één keer knijpend en één keer met vaart. Waar kom je hoger uit?</p>
+    </div>
+    <div class="vlak paars" style="margin-top:12px">
+      <h3>Leg het uit</h3>
+      <p>Je cursist vraagt: “Hoe kan een boot schuin tegen de wind in varen?” Zeg je antwoord hardop, in hoogstens drie zinnen. Kijk daarna pas verder.</p>
+      <details>
+        <summary>Zat dit erin?</summary>
+        <ul>
+          <li>Het zeil geeft een kracht die vooral opzij wijst, en een beetje naar voren.</li>
+          <li>Zwaard, kiel of romp houden het opzij tegen. Vooruit blijft over.</li>
+          <li>Recht in de wind maakt het zeil geen kracht. Daarom kruis je.</li>
+        </ul>
+      </details>
+    </div>
   </section>
 
   <section class="blok" id="tekenen">
@@ -180,6 +237,16 @@ js: v4-1.js, v5-1.js, ah.js
       <span>Het roer is ook een driftbeperkend middel.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
       <p class="uitkomst"><b></b> Het is een profiel onder water en helpt de boot tegen te houden.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus">
+      <p>Je vaart langzaam en hoog. De boei leek haalbaar, maar je zakt er steeds verder onder. Wat doe je eerst?</p>
+      <div class="keuzes"><button type="button" data-goed>Iets afvallen tot de boot weer loopt</button><button type="button">Nog hoger sturen</button><button type="button">De schoot zo strak mogelijk trekken</button></div>
+      <p class="antwoord">Zonder vaart houdt je zwaard of kiel je niet tegen. Eerst snelheid, dan weer oploeven.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus">
+      <p>Na de overstag lig je bijna stil en de boot glijdt dwars weg. Wat helpt?</p>
+      <div class="keuzes"><button type="button" data-goed>Schoten iets losser en vaart maken</button><button type="button">Alles strak en zo hoog mogelijk</button><button type="button">Je roer helemaal omleggen</button></div>
+      <p class="antwoord">Een strak zeil trekt nu vooral opzij. Iets losser wijst de kracht meer vooruit, de boot gaat lopen en de drift wordt kleiner.</p>
     </div>
   </section>
 
