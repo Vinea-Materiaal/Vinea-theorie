@@ -81,7 +81,7 @@
       [40, 140, 240, 340].map((x) => tonnetje(x, 100, 'g') + tonnetje(x + 30, 200, 'r')).join('') +
       `<text x="12" y="22" class="lbl small">vaargeul op een meer</text>`,
     hoofdneven: () => `<rect width="${W}" height="${H}" fill="${BT.K.land}"/><rect y="50" width="${W}" height="120" fill="${BT.K.water}"/><rect x="185" y="170" width="70" height="130" fill="${BT.K.water}"/>` +
-      `<text x="12" y="40" class="lbl small">hoofdvaarwater</text><text x="262" y="290" class="lbl small">nevenvaarwater (haven)</text>`,
+      `<text x="12" y="40" class="lbl small">hoofdvaarwater</text><text x="12" y="286" class="lbl small">nevenvaarwater (haven)</text>`,
   };
 
   // Situaties. kop: koers in graden (0 = naar boven). zeil: kant van het grootzeil. wind: waar de wind vandaan komt.
@@ -192,7 +192,7 @@
     r1: { achter: 'ruim', wind: 270, boten: [{ naam: 'A', kind: 'zeil', x: 190, y: 245, kop: 0, zeil: 'sb' }, { naam: 'B', kind: 'zeil', x: 215, y: 120, kop: 0, zeil: 'sb' }], wijkt: 'A' },
     r2: { achter: 'smal', wind: 90, boten: [{ naam: 'A', kind: 'motor', x: 95, y: 210, kop: 90 }, { naam: 'B', kind: 'zeil', x: 265, y: 110, kop: 135, zeil: 'sb' }], wijkt: 'B' },
     r3: { achter: 'geul', wind: 0, boten: [{ naam: 'A', kind: 'groot', x: 115, y: 150, kop: 90 }, { naam: 'B', kind: 'motor', x: 305, y: 255, kop: 315 }], wijkt: 'B' },
-    r4: { achter: 'hoofdneven', wind: 0, boten: [{ naam: 'A', kind: 'motor', x: 80, y: 110, kop: 90 }, { naam: 'B', kind: 'motor', x: 220, y: 250, kop: 0 }], wijkt: 'B' },
+    r4: { achter: 'hoofdneven', wind: 0, boten: [{ naam: 'A', kind: 'motor', x: 92, y: 110, kop: 90 }, { naam: 'B', kind: 'motor', x: 220, y: 250, kop: 0 }], wijkt: 'B' },
     r5: { achter: 'ruim', wind: 0, boten: [{ naam: 'A', kind: 'motor', x: 300, y: 230, kop: 310 }, { naam: 'B', kind: 'spier', x: 95, y: 160, kop: 90 }, { naam: 'C', kind: 'zeil', x: 200, y: 70, kop: 135, zeil: 'bb' }], wijkt: 'A wijkt voor B en C; B wijkt voor C' },
     r6: { achter: 'ruim', wind: 0, boten: [{ naam: 'A', kind: 'zeil', x: 105, y: 225, kop: 50, zeil: 'sb' }, { naam: 'B', kind: 'zeil', x: 315, y: 225, kop: 310, zeil: 'bb' }], wijkt: 'A' },
     r7: { achter: 'ruim', wind: 0, boten: [{ naam: 'A', kind: 'zeil', x: 115, y: 110, kop: 105, zeil: 'sb' }, { naam: 'B', kind: 'zeil', x: 205, y: 255, kop: 50, zeil: 'sb' }], wijkt: 'A' },
@@ -202,12 +202,13 @@
   function tekenSchemas() {
     document.querySelectorAll('[data-schema]').forEach((e) => {
       const s = SCHEMAS[e.dataset.schema]; if (!s) return;
-      let inner = ACHTER[s.achter]();
+      // Uitsnede rond de schepen: zo blijft de tekst op een telefoon leesbaar. Wie wijkt, staat eronder.
+      const VX = 48, VY = 8, VW = 316, VH = 284;
+      let inner = ACHTER[s.achter]().replace(/<text x="12"/g, `<text x="${VX + 8}"`).replace('y="22"', 'y="28"').replace(' (haven)', '');
       s.boten.forEach((b) => { inner += BT.schip({ ...b, schaal: b.kind === 'groot' ? 1.2 : 1.7 }); });
-      inner += BT.wind(W - 40, 46, s.wind);
-      inner += `<rect x="8" y="${H - 34}" width="${Math.min(W - 16, 26 + s.wijkt.length * 9)}" height="26" rx="6" fill="#fff" stroke="${BT.K.lijn}"/>` +
-        `<text x="18" y="${H - 16}" class="lbl small">${s.wijkt.length <= 1 ? s.wijkt + ' wijkt' : s.wijkt}</text>`;
-      e.innerHTML = BT.svg(`0 0 ${W} ${H}`, inner, 'scene', 'schema');
+      inner += BT.wind(VX + VW - 28, 40, s.wind);
+      const wie = s.wijkt.length <= 1 ? s.wijkt + ' wijkt' : s.wijkt;
+      e.innerHTML = BT.svg(`${VX} ${VY} ${VW} ${VH}`, inner, 'scene', `voorbeeld bij de regel: ${wie}`) + `<span class="wie-wijkt">${wie}</span>`;
     });
   }
 
@@ -579,7 +580,30 @@
       const xs = { 1: 490, 3: 420, 5: 210, 2: 470, 4: 400, 6: 190 };
       return { x: xs[n], y: n % 2 ? KANAAL.y1 + 18 : KANAAL.y2 - 12 };
     };
-    let tocht = null;
+    // Op een telefoon zie je alleen het stuk kaart rond de boot; het schuift mee met de tocht.
+    const RAAM = { w: 340, y: 28, h: 328 };
+    let tocht = null, raamX = null, loopt = 0;
+    const smal = () => !!stage.clientWidth && stage.clientWidth < 560;
+    function zetRaam(x) {
+      const s = $('svg', stage); if (!s) return;
+      s.setAttribute('viewBox', x === null ? `0 0 ${MW} ${MH}` : `${x.toFixed(1)} ${RAAM.y} ${RAAM.w} ${RAAM.h}`);
+      $('.dt-noord', s).setAttribute('transform', x === null ? 'translate(40,50)' : `translate(${(x + 24).toFixed(1)},${RAAM.y + 30})`);
+    }
+    function schuif(direct) {
+      cancelAnimationFrame(loopt);
+      if (!smal()) { raamX = null; zetRaam(null); return; }
+      const p = bootPlek(), naar = Math.max(0, Math.min(MW - RAAM.w, tocht.stap < 4 && tocht.stappen[tocht.stap] === 'kard' ? MW : p.x - (Math.sin(p.kop * Math.PI / 180) > 0 ? 110 : RAAM.w - 110)));
+      const van = raamX;
+      if (direct || van === null || matchMedia('(prefers-reduced-motion: reduce)').matches) { raamX = naar; zetRaam(naar); return; }
+      zetRaam(van);
+      const t0 = performance.now();
+      const stapje = (nu) => {
+        const u = Math.min(1, Math.max(0, (nu - t0) / 700)), k = u * u * (3 - 2 * u);
+        raamX = van + (naar - van) * k; zetRaam(raamX);
+        if (u < 1) loopt = requestAnimationFrame(stapje);
+      };
+      loopt = requestAnimationFrame(stapje);
+    }
     function nieuweTocht(richting) {
       const kard = kies(Object.keys(KARD));
       tocht = {
@@ -589,6 +613,18 @@
       };
       tocht.stappen = tocht.richting === 'heen' ? ['bord', 'ton', 'brug', 'kard'] : ['kard', 'bord', 'brug', 'ton'];
       toon();
+    }
+    // jouw boot bij de huidige stap
+    function bootPlek() {
+      const t = tocht;
+      const plek = (stap) => {
+        if (stap === 'bord') return t.richting === 'heen' ? { x: KANAAL.x1 - 10, y: 190, kop: 90 } : { x: KANAAL.x2 + 22, y: 190, kop: 270 };
+        if (stap === 'ton') { const p = tonPos(t.ton); return { x: p.x + (t.richting === 'heen' ? -45 : 45), y: 190, kop: t.richting === 'heen' ? 90 : 270 }; }
+        if (stap === 'brug') return { x: BRUGX + (t.richting === 'heen' ? -40 : 40), y: 190, kop: t.richting === 'heen' ? 90 : 270 };
+        if (stap === 'kard') return t.richting === 'heen' ? { x: 546, y: 184, kop: 72 } : { x: 722, y: 126, kop: 252 };
+        return { x: 60, y: 190, kop: 90 };
+      };
+      return t.stap >= 4 ? (t.richting === 'heen' ? { x: X.x - 70, y: X.y + 12, kop: 80 } : { x: 70, y: 190, kop: 270 }) : plek(t.stappen[t.stap]);
     }
     function kaart() {
       const t = tocht, k = KARD[t.kard];
@@ -608,18 +644,11 @@
       s += `<g transform="translate(${OND.x + k.dx - 10},${OND.y + k.dy - 30}) scale(0.34)">${BT.ton(t.kard).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
       // bord bij het begin van het kanaal, gezien vanuit je vaarrichting
       const bx = t.richting === 'heen' ? KANAAL.x1 + 18 : KANAAL.x2 - 10;
-      s += `<g transform="translate(${bx - 14},${KANAAL.y1 - 40}) scale(0.28)">${BT.BORDEN[t.bord.code]()}</g>`;
+      s += `<g transform="translate(${bx - 18},${KANAAL.y1 - 52}) scale(0.4)">${BT.BORDEN[t.bord.code]()
+        .replace(/<text[^>]*>km\/u<\/text>/, '').replace('y="60" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="34"', 'y="71" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="58"')}</g>`;
       // noordpijl
-      s += `<g transform="translate(40,50)"><path d="M0,-22 L8,6 L0,0 L-8,6 Z" fill="${BT.K.lijn}"/><text x="0" y="22" text-anchor="middle" class="lbl small">N</text></g>`;
-      // jouw boot bij de huidige stap
-      const plek = (stap) => {
-        if (stap === 'bord') return t.richting === 'heen' ? { x: KANAAL.x1 - 10, y: 190, kop: 90 } : { x: KANAAL.x2 + 22, y: 190, kop: 270 };
-        if (stap === 'ton') { const p = tonPos(t.ton); return { x: p.x + (t.richting === 'heen' ? -45 : 45), y: 190, kop: t.richting === 'heen' ? 90 : 270 }; }
-        if (stap === 'brug') return { x: BRUGX + (t.richting === 'heen' ? -40 : 40), y: 190, kop: t.richting === 'heen' ? 90 : 270 };
-        if (stap === 'kard') return t.richting === 'heen' ? { x: 560, y: 178, kop: 72 } : { x: 740, y: 118, kop: 252 };
-        return { x: 60, y: 190, kop: 90 };
-      };
-      const p = t.stap >= 4 ? (t.richting === 'heen' ? { x: X.x - 40, y: X.y + 6, kop: 80 } : { x: 70, y: 190, kop: 270 }) : plek(t.stappen[t.stap]);
+      s += `<g class="dt-noord" transform="translate(40,50)"><path d="M0,-22 L8,6 L0,0 L-8,6 Z" fill="${BT.K.lijn}"/><text x="0" y="22" text-anchor="middle" class="lbl small">N</text></g>`;
+      const p = bootPlek();
       s += BT.schip({ kind: 'zeil', x: p.x, y: p.y, kop: p.kop, zeil: 'bb', naam: 'jij', schaal: 1.1 });
       return BT.svg(`0 0 ${MW} ${MH}`, s, 'dt-kaart', 'kaart van de dagtocht');
     }
@@ -647,6 +676,7 @@
     function toon() {
       const t = tocht;
       stage.innerHTML = kaart();
+      schuif();
       if (t.stap >= 4) {
         ctl.innerHTML = `<p class="verdict ${t.goed === 4 ? 'good' : ''}">Aangekomen! ${t.goed} van 4 goed.</p>` +
           `<div class="btns"><button class="btn" data-a="nieuw">Nieuwe tocht</button><button class="btn secondary" data-a="om">Terugweg varen</button></div>`;
@@ -669,6 +699,7 @@
       }));
     }
     nieuweTocht('heen');
+    new ResizeObserver(() => { if (smal() !== (raamX !== null)) schuif(true); }).observe(stage);
   }
 
   /* ---------- Start ---------- */

@@ -303,6 +303,9 @@
   /* ---------- Schepen van bovenaf (voor de voorrangssituaties) ---------- */
   // kind: zeil | motor | spier | groot | surf | zeilmotor. kop: graden met de klok mee vanaf boven.
   // zeil: 'sb' | 'bb' (kant van het grootzeil) of null; fok: idem (voor de vlinderstand).
+  // Romp met ronde boeg en smalle spiegel, dezelfde lijn als de lesboot op de andere pagina's.
+  const ROMP = `<path d="M0,-19 C5.5,-13 8,-4 7.6,6 L6,15.5 Q0,17 -6,15.5 L-7.6,6 C-8,-4 -5.5,-13 0,-19 Z" fill="#fff" stroke="${K.lijn}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const KUIP = '<path d="M-4.4,1 Q0,-2 4.4,1 L3.8,12 H-3.8 Z" fill="#e3e9f1"/>';
   function schip({ kind, x, y, kop = 0, zeil = null, fok = null, naam = '', schaal = 1, pijl = true }) {
     let romp = '', extra = '';
     if (kind === 'groot') {
@@ -311,7 +314,7 @@
         `<rect x="-7" y="26" width="14" height="14" fill="#fff" stroke="${K.lijn}"/>` +
         [-30, -16, -2, 12].map((yy) => `<rect x="-6" y="${yy}" width="12" height="11" fill="#7b8499"/>`).join('');
     } else if (kind === 'motor' || kind === 'zeilmotor') {
-      romp = `<path d="M0,-17 C7,-9 7,8 6,15 L-6,15 C-7,8 -7,-9 0,-17 Z" fill="#fff" stroke="${K.lijn}" stroke-width="1.5"/>` +
+      romp = `${ROMP}` +
         `<rect x="-4" y="-2" width="8" height="8" rx="1.5" fill="#d9dee8" stroke="${K.lijn}"/>` +
         `<rect x="-1.5" y="15" width="3" height="4" fill="${K.lijn}"/>`;
     } else if (kind === 'spier') {
@@ -321,7 +324,7 @@
     } else if (kind === 'surf') {
       romp = `<path d="M0,-17 C4,-10 4,10 2,16 L-2,16 C-4,10 -4,-10 0,-17 Z" fill="#fff" stroke="${K.lijn}" stroke-width="1.5"/>`;
     } else {
-      romp = `<path d="M0,-17 C7,-9 7,8 6,15 L-6,15 C-7,8 -7,-9 0,-17 Z" fill="#fff" stroke="${K.lijn}" stroke-width="1.5"/>`;
+      romp = ROMP + KUIP;
     }
     if (zeil && (kind === 'zeil' || kind === 'zeilmotor' || kind === 'surf')) {
       const d = zeil === 'sb' ? 1 : -1;
@@ -334,7 +337,10 @@
     const lengte = kind === 'groot' ? 70 : 32;
     const pijlSvg = pijl ? `<line x1="0" y1="${-lengte / 2 - 8}" x2="0" y2="${-lengte / 2 - 30}" stroke="${K.lijn}" stroke-width="2" stroke-dasharray="4 3"/>` +
       `<path d="M-5,${-lengte / 2 - 28} L0,${-lengte / 2 - 38} L5,${-lengte / 2 - 28} Z" fill="${K.lijn}"/>` : '';
-    const label = naam ? `<text x="${x}" y="${y}" dx="${kind === 'groot' ? 20 : 14}" dy="16" class="lbl">${naam}</text>` : '';
+    // De naam staat dwars naast de romp, aan de kant zonder grootzeil: nooit over het schip heen.
+    const kant = zeil === 'sb' ? -1 : 1, af = kant * ((kind === 'groot' ? 9 : kind === 'spier' ? 12 : 8) * schaal + (naam.length > 1 ? 17 : 12));
+    const kr = kop * Math.PI / 180;
+    const label = naam ? `<text x="${(x + af * Math.cos(kr)).toFixed(1)}" y="${(y + af * Math.sin(kr) + 5.5).toFixed(1)}" text-anchor="middle" class="lbl">${naam}</text>` : '';
     return `<g transform="translate(${x},${y}) rotate(${kop}) scale(${schaal})">${pijlSvg}${romp}${extra}</g>${label}`;
   }
   // Windpijl: komt van `van` (graden, 0 = van boven).

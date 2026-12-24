@@ -160,7 +160,7 @@ def ruimte():
             for (x,y,r,c) in [(70,96,-20,'#6c2888'),(112,128,15,'#00848e'),(150,100,30,'#6c2888'),(84,180,40,'#00848e'),(140,196,-10,'#6c2888'),(176,150,-25,'#00848e')]:
                 p+=boot(ox+x,y,r,c,zeil=False,s=0.85)
             p+=f'<g transform="translate({ox+114} 246)"><path d="M0 -34 C 12 -22, 14 -2, 12 30 L 9 38 H-9 L-12 30 C -14 -2, -12 -22, 0 -34 Z" fill="#f6f2e8" stroke="#6b7685" stroke-width="2"/><rect x="-6" y="-4" width="12" height="20" rx="3" fill="#d9d2c2"/></g>'
-            p+=f'<g transform="translate({ox+148} 236)"><circle r="9" fill="#c8202f"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">!</text></g>'
+            p+=f'<g transform="translate({ox+148} 236)"><circle r="11.5" fill="#c8202f"/><text y="5.8" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">!</text></g>'
             p+=f'<text x="{ox+114}" y="24" font-size="17" font-weight="800" fill="#c8202f" text-anchor="middle">Fout: verspreid</text>'
         return p+'</g>'
     s+=paneel(0,False)+paneel(232,True)

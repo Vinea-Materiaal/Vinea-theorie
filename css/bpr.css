@@ -3,7 +3,7 @@
 /* Tekeningen in de tekst */
 .tk { display: inline-block; vertical-align: middle; }
 .tk svg { display: block; width: 100%; height: auto; }
-.tk-bord { max-width: 84px; }
+.tk-bord { max-width: 88px; }
 .tk-ton { max-width: 52px; }
 .tk-dag { max-width: 56px; }
 
@@ -110,3 +110,14 @@ a.art { font-size: 0.85em; font-weight: 700; white-space: nowrap; }
 .twee .galerij, .twee .galerij.breed { grid-template-columns: 1fr; }
 .twee .galerij.tonnen li { grid-template-columns: 52px 1fr; }
 .twee .galerij.tonnen li .tk { width: 52px; }
+
+/* Leesbaar op een telefoon: borden 88 px breed, voorbeelden bij de regels over de volle breedte. */
+.galerij li:has(> .tk .tk-bord) { grid-template-columns: 88px 1fr; }
+.galerij li:has(> .tk .tk-bord) .tk { width: 88px; }
+.wie-wijkt { display: block; margin-top: 4px; font-weight: 700; font-size: 0.95rem; color: var(--fg); }
+@media (max-width: 520px) {
+  .regels-lijst > li > .tk { grid-column: 1 / -1; max-width: none; }
+  #blauwbord .stage.smal .lbl { font-size: 17px; }
+  #blauwbord .stage.smal .lbl.small { font-size: 15px; }
+}
+@media (max-width: 360px) { .bpr th, .bpr td { padding: 7px 5px; font-size: 0.9rem; } }
