@@ -428,12 +428,67 @@
     paneel(450, 'Na het hijsen', 7, 'boot sneller: schijnbare wind voorlijker');
   };
 
+  /* Halve wind met het zwaard heel en half neer: even veel lateraalkracht, iets meer drift. */
+  T.zwaardhalf = (h) => {
+    const s = svg(h, 400, 340, 'Twee zwaardboten van bovenaf op halve wind. De lateraalkracht is even groot. Met het zwaard heel neer is de drift 3 graden, met het zwaard half op 5 graden');
+    water(s, 400, 0, 340);
+    lijn(s, 200, 12, 200, 328, '#fff', 3, null);
+    const paneel = (ox, half, drift, kop, sub) => {
+      titel(s, ox, 24, kop);
+      pijl(s, ox - 90, 66, ox - 50, 66, K.werk, 4); tekst(s, ox - 90, 54, 'wind', { k: K.werk, s: 14, a: 'start' });
+      const cy = 206, L = 150;
+      const b = bootBoven(s, ox, cy, L, { giek: 42, zwaard: false });
+      // Het zwaard onder de boot: half op draait het naar achteren, dus Lp schuift mee.
+      const top = cy - L * 0.108, len = half ? 48 : 24;
+      el('rect', { x: ox - 3.5, y: top, width: 7, height: len, rx: 3, fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, s);
+      const lp = [ox, top + len / 2 + 3], F = 60;
+      // Koers (streepjes) en vaarrichting (groen), vanaf de boeg.
+      const boeg = [ox, cy - L / 2], ver = 92, a = drift * RAD;
+      lijn(s, boeg[0], boeg[1], boeg[0], boeg[1] - ver, K.fg, 2, '5 5');
+      pijl(s, boeg[0], boeg[1], boeg[0] + Math.sin(a) * ver, boeg[1] - Math.cos(a) * ver, K.vaart, 3);
+      tekst(s, ox + 20, 62, `drift ${drift}°`, { k: K.vaart, s: 14, a: 'start' });
+      pijl(s, b.zp[0], b.zp[1], b.zp[0] + F, b.zp[1], K.kracht, 4.5);
+      pijl(s, lp[0], lp[1], lp[0] - F, lp[1], K.lp, 4.5);
+      punt(s, b.zp[0], b.zp[1], K.kracht, 5); punt(s, lp[0], lp[1], K.lp, 5);
+      tekst(s, ox + 90, b.zp[1] - 29, 'dwars-', { k: K.kracht, s: 14, a: 'end' }); tekst(s, ox + 90, b.zp[1] - 13, 'kracht', { k: K.kracht, s: 14, a: 'end' });
+      tekst(s, ox - 33, lp[1] + 24, 'lateraal-', { k: K.lp, s: 14, a: 'end' });
+      tekst(s, ox - 33, lp[1] + 40, 'kracht', { k: K.lp, s: 14, a: 'end' });
+      tekst(s, ox + 7, lp[1] + 20, 'Lp', { k: K.lp, s: 14, a: 'start' });
+      tekst(s, ox, 306, sub[0], { s: 14, k: K.muted }); tekst(s, ox, 325, sub[1], { s: 14, k: K.muted });
+    };
+    paneel(103, false, 3, 'Zwaard heel neer', ['blad diep in het water:', 'weinig drift']);
+    paneel(303, true, 5, 'Zwaard half op', ['blad schuin omhoog:', 'iets meer drift']);
+  };
+
+  /* Afkruisen of recht voor de wind: twee snelheden van een Topaz bij 6 kn wind (AHM.equilibrium: 3,5 kn op 180°, 5,8 kn op 135°). */
+  T.afkruisvector = (h) => {
+    const s = svg(h, 400, 350, 'Twee snelheidspijlen vanuit hetzelfde punt: recht voor de wind 3,5 knopen, schuin op 135 graden 5,8 knopen. De schuine pijl komt 4,1 knopen van de wind af, dus verder omlaag');
+    water(s, 400, 0, 350);
+    const S = 50, O = [122, 84], c = Math.SQRT1_2;
+    const A = [O[0], O[1] + 3.5 * S], B = [O[0] + 5.8 * S * c, O[1] + 5.8 * S * c], x0 = 42;
+    pijl(s, 24, 22, 24, 74, K.werk, 5); tekst(s, 38, 40, 'wind 6 kn', { k: K.werk, s: 14, a: 'start' });
+    // Boten op de plek waar ze na dezelfde tijd zijn.
+    const boot = (x, y, hoek) => { const g = el('g', { transform: `translate(${x} ${y}) rotate(${hoek}) scale(0.32)` }, s); catBoven(g, 0, 0); };
+    lijn(s, x0, O[1], O[0], O[1], K.muted, 1.5, '4 5');
+    lijn(s, x0, B[1], B[0], B[1], K.muted, 2, '6 5');
+    lijn(s, O[0], A[1], O[0], B[1], K.muted, 1.5, '4 5');
+    boot(A[0], A[1], 180); boot(B[0], B[1], 135);
+    pijl(s, O[0], O[1], A[0], A[1], K.vaart, 6);
+    pijl(s, O[0], O[1], B[0], B[1], K.vaart, 6);
+    punt(s, O[0], O[1], K.fg, 6);
+    maat(s, x0, O[1], x0, B[1], K.fg);
+    tekst(s, O[0] - 12, O[1] + 80, '3,5 kn', { k: K.vaart, s: 16, a: 'end' });
+    tekst(s, O[0] + 120, O[1] + 92, '5,8 kn', { k: K.vaart, s: 16, a: 'start' });
+    tekst(s, 20, B[1] + 28, '4,1 kn van', { s: 14, a: 'start' });
+    tekst(s, 20, B[1] + 46, 'de wind af', { s: 14, a: 'start' });
+  };
+
   /* ---------- Toepassing kielboot (Polyvalk) ---------- */
 
   // Achteraanzicht van een Valk: brede romp met ronde kim, smalle kiel, mast.
-  function valkAchter(g, metKuip) {
+  function valkAchter(g, metKuip, metKiel = true) {
     lijn(g, 0, -22, 0, -108, K.fg, 3.5, null);   // korter dan echt, zodat hij bij elke helling in beeld blijft
-    el('path', { d: 'M-8 26 L8 26 L5 82 L-5 82 Z', fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 2 }, g);
+    if (metKiel) el('path', { d: 'M-8 26 L8 26 L5 82 L-5 82 Z', fill: '#9aa6bb', stroke: K.fg, 'stroke-width': 2 }, g);
     el('path', { d: 'M-72 -22 L72 -22 Q70 16 34 28 L-34 28 Q-70 16 -72 -22 Z', fill: '#fff', stroke: K.fg, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
     if (metKuip) el('rect', { x: -52, y: -24, width: 104, height: 6, fill: '#e3ebf3', stroke: K.muted, 'stroke-width': 1 }, g);
   }
@@ -465,6 +520,37 @@
     paneel(110, 15, 44, '15° helling', 'vooral de brede romp:', 'D schuift ver naar lij');
     paneel(330, 45, 40, '45° helling', 'de kiel zwaait naar loef:', 'Zw schuift mee, arm blijft groot');
     paneel(550, 75, 26, '75° helling', 'nog steeds oprichtend,', 'maar de open kuip loopt vol');
+  };
+
+  /* Een Valk zonder en met kiel, allebei 65 graden scheef. In het stabiliteitslab (v6-2.js) is de arm zonder kiel daar bijna op. */
+  T.kielweg = (h) => {
+    const s = svg(h, 640, 360, 'Achteraanzicht van een Valk bij 65 graden helling. Zonder kiel ligt het zwaartepunt hoog en is de arm bijna nul, met kiel ligt het laag aan de loefkant en is de arm groot');
+    const WL = 150, HK = 65, G = 1.25;   // G: boot en punten wat groter dan bij kielstabiel
+    const paneel = (ox, metKiel, zwY, kop, r1, r2) => {
+      titel(s, ox, 26, kop);
+      pijl(s, ox - 138, 62, ox - 88, 62, K.werk, 5); tekst(s, ox - 138, 48, 'wind', { k: K.werk, s: 15, a: 'start' });
+      const g = el('g', { transform: `translate(${ox} ${WL}) rotate(${HK}) scale(${G})` }, s);
+      valkAchter(g, true, metKiel);
+      el('rect', { x: ox - 142, y: WL, width: 284, height: 142, fill: K.water, opacity: 0.4 }, s);
+      lijn(s, ox - 142, WL, ox + 142, WL, '#5b9cc4', 2, null);
+      const [zx, zy] = rot(0, zwY * G, HK);
+      const zw = [ox + zx, WL + zy], d = [ox + 32 * G, WL + 16 * G], ym = WL + 114;
+      lijn(s, zw[0], zw[1], zw[0], ym, K.muted, 1.5, '4 5');
+      lijn(s, d[0], d[1], d[0], ym, K.muted, 1.5, '4 5');
+      pijl(s, zw[0], zw[1], zw[0], zw[1] + 74, K.kracht, 5);
+      pijl(s, d[0], d[1], d[0], d[1] - 84, K.drijf, 5);
+      punt(s, zw[0], zw[1], K.kracht, 6); punt(s, d[0], d[1], K.drijf, 6);
+      tekst(s, zw[0] + (metKiel ? 11 : -11), zw[1] + (metKiel ? 20 : -4), 'Zw', { k: K.kracht, s: 15, a: metKiel ? 'start' : 'end' });
+      tekst(s, zw[0] - 11, zw[1] + 70, 'Fz', { k: K.kracht, s: 15, a: 'end' });
+      tekst(s, d[0] + 11, d[1] + 18, 'D', { k: K.drijf, s: 15, a: 'start' });
+      tekst(s, d[0] + 11, d[1] - 72, 'Fd', { k: K.drijf, s: 15, a: 'start' });
+      maat(s, zw[0], ym, d[0], ym, K.moment);
+      tekst(s, (zw[0] + d[0]) / 2, ym + 22, metKiel ? 'arm' : 'arm bijna nul', { k: K.moment, s: 15 });
+      tekst(s, ox, 322, r1, { s: 14, k: K.muted });
+      tekst(s, ox, 342, r2, { s: 14, k: K.muted });
+    };
+    paneel(160, false, -27, 'Zonder kiel', 'Zw ligt hoog en schuift naar lij:', 'nog iets verder en hij slaat om');
+    paneel(480, true, 22, 'Met kiel', 'Zw ligt laag en zwaait naar loef:', 'de boot komt terug');
   };
 
   /* Het roer van bovenaf: roerkracht ontbonden, kleine en grote uitslag. */
