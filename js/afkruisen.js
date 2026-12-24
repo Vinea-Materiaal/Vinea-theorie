@@ -25,6 +25,9 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   const BOOT = root.closest('[data-boten]') ? (AHM.BOATS[AH.boatKey] ? AH.boatKey : 'vago') : 'topaz';
   const BASE = 6;            // werkelijke wind buiten de vlaag, kn
   let TWA0 = UP ? 45 : 140;  // koers voor de vlaag: beste VMG in BASE kn (wordt berekend)
+  // Topaz op ruime koers: boven 10 kn ligt de koers met de beste VMG in het model juist hoger, en dan
+  // loeft hij op in de vlaag. Dat past niet bij de les (afvallen), dus de vlaag is daar hoogstens 10 kn.
+  const MAX_VLAAG = BOOT === 'topaz' && !UP ? 10 : 12;
   const T = UP ? 34 : 40;    // length of the story, s
   const DT = 0.05;           // simulation step, s
   const TAU = { vago: 3, polyvalk: 6, topaz: 4 }[BOOT]; // s: lag of the boat speed (de Valk is zwaar)
@@ -287,7 +290,7 @@ AH.viz('afkruisen', ({ root, stage, controls, body }) => {
   const playRow = AH.htmlEl('div', { class: 'playrow' }, controls);
   const playBtn = AH.button(playRow, { label: '▶ Speel af', onClick: () => toggle() });
   const time = AH.slider(playRow, { label: 'Tijd', min: 0, max: T, step: 0.05, value: 0, fmt: (v) => `${AH.fmt(v, 1)} s` });
-  const gust = AH.slider(controls, { label: `Wind in de vlaag (buiten de vlaag ${BASE} kn)`, min: 8, max: 12, step: 1, value: 10, fmt: (v) => `${v} kn` });
+  const gust = AH.slider(controls, { label: `Wind in de vlaag (buiten de vlaag ${BASE} kn)`, min: 8, max: MAX_VLAAG, step: 1, value: Math.min(10, MAX_VLAAG - 1), fmt: (v) => `${v} kn` });
   const out = AH.readouts(controls);
   const rTws = out.add('Werkelijke wind', C.werkelijk);
   const rBs = out.add('Bootsnelheid', C.vaart);
