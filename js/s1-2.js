@@ -2,7 +2,7 @@
  * Vinea-theorie: kopie van Zeilnerd 1.2 (Dode hoek), aangepast na feedback:
  *  - alleen het vrachtschip (het verschil met een containerschip was klein en leidde af);
  *  - groter getekend: 250 m voor de boeg in plaats van 600 m (telefoon 160 m), lengtes 2 px per
- *    meter, hoogtes 5× groter dan lengtes; je eigen boot iets groter dan op schaal.
+ *    meter, hoogtes 5× groter dan lengtes (telefoon 8×); je eigen boot iets groter dan op schaal.
  *
  * The sight line runs from the eye of the skipper over the highest edge ahead of him
  * (AHS.sightEdge); below it lies the dode hoek. Drag your boat (the boat of the sectie, with its
@@ -10,9 +10,9 @@
  */
 AH.viz('s1-2', ({ stage, controls }) => {
   const { C } = AH;
-  const SY = 10, X0 = 28, HULL_H = 0.3, EYE_H = 1.0;
+  const X0 = 28, HULL_H = 0.3, EYE_H = 1.0;
   const BOAT = AH.boatKey, MAST = AHS.MAST[BOAT];
-  let W = 780, AHEAD = 250, SX = 2;                 // phone: 480 wide, 160 m ahead
+  let W = 780, AHEAD = 250, SX = 2, SY = 10, smal = false;   // phone: 400 wide, 160 m ahead
   const H = 206, WL = 158;
 
   const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Een vrachtschip van opzij met de zichtlijn van de schipper en jouw boot ervoor' });
@@ -45,7 +45,7 @@ AH.viz('s1-2', ({ stage, controls }) => {
     const toHull = mk(), toEye = mk(), toMast = mk();
     const eyePt = AH.point(g, { label: 'schipper', color: C.accent, r: 5 }).labelPos(10, -10, 'start');
     const blindTxt = AH.text(g, 0, 0, '', { fill: C.kracht, cls: 'lbl' });
-    AH.text(g, W - 10, 16, 'hoogte 5× vergroot · jouw boot niet op schaal', { cls: 'lbl small', fill: C.muted, anchor: 'end' });
+    AH.text(g, W - 10, 16, `hoogte ${smal ? 8 : 5}× vergroot · jouw boot niet op schaal`, { cls: 'lbl small', fill: C.muted, anchor: 'end' });
     // Your boat: hull, mast, sail and the head of the crew; 1.6× larger than to scale.
     const boatG = AH.el('g', {}, g);
     const k = 1.6;
@@ -95,13 +95,15 @@ AH.viz('s1-2', ({ stage, controls }) => {
       lx = AH.clamp((px + 34 + end) / 2, px + 70, W - 50);
       ly = WL - yAt(lx) > 22 ? WL - 6 : yAt(lx) - 8;
     } else {
-      lx = AH.clamp((bx + px) / 2, bx + 40, px - 70);
+      lx = smal ? Math.min((bx + end) / 2, W - 50) : AH.clamp((bx + px) / 2, bx + 40, px - 70);
       ly = WL + 42;
     }
     AH.attr(D.blindTxt, { x: lx, y: ly });
     AH.attr(D.boatG, { transform: `translate(${px} ${WL})` });
     AH.attr(D.boatLbl, { x: px, y: WL - MAST * SY - 12 });
-    D.hint.at(px, WL + 37);
+    // Telefoon: onder de waterlijn is maar één regel vrij, die is voor 'dode hoek'.
+    if (smal) D.hint.at(AH.clamp(px, 45, W - 45), WL - MAST * SY - 31);
+    else D.hint.at(px, WL + 37);
     const sees = (h) => d >= AHS.blindAhead(sh, h);
     const ln = (el, h) => {
       const ok = sees(h);
@@ -120,9 +122,11 @@ AH.viz('s1-2', ({ stage, controls }) => {
   }
 
   AHS.narrow(stage, (n) => {
-    W = n ? 480 : 780;
+    smal = n;
+    W = n ? 400 : 780;
     AHEAD = n ? 160 : 250;
     SX = (W - X0 - 24) / (AHS.TYPES.vracht.L + AHEAD);
+    SY = n ? 8 * SX : 10;
     s.setAttribute('viewBox', `0 0 ${W} ${H}`);
     dist.input.max = AHEAD;
     if (dist.value > AHEAD) dist.value = AHEAD;

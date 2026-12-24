@@ -12,7 +12,12 @@
  */
 AH.viz('s2-3', ({ stage, controls }) => {
   const { C } = AH;
-  const W = 760, H = 345, SX = 6.6, SY = 34, WL = 105, X0 = 20;   // px per metre across and down
+  // Twee indelingen; SX en SY = px per metre opzij en omlaag. Op een telefoon even breed getekend, met minder lucht.
+  const LAYOUTS = {
+    breed: { W: 760, H: 345, SX: 6.6, SY: 34, WL: 105, X0: 20 },
+    smal: { W: 400, H: 236, SX: 3.5, SY: 17.5, WL: 98, X0: 8 },
+  };
+  let { W, H, SX, SY, WL, X0 } = LAYOUTS.breed, smal = false;
   const KEY = AH.boatKey, DRAFT = AHS.DRAFT[KEY];
   // Bottom profile across the canal (m from the left bank, depth).
   const PROF = [[0, -0.6], [6, 1.2], [14, 2.0], [26, 2.2], [34, 5.0], [76, 5.0], [84, 2.2], [96, 2.0], [104, 1.2], [110, -0.6]];
@@ -27,37 +32,44 @@ AH.viz('s2-3', ({ stage, controls }) => {
   const PX = (x) => X0 + x * SX, PY = (d) => WL + d * SY;
 
   const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Doorsnede van een kanaal met de vaargeul, het schip en jouw boot' });
-  AH.el('rect', { x: 0, y: 0, width: W, height: WL, class: 'sky' }, s);
-  AH.el('rect', { x: 0, y: WL, width: W, height: H - WL, fill: C.water }, s);
-  const shipOk = AH.el('rect', { y: WL, fill: C.vaart, opacity: 0.12 }, s);
-  const meOk = AH.el('g', {}, s);
-  AH.el('path', { d: `M0 ${H}` + PROF.map(([x, d]) => `L${PX(x)} ${PY(d)}`).join('') + `L${W} ${PY(-0.6)}L${W} ${H}Z`, fill: '#c9b48a', stroke: '#8a7650', 'stroke-width': 1.5 }, s);
-  AH.el('line', { x1: 0, x2: W, y1: WL, y2: WL, stroke: C.waterDeep, 'stroke-width': 2 }, s);
-  // Buoys: the vaargeul red and green, the recreatiegeul striped.
-  const buoy = (x, color, striped) => {
-    const g = AH.el('g', { transform: `translate(${PX(x)} ${WL})` }, s);
-    AH.el('path', { d: 'M-6 2 L6 2 L4 -18 L-4 -18 Z', fill: color, stroke: C.hullLine, 'stroke-width': 1.2 }, g);
-    if (striped) for (const y of [-6, -14]) AH.el('rect', { x: -5, y: y - 2, width: 10, height: 3, fill: '#fff' }, g);
-  };
-  buoy(GEUL[0], '#d62828', false); buoy(GEUL[1], '#2e9e4f', false);
-  buoy(REC[0][0], '#d62828', true); buoy(REC[1][1], '#2e9e4f', true);
-  AH.text(s, PX((GEUL[0] + GEUL[1]) / 2), H - 14, 'vaargeul', { cls: 'lbl', fill: C.fg });
-  AH.text(s, PX((REC[0][0] + REC[0][1]) / 2), H - 14, 'recreatiegeul', { cls: 'lbl small', fill: C.fg });
-  AH.text(s, PX((REC[1][0] + REC[1][1]) / 2), H - 14, 'recreatiegeul', { cls: 'lbl small', fill: C.fg });
-  AH.text(s, W - 10, 16, 'diepte 5× groter getekend', { cls: 'lbl small', fill: C.muted, anchor: 'end' });
+  let D = null;
+  function teken() {
+    s.textContent = '';
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    AH.el('rect', { x: 0, y: 0, width: W, height: WL, class: 'sky' }, s);
+    AH.el('rect', { x: 0, y: WL, width: W, height: H - WL, fill: C.water }, s);
+    const shipOk = AH.el('rect', { y: WL, fill: C.vaart, opacity: 0.12 }, s);
+    const meOk = AH.el('g', {}, s);
+    AH.el('path', { d: `M0 ${H}` + PROF.map(([x, d]) => `L${PX(x)} ${PY(d)}`).join('') + `L${W} ${PY(-0.6)}L${W} ${H}Z`, fill: '#c9b48a', stroke: '#8a7650', 'stroke-width': 1.5 }, s);
+    AH.el('line', { x1: 0, x2: W, y1: WL, y2: WL, stroke: C.waterDeep, 'stroke-width': 2 }, s);
+    // Buoys: the vaargeul red and green, the recreatiegeul striped.
+    const buoy = (x, color, striped) => {
+      const g = AH.el('g', { transform: `translate(${PX(x)} ${WL})` }, s);
+      AH.el('path', { d: 'M-6 2 L6 2 L4 -18 L-4 -18 Z', fill: color, stroke: C.hullLine, 'stroke-width': 1.2 }, g);
+      if (striped) for (const y of [-6, -14]) AH.el('rect', { x: -5, y: y - 2, width: 10, height: 3, fill: '#fff' }, g);
+    };
+    buoy(GEUL[0], '#d62828', false); buoy(GEUL[1], '#2e9e4f', false);
+    buoy(REC[0][0], '#d62828', true); buoy(REC[1][1], '#2e9e4f', true);
+    AH.text(s, PX((GEUL[0] + GEUL[1]) / 2), H - (smal ? 30 : 14), 'vaargeul', { cls: 'lbl', fill: C.fg });
+    AH.text(s, PX((REC[0][0] + REC[0][1]) / 2), H - (smal ? 30 : 14), 'recreatiegeul', { cls: 'lbl small', fill: C.fg });
+    AH.text(s, PX((REC[1][0] + REC[1][1]) / 2), H - (smal ? 30 : 14), 'recreatiegeul', { cls: 'lbl small', fill: C.fg });
+    AH.text(s, smal ? W / 2 : W - 10, smal ? H - 10 : 16, 'diepte 5× groter getekend', { cls: 'lbl small', fill: smal ? C.fg : C.muted, anchor: smal ? 'middle' : 'end' });
 
-  const shipG = AH.el('g', {}, s);
-  const ship = AHS.section(shipG, { s: 1 });
-  const keelTxt = AH.text(s, 0, 0, '', { cls: 'lbl', fill: C.fg });
-  const keelLine = AH.el('path', { fill: 'none', stroke: C.kracht, 'stroke-width': 2 }, s);
-  // Your boat: hull, mast, and the zwaard or kiel below.
-  const meG = AH.el('g', {}, s);
-  const meFoil = AH.el('rect', { x: -1.5, y: 0, width: 3, fill: C.hullLine }, meG);
-  AH.el('path', { d: 'M-12 -6 L12 -6 L9 4 L-9 4 Z', fill: '#fff', stroke: C.hullLine, 'stroke-width': 1.5 }, meG);
-  AH.el('line', { x1: 0, x2: 0, y1: -6, y2: -70, stroke: C.hullLine, 'stroke-width': 2 }, meG);
-  const grab = AH.el('rect', { x: -26, y: -76, width: 52, height: 120, fill: '#fff', opacity: 0.01 }, meG);
-  const meTxt = AH.text(s, 0, 0, 'jij', { cls: 'lbl big', fill: C.title });
-  const hint = AHS.dragHint(s);
+    const shipG = AH.el('g', {}, s);
+    const ship = AHS.section(shipG, { s: 1 });
+    const keelTxt = AH.text(s, 0, 0, '', { cls: 'lbl', fill: C.fg });
+    const keelLine = AH.el('path', { fill: 'none', stroke: C.kracht, 'stroke-width': 2 }, s);
+    // Your boat: hull, mast, and the zwaard or kiel below.
+    const meG = AH.el('g', {}, s);
+    const meFoil = AH.el('rect', { x: -1.5, y: 0, width: 3, fill: C.hullLine }, meG);
+    AH.el('path', { d: 'M-12 -6 L12 -6 L9 4 L-9 4 Z', fill: '#fff', stroke: C.hullLine, 'stroke-width': 1.5 }, meG);
+    AH.el('line', { x1: 0, x2: 0, y1: -6, y2: -70, stroke: C.hullLine, 'stroke-width': 2 }, meG);
+    const grab = AH.el('rect', { x: -26, y: -76, width: 52, height: 120, fill: '#fff', opacity: 0.01 }, meG);
+    const meTxt = AH.text(s, 0, 0, 'jij', { cls: 'lbl big', fill: C.title });
+    const hint = AHS.dragHint(s);
+    AH.drag(grab, s, sleep);
+    return { shipOk, meOk, shipG, ship, keelTxt, keelLine, meG, meFoil, meTxt, hint };
+  }
 
   /* ---------- Controls ---------- */
   const load = AH.choice(controls, { label: 'Lading van het schip', value: 100, options: [{ value: 100, label: 'beladen' }, { value: 0, label: 'onbeladen' }] });
@@ -71,9 +83,10 @@ AH.viz('s2-3', ({ stage, controls }) => {
   const verdict = AH.verdict(controls);
 
   let meX = 18;
-  AH.drag(grab, s, (p) => { hint.done(); meX = AH.clamp((p[0] - X0) / SX, 4, 106); update(); });
+  const sleep = (p) => { D.hint.done(); meX = AH.clamp((p[0] - X0) / SX, 4, 106); update(); };
 
   function update() {
+    const { shipOk, meOk, shipG, ship, keelTxt, keelLine, meG, meFoil, meTxt, hint } = D;
     const sh = AHS.ship('vracht', load.value / 100);
     const sq = 0;
     const T = sh.T + sq;
@@ -113,5 +126,10 @@ AH.viz('s2-3', ({ stage, controls }) => {
     else verdict.set('Goed: jij vaart buiten de vaargeul, waar het grote schip niet kan komen.', 'good');
   }
   [load, zw].forEach((c) => c.on(update));
-  update();
+  AHS.narrow(stage, (n) => {
+    smal = n;
+    ({ W, H, SX, SY, WL, X0 } = LAYOUTS[n ? 'smal' : 'breed']);
+    D = teken();
+    update();
+  });
 });

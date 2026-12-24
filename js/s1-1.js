@@ -12,22 +12,33 @@
  */
 AH.viz('s1-1', ({ stage, controls }) => {
   const { C } = AH;
-  const W = 700, H = 282, WL = 212, X0 = 50;
-  const SX = 5.4, SY = 11;                 // pixels per metre: heights drawn larger than lengths
+  // Twee indelingen. Op een telefoon staat het schip even groot, met minder lucht en water eromheen
+  // en de diepgang onder het schip. Hoogtes zijn 2× groter getekend dan lengtes.
+  const LAYOUTS = {
+    breed: { W: 700, H: 282, WL: 212, X0: 50, SX: 5.4, SY: 11 },
+    smal: { W: 400, H: 186, WL: 116, X0: 22, SX: 3.1, SY: 6.3 },
+  };
   const V = 13 * AHS.KMH, PM = AHS.WATERS.pm;
 
-  const s = AH.svg(stage, { viewBox: [0, 0, W, H], label: 'Een binnenvaartschip van opzij, beladen of leeg' });
-  AH.el('rect', { x: 0, y: 0, width: W, height: WL, class: 'sky' }, s);
-  const shipG = AH.el('g', {}, s);
-  const ship = AHS.side(shipG, { sx: SX, sy: SY }).pose([X0, WL]);
-  AH.el('rect', { x: 0, y: WL, width: W, height: H - WL, fill: C.water, opacity: 0.7 }, s);
-  AH.el('line', { x1: 0, x2: W, y1: WL, y2: WL, stroke: C.waterDeep, 'stroke-width': 2 }, s);
-  const dims = AH.el('g', {}, s);
-  const dimLine = (color) => AH.el('path', { fill: 'none', stroke: color, 'stroke-width': 2.5 }, dims);
-  const dT = dimLine(C.kracht), dH = dimLine(C.accent);
-  const tT = AH.text(dims, 0, 0, '', { fill: C.kracht, anchor: 'start' });
-  const tH = AH.text(dims, 0, 0, '', { fill: C.accent, anchor: 'end' });
-  AH.text(s, W - 10, H - 8, 'hoogte 2× groter getekend', { cls: 'lbl small', fill: C.muted, anchor: 'end' });
+  const s = AH.svg(stage, { viewBox: [0, 0, LAYOUTS.breed.W, LAYOUTS.breed.H], label: 'Een binnenvaartschip van opzij, beladen of leeg' });
+  let D = null;
+  function teken(smal) {
+    const { W, H, WL, X0, SX, SY } = LAYOUTS[smal ? 'smal' : 'breed'];
+    s.textContent = '';
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    AH.el('rect', { x: 0, y: 0, width: W, height: WL, class: 'sky' }, s);
+    const shipG = AH.el('g', {}, s);
+    const ship = AHS.side(shipG, { sx: SX, sy: SY }).pose([X0, WL]);
+    AH.el('rect', { x: 0, y: WL, width: W, height: H - WL, fill: C.water, opacity: 0.7 }, s);
+    AH.el('line', { x1: 0, x2: W, y1: WL, y2: WL, stroke: C.waterDeep, 'stroke-width': 2 }, s);
+    const dims = AH.el('g', {}, s);
+    const dimLine = (color) => AH.el('path', { fill: 'none', stroke: color, 'stroke-width': 2.5 }, dims);
+    const dT = dimLine(C.kracht), dH = dimLine(C.accent);
+    const tT = AH.text(dims, 0, 0, '', { fill: C.kracht, anchor: 'start' });
+    const tH = AH.text(dims, 0, 0, '', { fill: C.accent, anchor: 'end' });
+    AH.text(s, W - 10, H - 8, 'hoogte 2× groter getekend', { cls: 'lbl small', fill: C.muted, anchor: 'end' });
+    return { smal, X0, WL, SX, SY, ship, dT, dH, tT, tH };
+  }
 
   /* ---------- Controls ---------- */
   const kind = AH.choice(controls, { label: 'Soort schip', value: 'vracht', options: [
@@ -63,6 +74,7 @@ AH.viz('s1-1', ({ stage, controls }) => {
   const verdict = AH.verdict(controls);
 
   function update() {
+    const { smal, X0, WL, SX, SY, ship, dT, dH, tT, tH } = D;
     const k = AHS.TYPES[kind.value], ld = load.value / 100;
     const lift = kind.value === 'container' && AHS.ship('container', ld).tiers > 0 ? k.lift : 0;
     ship.set({ kind: kind.value, load: ld, lift });
@@ -70,7 +82,8 @@ AH.viz('s1-1', ({ stage, controls }) => {
     // Dimension lines: draught at the stern, height at the bow.
     const xs = X0 + 26 * SX, xb = X0 + sh.L * SX + 14;
     AH.attr(dT, { d: `M${xs - 6} ${WL}H${xs + 6}M${xs} ${WL}V${WL + sh.T * SY}M${xs - 6} ${WL + sh.T * SY}H${xs + 6}` });
-    AH.attr(tT, { x: xs + 10, y: WL + Math.max(sh.T * SY / 2, 10) + 2 });
+    if (smal) AH.attr(tT, { x: xs, y: WL + sh.T * SY + 18, 'text-anchor': 'middle' });
+    else AH.attr(tT, { x: xs + 10, y: WL + Math.max(sh.T * SY / 2, 10) + 2 });
     tT.textContent = `diepgang ${AH.fmt(sh.T, 1)} m`;
     AH.attr(dH, { d: `M${xb - 6} ${WL}H${xb + 6}M${xb} ${WL}V${WL - low.top * SY}M${xb - 6} ${WL - low.top * SY}H${xb + 6}` });
     AH.attr(tH, { x: xb - 10, y: WL - low.top * SY - 12 });
@@ -98,9 +111,10 @@ AH.viz('s1-1', ({ stage, controls }) => {
   }
   // Breed scherm: de balken onder de tekening. Telefoon: in de bediening, want daar blijft de tekening staan.
   AHS.narrow(stage, (n) => {
+    D = teken(n);
     if (n) controls.insertBefore(bars, controls.querySelector('.verdict') || null);
     else stage.appendChild(bars);
+    update();
   });
   [kind, load].forEach((c) => c.on(update));
-  update();
 });
