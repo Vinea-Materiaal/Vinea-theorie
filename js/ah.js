@@ -133,35 +133,44 @@
     el('rect', { x: 296, y: 246, width: 26, height: 76, rx: 4, fill: '#d9dee8', stroke: K.fg, 'stroke-width': 2 }, s);
     el('path', { d: 'M86 214 L102 214 L106 300 L92 304 Z', fill: '#d9dee8', stroke: K.fg, 'stroke-width': 2 }, s);
     // punten
-    punt(s, 268, 140, K.res, 8); tekst(s, 268, 118, 'Zp', { k: K.res, s: 17, w: 700 });
-    tekst(s, 214, 140, 'zeilpunt', { k: K.res, s: 13, a: 'end' });
-    punt(s, 276, 268, K.lp, 8); tekst(s, 252, 274, 'Lp', { k: K.lp, s: 17, w: 700, a: 'end' });
-    tekst(s, 252, 292, 'lateraalpunt', { k: K.lp, s: 13, a: 'end' });
-    punt(s, 286, 224, K.moment, 8); tekst(s, 334, 222, 'Dp', { k: K.moment, s: 17, w: 700, a: 'start' });
-    tekst(s, 334, 240, 'draaipunt', { k: K.moment, s: 13, a: 'start' });
-    tekst(s, 334, 257, '± 20 cm achter de mast', { k: K.moment, s: 13, a: 'start' });
-    tekst(s, 520, 330, 'boeg →', { s: 13, k: K.muted, a: 'end' });
+    punt(s, 268, 140, K.res, 8); tekst(s, 254, 146, 'Zp', { k: K.res, s: 18, w: 700, a: 'end' });
+    tekst(s, 290, 170, 'zeilpunt', { k: K.res, s: 16, a: 'end' });
+    punt(s, 276, 268, K.lp, 8); tekst(s, 260, 275, 'Lp', { k: K.lp, s: 18, w: 700, a: 'end' });
+    tekst(s, 260, 296, 'lateraalpunt', { k: K.lp, s: 16, a: 'end' });
+    punt(s, 286, 224, K.moment, 8); tekst(s, 300, 230, 'Dp', { k: K.moment, s: 18, w: 700, a: 'start' });
+    tekst(s, 330, 230, 'draaipunt', { k: K.moment, s: 16, a: 'start' });
+    lijn(s, 366, 236, 366, 256, K.moment, 1.5, null);
+    tekst(s, 334, 272, '± 20 cm', { k: K.moment, s: 16, a: 'start' });
+    tekst(s, 334, 291, 'achter de mast', { k: K.moment, s: 16, a: 'start' });
+    tekst(s, 506, 324, 'boeg →', { s: 16, k: K.muted, a: 'end' });
+    s.setAttribute('viewBox', '66 12 450 322');
   };
 
   /* Ontbinden van een kracht met de parallellogrammethode. */
   T.ontbinden = (h) => {
-    const s = svg(h, 600, 280, 'Een schuine kracht ontbonden in twee delen met de parallellogrammethode');
-    const O = [120, 220], F = [260, -130];
-    const E = [O[0] + F[0], O[1] + F[1]];
-    lijn(s, O[0] - 40, O[1], O[0] + 310, O[1], K.muted, 1.5, '3 6');
-    lijn(s, O[0], O[1] + 40, O[0], O[1] - 190, K.muted, 1.5, '3 6');
-    lijn(s, E[0], E[1], E[0], O[1], K.muted, 2, '6 5');
-    lijn(s, E[0], E[1], O[0], E[1], K.muted, 2, '6 5');
-    pijl(s, O[0], O[1], O[0] + F[0], O[1], K.hulp, 5);
-    pijl(s, O[0], O[1], O[0], O[1] + F[1], K.hulp, 5);
-    pijl(s, O[0], O[1], E[0], E[1], K.res, 7);
-    punt(s, O[0], O[1], K.fg, 6);
-    tekst(s, 236, 140, 'F', { k: K.res, s: 18, w: 700 });
-    tekst(s, O[0] + F[0] / 2, O[1] + 26, 'deel in richting 1', { k: K.kracht, s: 14 });
-    tekst(s, O[0] - 14, O[1] + F[1] / 2, 'deel in', { k: K.kracht, s: 14, a: 'end' });
-    tekst(s, O[0] - 14, O[1] + F[1] / 2 + 17, 'richting 2', { k: K.kracht, s: 14, a: 'end' });
-    ['1 kies twee richtingen', '2 trek vanaf de punt van F', '   lijnen evenwijdig daaraan', '3 de zijden van het', '   parallellogram zijn de delen']
-      .forEach((t, i) => tekst(s, 410, 110 + i * 19, t, { a: 'start', s: 13, k: K.muted }));
+    const s = svg(h, 690, 190, 'Een schuine kracht F ontbinden in drie stappen: kies twee richtingen, trek hulplijnen vanaf de punt van F, teken de twee delen');
+    ['1  kies twee richtingen', '2  trek twee hulplijnen', '3  dit zijn de delen'].forEach((kop, i) => {
+      const x = 230 * i, O = [x + 62, 150], E = [x + 192, 64];
+      titel(s, x + 115, 20, kop);
+      lijn(s, x + 30, O[1], x + 218, O[1], K.muted, 1.5, '3 6');
+      lijn(s, O[0], 174, O[0], 38, K.muted, 1.5, '3 6');
+      if (i) {
+        lijn(s, E[0], E[1], E[0], O[1], K.fg, 2, '6 5');
+        lijn(s, E[0], E[1], O[0], E[1], K.fg, 2, '6 5');
+      }
+      if (i === 2) {
+        pijl(s, O[0], O[1], E[0], O[1], K.hulp, 5);
+        pijl(s, O[0], O[1], O[0], E[1], K.hulp, 5);
+        tekst(s, x + 127, 174, 'deel 1', { k: K.kracht });
+        tekst(s, O[0] - 11, 112, 'deel 2', { k: K.kracht, a: 'end' });
+      } else {
+        tekst(s, x + 218, 174, 'richting 1', { a: 'end', s: 14, k: K.muted });
+        tekst(s, O[0] + 8, 48, 'richting 2', { a: 'start', s: 14, k: K.muted });
+      }
+      pijl(s, O[0], O[1], E[0], E[1], K.res, 6);
+      punt(s, O[0], O[1], K.fg, 6);
+      tekst(s, x + 118, 98, 'F', { k: K.res, s: 18, w: 700 });
+    });
   };
 
   /* Windendriehoek aan de wind (bovenaanzicht). */
@@ -191,19 +200,20 @@
       'M20 248 C 160 244, 300 238, 400 252 S 500 272, 545 278',
       'M20 284 C 200 282, 330 280, 420 290 S 510 300, 545 304',
     ].forEach((d) => el('path', { d, fill: 'none', stroke: K.stroom, 'stroke-width': 2.5 }, s));
-    [[60, 57], [60, 221]].forEach(([x, y]) => pijl(s, x - 30, y, x + 6, y, K.stroom, 3));
+    [[112, 56.6], [112, 218.5]].forEach(([x, y]) => pijl(s, x - 30, y, x + 6, y, K.stroom, 3));
     // zeil (doorsnede): bol naar boven = lijkant
     el('path', { d: 'M170 178 Q270 128 392 208', fill: 'none', stroke: K.fg, 'stroke-width': 5, 'stroke-linecap': 'round' }, s);
     punt(s, 170, 178, K.fg, 5);
-    tekst(s, 160, 166, 'mast', { a: 'end', s: 12, k: K.muted });
+    tekst(s, 158, 172, 'mast', { a: 'end', s: 15, k: K.muted });
     // druk
-    tekst(s, 196, 146, '− lage druk −', { k: K.laag, s: 15, w: 700 });
-    tekst(s, 255, 194, '+ hoge druk +', { k: K.hoog, s: 15, w: 700 });
+    tekst(s, 192, 148, '− lage druk −', { k: K.laag, s: 16, w: 700 });
+    tekst(s, 267, 195, '+ hoge druk +', { k: K.hoog, s: 16, w: 700 });
     // zeilkracht: van hoge naar lage druk, ongeveer haaks op de koorde
     pijl(s, 272, 160, 288, 44, K.res, 7);
-    tekst(s, 300, 40, 'zeilkracht', { k: K.res, s: 15, w: 700, a: 'start' });
-    tekst(s, 24, 192, 'schijnbare wind', { a: 'start', s: 13, k: K.schijn });
-    tekst(s, 540, 318, 'achter het zeil is de stroming naar beneden afgebogen', { a: 'end', s: 13, k: K.muted });
+    tekst(s, 302, 40, 'zeilkracht', { k: K.res, s: 17, w: 700, a: 'start' });
+    tekst(s, 70, 202, 'schijnbare wind', { a: 'start', s: 15, k: K.schijn });
+    tekst(s, 492, 324, 'afgebogen stroming', { a: 'end', s: 15, k: K.muted });
+    s.setAttribute('viewBox', '62 16 436 318');
   };
 
   /* Weerstandsprofiel: voor de wind duwt de wind tegen het zeil. */
@@ -831,13 +841,13 @@
     lijn(s, 0, WL, 620, WL, '#5b9cc4', 2, null);
     const g = el('g', { transform: `translate(300 ${WL}) scale(1.2)` }, s);
     catAchter(g);
-    pijl(s, 60, 60, 150, 60, K.werk, 5); tekst(s, 60, 48, 'wind', { k: K.werk, s: 14, a: 'start' });
+    pijl(s, 136, 60, 216, 60, K.werk, 5); tekst(s, 136, 46, 'wind', { k: K.werk, a: 'start' });
     // dwarskracht van het zeil naar lij (rechts), lateraalkracht van het water naar loef (links)
-    pijl(s, 304, 120, 430, 120, K.res, 6); tekst(s, 438, 125, 'dwarskracht', { k: K.res, s: 14, a: 'start' });
+    pijl(s, 304, 120, 430, 120, K.res, 6); tekst(s, 418, 102, 'dwarskracht', { k: K.res });
     [216, 384].forEach((x) => pijl(s, x + 20, WL + 26, x - 60, WL + 26, K.lp, 5));
-    tekst(s, 300, WL + 84, 'lateraalkracht op beide rompen en de kielstroken', { k: K.lp, s: 14 });
-    tekst(s, 300, 372, 'Lange, smalle rompen met een V-vorm onder water en een kielstrook;', { s: 13, k: K.muted });
-    tekst(s, 300, 390, 'de roeren helpen een beetje mee.', { s: 13, k: K.muted });
+    tekst(s, 300, WL + 72, 'lateraalkracht op beide', { k: K.lp });
+    tekst(s, 300, WL + 91, 'rompen en kielstroken', { k: K.lp });
+    s.setAttribute('viewBox', '110 14 400 326');
   };
 
   /* Masttrim: mast rechtop of naar achteren, zeilpunt t.o.v. draaipunt. */
@@ -918,32 +928,31 @@
 
   /* Harder dan de wind: schijnbare wind van voren, de zeilkracht trekt nog steeds vooruit. */
   T.harderdanwind = (h) => {
-    const s = svg(h, 640, 380, 'Catamaran op halve wind die harder vaart dan de wind: werkelijke wind plus vaartwind geeft een schijnbare wind van schuin voren; de zeilkracht ontbonden geeft nog steeds voortstuwing');
-    water(s, 640, 0, 380);
-    // boot vaart naar rechts, wind van boven (loef boven, lij onder)
-    catBoven(el('g', { transform: 'translate(460 150) rotate(90) translate(-460 -150)' }, s), 460, 150, 0);
-    tekst(s, 620, 262, 'vaarrichting →', { s: 13, k: K.muted, a: 'end' });
-    // windendriehoek: werkelijke wind 10 kn (naar beneden), vaartwind 13 kn (naar achteren), kop aan staart
-    const k = 9, S0 = [70 + 13 * k, 50], A = [S0[0], 50 + 10 * k], B = [A[0] - 13 * k, A[1]];
+    const s = svg(h, 640, 310, 'Catamaran op halve wind die harder vaart dan de wind: werkelijke wind plus vaartwind geeft een schijnbare wind van schuin voren; de zeilkracht ontbonden geeft nog steeds voortstuwing');
+    water(s, 640, 0, 310);
+    // links de windendriehoek: werkelijke wind 10 kn (naar beneden), vaartwind 13 kn (naar achteren), kop aan staart
+    titel(s, 160, 26, 'De wind op de boot');
+    const k = 11, S0 = [178, 100], A = [S0[0], S0[1] + 10 * k], B = [A[0] - 13 * k, A[1]];
     pijl(s, S0[0], S0[1], A[0], A[1], K.werk, 5);
-    tekst(s, S0[0] + 10, 86, 'werkelijke wind', { k: K.werk, s: 13, a: 'start' }); tekst(s, S0[0] + 10, 102, '10 kn', { k: K.werk, s: 13, a: 'start' });
-    pijl(s, A[0], A[1], B[0], B[1], K.vaart, 5); tekst(s, (A[0] + B[0]) / 2, A[1] + 22, 'vaartwind 13 kn', { k: K.vaart, s: 13 });
+    tekst(s, S0[0] + 12, 146, 'werkelijke wind', { k: K.werk, s: 14, a: 'start' }); tekst(s, S0[0] + 12, 164, '10 kn', { k: K.werk, s: 14, a: 'start' });
+    pijl(s, A[0], A[1], B[0], B[1], K.vaart, 5); tekst(s, (A[0] + B[0]) / 2, A[1] + 26, 'vaartwind 13 kn', { k: K.vaart, s: 14 });
     pijl(s, S0[0], S0[1], B[0], B[1], K.schijn, 7);
-    tekst(s, 16, 66, 'schijnbare wind', { k: K.schijn, s: 13, a: 'start' });
-    tekst(s, 16, 82, '± 16 kn, van schuin voren', { k: K.schijn, s: 13, a: 'start' });
+    ['schijnbare wind', '± 16 kn,', 'van schuin voren'].forEach((r, i) => tekst(s, 14, 72 + 18 * i, r, { k: K.schijn, s: 14, a: 'start' }));
+    // rechts de boot: vaart naar rechts, wind van boven (loef boven, lij onder)
+    titel(s, 480, 26, 'De krachten');
+    catBoven(el('g', { transform: 'translate(460 134) rotate(90) translate(-460 -134)' }, s), 460, 134, 0);
+    tekst(s, 630, 228, 'vaarrichting →', { s: 14, k: K.muted, a: 'end' });
     // zeilkracht: vooral haaks op de schijnbare wind (naar lij = omlaag), iets naar voren; ontbonden
-    const M = [440, 150], F = [62, 132];
+    const M = [440, 134], F = [62, 132];
     lijn(s, M[0] + F[0], M[1] + F[1], M[0] + F[0], M[1], K.muted, 2, '6 5');
     lijn(s, M[0] + F[0], M[1] + F[1], M[0], M[1] + F[1], K.muted, 2, '6 5');
     pijl(s, M[0], M[1], M[0] + F[0], M[1], K.kracht, 5);
     pijl(s, M[0], M[1], M[0], M[1] + F[1], K.hulp, 5);
     pijl(s, M[0], M[1], M[0] + F[0], M[1] + F[1], K.res, 7);
     punt(s, M[0], M[1], K.fg, 5);
-    tekst(s, M[0] + F[0] + 8, M[1] + F[1] + 4, 'zeilkracht', { k: K.res, s: 14, a: 'start' });
-    tekst(s, M[0] + F[0] + 8, M[1] - 8, 'voortstuwing', { k: K.kracht, s: 14, a: 'start' });
-    tekst(s, M[0] - 8, M[1] + F[1] - 6, 'dwarskracht', { k: K.kracht, s: 13, a: 'end' });
-    tekst(s, 320, 346, 'Zolang de voortstuwing groter is dan de weerstand, versnelt de boot:', { s: 13, k: K.muted });
-    tekst(s, 320, 364, 'ook als hij al harder gaat dan de werkelijke wind.', { s: 13, k: K.muted });
+    tekst(s, M[0] + F[0] + 8, M[1] + F[1] + 12, 'zeilkracht', { k: K.res, a: 'start' });
+    tekst(s, M[0] + F[0] + 8, M[1] + 5, 'voortstuwing', { k: K.kracht, s: 14, a: 'start' });
+    tekst(s, M[0] - 10, M[1] + F[1] - 2, 'dwarskracht', { k: K.kracht, s: 14, a: 'end' });
   };
 
   /* Minste weerstand: de loefromp net uit het water. */
@@ -952,13 +961,14 @@
     const WL = 200;
     el('rect', { x: 0, y: WL, width: 600, height: 100, fill: K.water, opacity: 0.4 }, s);
     lijn(s, 0, WL, 600, WL, '#5b9cc4', 2, null);
-    const g = el('g', { transform: `translate(${340} ${WL}) rotate(7) translate(-70 0)` }, s);
+    const g = el('g', { transform: `translate(${340} ${WL}) rotate(15) translate(-70 0)` }, s);
     catAchter(g);
-    pijl(s, 40, 60, 130, 60, K.werk, 5); tekst(s, 40, 48, 'wind', { k: K.werk, s: 14, a: 'start' });
-    tekst(s, 150, 150, 'loefromp net los:', { s: 13, k: K.fg, a: 'end' });
-    tekst(s, 150, 167, 'geen nat oppervlak', { s: 13, k: K.fg, a: 'end' });
-    tekst(s, 590, 250, 'lijromp: het enige nat oppervlak', { s: 13, k: K.fg, a: 'end' });
-    tekst(s, 300, 290, 'Eén romp in het water, en die niet dieper dan nodig: de minste wrijving.', { s: 13, k: K.muted });
+    pijl(s, 40, 60, 130, 60, K.werk, 5); tekst(s, 40, 46, 'wind', { k: K.werk, a: 'start' });
+    tekst(s, 176, 152, 'loefromp net los:', { a: 'end' });
+    tekst(s, 176, 171, 'geen nat oppervlak', { a: 'end' });
+    tekst(s, 330, 254, 'lijromp: het enige', {});
+    tekst(s, 330, 273, 'nat oppervlak', {});
+    s.setAttribute('viewBox', '20 2 400 284');
   };
 
   const tekenAlles = () => {

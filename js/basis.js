@@ -114,10 +114,11 @@
     rompBoven(s, 260, 110, 250, 84, 90);
     pijl(s, 138, 110, 258, 110, K.kracht, 6);
     punt(s, 138, 110, K.kracht, 7);
-    tekst(s, 138, 160, 'aangrijpingspunt', { k: K.kracht, a: 'middle' });
+    tekst(s, 138, 174, 'aangrijpingspunt', { k: K.kracht, a: 'middle' });
     tekst(s, 298, 115, 'richting', { k: K.kracht, a: 'start' });
     maat(s, 138, 60, 258, 60, K.muted, 'lengte = grootte', { dy: -10 });
     tekst(s, 60, 115, 'je duwt', { k: K.muted, s: 14 });
+    s.setAttribute('viewBox', '22 32 376 154');
   };
 
   // Hoofdstuk 1: krachten op één lijn.

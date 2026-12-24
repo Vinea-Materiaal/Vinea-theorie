@@ -10,8 +10,8 @@
 (() => {
   'use strict';
   const PANELEN = {
-    'ah:bolling': [280], 'ah:catomslaan': [231, 459], 'ah:cattwist': [220, 432], 'ah:kielstabiel': [220, 440], 'ah:kielweg': [320],
-    'ah:latten': [315], 'ah:mastrake': [330], 'ah:natoppervlak': [310], 'ah:overstag': [320],
+    'ah:bolling': [280], 'ah:catomslaan': [231, 459], 'ah:cattwist': [220, 432], 'ah:harderdanwind': [320], 'ah:kielstabiel': [220, 440], 'ah:kielweg': [320],
+    'ah:latten': [315], 'ah:mastrake': [330], 'ah:natoppervlak': [310], 'ah:ontbinden': [230, 460], 'ah:overstag': [320],
     'ah:roerachteruit': [315], 'ah:roerarm': [310], 'ah:roerkracht': [310], 'ah:spigen': [301],
     'ah:stabiliteit': [300], 'ah:weerstand': [275], 'ah:zwaardkoersen': [238, 484],
     'basis:boot': [200, 400], 'basis:fiets': [276], 'basis:lijn': [290], 'basis:parallellogram': [348],
