@@ -467,3 +467,19 @@ details.weten summary { cursor: pointer; font-weight: 700; color: var(--teal-don
 
 /* Uitklapregels: groot genoeg om op een telefoon te raken. */
 :is(.teken details, details.uitleg, details.weten, details.vr, .vr details, .vlak details) > summary { padding-block: 9px; }
+
+/* Vlak of tekenopdracht die dicht begint: de kop is de knop. */
+:is(details.vlak, details.teken) > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; list-style: none; cursor: pointer; }
+:is(details.vlak, details.teken) > summary::-webkit-details-marker { display: none; }
+:is(details.vlak, details.teken) > summary::after { content: "+"; flex: none; font-size: 1.4rem; line-height: 1; font-weight: 700; }
+:is(details.vlak, details.teken)[open] > summary::after { content: "−"; }
+:is(details.vlak, details.teken) > summary h3 { margin: 0; }
+details.vlak { padding-block: 6px; }
+details.vlak[open] { padding-bottom: 14px; }
+details.teken { padding-block: 8px; }
+details.teken[open] { padding-bottom: 16px; }
+details.vlak { align-self: start; }
+details.vlak > summary + * { margin-top: 4px; }
+details.weten + :is(p, figure) { margin-top: 12px; }
+details.vlak + :is(p, figure) { margin-top: 12px; }
+:is(.blok, .viz) > .teken + .teken { margin-top: 12px; }

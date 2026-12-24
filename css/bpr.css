@@ -121,3 +121,15 @@ a.art { font-size: 0.85em; font-weight: 700; white-space: nowrap; }
   #blauwbord .stage.smal .lbl.small { font-size: 15px; }
 }
 @media (max-width: 360px) { .bpr th, .bpr td { padding: 7px 5px; font-size: 0.9rem; } }
+
+/* De negen regels: één tegelijk open. */
+.regels-lijst.inklap { gap: 8px; }
+.regels-lijst.inklap > li { display: block; padding: 0; }
+.regels-lijst.inklap summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; cursor: pointer; list-style: none; }
+.regels-lijst.inklap summary::-webkit-details-marker { display: none; }
+.regels-lijst.inklap summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--teal-donker); }
+.regels-lijst.inklap [open] > summary::after { content: "−"; }
+.regels-lijst.inklap .rn { flex: none; }
+.regels-lijst.inklap h3 { margin: 0; }
+.regels-lijst.inklap .regel { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; padding: 0 14px 12px 66px; }
+@media (max-width: 900px) { .regels-lijst.inklap .regel { grid-template-columns: minmax(0, 1fr); padding-left: 14px; } }

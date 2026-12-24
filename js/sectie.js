@@ -136,7 +136,7 @@
       const kop = deel.querySelector('h2, h3'), d = document.createElement('details');
       d.className = 'andere-boot';
       d.innerHTML = '<summary></summary>';
-      d.firstChild.textContent = `Vooral voor de ${voor.map((k) => NAAM[k].toLowerCase()).join(' en ')}. Lees je mee?`;
+      d.firstChild.textContent = `Vooral voor ${voor.map((k) => (k === 'surf' ? 'surf' : 'de ' + NAAM[k].toLowerCase())).join(' en ')}. Lees je mee?`;
       d.append(...[...deel.childNodes].filter((n) => n !== kop));
       deel.append(d);
       // Een model dat dicht begon, moet zijn maat opnieuw bepalen.

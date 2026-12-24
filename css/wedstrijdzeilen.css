@@ -129,3 +129,9 @@
   .ws-banen svg g { opacity: 1; }
   .ws-rakken, .ws-rakken + p { display: none; }
 }
+
+/* Wedstrijdvormen: op een telefoon het beeld naast de tekst. */
+@media (max-width: 480px) {
+  #vormen .tegel { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; }
+  #vormen .tegel svg { grid-row: span 2; margin: 0; }
+}

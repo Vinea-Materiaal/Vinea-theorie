@@ -334,6 +334,7 @@
 
   // Elke proef houdt zijn eigen voortgang. De vlaggen en de zelftest tellen apart.
   function proef(root, stappen) {
+    if (!root) return;   // de proef staat op de andere pagina (wedstrijdzeilen of wedstrijdtactiek)
     const fig = root.querySelector('svg'), kop = root.querySelector('h3');
     const opties = root.querySelector('.keuzes'), feedback = root.querySelector('.ws-feedback');
     const verder = root.querySelector('.ws-volgende');
