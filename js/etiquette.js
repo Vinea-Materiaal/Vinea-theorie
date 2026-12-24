@@ -38,7 +38,7 @@
   ];
 
   const BOOT = `
-    <rect x="0" y="272" width="360" height="58" fill="#d2ebef"/><path d="M0 272 H360" stroke="#7fc6cf" stroke-width="2"/>
+    <rect x="0" y="272" width="360" height="74" fill="#d2ebef"/><path d="M0 272 H360" stroke="#7fc6cf" stroke-width="2"/>
     <path d="M180 22 L72 112 L92 254 M180 22 L288 112 L268 254" stroke="#8a9bb0" stroke-width="1.5" fill="none"/>
     <path d="M180 254 V20" stroke="#3d4a5e" stroke-width="5"/>
     <path d="M72 112 H288" stroke="#3d4a5e" stroke-width="5"/>
@@ -46,8 +46,8 @@
     <path d="M180 252 V212" stroke="#3d4a5e" stroke-width="3"/>
     <text x="20" y="318" font-size="14" font-weight="800" fill="#1d2747">BAKBOORD</text>
     <text x="340" y="318" text-anchor="end" font-size="14" font-weight="800" fill="#1d2747">STUURBOORD</text>
-    <text x="180" y="318" text-anchor="middle" font-size="11" fill="#5b6785">van achteren gezien</text>
-    <text x="294" y="108" font-size="11" fill="#5b6785" text-anchor="end">zaling</text>`;
+    <text x="180" y="338" text-anchor="middle" font-size="14" fill="#4a5672">van achteren gezien</text>
+    <text x="296" y="117" font-size="14" fill="#4a5672">zaling</text>`;
 
   function vlagSvg(code) {
     return `<svg viewBox="0 0 30 20" aria-hidden="true">${VLAGGEN[code].svg}</svg>`;
