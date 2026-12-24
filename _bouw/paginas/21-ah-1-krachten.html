@@ -9,12 +9,13 @@ js: v1-1.js, v1-2.js, ah.js
   <p class="kruimel"><a href="index.html">Theorieprogramma</a> › <a href="index.html#basis">Aero hydro basis</a></p>
   {lesmenu}
   <h1>Krachten op je boot</h1>
-  <p class="vraag">Welke krachten werken er op je boot, en waar grijpen ze aan?</p>
+  <p class="vraag">Je trekt alleen de fok aan en de boeg draait weg van de wind. Eén touwtje, en de hele boot draait. Hoe kan dat?</p>
   <nav class="onderdelen" aria-label="Onderdelen van dit hoofdstuk">
-    <a href="#kennen">Wat moet je kennen?</a>
+    <a href="#kennen">Op het water</a>
     <a href="#opfrissen"><span class="nr">1</span>Moment en koppel</a>
     <a href="#ontbinden"><span class="nr">2</span>Ontbinden</a>
     <a href="#punten"><span class="nr">3</span>Aangrijpingspunten</a>
+    <a href="#cursist">Bij je cursist</a>
     <a href="#tekenen">Teken het zelf</a>
     <a href="#check">Snelle check</a>
   </nav>
@@ -23,7 +24,16 @@ js: v1-1.js, v1-2.js, ah.js
 <main>
 
   <section class="blok" id="kennen">
-    <h2>Wat moet je kennen?</h2>
+    <h2>Op het water</h2>
+    <p>Herken je dit?</p>
+    <ul class="herkenbaar">
+      <li>Je trekt één zeil aan en de boot begint te draaien.</li>
+      <li>Ga je verder uithangen, dan komt de boot overeind.</li>
+      <li>Zonder zwaard glijd je opzij weg.</li>
+    </ul>
+    <p>Elke keer werkt er ergens een kracht op je boot. Waar die aangrijpt, bepaalt wat de boot doet: vooruit gaan, opzij glijden, draaien of hellen. Na dit hoofdstuk kun je die krachten tekenen, met een naam en op de goede plek.</p>
+    <details class="weten">
+      <summary>Wat moet je kennen?</summary>
     <div class="twee">
       <div class="vlak">
         <h3>CWO B</h3>
@@ -44,6 +54,7 @@ js: v1-1.js, v1-2.js, ah.js
       </div>
     </div>
     <p class="notitie" style="margin-top:12px">Voorkennis uit de voorbereiding: <a href="{p}voorbereiding/basis/1-kracht.html">kracht als pijl</a> en <a href="{p}voorbereiding/basis/2-draaien.html">moment en koppel</a>. Twijfel je over werklijn of arm, lees die hoofdstukken dan eerst nog eens.</p>
+    </details>
   </section>
 
   <section class="blok" id="opfrissen">
@@ -70,14 +81,24 @@ js: v1-1.js, v1-2.js, ah.js
   <section class="viz" id="v1-2">
     <h3 class="oefenkop"><span>Probeer het zelf</span>Momentenbank</h3>
     <p class="vraag">Wanneer laat een kracht de boot draaien, en hoeveel?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Je duwt twee keer even hard tegen een boot die los in het water ligt. Eerst in het midden, dan bij de boeg. Wat is het verschil?</p>
+      <div class="keuzes"><button type="button" data-goed>In het midden schuift hij weg, bij de boeg draait hij ook</button><button type="button">Hij draait beide keren even veel</button><button type="button">Bij de boeg schuift hij niet, hij draait alleen</button></div>
+      <p class="antwoord">In het midden gaat de werklijn door het zwaartepunt. Er is geen arm, dus de boot draait niet. Bij de boeg is er wel een arm: de boot schuift weg en draait.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Zet het vinkje <b>Schuif langs de werklijn</b> aan en versleep de rode stip. Verandert het moment?</li>
+        <li>Zet het vinkje <b>Tweede kracht (koppel)</b> aan en druk op <b>Speel af</b>. Schuift de boot nog weg?</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>Een kracht laat de boot draaien als de werklijn niet door het zwaartepunt gaat. Moment = kracht × arm, met de arm loodrecht op de werklijn. Bij een koppel is de resulterende kracht nul: de boot draait alleen, hij schuift niet weg.</p>
-      <p><b>Probeer:</b> schuif de kracht langs zijn werklijn. Verandert het moment? Zet daarna een koppel neer en kijk wat de boot doet.</p>
     </details>
   </section>
 
@@ -99,14 +120,24 @@ js: v1-1.js, v1-2.js, ah.js
   <section class="viz" id="v1-1">
     <h3 class="oefenkop"><span>Probeer het zelf</span>Vectorspeeltuin</h3>
     <p class="vraag">Hoe vind je de resulterende kracht, en hoe ontbind je hem weer?</p>
+    <div class="vraagje" data-vraag="voorspel">
+      <p>Een zeilkracht wijst schuin naar voren en opzij. Je laat hem meer naar voren wijzen, even groot. Wat gebeurt er met het deel opzij?</p>
+      <div class="keuzes"><button type="button" data-goed>Dat wordt kleiner</button><button type="button">Dat wordt groter</button><button type="button">Dat blijft gelijk</button></div>
+      <p class="antwoord">De kracht blijft even groot. Wijst hij meer vooruit, dan blijft er minder over voor opzij.</p>
+    </div>
+    <div class="probeer"><b>Probeer</b>
+      <ol>
+        <li>Kies <b>Ontbinden</b> en draai de kracht. Wanneer is het deel vooruit het grootst?</li>
+        <li>Kies <b>Parallellogram</b> en versleep één pijl. Waar gaat de resulterende kracht heen?</li>
+      </ol>
+    </div>
     <div class="viz-body">
       <div class="stage"></div>
       <div class="controls"></div>
     </div>
-    <details class="uitleg" open>
+    <details class="uitleg">
       <summary>Uitleg</summary>
       <p>Twee krachten op hetzelfde aangrijpingspunt kun je vervangen door één resulterende kracht. Werken ze schuin op elkaar, teken dan het parallellogram. Ontbinden is hetzelfde andersom.</p>
-      <p><b>Probeer:</b> kies de modus voor ontbinden en draai de kracht. Wanneer is het voorwaartse deel het grootst?</p>
     </details>
   </section>
 
@@ -134,6 +165,29 @@ js: v1-1.js, v1-2.js, ah.js
     </div>
     <div class="vlak oranje" style="margin-top:14px" data-sectie="catamaran">
       <p style="margin:0"><b>Catamaran:</b> het lateraalpunt ligt in de rompen en roeren. Omdat er geen zwaard is dat je kunt verschuiven, verplaats je het Lp alleen met gewicht naar voren of naar achteren: de romp die dieper ligt, houdt meer tegen.</p>
+    </div>
+  </section>
+
+  <section class="blok" id="cursist">
+    <h2>Bij je cursist</h2>
+    <div class="vlak groen">
+      <h3>Wat zie je?</h3>
+      <p>Je cursist trekt hard aan de helmstok om de boot recht te houden. Zijn fok staat los, zijn grootzeil strak.</p>
+      <h3>Wat zeg je?</h3>
+      <p>“Welk zeil trekt nu het hardst?” Laat hem zelf bedenken wat er gebeurt als hij de fok aantrekt.</p>
+      <p style="margin:0"><b>Zo oefen je het.</b> Op halve wind houdt hij de helmstok met twee vingers vast. Om de beurt trekt hij de fok en het grootzeil aan. Hij zegt vooraf welke kant de boeg op gaat.</p>
+    </div>
+    <div class="vlak paars" style="margin-top:12px">
+      <h3>Leg het uit</h3>
+      <p>Je cursist vraagt: “Waarom blijft de boot niet gewoon op zijn plek als ik het zeil aantrek?” Zeg je antwoord hardop, in hoogstens drie zinnen. Kijk daarna pas verder.</p>
+      <details>
+        <summary>Zat dit erin?</summary>
+        <ul>
+          <li>Het zeil geeft een kracht op de boot, in het zeilpunt.</li>
+          <li>Het water duwt opzij terug, in het lateraalpunt. Naar voren houdt het veel minder tegen, dus de boot gaat vooruit.</li>
+          <li>Liggen die twee punten niet op één lijn, dan draait de boot ook.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -176,6 +230,12 @@ js: v1-1.js, v1-2.js, ah.js
           </ol>
           <p class="check-met">Controleer met de tekening bij <a href="#punten">3. Aangrijpingspunten</a>.</p>
         </details>
+        <details>
+          <summary>Klaar? Kijk je tekening na</summary>
+          <ul>
+            <li>Ligt Lp ongeveer midden in het deel onder water, en Dp vlak achter de mast?</li>
+          </ul>
+        </details>
       </div>
 
       <div class="teken">
@@ -192,6 +252,12 @@ js: v1-1.js, v1-2.js, ah.js
             <li>Geef de delen een naam die zegt wat ze doen.</li>
           </ol>
           <p class="check-met">Controleer met <a href="#v1-1">Vectorspeeltuin</a>.</p>
+        </details>
+        <details>
+          <summary>Klaar? Kijk je tekening na</summary>
+          <ul>
+            <li>Beginnen de drie pijlen in hetzelfde punt en lopen de hulplijnen evenwijdig?</li>
+          </ul>
         </details>
       </div>
 
@@ -225,6 +291,16 @@ js: v1-1.js, v1-2.js, ah.js
       <span>Als de boot helt, schuift het drukkingspunt naar de lage kant.</span>
       <span class="knoppen"><button data-kies="ja">Waar</button><button data-kies="nee">Niet waar</button></span>
       <p class="uitkomst"><b></b> Aan de lage kant komt meer romp onder water, dus het midden van het ondergedompelde deel schuift die kant op.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus">
+      <p>Je ligt stil. Een cursist wil afvallen, maar trekt alleen het grootzeil aan en de boeg draait naar de wind. Wat laat je hem doen?</p>
+      <div class="keuzes"><button type="button" data-goed>Fok aan, grootzeil los</button><button type="button">Grootzeil nog strakker</button><button type="button">Allebei even strak</button></div>
+      <p class="antwoord">De fok trekt vóór het draaipunt en duwt de boeg van de wind af. Het grootzeil trekt erachter.</p>
+    </div>
+    <div class="vraagje" data-vraag="casus">
+      <p>Een zwaardboot vertrekt op halve wind van de steiger met het zwaard nog op. Hij gaat meer opzij dan vooruit. Welke kracht mist hij?</p>
+      <div class="keuzes"><button type="button" data-goed>De lateraalkracht</button><button type="button">De drijfkracht</button><button type="button">De voortstuwing</button></div>
+      <p class="antwoord">Het zwaard is het grootste vlak onder water. Zonder zwaard kan het water maar weinig opzij terugduwen.</p>
     </div>
   </section>
 
