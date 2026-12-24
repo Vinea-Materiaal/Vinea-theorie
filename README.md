@@ -117,8 +117,8 @@ Snelle check over alle boten door elkaar.
   stuurman lichtgrijs erachter); rekenwerk ongewijzigd.
 - `js/afkruisen.js`: volgt de bootknop (zonder bootknop, op de oude C3: Topaz). `data-modus="oploeven"` maakt er de
   vlaag aan de wind van: de zeiler houdt de hoek van de schijnbare wind gelijk (oploeven in de vlaag, afvallen erna),
-  met hoogtewinst t.o.v. een boot die zijn koers houdt. Thema 3 gebruikt hem twee keer (`#afkruisen` en de kopie
-  `#oploeven-film`). Vertraging van de bootsnelheid per boot (de Valk het traagst).
+  met hoogtewinst t.o.v. een boot die zijn koers houdt. Thema 3 gebruikt alleen `#afkruisen`; `#oploeven-film` verwijst
+  naar de film bij Wind (`wind.html#v2-2`). Vertraging van de bootsnelheid per boot (de Valk het traagst).
 - `js/gennaker.js` (`#hijsen`): gennaker (Vago, Topaz) of spinnaker (Polyvalk) hijsen op ruime wind (110°, 10 kn,
   geen vlagen). Snelheid zonder extra zeil uit `AHM.equilibrium`, de versnelling door het extra zeil is een schatting
   per boot (`INFO.F`). Keuze *Schoten aantrekken* of *Afvallen*; windendriehoek, hoek t.o.v. voor het hijsen en een
@@ -126,7 +126,7 @@ Snelle check over alle boten door elkaar.
 - `js/v9-lijnen.js` (`#lijnen`): klein trimbord voor de Vago met alleen grootschoot, neerhouder en onderlijkstrekker,
   wind zacht/matig/hard, knoppen voor de stand bij zeer zachte en zeer harde wind, en gestippeld het zeil met de laatst
   bewogen lijn los. `AHZ.boat` (zeilvorm.js) is nu een getter, zodat `v9-2` (trimbord) de bootknop volgt.
-- Golven en rompsnelheid (`v8-1`) staat in thema 3 als *Verdieping*, met een HTML-commentaar: mogelijk schrappen.
+- Golven en rompsnelheid (`v8-1`) is weg (besluit Tobias, 23-12-2026). Het `id` staat nu op de alinea over de rompsnelheid bij `#planeren`.
 - `js/ah.js`: `zwaardkoersen` opnieuw getekend (aan de wind, halve wind, voor de wind, met ontbinding en
   zijaanzicht van het zwaard); nieuw `roerachteruit` (vooruit en achteruit met dezelfde helmstok).
 
@@ -134,7 +134,7 @@ Snelle check over alle boten door elkaar.
 - `js/trapeze.js` (`#trapezelab`): draadlengte → lichaamshoek, arm, oprichtend vs. hellend moment (vereenvoudigingen in
   de code en op de pagina).
 - `js/afkruisen.js`: kopie van Zeilnerd 2.2 met eigen naam; de zeiler vaart de beste VMG-koers voor de gevoelde wind.
-- Uit Zeilnerd: v4-2, v6-1, v7-2, v8-1, v9-2. Tekeningen in `js/ah.js`.
+- Uit Zeilnerd: v4-2, v7-2, v9-2. Tekeningen in `js/ah.js`.
 
 ### Oude adressen
 De pagina's per sectie (`programma/zwaardboot/`, `kielboot/`, `catamaran/`; Z1–Z3, K1–K4, C1–C3) zijn vervangen door de
